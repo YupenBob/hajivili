@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import itertools
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import cadquery as cq
@@ -45,7 +46,9 @@ def load_sol():
 
 
 def placed(pose, boxes):
-    c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][pose.angle // 90]
+    if pose.angle % 90:
+        raise ValueError("本轮位姿只支持 90° 的整数倍，任意角度需变换包围盒的八个顶点")
+    c, s = [(1, 0), (0, 1), (-1, 0), (0, -1)][(pose.angle // 90) % 4]
     f = -1 if pose.front else 1
     rotation = np.array([[c, -s*f, 0], [s, c*f, 0], [0, 0, f]])
     assert round(np.linalg.det(rotation)) == 1
@@ -138,10 +141,19 @@ def removal_order(code):
     return ["P01", "E01", "M", "J-L", "J-R", "D01", *keys, "L01", "A01"]
 
 
-def analyse(code, models):
+def analyse(code, models, aa_offset=(0.0, 0.0), with_holder=True):
     layout = concept(code)
+    # 实测偏置按屏 PCB 局部 XY 表达。屏朝前，局部 Y 与整机 Y 反向。
+    # PCB 及接插件随板移；只有光学窗口保持在整机中心。
+    dx, dy = aa_offset
+    screen = layout.poses["D01"]
+    poses = dict(layout.poses, D01=replace(screen, x=screen.x-dx, y=screen.y+dy))
+    if not with_holder:
+        del poses["P01"]
+    layout = replace(layout, poses=poses)
     roles = {name: {r: placed(p, arr) for r, arr in models[p.model].items()}
              for name, p in layout.poses.items()}
+    roles["D01"]["Normal"] += np.array([dx, -dy, 0.0])
     for name, pose in layout.poses.items():
         roles[name]["Support"] = support(pose, models[pose.model])
     normal = {name: pack(parts, NORMAL) for name, parts in roles.items()}
@@ -155,6 +167,13 @@ def analyse(code, models):
         record("汇线", a, "U", normal[a], trunk(layout))
     for b, geometry in walls.items():
         record("汇线", "U", b, trunk(layout), geometry)
+    # Sol R1 m01_m02.build：三个底板端口后是 M01 的天线禁区。
+    keepout = roles["M"]["Normal"]
+    assert len(keepout) == 4
+    antenna = (keepout[3:4], ["Normal.4"])
+    for b, geometry in (normal | walls | {"U": trunk(layout)}).items():
+        if b != "M":
+            record("天线", "M", b, antenna, geometry)
     for a, b in itertools.combinations(roles, 2):
         record("固定", a, b, fixed[a], fixed[b])
         record("运行", a, b, normal[a], normal[b])
@@ -166,11 +185,19 @@ def analyse(code, models):
             for b, geometry in (normal | walls).items():
                 if a != b:
                     record("服务禁区" if a=="M" else "扫掠", a, b, pack(parts, [kind]), geometry)
-    order = removal_order(code)
+    order = [name for name in removal_order(code) if name in roles]
     assert set(order) == set(roles) and len(order) == len(roles)
     for i, a in enumerate(order):
         remaining = {b: normal[b] for b in order[i+1:]}
         obstacles = remaining | {b: v for b, v in walls.items() if b != "背板"}
+        if a == "M":
+            # 组合源将 M01 的 USB、拔板、两键操作空间按此顺序附在 M02 之后。
+            service = roles[a]["Service"]
+            assert len(service) == 13
+            for label, indices in (("编程USB", [8]), ("BOOT/EN", [10, 11])):
+                corridor = (service[indices], [f"Service.{j+1}" for j in indices])
+                for b, geometry in obstacles.items():
+                    record(label, a, b, corridor, geometry)
         material, tags = pack(roles[a], ("Body", "Connector", "Support"))
         sweep = material.copy()
         sweep[:, 1, 2] += layout.size[2] - sweep[:, 0, 2].min()
@@ -184,11 +211,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pairs", action="store_true", help="输出所有对和限界实体编号")
     parser.add_argument("--bounds", action="store_true", help="输出每个世界坐标盒的两端")
+    parser.add_argument("--aa-offset", type=float, nargs=2, default=(0.0, 0.0),
+                        metavar=("DX", "DY"), help="AA 相对 PCB 中心的局部偏置，mm")
+    parser.add_argument("--without-holder", action="store_true", help="移除全部 P01 占位")
     args = parser.parse_args()
+    if not (abs(args.aa_offset[0]) <= 12.26 and abs(args.aa_offset[1]) <= 3.03):
+        parser.error("此敏感性仅适用 S04 当前 PCB 与 AA 尺寸内的偏移")
     models = load_sol()
     print("# NOT FOR FABRICATION | mm | Sol STEP 分实体 AABB")
+    print("# 局部 AA 偏置", *args.aa_offset, "| P01", "移除" if args.without_holder else "保留")
     for code in "ABCD":
-        layout, roles, rows = analyse(code, models)
+        layout, roles, rows = analyse(code, models, args.aa_offset, not args.without_holder)
         print(f"# {code} {layout.size}")
         if args.bounds:
             for a, parts in roles.items():
