@@ -355,12 +355,13 @@ def check_photo_index() -> None:
         if blob != entry.get("blob_sha"):
             errors.append(f"照片 blob 不匹配: {rel}")
 
+    ignored_dirs = {".git", ".venv", "venv", "__pycache__", "node_modules", "build", "dist", ".pytest_cache", "preview"}
     actual = {
         str(p.relative_to(ROOT))
         for p in ROOT.rglob("*")
         if p.is_file()
         and p.suffix.lower() in {".jpg", ".jpeg", ".png"}
-        and ".git" not in p.parts
+        and not (set(p.parts) & ignored_dirs)
     }
     indexed = {e.get("path") for e in images}
     if actual - indexed:
