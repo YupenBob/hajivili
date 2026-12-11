@@ -3,8 +3,10 @@
   "product_name": null,
   "product_model": null,
   "version": "1.0",
-  "installed_component_count": 17,
+  "installed_component_count": 16,
+  "candidate_component_count": 1,
   "spares": 1,
+  "count_notes": "installed 仅指已选定并获准进入 V1 的件；P01 电池盒为候选几何占位，未获教师供电批准，单列 candidate，不计入 installed。",
   "items": [
     {
       "id": "M01",
@@ -73,10 +75,12 @@
     {
       "id": "P01",
       "name": "双18650电池盒（仅候选占位）",
-      "installed": 1,
+      "installed": 0,
+      "candidate": 1,
       "spare": 0,
       "source": "school",
-      "status": "mechanical_candidate_teacher_approval"
+      "status": "mechanical_candidate_teacher_approval",
+      "note": "仅机械占位；未获教师供电批准前不计入装机，不得用于供电。"
     }
   ],
   "additional_unquantified": [

@@ -34,3 +34,5 @@
 | D30 | Astra 派发节奏 | 先过 G1（Sol 模型库验收）与 G2（关键尺寸实测），再一次性派发 Round 1 概念比较；Round 1 不出最终结构/DXF，避免基于未测尺寸返工、节约额度 |
 | D31 | 固件并行 | Codex 的 R1 只做平台无关核心、主机仿真与原创游戏原型；引脚按候选配置生成，不写"已验证接线"；硬件驱动等实测后接入 |
 | D32 | 手稿释读归档规则 | GPT 整理的手稿释读稿归档于 `hardware/references/`，原图优先、释读不升级为实测；字迹/单位/端点不确定的标注进 `raw_annotations`，权威字段保持 `null` 或 `hand_sketch`，只有卡尺实测才改 `measured` |
+| D33 | CAD 交付格式 | 不改变 R05：AutoCAD 仍是学校端审核/编辑与加工交换工具。Astra 必须交付 DXF 1:1 分层（工具允许时附 DWG）；Sol 的参数化 B-rep 源 + STEP 是元件库交付，不替代整机 DWG；DXF 在放行前标 NOT FOR FABRICATION |
+| D34 | BOM 计数口径 | `installed` 仅计已选定并获准进入 V1 的件（16）；P01 电池盒为 `candidate`（1），未获教师供电批准前不计入装机；`spare` 单列（1）；components.qty = installed + candidate |

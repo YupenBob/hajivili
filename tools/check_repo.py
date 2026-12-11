@@ -83,6 +83,7 @@ def check_components() -> dict:
         "unknown",
         "photo_inference",
         "design_assumption",
+        "measured",
     }
     nullable = 0
     for cid, comp in components.items():
@@ -136,20 +137,33 @@ def check_bom(components: dict) -> None:
     if set(items) != set(components):
         errors.append("bom.json 与 components.json 的元件 ID 不一致")
     installed = sum(i.get("installed", 0) for i in items.values())
+    candidates = sum(i.get("candidate", 0) for i in items.values())
     spares = sum(i.get("spare", 0) for i in items.values())
     if installed != bom.get("installed_component_count"):
         errors.append(
             f"bom.json installed_component_count={bom.get('installed_component_count')}"
             f"，明细合计={installed}"
         )
+    if candidates != bom.get("candidate_component_count"):
+        errors.append(
+            f"bom.json candidate_component_count={bom.get('candidate_component_count')}"
+            f"，明细合计={candidates}"
+        )
     if spares != bom.get("spares"):
         errors.append(f"bom.json spares={bom.get('spares')}，明细合计={spares}")
+    for cid, item in items.items():
+        planned = item.get("installed", 0) + item.get("candidate", 0)
+        if components.get(cid, {}).get("qty") != planned:
+            errors.append(
+                f"components.json {cid}.qty={components.get(cid, {}).get('qty')}"
+                f"，BOM installed+candidate={planned}"
+            )
     qty = sum(c.get("qty", 0) for c in components.values())
-    if qty != installed:
-        errors.append(f"components.json qty 合计={qty}，BOM 装机数={installed}")
+    if qty != installed + candidates:
+        errors.append(f"components.json qty 合计={qty}，BOM 装机+候选={installed + candidates}")
     if bom.get("product_name") is not None:
         warnings.append("bom.json product_name 已填写；产品名应仍为未定状态")
-    info.append(f"BOM 装机 {installed} 件，备用 {spares} 件")
+    info.append(f"BOM 装机 {installed} 件，候选 {candidates} 件，备用 {spares} 件")
 
 
 def check_gpio(components: dict) -> None:
