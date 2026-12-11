@@ -9,8 +9,6 @@
 
 from __future__ import annotations
 
-import cadquery as cq
-
 from common import (
     Component,
     Params,
@@ -18,6 +16,7 @@ from common import (
     check_known,
     compound,
     cyl,
+    reference_face,
 )
 
 CID = "D01"
@@ -34,7 +33,8 @@ def build() -> Component:
     panel_h = p.assume("A-D01-03")
     panel = p.assume_raw("A-D01-04")
     header = p.assume_raw("A-D01-05")
-    holes = p.assume_raw("A-D01-06")
+    detail = p.assume_raw("A-D01-08")
+    generic = p.assume_raw("A-GLOBAL-01")
     fpc = p.assume_raw("A-D01-07")
 
     half_l, half_w = L / 2, W / 2
@@ -43,54 +43,52 @@ def build() -> Component:
 
     # ---- Body：PCB + 显示叠层 ----
     body = [box(-half_l, half_l, -half_w, half_w, 0.0, t)]
-    body.append(box(-panel["width"] / 2, panel["width"] / 2,
-                    -panel["height"] / 2, panel["height"] / 2, t, panel_top))
+    panel_half_l = AA_W/2 + panel["margin_x"]
+    panel_half_w = AA_H/2 + panel["margin_y"]
+    body.append(box(aa_cx-panel_half_l, aa_cx+panel_half_l,
+                    aa_cy-panel_half_w, aa_cy+panel_half_w, t, panel_top))
 
     # ---- Connector：背面 1×14 排针（针数/针序未知，仅包络） + FPC 座 ----
     span = (header["pins"] - 1) * header["pitch"]
     hdr_x0 = -span / 2
     hdr_y0 = -half_w
+    fpc_x1 = half_l - fpc["edge_dx"]
+    fpc_y1 = half_w - fpc["edge_dy"]
     connector = [
         box(hdr_x0 - header["pitch"] / 2, hdr_x0 + span + header["pitch"] / 2,
-            hdr_y0, hdr_y0 + header["pitch"], -t - 2.5, -t),
+            hdr_y0, hdr_y0 + header["pitch"], -generic["housing_height"], 0.0),
     ]
     for i in range(header["pins"]):
         connector.append(
             cyl(hdr_x0 + i * header["pitch"], hdr_y0 + header["pitch"] / 2,
-                -t - header["below_mm"], 0.64, header["below_mm"], "Z")
+                -header["below_mm"], generic["pin_diameter"], header["below_mm"], "Z")
         )
     connector.append(
-        box(half_l - 15.0 - fpc["width"], half_l - 15.0,
-            half_w - 12.0 - fpc["height"], half_w - 12.0,
-            -t - fpc["thickness"], -t)
+        box(fpc_x1 - fpc["width"], fpc_x1, fpc_y1 - fpc["height"], fpc_y1,
+            -fpc["thickness"], 0)
     )
 
     # ---- Cable：背面排线向 -Z 的占位（假设） ----
     cable = [
         box(hdr_x0 - header["pitch"] / 2, hdr_x0 + span + header["pitch"] / 2,
-            hdr_y0, hdr_y0 + 2.54, -t - header["below_mm"] - 14.0, -t - header["below_mm"]),
+            hdr_y0, hdr_y0 + header["pitch"], -header["below_mm"] - detail["cable_length"], -header["below_mm"]),
     ]
 
     # ---- Service ----
     service_normal = [
         # AA 可视净空（假设 AA 居中；仅元件级，不是前框开孔）
         box(aa_cx - AA_W / 2, aa_cx + AA_W / 2, aa_cy - AA_H / 2, aa_cy + AA_H / 2,
-            panel_top, panel_top + 5.0),
+            panel_top, panel_top + detail["view_depth"]),
     ]
     service_maintenance = [
         # 背面排线/排针插拔走廊
-        box(-half_l, half_l, -half_w, -half_w + 20.0,
-            -t - 20.0, -t - header["below_mm"]),
+        box(-half_l, half_l, -half_w, -half_w + detail["header_access_width"],
+            -header["below_mm"] - detail["cable_length"] - detail["withdrawal"], -header["below_mm"] - detail["cable_length"]),
         # 模块拆卸走廊：假设从背面 -Z 退出（前框固定）
-        box(-half_l, half_l, -half_w, half_w, -t - 20.0, 0.0),
+        box(-half_l, half_l, -half_w, half_w, -header["below_mm"] - detail["withdrawal"], 0.0),
     ]
 
-    # ---- Mount：底面接触面 + 四角孔目标区（假设） ----
-    mount = [box(-half_l, half_l, -half_w, half_w, -0.1, 0.0)]
-    hx, hy = half_l - holes["inset_x"], half_w - holes["inset_y"]
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            mount.append(cyl(sx * hx, sy * hy, -0.1, holes["diameter"], t + 0.2, "Z"))
+    mount = [reference_face(p, L, W)]
 
     body_bb = compound(body).BoundingBox()
     checks = [
@@ -129,6 +127,7 @@ def build() -> Component:
             "width_mm": AA_W,
             "height_mm": AA_H,
             "center_offset_mm": [aa_cx, aa_cy],
+            "known_offset_mm": p.dim("active_offset"),
             "plane_z_mm": round(panel_top, 4),
             "offset_assumption": "A-D01-02",
             "status": "centered_is_assumption_not_measurement",
@@ -142,17 +141,7 @@ def build() -> Component:
                 "size_mm": [round(L, 3), round(W, 3)],
                 "note": "PCB 背面为安装/压紧面（显示面朝外）",
             },
-            {
-                "id": "D01-MI-02",
-                "type": "mounting_holes_assumed",
-                "count": holes["count"],
-                "diameter_mm": holes["diameter"],
-                "positions_mm": [
-                    [round(sx * hx, 3), round(sy * hy, 3)] for sx in (-1, 1) for sy in (-1, 1)
-                ],
-                "status": "assumed_not_measured",
-                "note": "商家照片可见四角孔，孔坐标/孔径未给出；不得从无比例照片导出（A-D01-06）",
-            },
+            {"id": "D01-MI-02", "type": "mounting_holes", "positions_mm": None, "status": "unknown"},
         ],
         connector_frames=[
             {
@@ -161,22 +150,18 @@ def build() -> Component:
                 "pins": header["pins"],
                 "pitch_mm": header["pitch"],
                 "axis": "-Z",
-                "position_mm": [0.0, round(-half_w, 3), round(-t, 3)],
+                "position_mm": [0, hdr_y0 + header["pitch"]/2, -header["below_mm"]],
                 "note": "针数/针序/朝向未知，仅按 14P 2.54 占位；不代表真实接口",
             },
             {
                 "id": "D01-CF-02",
                 "type": "fpc_connector_assumed",
                 "axis": "-Z",
-                "position_mm": [round(half_l - 15.0 - fpc["width"] / 2, 3),
-                                 round(half_w - 12.0 - fpc["height"] / 2, 3), round(-t, 3)],
+                "position_mm": [fpc_x1 - fpc["width"]/2, fpc_y1 - fpc["height"]/2, -fpc["thickness"]],
                 "note": "白色排线座位置/尺寸为占位",
             },
         ],
-        assumption_ids=[
-            "A-D01-01", "A-D01-02", "A-D01-03", "A-D01-04",
-            "A-D01-05", "A-D01-06", "A-D01-07", "A-GLOBAL-01",
-        ],
+        assumption_ids=sorted(p.used_assumptions | {"A-D01-06"}),
         source_paths=[
             "hardware/components.json",
             "docs/source-register.md",

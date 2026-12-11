@@ -6,18 +6,15 @@
     {
       "id": "A-GLOBAL-01",
       "component": "GLOBAL",
-      "field": "cable_placeholder",
+      "field": "generic_header_and_cable",
       "value": {
-        "straight_mm": 14.0,
-        "bend_leg_mm": 10.0,
-        "height_mm": 4.0
+        "pin_diameter": 0.64,
+        "housing_height": 2.5,
+        "cable_height": 4.0
       },
-      "range": [
-        12.0,
-        16.0
-      ],
-      "basis": "constraints.json initial_search.estimated_connector_length=14、estimated_cable_bend_radius_range=[3,10]；仅占位，不代表真实线束路径或插头型号",
-      "impact": "决定 Cable 包络尺寸；只用于禁占空间，不影响元件本体",
+      "range": null,
+      "basis": "针距、针径及座高是排针几何假设。4 mm 为 O06 初始线束厚度。",
+      "impact": "排针的简化材料几何与正常运行线束占位。",
       "backfill": "杜邦插头与线束实物测量后替换；整机最终线束由 Astra 设计",
       "confidence": "low",
       "status": "provisional",
@@ -28,15 +25,12 @@
     {
       "id": "A-GLOBAL-02",
       "component": "GLOBAL",
-      "field": "service_tool_access",
-      "value": 10.0,
-      "range": [
-        6.0,
-        15.0
-      ],
-      "basis": "手指/镊子拔出排线的可用空间；非实测",
-      "impact": "Service 维修包络的插入/拔出走廊长度",
-      "backfill": "装配试验（T34）后按实际拔出动作修订",
+      "field": "mount_reference_layer",
+      "value": 0.1,
+      "range": null,
+      "basis": "用薄实体表示 z=0 的安装参考面。",
+      "impact": "便于 CAD 引用接触面，不作材料厚度或紧固定位。",
+      "backfill": "用实物确认允许接触的区域。",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
@@ -89,7 +83,7 @@
         "width": 18.0,
         "height": 3.1
       },
-      "basis": "ESP32-WROOM-32 模组典型尺寸 25.5×18×3.1；照片模组轮廓一致，未实测",
+      "basis": "S03 01-01/02-02 支持模组轮廓与天线所在端，尺寸沿用 preliminary 的示意占位。",
       "impact": "M01 本体高度、天线净空基准",
       "backfill": "到货实测模组外形",
       "confidence": "medium",
@@ -125,7 +119,7 @@
         2.54,
         2.54
       ],
-      "basis": "30P 开发板排针为标准 2.54 mm 间距；pin 数量 30 来自 components.json pins",
+      "basis": "2.54 mm 排针间距沿用 preliminary 假设。针数来自 components.json，中心距待实测。",
       "impact": "针列跨度、与 M02 母座对位",
       "backfill": "实物核对针距（标准件通常无需改）",
       "confidence": "high",
@@ -141,9 +135,10 @@
       "value": {
         "depth": 15.0,
         "height": 5.0,
-        "width": 18.0
+        "width": 18.0,
+        "over_board": 8.0
       },
-      "basis": "模组天线端净空保守占位；天线在 -X 端（照片 01-01）。非实测，仅为正常运行禁占空间",
+      "basis": "S03 01-01 显示天线在 -X 端且覆盖本板一部分。由板端向外、向内和上下预留均为低可信度占位。",
       "impact": "天线端 15 mm 内不得布置木板/金属；影响 Astra 布局与握持区",
       "backfill": "按模组数据手册与实测天线位置修订；净空要求由老师/数据手册确认",
       "confidence": "low",
@@ -227,14 +222,14 @@
       "id": "A-M02-03",
       "component": "M02",
       "field": "m01_pcb_offset_x",
-      "value": 4.35,
+      "value": -7.35,
       "range": [
-        0.0,
-        8.0
+        -9.35,
+        -5.35
       ],
-      "basis": "由手稿 6.28 装配链试算：若 62.8 为底板 -X 边到 M01 +X 边的距离，则 M01 中心偏移 = -65.8/2 + 62.8 - 51.1/2 = +4.35（M01 靠 USB/DC 端，另一端留 8.42）。6.28 本身不是孔距、两端待核，此为低可信度装配链解释",
+      "basis": "S02 叠板示意及 S03 01-01/02-02 均显示 M01 天线端近 M02 对应边，M01 USB 端留有底板接口带。名义按两板 -X 边对齐，偏移由两板长度差推导，±2 mm 为敏感性试算；不解读 6.28 的端点。",
       "impact": "M01 在 M02 上的位置、母座排位置、组合外形与端面余量",
-      "backfill": "实测 M01 在底板上的两端边距与 USB 相对位置后修订；敏感性 0–8 mm",
+      "backfill": "实测两个 PCB 在组合状态下的对应板边、针排及母座中心坐标。",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
@@ -247,11 +242,22 @@
       "component": "M02",
       "field": "vertical_io_header",
       "value": {
-        "pins": 15,
+        "pins_per_row": 13,
         "pitch": 2.54,
-        "y": 18.0
+        "y": [
+          16.4,
+          18.94,
+          21.48
+        ],
+        "pin_top": 11.0,
+        "aux_x": 19.0,
+        "aux_rows_y": [
+          18.94,
+          21.48
+        ],
+        "aux_pins_per_row": 4
       },
-      "basis": "照片可见底板前沿另有一排向上排针（丝印 GPIO），数量按 15 占位；位置/数量未测",
+      "basis": "S03 01-01/01-06/02-02 可辨双侧三排 G/V/S 与端部附加针组。几何针数、间距、位置、高度仅作占位。",
       "impact": "底板前沿凸出与线束起点",
       "backfill": "到货点数并测位置",
       "confidence": "low",
@@ -267,7 +273,8 @@
       "value": {
         "width": 9.0,
         "height": 11.0,
-        "depth": 11.0
+        "depth": 11.0,
+        "y": 18.0
       },
       "basis": "DC-005 类桶形插座典型外形；手稿 0.85/0.24 为圆口附近标注（基准待核）",
       "impact": "底板端面凸出、插头维修走廊",
@@ -286,7 +293,8 @@
       "value": {
         "width": 9.0,
         "height": 3.2,
-        "depth": 7.5
+        "depth": 7.5,
+        "y": -18.0
       },
       "basis": "USB-C 贴片母座典型外形；照片 02-02 左侧可见",
       "impact": "端面凸出与插头走廊",
@@ -304,7 +312,8 @@
       "value": {
         "width": 7.5,
         "height": 3.0,
-        "depth": 5.5
+        "depth": 5.5,
+        "y": 4.0
       },
       "basis": "照片 02-02 底板上可见 Micro-USB 母座（与 M01 的接口分开）",
       "impact": "端面凸出与插头走廊",
@@ -319,21 +328,17 @@
       "id": "A-M02-08",
       "component": "M02",
       "field": "mount_holes",
-      "value": {
-        "diameter": 3.2,
-        "inset_x": 3.5,
-        "inset_y": 3.5,
-        "count": 4
-      },
-      "basis": "照片可见四角孔；孔距/孔径未测（components.json mount_holes=null）。孔位为占位，不得用于加工",
-      "impact": "Mount 包络与 Astra 固定方案；不影响本体",
+      "value": null,
+      "basis": "来源记录和原图/商家资料只确认有孔线索。孔坐标、孔径及支承条件待实测。",
+      "impact": "Mount 只交付接触面。照片示意底板有孔，孔的位置和孔径仍须实测。",
       "backfill": "实测四孔中心距与孔径；确认四角孔归属 M01 还是 M02",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "02_ESP32扩展底板/02-02_扩展底板含ESP32-斜俯.jpg",
         "hardware/components.json"
-      ]
+      ],
+      "range": null
     },
     {
       "id": "A-M02-09",
@@ -341,10 +346,19 @@
       "field": "electrolytic_caps",
       "value": {
         "diameter": 6.3,
-        "height": 11.0,
-        "count": 2
+        "height": 6.0,
+        "xy": [
+          [
+            15.0,
+            8.0
+          ],
+          [
+            17.0,
+            14.0
+          ]
+        ]
       },
-      "basis": "照片 02-02 可见两颗电解电容；高度按常见 6.3×11 占位",
+      "basis": "S03 02-02：两颗电容靠 DC 一侧；先前高度 11 未有实测且高于照片中邻近的母座，改为 6 的低可信度占位。",
       "impact": "底板本体最高点（可能高于母座）",
       "backfill": "实测电容高度",
       "confidence": "low",
@@ -490,7 +504,7 @@
         20.0,
         35.0
       ],
-      "basis": "components.json dims.motion=null；典型 PS2 摇杆机械偏转 ±20~35°，未实测",
+      "basis": "components.json dims.motion=null。20–35° 是概念敏感性范围，名义 25°，几何禁占包络使用范围上端。",
       "impact": "Motion 扫掠包络；不是精确运动参数，不得据此宣称精确",
       "backfill": "无电实物全行程测量（O04）",
       "confidence": "low",
@@ -509,7 +523,7 @@
         0.5,
         1.5
       ],
-      "basis": "下压行程未实测；占位值",
+      "basis": "下压行程未实测。名义 1.0，几何禁占包络使用范围上端 1.5。",
       "impact": "Motion 包络高度；不影响静态外廓",
       "backfill": "无电实物测量（O04）",
       "confidence": "low",
@@ -522,20 +536,16 @@
       "id": "A-J-10",
       "component": "J",
       "field": "mount_holes",
-      "value": {
-        "diameter": 2.5,
-        "inset_x": 3.5,
-        "inset_y": 3.5,
-        "count": 4
-      },
-      "basis": "手稿正视可见四角孔，孔距/孔径未标注（components.json mount_holes=null）；孔位为占位",
-      "impact": "Mount 包络；不得用于开孔",
+      "value": null,
+      "basis": "来源记录和原图/商家资料只确认有孔线索。孔坐标、孔径及支承条件待实测。",
+      "impact": "Mount 只交付接触面。未知孔位不得作为干涉豁免或加工定位。",
       "backfill": "实测四孔坐标与孔径",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg"
-      ]
+      ],
+      "range": null
     },
     {
       "id": "A-K-01",
@@ -565,7 +575,7 @@
         0.5,
         1.5
       ],
-      "basis": "components.json solder_protrusion=null；照片背面可见焊点凸出",
+      "basis": "S03 04-04 背面有焊点。由 PCB 底面向下 0.5–1.5 mm 为占位敏感性。",
       "impact": "模块最低点、贴板安装间隙",
       "backfill": "实测焊点最大高度",
       "confidence": "low",
@@ -579,10 +589,11 @@
       "component": "K",
       "field": "switch_body",
       "value": {
-        "width": 11.9,
-        "height": 7.2
+        "height": 4.2,
+        "stem_insertion": 1.0,
+        "chamfer": 0.5
       },
-      "basis": "width=components.json lower_structure_width=11.9；height 由 14.0 总高减 PCB 1.5 与帽高 5.3 推得，非独立标注",
+      "basis": "S01 放大图与 S03 04-01 显示开关、连接段、帽三层。下部宽及中段宽读取 dims；各分段的轴向未标，开关占高及杆与本体搭接为假设。",
       "impact": "本体侧面外廓",
       "backfill": "实测开关本体外形",
       "confidence": "medium",
@@ -596,10 +607,10 @@
       "component": "K",
       "field": "cap_center_offset",
       "value": {
-        "x": 0.0,
+        "x": -1.5,
         "y": 0.0
       },
-      "basis": "帽/本体相对 PCB 的偏移未标注；按居中占位，实物可能偏一端",
+      "basis": "S01 俯视与 S03 04-01/04-04 显示帽体远离排针端；此处 +X 指向排针，-1.5 为概念偏置，未由照片量取。",
       "impact": "按键中心与面板开孔位置（Astra 使用）",
       "backfill": "实测帽中心相对 PCB 外廓偏移",
       "confidence": "low",
@@ -633,11 +644,10 @@
       "component": "L01",
       "field": "led_centers",
       "value": {
-        "bar_start_x": 20.2,
-        "pitch": 11.8333,
-        "first_center_x": 26.1167
+        "positions": "灯区三等分中心",
+        "y": 0.0
       },
-      "basis": "components.json led_centers=null；3.55 是灯区长度不是中心距。按灯区内三等分等距占位，首末边距=半间距",
+      "basis": "components.json led_centers=null。以 3.55 灯区长度的三等分中心示意；实际坐标和中心距待测。",
       "impact": "三灯坐标、灯光效果、面板灯窗",
       "backfill": "实测灯中心坐标；不得用 35.5 直接当中心距",
       "confidence": "low",
@@ -671,11 +681,9 @@
       "component": "L01",
       "field": "led_stack",
       "value": {
-        "base_height": 2.0,
-        "body_height": 5.65,
-        "dome_radius": 3.75
+        "base_height": 2.0
       },
-      "basis": "由总高 12.8、PCB 1.4、灯体 d7.5 推得：底缘 2.0 + 主体 5.65 + 半径 3.75 半球；原图未标各段高度",
+      "basis": "底缘高度为假设；体径取 dims，半球半径由体径除二，圆柱段用总高扣除 PCB/底缘/半球后计算。",
       "impact": "灯珠外廓；灯窗与遮光",
       "backfill": "实测灯珠底缘/主体/圆顶分段",
       "confidence": "low",
@@ -689,11 +697,8 @@
       "component": "L01",
       "field": "transition_length",
       "value": 11.6,
-      "range": [
-        9.0,
-        14.0
-      ],
-      "basis": "55.7-8.6-35.5=11.6；手稿 0.86+3.55≠5.57，剩余过渡段无标注，此为算术余量，不是实测",
+      "range": null,
+      "basis": "用 dims 的 55.7−8.6−35.5 得到 11.6 mm。分段端点按当前裁决，总余量随输入尺寸重算。",
       "impact": "异形轮廓过渡段长度与灯区起点",
       "backfill": "原图/照片复核过渡段轮廓与端点",
       "confidence": "low",
@@ -708,37 +713,35 @@
       "component": "L01",
       "field": "contour_lobes",
       "value": {
-        "lobe_x0": 0.8,
-        "lobe_x1": 7.8,
-        "lobe_half_width": 10.7
+        "neck_width": 5.0
       },
-      "basis": "连接端 T 形上下外凸（含孔耳）简化为两个矩形耳；完整异形轮廓未知，provisional",
+      "basis": "S02 与 S03 03-01 均显示连接端和灯区之间为细颈；宽度为工程占位，非图像量取。",
       "impact": "连接端外廓与安装孔位置",
       "backfill": "照片/实物描轮廓；不得用 55.7×21.4 外包矩形替代",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg"
+      ],
+      "range": [
+        4.0,
+        7.0
       ]
     },
     {
       "id": "A-L01-06",
       "component": "L01",
       "field": "mount_holes",
-      "value": {
-        "diameter": 2.2,
-        "x": 4.3,
-        "y": 7.6,
-        "count": 2
-      },
-      "basis": "手稿连接端可见两个孔，坐标/孔径未标注；占位",
-      "impact": "Mount 包络；不得用于加工",
+      "value": null,
+      "basis": "来源记录和原图/商家资料只确认有孔线索。孔坐标、孔径及支承条件待实测。",
+      "impact": "Mount 只交付接触面。未知孔位不得作为干涉豁免或加工定位。",
       "backfill": "实测两孔坐标与孔径",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg"
-      ]
+      ],
+      "range": null
     },
     {
       "id": "A-L01-07",
@@ -768,7 +771,7 @@
         11.0,
         13.0
       ],
-      "basis": "TMB12A05 标称 12 mm 直径；手稿未标直径（8.7 是侧视轴向，不是直径）",
+      "basis": "S02 型号字样与 S03 圆形发声体照片；直径 12 是既有外廓占位，无可追溯规格图。",
       "impact": "发声体直径与声孔布置",
       "backfill": "实测发声体直径",
       "confidence": "medium",
@@ -817,19 +820,16 @@
       "id": "A-A01-04",
       "component": "A01",
       "field": "mount_holes",
-      "value": {
-        "diameter": 2.0,
-        "x": 6.5,
-        "y": 4.5
-      },
-      "basis": "手稿正视可见板角孔，数量/孔距/孔径未标注；按两孔占位",
-      "impact": "Mount 包络；不得用于加工",
+      "value": null,
+      "basis": "来源记录和原图/商家资料只确认有孔线索。孔坐标、孔径及支承条件待实测。",
+      "impact": "Mount 只交付接触面。未知孔位不得作为干涉豁免或加工定位。",
       "backfill": "实测孔位孔径",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg"
-      ]
+      ],
+      "range": null
     },
     {
       "id": "A-A01-05",
@@ -837,11 +837,11 @@
       "field": "bent_pin",
       "value": {
         "out": 4.0,
-        "drop": 4.0,
+        "pin_z_above_pcb": 4.0,
         "pitch": 2.54,
         "pins": 3
       },
-      "basis": "照片 11-03 显示三针为 90° 弯针、沿板边出线后向下；弯曲半径与针长未测",
+      "basis": "S03 11-03 显示针先从针座向 +Z 再沿板面伸出，末段为横向；几何参数为占位。",
       "impact": "连接器包络与模块最低点",
       "backfill": "实测弯针出线长度与下垂",
       "confidence": "low",
@@ -876,7 +876,7 @@
         "dx": 0.0,
         "dy": 0.0
       },
-      "basis": "components.json active_offset=null；AA 居中只是假设，实测前不得用于前框开孔",
+      "basis": "AA 偏移未知，名义居中用于展示。基于 AA 保持在商家 PCB 外廓内计算理论范围；忽略玻璃边距。",
       "impact": "AA 相对 PCB 的偏移、前框可视区",
       "backfill": "实测 AA 四边到 PCB 边缘距离（O01）",
       "confidence": "low",
@@ -884,7 +884,17 @@
       "source_paths": [
         "hardware/components.json",
         "docs/open-issues.md"
-      ]
+      ],
+      "range": {
+        "dx": [
+          -12.26,
+          12.26
+        ],
+        "dy": [
+          -3.03,
+          3.03
+        ]
+      }
     },
     {
       "id": "A-D01-03",
@@ -909,10 +919,10 @@
       "component": "D01",
       "field": "panel_size",
       "value": {
-        "width": 86.0,
-        "height": 57.5
+        "margin_x": 1.24,
+        "margin_y": 0.91
       },
-      "basis": "显示玻璃外廓略大于 AA（83.52×55.68）；外廓未标称，按 +1.25/+0.9 边距占位",
+      "basis": "面板外廓相对 AA 的低可信度示意边距；面板簇与 AA 一起随偏移移动。",
       "impact": "显示叠层外廓",
       "backfill": "实测玻璃外廓",
       "confidence": "low",
@@ -937,27 +947,29 @@
       "status": "provisional",
       "source_paths": [
         "hardware/components.json"
-      ]
+      ],
+      "range": {
+        "below_mm": [
+          4.0,
+          8.0
+        ]
+      }
     },
     {
       "id": "A-D01-06",
       "component": "D01",
       "field": "mount_holes",
-      "value": {
-        "diameter": 3.0,
-        "inset_x": 3.5,
-        "inset_y": 3.5,
-        "count": 4
-      },
-      "basis": "商家照片可见四角孔，孔坐标/孔径未给出；占位，不得从无比例照片导出孔位",
-      "impact": "Mount 包络；不得用于加工",
+      "value": null,
+      "basis": "来源记录和原图/商家资料只确认有孔线索。孔坐标、孔径及支承条件待实测。",
+      "impact": "Mount 只交付接触面。未知孔位不得作为干涉豁免或加工定位。",
       "backfill": "商家图纸或实物实测",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "hardware/components.json",
         "docs/source-register.md"
-      ]
+      ],
+      "range": null
     },
     {
       "id": "A-D01-07",
@@ -966,9 +978,11 @@
       "value": {
         "width": 20.0,
         "height": 8.0,
-        "thickness": 2.5
+        "thickness": 2.5,
+        "edge_dx": 15.0,
+        "edge_dy": 12.0
       },
-      "basis": "商家照片可见白色排线座，位置/尺寸不明；占位",
+      "basis": "S04 可见白色排线座；其尺寸与相对 PCB 边偏移只作占位。",
       "impact": "背部包络",
       "backfill": "到货实测",
       "confidence": "low",
@@ -1013,7 +1027,13 @@
       "source_paths": [
         "hardware/components.json",
         "docs/source-register.md"
-      ]
+      ],
+      "range": {
+        "height": [
+          8.0,
+          14.0
+        ]
+      }
     },
     {
       "id": "A-E01-03",
@@ -1041,7 +1061,9 @@
       "value": {
         "width": 10.0,
         "height": 5.0,
-        "height_z": 2.5
+        "height_z": 2.5,
+        "x0": -10.0,
+        "edge_dy": 2.0
       },
       "basis": "红板拨码地址开关，尺寸未标称；占位",
       "impact": "上表面外廓",
@@ -1057,7 +1079,7 @@
       "component": "E01",
       "field": "mount_holes",
       "value": null,
-      "basis": "红板孔位在现有证据中不可辨；不建模孔，Mount 仅接触面/胶粘区",
+      "basis": "红板孔位不可辨；保留 PCB 底面参考，实际固定方式待定。",
       "impact": "Mount 包络",
       "backfill": "商家图纸或实物确认",
       "confidence": "low",
@@ -1073,9 +1095,10 @@
       "value": {
         "length": 14.0,
         "width": 12.0,
-        "height": 6.0
+        "height": 6.0,
+        "y": -10.0
       },
-      "basis": "手稿“圆头线”仅物理接口线索；线长/插头未给出（components.json 仅 76.2×41×20.3）",
+      "basis": "S01/S03 表明有软引线，退出位置与直段均为示意，远端插头可独立变换；14 mm 不是实际线长。",
       "impact": "Cable 包络；不构成电气方案",
       "backfill": "到货实测线长与插头外形；供电由老师审核（O07）",
       "confidence": "low",
@@ -1118,36 +1141,317 @@
     {
       "id": "A-ASM-01",
       "component": "M01_M02",
-      "field": "usb_access_corridor",
-      "value": {
-        "length": 14.0,
-        "width": 12.0,
-        "height": 8.0
-      },
-      "basis": "USB 插头插拔空间占位；取 constraints estimated_connector_length=14",
+      "field": "assembly_material_height_sensitivity",
+      "value": null,
+      "basis": "名义 18.3 mm；固定 M01 名义高度并在净距 8.5–12.9 mm 下试算为 14.8–19.2 mm，另计 M01 PCB/凸出敏感性；实际可插合区间还受针尾与母座制约。",
       "impact": "维修工况禁占走廊（正常运行不需要）",
-      "backfill": "按实际插头长度与操作空间修订",
+      "backfill": "测 M02 底至组合顶、针尾和母座深度。",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
         "hardware/constraints.json"
+      ],
+      "range": null
+    },
+    {
+      "id": "A-M01-09",
+      "component": "M01",
+      "field": "pin_geometry",
+      "value": {
+        "row_y": 12.7,
+        "diameter": 0.64,
+        "housing_width": 2.54,
+        "housing_depth_below": 1.0,
+        "above": 0.5
+      },
+      "range": null,
+      "basis": "S03 01-01/02-02 可见板上焊端、板下针座；尺寸是配对接口的占位值。",
+      "impact": "排针对位与堆叠高度。",
+      "confidence": "low",
+      "backfill": "测针排中心、针座、板上焊端和板下针尾。",
+      "status": "provisional",
+      "source_paths": [
+        "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg",
+        "hardware/constraints.json"
       ]
     },
     {
-      "id": "A-ASM-02",
-      "component": "M01_M02",
-      "field": "m01_removal_lift",
-      "value": 20.0,
-      "range": [
-        14.0,
-        25.0
-      ],
-      "basis": "M01 拔出母座所需上提行程占位（母座 11 + 针尾 3 + 余量）",
-      "impact": "维修工况禁占空间；影响上盖/后盖开启",
-      "backfill": "装配试验后按实际拔出动作修订",
+      "id": "A-M01-10",
+      "component": "M01",
+      "field": "small_parts_and_maintenance",
+      "value": {
+        "button_x": 17.0,
+        "button_y": 8.0,
+        "button_width": 4.0,
+        "button_height": 1.5,
+        "misc_xy_size": [
+          [
+            12.0,
+            0.0,
+            5.0,
+            4.0
+          ],
+          [
+            8.0,
+            -6.0,
+            3.0,
+            3.0
+          ],
+          [
+            8.0,
+            6.0,
+            3.0,
+            3.0
+          ]
+        ],
+        "usb_run": 14.0,
+        "usb_width": 12.0,
+        "usb_height": 7.0,
+        "lift": 20.0,
+        "button_access": 8.0,
+        "button_access_width": 6.0
+      },
+      "range": null,
+      "basis": "S03 可见 BOOT/EN 和贴片凸出。保留 preliminary 的占位位置和 O06 插拔空间。",
+      "impact": "局部高度、USB 插拔与拆卸。",
       "confidence": "low",
+      "backfill": "采集元件最大凸出和带插头轮廓、实际拆卸行程。",
       "status": "provisional",
       "source_paths": [
+        "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-M02-10",
+      "component": "M02",
+      "field": "expansion_placeholders",
+      "value": {
+        "jumper": [
+          20.0,
+          -11.0,
+          5.0,
+          4.0,
+          7.0
+        ],
+        "dc_access": [
+          14.0,
+          12.0,
+          14.0
+        ],
+        "usb_access": [
+          14.0,
+          12.0,
+          7.0
+        ],
+        "lift": 20.0,
+        "cable_up": 14.0,
+        "cable_turn": 4.0,
+        "cable_runout": 10.0
+      },
+      "range": null,
+      "basis": "S03 01-01 可见跳线帽；其他尺寸为 O06 接头、走线和维修占位，宽高及拆卸行程需实测。",
+      "impact": "组合插拔、垂直排针接头可达性与模组装配干涉。",
+      "confidence": "low",
+      "backfill": "用到货接口和插头实测回填。",
+      "status": "provisional",
+      "source_paths": [
+        "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg",
+        "01_ESP32主控板/01-06_ESP32开发板-背面.jpg",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-J-11",
+      "component": "J",
+      "field": "joystick_detail",
+      "value": {
+        "axis_xy": [
+          0.0,
+          0.0
+        ],
+        "cap_chamfer": 0.6,
+        "pin_pitch": 2.54,
+        "exposed_pin": 5.0,
+        "plug_width": 15.0,
+        "plug_height": 4.0,
+        "plug_bottom": 0.5,
+        "cable_reach": 19.0,
+        "bend_wall": 4.0,
+        "bend_depth": 10.0,
+        "plug_pull": 14.0,
+        "removal": 12.0
+      },
+      "range": null,
+      "basis": "S02 俯视的 5 针连接端位于横跨 26.8 mm 的板边，S03 06-03 支持。其余为已有或 O06 占位。",
+      "impact": "底座布置、排线/拆卸净空、轴心位置。",
+      "confidence": "low",
+      "backfill": "实测轴心与 PCB 偏移、排针和插头、模块取出路径。",
+      "status": "provisional",
+      "source_paths": [
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-K-06",
+      "component": "K",
+      "field": "button_mount_and_service",
+      "value": {
+        "solder_diameter": 1.6,
+        "solder_xy": [
+          [
+            -4.0,
+            -3.5
+          ],
+          [
+            -4.0,
+            3.5
+          ],
+          [
+            6.0,
+            -2.54
+          ],
+          [
+            6.0,
+            0.0
+          ],
+          [
+            6.0,
+            2.54
+          ]
+        ],
+        "adhesive_inset": 2.0,
+        "plug_reach": 14.0,
+        "bend_width": 4.0,
+        "bend_depth": 10.0,
+        "plug_pull": 10.0,
+        "plug_width": 10.0,
+        "plug_height": 5.0,
+        "removal": 12.0,
+        "example_pitch": 30.0
+      },
+      "range": null,
+      "basis": "S03 04-04 可见数处焊点；所列 XY 为分布示意。R06 定义胶粘安装；维修占位及实例间距为工程假设。",
+      "impact": "背面支承、胶面避让及线束维修空间。",
+      "confidence": "low",
+      "backfill": "测焊点坐标和凸出，老师确认可用粘接面及取出工况。",
+      "status": "provisional",
+      "source_paths": [
+        "04_蓝色按键模块/04-04_按键模块-背面.jpg",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-L01-08",
+      "component": "L01",
+      "field": "light_and_service",
+      "value": {
+        "optical_depth": 5.0,
+        "plug_reach": 14.0,
+        "plug_width": 11.0,
+        "bend_width": 4.0,
+        "bend_low_z": -8.5,
+        "plug_pull": 8.0,
+        "service_width": 12.0,
+        "service_high": 5.0,
+        "removal": 12.0
+      },
+      "range": null,
+      "basis": "主出线按 S02/S03；出光和背侧拆卸为 O05/O06 概念占位。",
+      "impact": "光路、插拔和背侧抽出。",
+      "confidence": "low",
+      "backfill": "测灯高、插头与出射区域。",
+      "status": "provisional",
+      "source_paths": [
+        "03_三色LED交通灯模块/03-01_三色LED交通灯-正面.jpg",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-A01-06",
+      "component": "A01",
+      "field": "buzzer_service",
+      "value": {
+        "acoustic_depth": 5.0,
+        "plug_length": 14.0,
+        "plug_width": 10.0,
+        "plug_height": 5.0,
+        "pull": 12.0,
+        "removal": 12.0
+      },
+      "range": null,
+      "basis": "S03 声孔位于发声体顶面，插头沿板面拔插。模型使用未测的概念净空。",
+      "impact": "发声与插拔/拆卸条件。",
+      "confidence": "low",
+      "backfill": "测声孔、针脚、插头和拆装余量。",
+      "status": "provisional",
+      "source_paths": [
+        "11_有源蜂鸣器模块/11-03_蜂鸣器-侧面.jpg",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-D01-08",
+      "component": "D01",
+      "field": "display_service",
+      "value": {
+        "view_depth": 5.0,
+        "cable_length": 14.0,
+        "withdrawal": 20.0,
+        "header_access_width": 20.0
+      },
+      "range": null,
+      "basis": "S04 屏幕 AA 与背侧接口线索；可视与维修路径按 O01/O06 占位。",
+      "impact": "前方光路与背向拆卸余量。",
+      "confidence": "low",
+      "backfill": "测宽度、厚度、接口方向及装配路径。",
+      "status": "provisional",
+      "source_paths": [
+        "docs/source-register.md",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-E01-06",
+      "component": "E01",
+      "field": "io_and_i2c_service",
+      "value": {
+        "exit_length": 14.0,
+        "side_width": 10.0,
+        "side_height": 5.0,
+        "pull": 14.0,
+        "top_access": 16.0
+      },
+      "range": null,
+      "basis": "S05 提供两处接口方向的线索；O06 插头和走线空间为占位。",
+      "impact": "两接口出线、拨码和插拔净空。",
+      "confidence": "low",
+      "backfill": "核验端子朝向、针高、插头外廓与拆装路径。",
+      "status": "provisional",
+      "source_paths": [
+        "docs/source-register.md",
+        "hardware/constraints.json"
+      ]
+    },
+    {
+      "id": "A-P01-04",
+      "component": "P01",
+      "field": "holder_service",
+      "value": {
+        "lift": 30.0,
+        "unplug": 14.0,
+        "access_width": 12.0,
+        "access_height": 12.0
+      },
+      "range": null,
+      "basis": "S03 12-04 显示开放式盒体。上方取放与线末插头退出净空为概念假设。",
+      "impact": "候选几何的维修禁占区。",
+      "confidence": "low",
+      "backfill": "候选保留后测盒体、引线、插头及取出路径。",
+      "status": "provisional",
+      "source_paths": [
+        "12_双18650电池盒/12-04_电池盒-装电池俯视.jpg",
         "hardware/constraints.json"
       ]
     }

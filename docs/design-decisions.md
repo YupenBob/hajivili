@@ -40,3 +40,4 @@
 | D37 | 执行模型绑定 | 项目指定的 Sol/Astra 是 **Codex `gpt-6.2-sol` / `gpt-6.2-astra`**；DSH 子代理名 `sol`/`astra` 不是模型，底层模型不同时不得冒充。派发前必须核对 Codex 模型 slug 与 reasoning；DSH 代跑产物只能标 preliminary，不得关闭 G1/G3 |
 | D38 | 跨模型运行日志 | 每次委派保留渠道、模型 ID、推理档位、命令、认证、worktree/branch、HEAD、session/thread id、原始日志；日志存 `docs/runs/`。运行开始先核对实际模型，不一致立即停止。禁止 DSH 子代理冒名 |
 | D36 | Astra 提前启动（G2 前） | 用户 2026-12-11 决定：G1 已过、G2 未完成时允许 Astra 做**可逆概念布局**；禁止冻结外廓/开孔/结构、禁止 DXF/加工图；所有未测项列敏感性，G2 后必须复核；本轮要求多分类 + 冗余备选，不是单一方案。目的：提前暴露空间冲突，不等全部实测 |
+| D39 | Sol R1 preliminary 元件库独立复核 | 保留有依据的主体和参数，局部修订证据不符和示意值未建模的部分。依据 S01/S02 与 S03 修正底板排针、叠板接口、操控件及灯板几何，未知孔位用 null 和接触面表达。修改范围、余留假设及验证结果见 `hardware/models/validation.md`。G1 待 lead 验收。 |

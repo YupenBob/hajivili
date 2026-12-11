@@ -14,6 +14,7 @@ from common import (
     box,
     check_known,
     compound,
+    reference_face,
 )
 
 CID = "E01"
@@ -27,64 +28,64 @@ def build() -> Component:
     io = p.assume_raw("A-E01-02")
     i2c = p.assume_raw("A-E01-03")
     dip = p.assume_raw("A-E01-04")
+    detail = p.assume_raw("A-E01-06")
+    generic = p.assume_raw("A-GLOBAL-01")
 
     half_l, half_w = L / 2, W / 2
     io_span = (io["pins"] - 1) * io["pitch"]
     io_x0 = -io_span / 2
     io_y = io["y"]
+    pin_r = generic["pin_diameter"]/2
+    housing_h = generic["housing_height"]
+    io_margin = io["pitch"]/2
+    i2c_margin = i2c["pitch"]/2
 
     # ---- Body：PCB + 拨码开关 ----
     body = [box(-half_l, half_l, -half_w, half_w, 0.0, t)]
-    body.append(box(-10.0, 0.0, -half_w + 2.0, -half_w + 2.0 + dip["height"],
+    body.append(box(dip["x0"], dip["x0"] + dip["width"], -half_w + dip["edge_dy"],
+                    -half_w + dip["edge_dy"] + dip["height"],
                     t, t + dip["height_z"]))
 
     # ---- Connector：8 位 I/O 垂直排针 + 4 针 I²C 侧排针 ----
     connector = [
         box(io_x0 - io["pitch"] / 2, io_x0 + io_span + io["pitch"] / 2,
-            io_y - 1.27, io_y + 1.27, t, t + 2.5),
+            io_y - io_margin, io_y + io_margin, t, t + housing_h),
     ]
     for i in range(io["pins"]):
         connector.append(
-            box(io_x0 + i * io["pitch"] - 0.32, io_x0 + i * io["pitch"] + 0.32,
-                io_y - 0.32, io_y + 0.32, t, io["height"])
+            box(io_x0 + i * io["pitch"] - pin_r, io_x0 + i * io["pitch"] + pin_r,
+                io_y - pin_r, io_y + pin_r, t, io["height"])
         )
     i2c_span = (i2c["pins"] - 1) * i2c["pitch"]
     connector.append(
-        box(-half_l, -half_l + 2.54, -i2c_span / 2 - 1.27, i2c_span / 2 + 1.27,
-            t, t + 2.5)
+        box(-half_l, -half_l + i2c["pitch"], -i2c_span / 2 - i2c_margin, i2c_span / 2 + i2c_margin,
+            t, t + housing_h)
     )
     for i in range(i2c["pins"]):
         py = -i2c_span / 2 + i * i2c["pitch"]
         connector.append(
-            box(-half_l - i2c["length"], -half_l + 2.54,
-                py - 0.32, py + 0.32, t + 1.25 - 0.32, t + 1.25 + 0.32)
+            box(-half_l - i2c["length"], -half_l + i2c["pitch"],
+                py - pin_r, py + pin_r, t + housing_h/2 - pin_r, t + housing_h/2 + pin_r)
         )
 
-    # ---- Cable：I/O 排针上方出线占位（假设） ----
+    z_top = io["height"] + generic["cable_height"]
+    tip = -half_l - i2c["length"]
+    exit_x = tip - detail["exit_length"]
+    plug_y = detail["side_width"]/2
+    z0, z1 = t + (housing_h-detail["side_height"])/2, t + (housing_h+detail["side_height"])/2
     cable = [
-        box(io_x0 - 1.27, io_x0 + io_span + 1.27, io_y - 1.27, io_y + 1.27,
-            io["height"], io["height"] + 4.0),
-        box(io_x0 - 1.27, io_x0 + io_span + 1.27, io_y + 1.27, io_y + 15.27,
-            io["height"], io["height"] + 4.0),
+        box(io_x0-io_margin, io_x0+io_span+io_margin, io_y-io_margin,
+            io_y+io_margin+detail["exit_length"], io["height"], z_top),
+        box(exit_x, tip, -plug_y, plug_y, z0, z1),
     ]
-
-    # ---- Service ----
-    service_normal: list = []
+    service_normal = []
     service_maintenance = [
-        # I²C 排线插拔走廊（-X）
-        box(-half_l - 19.0, -half_l, -5.0, 5.0, t - 1.0, t + 4.0),
-        # I/O 排线插拔走廊（+Z）
-        box(io_x0 - 2.0, io_x0 + io_span + 2.0, io_y - 2.0, io_y + 2.0,
-            io["height"], io["height"] + 14.0),
-        # 拨码开关操作/模块拆卸走廊（+Z 上方）
-        box(-half_l, half_l, -half_w, half_w, t + 2.5, t + 16.0),
+        box(exit_x-detail["pull"], exit_x, -plug_y, plug_y, z0, z1),
+        box(io_x0-io_margin, io_x0+io_span+io_margin, io_y-io_margin, io_y+io_margin,
+            z_top, z_top+detail["pull"]),
+        box(-half_l, half_l, -half_w, half_w, t+dip["height_z"], t+detail["top_access"]),
     ]
-
-    # ---- Mount：底面接触面 + 内缩胶粘区（孔位证据不足，不建孔） ----
-    mount = [
-        box(-half_l, half_l, -half_w, half_w, -0.1, 0.0),
-        box(-half_l + 2.0, half_l - 2.0, -half_w + 2.0, half_w - 2.0, -0.06, 0.0),
-    ]
+    mount = [reference_face(p, L, W)]
 
     body_bb = compound(body + connector).BoundingBox()
     checks = [
@@ -126,14 +127,7 @@ def build() -> Component:
                 "plane": "z=0",
                 "size_mm": [round(L, 3), round(W, 3)],
             },
-            {
-                "id": "E01-MI-02",
-                "type": "adhesive_zone",
-                "plane": "z=0",
-                "inset_mm": 2.0,
-                "size_mm": [round(L - 4.0, 3), round(W - 4.0, 3)],
-                "note": "现有证据不可辨孔位，不建孔；固定方式由 Astra 设计",
-            },
+            {"id": "E01-MI-02", "type": "mounting_holes", "positions_mm": None, "status": "unknown"},
         ],
         connector_frames=[
             {
@@ -152,13 +146,11 @@ def build() -> Component:
                 "pins": i2c["pins"],
                 "pitch_mm": i2c["pitch"],
                 "axis": "-X",
-                "position_mm": [round(-half_l, 3), 0.0, round(t + 1.25, 3)],
+                "position_mm": [round(-half_l, 3), 0.0, round(t + housing_h/2, 3)],
                 "note": "I²C 侧针（VCC/GND/SDA/SCL）顺序未确认",
             },
         ],
-        assumption_ids=[
-            "A-E01-01", "A-E01-02", "A-E01-03", "A-E01-04", "A-E01-05", "A-GLOBAL-01",
-        ],
+        assumption_ids=sorted(p.used_assumptions | {"A-E01-05"}),
         source_paths=[
             "hardware/components.json",
             "docs/source-register.md",

@@ -1,340 +1,307 @@
 #!/usr/bin/env python3
-"""模型级校验（仅证明几何/文件/参数引用一致，不是实物验证）。
-
-用法（在 hardware/models 目录）：
-    ../../.venv/bin/python tests/check_models.py
-    ../../.venv/bin/python tests/check_models.py --manifest /tmp/x/manifest.json --base /tmp/x
-
-校验项：
-1. manifest 结构与路径真实存在；
-2. 每个 STEP/包络可重新导入，实体数>0、几何有效、壳闭合、体积>0；
-3. 重新导入后的包围盒与 manifest.bbox_mm 一致（≤0.01 mm，仅数值容差）；
-4. 已知外廓与 hardware/components.json 一致（独立复算）；
-5. 六类包络齐全，缺失必须有 not_applicable 原因；
-6. assumption_ids 均在 assumptions.json 中登记且归属正确；
-7. J/K 实例化示例、M01/M02 组合的接口检查记录存在且通过；
-8. 数据指纹与当前 components.json/assumptions.json 一致。
-"""
+"""从 STEP 独立回读元件、包络及实例（单位 mm）。"""
 
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import hashlib
 import json
+import math
+import struct
 import sys
 from pathlib import Path
 
 import cadquery as cq
 
-HERE = Path(__file__).resolve().parent
-DEFAULT_BASE = HERE.parent
+DEFAULT_BASE = Path(__file__).resolve().parents[1]
 REPO_ROOT = DEFAULT_BASE.parents[1]
 COMPONENTS_PATH = REPO_ROOT / "hardware" / "components.json"
 ASSUMPTIONS_PATH = DEFAULT_BASE / "assumptions.json"
-BBOX_TOL = 0.01
-
-errors: list[str] = []
-warnings: list[str] = []
-passed: list[str] = []
-
-
-def ok(msg: str) -> None:
-    passed.append(msg)
-
-
-def err(msg: str) -> None:
-    errors.append(msg)
+BBOX_TOL = .01
+MARK = b"provisional / NOT FOR FABRICATION"
 
 
 def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def sha256(path: Path) -> str:
-    import hashlib
-
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def reimport_stats(path: Path) -> dict:
-    shape = cq.importers.importStep(str(path)).val()
-    solids = shape.Solids()
-    volumes = []
-    valid = True
-    closed = True
-    for s in solids:
-        valid = valid and bool(s.isValid()) and bool(s.Volume() > 0)
-        closed = closed and all(bool(sh.Closed()) for sh in s.Shells())
-        volumes.append(float(s.Volume()))
+def bounds(shape):
     bb = shape.BoundingBox()
-    return {
-        "solid_count": len(solids),
-        "all_valid": valid,
-        "all_closed": closed,
-        "min_volume": min(volumes) if volumes else 0.0,
-        "bbox": {
-            "min": [round(float(bb.xmin), 4), round(float(bb.ymin), 4), round(float(bb.zmin), 4)],
-            "max": [round(float(bb.xmax), 4), round(float(bb.ymax), 4), round(float(bb.zmax), 4)],
-            "size": [round(float(bb.xlen), 4), round(float(bb.ylen), 4), round(float(bb.zlen), 4)],
-        },
-    }
+    return {"min": [bb.xmin, bb.ymin, bb.zmin], "max": [bb.xmax, bb.ymax, bb.zmax],
+            "size": [bb.xlen, bb.ylen, bb.zlen]}
 
 
-def check_bbox_match(entry_id: str, label: str, actual: dict, expected: dict) -> None:
-    for field in ("min", "max"):
-        for i in range(3):
-            delta = abs(actual[field][i] - expected[field][i])
-            if delta > BBOX_TOL:
-                err(
-                    f"{entry_id}.{label}.bbox.{field}[{i}] 偏差 {delta:.4f} > {BBOX_TOL}"
-                    f"（manifest={expected[field][i]}, 复算={actual[field][i]}）"
-                )
-    ok(f"{entry_id}.{label}.bbox 与 manifest 一致（≤{BBOX_TOL} mm）")
+def solid_signature(shape):
+    """每个实体的边界、质心、体积和拓扑计数。"""
+    box = bounds(shape)
+    return tuple(round(x, 4) for x in (*box["min"], *box["max"], *shape.Center().toTuple(),
+                                      shape.Volume(), shape.Area())) + (
+        len(shape.Faces()), len(shape.Edges()), len(shape.Vertices()))
 
 
-def check_step_file(path: Path) -> dict:
-    if not path.is_file():
-        err(f"文件不存在: {path}")
-        return {}
-    if path.stat().st_size == 0:
-        err(f"空文件: {path}")
-        return {}
-    try:
-        stats = reimport_stats(path)
-    except Exception as exc:  # noqa: BLE001
-        err(f"STEP 回读失败 {path.name}: {exc!r}")
-        return {}
-    if stats["solid_count"] == 0:
-        err(f"无实体: {path.name}")
-    if not stats["all_valid"]:
-        err(f"几何无效: {path.name}")
-    if not stats["all_closed"]:
-        err(f"存在未闭合壳: {path.name}")
-    if stats["min_volume"] <= 0:
-        err(f"存在零/负体积实体: {path.name}")
-    return stats
+def step_paths(entry):
+    yield entry["body_step"]
+    yield entry["material_step"]
+    for kind, info in entry["envelopes"].items():
+        scopes = info.values() if kind == "Service" else (info,)
+        for scope in scopes:
+            if "path" in scope:
+                yield scope["path"]
+    if entry.get("instances"):
+        yield entry["instances"]["step"]
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--manifest", default=None)
-    parser.add_argument("--base", default=None, help="模型库根目录（manifest 路径基准）")
-    args = parser.parse_args(argv)
+def same_bounds(actual, expected):
+    return all(abs(a-b) <= BBOX_TOL for key in ("min", "max", "size")
+               for a, b in zip(actual[key], expected[key], strict=True))
 
-    base = Path(args.base).resolve() if args.base else DEFAULT_BASE
-    manifest_path = Path(args.manifest).resolve() if args.manifest else base / "manifest.json"
-    if not manifest_path.is_file():
-        print(f"[FAIL] manifest 不存在: {manifest_path}")
-        return 1
-    manifest = load_json(manifest_path)
-    components_raw = load_json(COMPONENTS_PATH)
-    comp_by_id = {c["id"]: c for c in components_raw["components"]}
-    assumptions = {a["id"]: a for a in load_json(ASSUMPTIONS_PATH)["assumptions"]}
 
-    print(f"校验 manifest: {manifest_path}")
-    print(f"模型库根目录: {base}")
+class Audit:
+    def __init__(self, base):
+        self.base = base
+        self.shapes = {}
+        self.passed = 0
+        self.errors = []
 
-    # 1. 基础字段
-    for field in ("schema_version", "units", "generator_version", "source_commit", "components"):
-        if field not in manifest:
-            err(f"manifest 缺少字段 {field}")
-    if manifest.get("units") != "mm":
-        err(f"units 应为 mm，实际 {manifest.get('units')}")
-
-    # 2. 数据指纹
-    fp = manifest.get("data_fingerprint") or {}
-    if fp.get("components_json_sha256") != sha256(COMPONENTS_PATH):
-        err("components.json 指纹与 manifest 不一致（生成后权威数据已变）")
-    else:
-        ok("components.json 指纹一致")
-    if fp.get("assumptions_json_sha256") != sha256(ASSUMPTIONS_PATH):
-        err("assumptions.json 指纹与 manifest 不一致")
-    else:
-        ok("assumptions.json 指纹一致")
-
-    entries = manifest.get("components") or []
-    ids = [e.get("id") for e in entries]
-    if len(ids) != len(set(ids)):
-        err(f"manifest 元件 id 重复: {ids}")
-
-    partial = bool(manifest.get("partial"))
-    expected_ids = {"M01", "M02", "M01_M02", "J", "K", "L01", "A01", "D01", "E01", "P01"}
-    missing = expected_ids - set(ids)
-    if missing:
-        if partial:
-            warnings.append(f"manifest 为 partial，缺少: {sorted(missing)}")
+    def check(self, condition, label):
+        if condition:
+            self.passed += 1
+            print(f"[ok] {label}")
         else:
-            err(f"manifest 缺少元件: {sorted(missing)}")
+            self.errors.append(label)
+            print(f"[FAIL] {label}")
 
-    # 3. 逐元件
-    for entry in entries:
-        cid = entry["id"]
-        if cid in comp_by_id and cid not in ("M01_M02",):
-            if entry.get("kind") != "assembly":
-                pass
-        # 3.1 路径与 STEP
-        step_rel = entry.get("body_step")
-        if not step_rel:
-            err(f"{cid}: 缺少 body_step")
-            continue
-        step_path = base / step_rel
-        stats = check_step_file(step_path)
-        if stats:
-            check_bbox_match(cid, "body", stats["bbox"], entry["bbox_mm"])
-            ok(f"{cid}: body_step 可重读，实体 {stats['solid_count']} 个，全部有效/闭合")
-            body_env = (entry.get("envelopes") or {}).get("Body") or {}
-            if body_env.get("path"):
-                if body_env.get("solid_count") != stats["solid_count"]:
-                    err(
-                        f"{cid}: body_step 实体数 {stats['solid_count']} "
-                        f"!= Body 包络实体数 {body_env.get('solid_count')}"
-                    )
-                else:
-                    ok(f"{cid}: body_step 实体数与 Body 包络一致（{stats['solid_count']}）")
-            else:
-                err(f"{cid}: Body 包络不应为 not_applicable")
+    def read(self, relative):
+        path = Path(relative)
+        if path.is_absolute() or ".." in path.parts:
+            raise ValueError(f"非法 STEP 相对路径 {relative}")
+        if relative not in self.shapes:
+            with (self.base / path).open("rb") as raw:
+                self.check(MARK in raw.read(256), f"{relative} 加工状态标签")
+            shape = cq.importers.importStep(str(self.base / path)).val()
+            solids = shape.Solids()
+            self.check(solids and all(s.isValid() and s.Volume() > 0 and s.Shells()
+                                      and all(sh.Closed() for sh in s.Shells()) for s in solids),
+                       f"{relative} {len(solids)} 个有效、闭合且正体积的实体")
+            self.shapes[relative] = shape
+        return self.shapes[relative]
 
-        mat_rel = entry.get("material_step")
-        if not mat_rel:
-            err(f"{cid}: 缺少 material_step")
-        else:
-            mat_stats = check_step_file(base / mat_rel)
-            if mat_stats:
-                check_bbox_match(cid, "material", mat_stats["bbox"], entry["material_bbox_mm"])
-                conn_env = (entry.get("envelopes") or {}).get("Connector") or {}
-                expected = stats["solid_count"] if stats else 0
-                if conn_env.get("solid_count"):
-                    expected += conn_env["solid_count"]
-                if mat_stats["solid_count"] != expected:
-                    err(
-                        f"{cid}: material_step 实体数 {mat_stats['solid_count']} "
-                        f"!= Body+Connector {expected}"
-                    )
-                else:
-                    ok(f"{cid}: material_step 实体数 = Body+Connector（{expected}）")
+    def close(self, actual, expected, label):
+        self.check(abs(actual - expected) <= BBOX_TOL, label)
 
-        # 3.2 六类包络
-        envelopes = entry.get("envelopes") or {}
-        for kind in ("Body", "Connector", "Cable", "Motion", "Service", "Mount"):
-            if kind not in envelopes:
-                err(f"{cid}: 缺少包络 {kind}")
+    def compare(self, actual, expected, label):
+        self.check(Counter(map(solid_signature, actual.Solids())) ==
+                   Counter(map(solid_signature, expected.Solids())), label)
+
+
+def check_envelopes(audit, entry):
+    cid = entry["id"]
+    env = entry["envelopes"]
+    audit.check(set(env) == {"Body", "Connector", "Cable", "Motion", "Service", "Mount"},
+                f"{cid} 六类包络")
+    audit.check(set(env["Service"]) == {"normal", "maintenance"}, f"{cid} 两个 Service 工况")
+    for kind, desc in env.items():
+        scopes = desc.items() if kind == "Service" else [(kind, desc)]
+        for label, info in scopes:
+            if "not_applicable" in info:
+                audit.check(info["not_applicable"] and "path" not in info, f"{cid} {label} 标记原因")
                 continue
-            value = envelopes[kind]
-            if kind == "Service":
-                for cond in ("normal", "maintenance"):
-                    sub = value.get(cond) if isinstance(value, dict) else None
-                    if not isinstance(sub, dict):
-                        err(f"{cid}.Service: 缺少 {cond} 工况")
-                        continue
-                    if "not_applicable" in sub:
-                        if not sub["not_applicable"]:
-                            err(f"{cid}.Service.{cond}: not_applicable 原因为空")
-                        else:
-                            ok(f"{cid}.Service.{cond}: not_applicable（有原因）")
-                    else:
-                        check_env_path(cid, f"Service.{cond}", base, sub)
-            else:
-                if "not_applicable" in value:
-                    if not value["not_applicable"]:
-                        err(f"{cid}.{kind}: not_applicable 原因为空")
-                    else:
-                        ok(f"{cid}.{kind}: not_applicable（有原因）")
-                else:
-                    check_env_path(cid, kind, base, value)
+            shape = audit.read(info["path"])
+            audit.check(same_bounds(bounds(shape), info["bbox_mm"]) and
+                        len(shape.Solids()) == info["solid_count"] and
+                        abs(sum(s.Volume() for s in shape.Solids())-info["total_solid_volume_mm3"]) <= .001,
+                        f"{cid} {label} 包络边界、实体数和体积")
+    body = audit.read(entry["body_step"])
+    connector = audit.read(env["Connector"]["path"])
+    material = audit.read(entry["material_step"])
+    audit.compare(body, audit.read(env["Body"]["path"]), f"{cid} Body-only 与 Body 包络一致")
+    audit.compare(material, cq.Compound.makeCompound(body.Solids() + connector.Solids()),
+                  f"{cid} 材料文件逐实体对应 Body + Connector")
+    for key, stats_key, shape in (("bbox_mm", "geometry_stats", body),
+                                  ("material_bbox_mm", "material_geometry_stats", material)):
+        audit.check(same_bounds(bounds(shape), entry[key]), f"{cid} {key} ±{BBOX_TOL} mm")
+        audit.check(len(shape.Solids()) == entry[stats_key]["solid_count"] and
+                    abs(sum(s.Volume() for s in shape.Solids())-entry[stats_key]["total_solid_volume_mm3"]) <= .001,
+                    f"{cid} {stats_key} 实体数和体积")
+    return body, connector, material
 
-        # 3.3 假设引用（组合件允许引用其构成件的假设）
+
+def check_dimensions(audit, entry, authoritative, body, connector):
+    cid = entry["id"]
+    dims = entry["source_dims"]
+    audit.check(authoritative["dims"] == dims and entry["source_pins"] == authoritative.get("pins"),
+                f"{cid} 尺寸来源、基准、状态及原始未知值")
+
+    def dim(key):
+        return dims.get(key, {}).get("value")
+
+    pcb = body.Solids()[0]
+    bb = bounds(pcb)
+    for key, idx in (("length", 0), ("width", 1), ("pcb", 2)):
+        if key in dims and dim(key) is not None:
+            audit.close(bb["size"][idx], dim(key), f"{cid} STEP 主外廓 {key}={dim(key)}")
+    if cid != "P01":
+        audit.check(same_bounds(bb, {"min": [-bb["size"][0]/2, -bb["size"][1]/2, 0],
+                                    "max": [bb["size"][0]/2, bb["size"][1]/2, bb["size"][2]],
+                                    "size": entry["pcb_bbox_mm"]["size"]}), f"{cid} PCB 局部基准")
+    for key, solid_idx, axis in {
+        "J": [("skirt_diameter", 2, 0)],
+        "K": [("lower_structure_width", 1, 1), ("stem_width", 2, 0),
+              ("cap_diameter", 3, 0), ("cap_height", 3, 2)],
+        "L01": [("led_base_diameter", 1, 0), ("led_body_diameter", 2, 0)],
+    }.get(cid, []):
+        audit.close(bounds(body.Solids()[solid_idx])["size"][axis], dim(key), f"{cid} STEP {key}")
+    if dim("height") is not None:
+        audit.close(bounds(body)["max"][2], dim("height"), f"{cid} 从 z=0 到主体峰值")
+    if cid == "L01":
+        # 俯视板轮廓在灯区和连接端变宽，中间窄颈。测轮廓阶跃边位置。
+        vertices = [v.toTuple() for v in pcb.Vertices()]
+        xs = sorted({round(x, 4) for x, _, _ in vertices})
+        audit.close(xs[1]-xs[0], dim("end_tab_length"), "L01 连接端沿 X 长度")
+        audit.close(xs[-1]-xs[-2], dim("light_region_length"), "L01 灯区沿 X 长度")
+        end_y = [y for x, y, _ in vertices if abs(x-xs[-1]) < BBOX_TOL]
+        audit.close(max(end_y)-min(end_y), dim("light_region_width"), "L01 灯条横宽")
+        mount = audit.read(entry["envelopes"]["Mount"]["path"])
+        audit.close(mount.Volume() / bounds(mount)["size"][2], pcb.Volume()/dim("pcb"), "L01 Mount 与实际异形板对应")
+    if cid == "D01":
+        view = audit.read(entry["envelopes"]["Service"]["normal"]["path"])
+        audit.close(bounds(view)["size"][0], dim("active_width"), "D01 AA 宽")
+        audit.close(bounds(view)["size"][1], dim("active_height"), "D01 AA 高")
+        audit.check(entry["active_area"]["known_offset_mm"] is None, "D01 权威 AA 偏移保留 null")
+        audit.close(bounds(connector)["max"][2], 0, "D01 背面连接器贴合 PCB 底面")
+    if cid in {"M02", "J", "L01", "A01", "D01", "E01"}:
+        audit.check(any(m["type"] == "mounting_holes" and m["positions_mm"] is None
+                        for m in entry["mounting_interfaces"]), f"{cid} 未知孔位无加工坐标")
+
+
+def check_motion(audit, entry, body):
+    cid = entry["id"]
+    motion = audit.read(entry["envelopes"]["Motion"]["path"])
+    spec = entry["motion_parameters"]
+    if cid == "K":
+        for source, cover in zip(body.Solids()[3:1:-1], motion.Solids(), strict=True):
+            press = spec["travel_mm"]["range"][1]
+            for offset in (0, -press/2, -press):
+                audit.check(source.translate((0, 0, offset)).cut(cover).Volume() < 1e-6,
+                            f"K 帽/杆在 z 偏移 {offset} 时包含于扫掠")
+        audit.check(bounds(body)["min"][2] < 0, "K 焊点进入材料占位")
+        adhesive = audit.read(entry["envelopes"]["Mount"]["path"]).Solids()[1]
+        audit.check(all(s.intersect(adhesive).Volume() < 1e-6 for s in body.Solids()[4:]),
+                    "K 胶区避开焊点投影")
+    else:
+        max_angle = spec["deflection_deg"]["range"][1]
+        max_press = spec["press_travel_mm"]["range"][1]
+        pivot = cq.Vector(*spec["pivot_local_mm"])
+        for source, cover in zip(body.Solids()[2:5], motion.Solids(), strict=True):
+            for angle, azimuth, press in [(0, 0, 0), (max_angle*.37, 68, max_press/2),
+                                          (max_angle, 145, max_press)]:
+                rad = math.radians(azimuth)
+                displaced = source.rotate(pivot, pivot + cq.Vector(math.cos(rad), math.sin(rad), 0), angle)
+                displaced = displaced.translate((0, 0, -press))
+                audit.check(displaced.cut(cover).Volume() < 1e-6,
+                            f"J 裙/杆/帽抽查：{angle:g}° 倾转、{azimuth}° 方位、{press:g} 下压")
+
+
+def check_instances(audit, entry, material):
+    cid = entry["id"]
+    spec = entry["instances"]
+    audit.check(spec["count"] == len(spec["placements"]) == entry["qty"], f"{cid} 实例数量")
+    moved, boxes = [], []
+    for p in spec["placements"]:
+        shape = material.rotate((0, 0, 0), (0, 0, 1), p["rotation_z_deg"]).translate(p["translation_mm"])
+        moved.extend(shape.Solids())
+        boxes.append(bounds(shape))
+    inst = audit.read(spec["step"])
+    audit.compare(inst, cq.Compound.makeCompound(moved), f"{cid} STEP 实例与逐一刚体变换一致")
+    audit.check(same_bounds(bounds(inst), spec["bbox_mm"]), f"{cid} 实例外廓与 manifest 一致")
+    audit.check(all(any(a["max"][i] <= b["min"][i] or b["max"][i] <= a["min"][i] for i in range(3))
+                    for j, a in enumerate(boxes) for b in boxes[j+1:]), f"{cid} 示例实例彼此分开")
+
+
+def check_assembly(audit, entries):
+    asm, dev, base = (entries[key] for key in ("M01_M02", "M01", "M02"))
+    mating = next(m for m in asm["mounting_interfaces"] if m["type"] == "m01_m02_mating")
+    offset = mating["m01_translation_mm"]
+    upper = audit.read(dev["material_step"]).translate(offset)
+    lower = audit.read(base["material_step"])
+    audit.compare(audit.read(asm["material_step"]), cq.Compound.makeCompound(lower.Solids()+upper.Solids()),
+                  "M01_M02 组合 STEP 与两单件材料平移拼合一致")
+    records = {c["name"]: c for c in asm["interface_checks"]}
+    audit.check(set(records) == {"pin_rows_aligned", "insertion_depth_and_housing_seating",
+                                 "only_paired_pin_socket_overlap", "lift_clear_of_base_above_seating_plane"}
+                and all(c["status"] == "pass" for c in records.values()), "M01_M02 四项接口记录")
+    audit.check(all(d > 0 for d in mating["insertion_depth_mm"])
+                and records["only_paired_pin_socket_overlap"]["overlap_pairs"] == records["pin_rows_aligned"]["pins"],
+                "M01_M02 仅各针与对应母座块有正体积交集")
+    usb = next(f for f in dev["connector_frames"] if f["type"] == "micro_usb_receptacle")
+    combined_usb = next(f for f in asm["connector_frames"] if f["owner"] == "M01")
+    audit.check(all(abs(a+b-c) < BBOX_TOL for a, b, c in zip(usb["position_mm"], offset, combined_usb["position_mm"])),
+                "M01_M02 主控 USB 端口位置使用实际刚体变换")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--manifest", type=Path)
+    parser.add_argument("--base", type=Path, default=DEFAULT_BASE)
+    args = parser.parse_args()
+    manifest = load_json(args.manifest or args.base / "manifest.json")
+    authoritative = {c["id"]: c for c in load_json(COMPONENTS_PATH)["components"]}
+    assumptions_list = load_json(ASSUMPTIONS_PATH)["assumptions"]
+    assumptions = {a["id"]: a for a in assumptions_list}
+    audit = Audit(args.base)
+    entries = {e["id"]: e for e in manifest["components"]}
+    audit.check(manifest["units"] == "mm" and len(entries) == len(manifest["components"]), "单位与唯一元件 ID")
+    audit.check(entries.keys() <= authoritative.keys() | {"M01_M02"}, "元件 ID 在任务范围")
+    if not manifest["partial"]:
+        audit.check(entries.keys() == authoritative.keys() | {"M01_M02"}, "9 类元件及组合完整")
+    for key, path in (("components_json_sha256", COMPONENTS_PATH), ("assumptions_json_sha256", ASSUMPTIONS_PATH)):
+        audit.check(hashlib.sha256(path.read_bytes()).hexdigest() == manifest["data_fingerprint"][key], key)
+    audit.check(len(assumptions) == len(assumptions_list) and all(
+        all(a.get(key) for key in ("field", "basis", "impact", "backfill", "confidence", "status", "source_paths"))
+        and all((REPO_ROOT/p).is_file() for p in a["source_paths"]) for a in assumptions_list
+    ), "假设具备唯一 ID、来源、基准、影响、可信度与回填方法")
+    for cid, entry in entries.items():
+        audit.check("NOT_FOR_FABRICATION" in entry["status"]
+                    and entry["validation_status"] == "model_level_pass_not_physical_validation", f"{cid} 状态")
+        audit.check(entry["source_paths"] and all(not Path(p).is_absolute() and (args.base/p).is_file()
+                                                for p in entry["source_paths"]), f"{cid} 相对来源路径")
         allowed = {cid, "GLOBAL"}
-        if entry.get("kind") == "assembly":
-            allowed |= set(cid.split("_"))
-        for aid in entry.get("assumption_ids") or []:
-            if aid not in assumptions:
-                err(f"{cid}: 引用了未登记的 assumption {aid}")
-            elif assumptions[aid].get("component") not in allowed:
-                err(f"{cid}: assumption {aid} 属于 {assumptions[aid].get('component')}")
-        ok(f"{cid}: assumption 引用 {len(entry.get('assumption_ids') or [])} 项")
-
-        # 3.4 内建检查
-        checks = entry.get("checks") or []
-        for c in checks:
-            if c.get("status") != "pass":
-                err(f"{cid}: 尺寸检查失败 {c}")
-        if checks:
-            ok(f"{cid}: 内建尺寸检查 {len(checks)} 项全部 pass")
-
-        if entry.get("validation_status") != "model_level_pass_not_physical_validation":
-            err(f"{cid}: validation_status={entry.get('validation_status')}")
-
-    # 4. 已知外廓独立复算（对 components.json）
-    for entry in entries:
-        cid = entry["id"]
-        if cid not in comp_by_id:
-            continue
-        data = comp_by_id[cid]
-        dims = data.get("dims") or {}
-        pcb = entry.get("pcb_bbox_mm") or {}
-        for field, key in (("length", None), ("width", None)):
-            expected = (dims.get(field) or {}).get("value")
-            if expected is not None and pcb.get("size"):
-                idx = 0 if field == "length" else 1
-                actual = pcb["size"][idx]
-                if abs(actual - float(expected)) > BBOX_TOL:
-                    err(
-                        f"{cid}: components.json {field}={expected} 与模型 {actual} 不符（>{BBOX_TOL}）"
-                    )
-                else:
-                    ok(f"{cid}: {field}={expected} 与模型一致")
-
-    # 5. 实例化示例与组合接口
-    if "J" in ids:
-        j = next(e for e in entries if e["id"] == "J")
-        if not j.get("instances"):
-            err("J: 缺少实例化示例")
-        else:
-            ok("J: 有实例化示例")
-    if "K" in ids:
-        k = next(e for e in entries if e["id"] == "K")
-        if not k.get("instances"):
-            err("K: 缺少实例化示例")
-        else:
-            ok("K: 有实例化示例")
-    if "M01_M02" in ids:
-        asm = next(e for e in entries if e["id"] == "M01_M02")
-        iface = asm.get("interface_checks") or []
-        if not iface:
-            err("M01_M02: 缺少组合接口检查记录")
-        else:
-            bad = [c for c in iface if c.get("status") != "pass"]
-            if bad:
-                err(f"M01_M02: 接口检查失败 {bad}")
-            else:
-                ok(f"M01_M02: 接口检查 {len(iface)} 项通过")
-
-    print()
-    for line in passed:
-        print(f"  [ok]   {line}")
-    for line in warnings:
-        print(f"  [warn] {line}")
-    for line in errors:
-        print(f"  [FAIL] {line}")
-    print(f"\n结果: {len(passed)} 项通过, {len(warnings)} 警告, {len(errors)} 失败")
-    if errors:
-        print("模型级校验失败：不得声称通过。")
-        return 1
-    print("模型级校验通过（provisional / NOT FOR FABRICATION；不等于实物验证或可制造）。")
-    return 0
-
-
-def check_env_path(cid: str, kind: str, base: Path, sub: dict) -> None:
-    path_rel = sub.get("path")
-    if not path_rel:
-        err(f"{cid}.{kind}: 既无 path 也无 not_applicable")
-        return
-    path = base / path_rel
-    stats = check_step_file(path)
-    if stats:
-        if sub.get("solid_count") is not None and sub["solid_count"] != stats["solid_count"]:
-            err(f"{cid}.{kind}: solid_count 与文件不符（manifest={sub['solid_count']}, 实际={stats['solid_count']}）")
-        ok(f"{cid}.{kind}: 包络可重读（{stats['solid_count']} 实体）")
+        if cid == "M01_M02":
+            allowed.update(("M01", "M02"))
+        if cid == "M02":
+            allowed.add("M01")  # 两板用同一对插针列
+        audit.check(set(entry["assumption_ids"]) <= assumptions.keys()
+                    and all(assumptions[a]["component"] in allowed for a in entry["assumption_ids"]
+                            if a in assumptions), f"{cid} 假设引用及归属")
+        body, connector, material = check_envelopes(audit, entry)
+        if cid in authoritative:
+            check_dimensions(audit, entry, authoritative[cid], body, connector)
+        if cid in {"J", "K"}:
+            check_motion(audit, entry, body)
+            check_instances(audit, entry, material)
+        if preview := entry["preview"]:
+            path = args.base / preview
+            with path.open("rb") as stl:
+                header = stl.read(84)
+            tris = struct.unpack("<I", header[80:])[0]
+            audit.check(not Path(preview).is_absolute() and MARK in header[:80]
+                        and tris > 0 and path.stat().st_size == 84 + tris*50, f"{cid} 预览 STL")
+    if {"M01_M02", "M01", "M02"} <= entries.keys():
+        check_assembly(audit, entries)
+    if not manifest["partial"]:
+        used = {a for e in entries.values() for a in e["assumption_ids"]}
+        audit.check(used == assumptions.keys(), "整库假设均被引用")
+        expected = {p for entry in entries.values() for p in step_paths(entry)}
+        actual = {p.relative_to(args.base).as_posix() for folder in ("step", "envelopes")
+                  for p in (args.base/folder).glob("*.step")}
+        audit.check(actual == expected, f"磁盘与 manifest 的 {len(expected)} 个 STEP 路径一致")
+    print(f"结果: {audit.passed} 项通过, {len(audit.errors)} 失败")
+    return bool(audit.errors)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError) as error:
+        sys.exit(f"[FAIL] 读入或结构校验失败：{error}")
