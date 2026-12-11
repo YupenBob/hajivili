@@ -7,10 +7,10 @@
 ## 1. 当前快照
 
 - **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**未完成电气验证、三维装配级碰撞检查或加工放行**。
-- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D39、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）。
+- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D40、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，B 首选、A 后备**（`docs/astra-round1.md`）。
 - **尚不存在**：实测参数、整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
 - **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、老师对电源与加工的审核。
-- **智能体通道**：**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行并留日志；Codex Astra 将用 `gpt-6.2-astra` / high 执行。每次运行按 `docs/runs/` 核验模型与档位。
+- **智能体通道**：**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行；Codex Astra 已用 `gpt-6.2-astra` / xhigh 完成 R1，均留日志。每次运行按 `docs/runs/` 核验模型与档位。
 - **总门槛**：在实物复核与老师放行前，任何 DXF/加工文件保持 `NOT FOR FABRICATION`；电源安全、焊接、热熔胶、激光操作由老师负责。
 
 ## 2. 里程碑与放行门槛
@@ -21,7 +21,7 @@
 | G1 | 元件模型库验收 | **Codex GPT-6.2-Sol** 交付 9 类模型、脚本可复现、manifest/校验报告完整，lead 抽查通过 | **已通过 2026-12-11（Codex `gpt-6.2-sol` / high；模型级；见 `docs/sol-r1-acceptance.md`）** |
 | G2 | 来料关键尺寸实测 | 屏幕、PCF、摇杆、按键、灯、蜂鸣器、M01/M02 及来料板厚/幅面完成实测并回填；P01 仅在保留候选时测，老师否决则记录并移出 G2；**不含切缝** | 等待到货 |
 | G2b | 试切工艺参数 | T50 试切测得切缝/公差/螺丝配合，T50b 回填并修订 DXF，激光文件规则确认；在 T50b 后关闭 | 未开始 |
-| G3 | 布局方案选定 | Astra 至少两套量化方案 + 风险比较，York/ZTY 确认 | 未开始 |
+| G3 | 布局方案选定 | Astra 至少两套量化方案 + 风险比较，York/ZTY 确认 | **候选已出：B 首选 / A 后备；待 G2 后由 York/ZTY 选案（G3 未关闭）** |
 | G4 | 电气安全放行 | 老师确认供电、电平、上拉、电流、电池方案 | 未开始 |
 | G5 | 纸板/无电样机 | 装配顺序、握持、维修、开孔全行程通过 | 未开始 |
 | G6 | 加工放行 | G2b 完成，T50b 修订版 DXF 单位/图层/公差审核完成，教师签字 | 未开始 |
@@ -62,8 +62,8 @@
 
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
-| T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Codex Astra `gpt-6.2-astra` | **BLOCKED** | G1 已过；G2 未完成；**Codex 用量上限，8:58 PM 重置** | 多分类/冗余未完成；WIP 在 `astra/codex-r1` commit `9dcbe44`，不得当最终布局 |
-| T31 | 布局方案选定与冻结 | York/ZTY + lead | BLOCKED | T30 | 决策记录新增条目；外廓/布局参数版本化 |
+| T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Codex Astra `gpt-6.2-astra` | DONE | G1 已过；G2 未完成，按 D36 | `docs/astra-round1.md`：9 维、4 案、2 finalist、10 类 Plan A/B/C；B 首选/A 后备；commit `e73cf37` |
+| T31 | 布局方案选定与冻结 | York/ZTY + lead | READY | T30 | G2 回填后比较 A/B，新增决策记录；外廓/布局参数版本化；G3 关闭 |
 | T32 | 详细结构、侧壁、支架、预补偿 DXF、装配图 | Astra | BLOCKED | T31 | 参数化源、STEP、预切缝补偿 DXF 分层 1:1、爆炸图、装配说明；最终版由 T50b 修订；全程 NOT FOR FABRICATION |
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
@@ -133,9 +133,9 @@ graph TD
 | 2 | Codex | T40/T42 固件骨架与主机仿真 | 待用户批准额度后转交 | `docs/handoffs/codex-r1.md` |
 | 3 | York/ZTY | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
 | 4 | STEM 老师 | T23 电源/电平/加工审核 | 等到货 | `docs/measurement-plan.md` 附录 |
-| 5 | Codex Astra `gpt-6.2-astra` | T30 布局 Round 1 | **暂停：Codex 用量上限（8:58 PM 重置）**；WIP `9dcbe44` | `docs/handoffs/astra-r1.md` |
+| 5 | Codex Astra `gpt-6.2-astra` | T30 布局 Round 1 | **已完成；B 首选/A 后备，待 G2 后选案** | `docs/astra-round1.md` |
 
-**工具链更正**：此前 DSH Astra 已停，G1 由 DSH Sol 代跑、未关闭。Astra 必须等 Codex Sol 复核/重做后，用 Codex `gpt-6.2-astra` 启动；D36 的多分类/冗余要求保留。
+**Astra R1 已完成**：Codex `gpt-6.2-astra` / xhigh，9 维 4 案、2 finalist、10 类 Plan A/B/C；B 首选、A 后备。G2 实测后复核，G3 选案权在 York/ZTY + lead。
 
 ## 6. 预审关注点（仅算术核对，不是设计结论）
 
