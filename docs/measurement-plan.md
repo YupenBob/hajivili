@@ -55,7 +55,7 @@
 | # | 测量项 | 方法/基准 | 对应字段 | 优先级 |
 |---|---|---|---|---|
 | 1 | PCB 长 × 宽 × 厚 | 卡尺 | `dims.length/width/pcb` | 高 |
-| 2 | 轴总高（中性位） | PCB 底面 → 摇杆帽最高点 | `dims.height` | 高 |
+| 2 | 轴总高（中性位） | PCB 前表面 → 摇杆帽最高点；手稿 2.95 自 PCB 面起量 | `dims.height` | 高 |
 | 3 | 本体高 | PCB 顶面 → 金属/塑料壳体顶 | `dims.body_height`（新增） | 高 |
 | 4 | 防尘裙边外径 | 侧视最大径向尺寸 | `dims.skirt_diameter` | 高 |
 | 5 | 摇杆帽直径 | 帽顶最大外径；手稿 1.48/1.98 二义 | `dims.cap_diameter` | 高 |
@@ -85,8 +85,9 @@
 | # | 测量项 | 方法/基准 | 对应字段 | 优先级 |
 |---|---|---|---|---|
 | 1 | 异形板总长 | 两端最大外廓 | `dims.length` | 高 |
-| 2 | 灯组区域长 × 宽 | 手稿 3.55 为区域长度，不是灯中心距 | `light_region_length/width` | 高 |
-| 3 | 端部/附属板宽 | 0.86 cm 对应段 | `end_tab_width` | 高 |
+| 2 | 灯组区域长 × 宽 | 手稿 3.55 为区域长度，1.28 为横向宽度；不是灯中心距 | `light_region_length/width` | 高 |
+| 3 | 连接端最大横向外廓 | 手稿 2.14；不是灯条宽度 | `dims.width` | 高 |
+| 4 | 连接端沿板长段长 | 手稿 0.86；沿长度方向，不是横向 | `end_tab_length` | 高 |
 | 4 | 三灯中心坐标 | 以灯区左端为原点，记录 R/Y/G 中心 (x, y) | `dims.led_centers` | 高 |
 | 5 | LED 体径 / 底缘直径 / 高度 | 分别测 | `led_body_diameter/led_base_diameter/height` | 高 |
 | 6 | 板厚 | — | `dims.pcb` | 中 |
