@@ -38,7 +38,7 @@
 | T03 | Sol/Astra 任务书与模型契约 | lead | DONE | T01 | `docs/sol-modeling.md`、`docs/astra-handoff.md`、`hardware/models/README.md` |
 | T04 | 建立任务台账、测量清单与数据核验 | lead | DONE | T01–T03 | 本文件、`docs/measurement-plan.md`、`tools/check_repo.py` |
 | T05 | 手稿释读归档、原图关键点抽查与参数回填 | lead | DONE | T02 | `hardware/references/`、`components.json` 的 `raw_annotations`、`source-register.md` S08 |
-| T06 | 独立审计 R2（图像基准/一致性/安全检查器/提示词） | lead + 审计代理 | IN_PROGRESS | T04/T05 | 6 路只读审计结论；发现项并入参数库、门槛、BOM 与提示词 |
+| T06 | 独立审计 R2（图像基准/一致性/安全检查器/提示词） | lead + 审计代理 | DONE | T04/T05 | 6 路只读审计结论；发现项并入参数库、门槛、BOM 与提示词；C03 超时中断，无独立结论 |
 
 ### B. 元件库（Sol）
 
@@ -193,3 +193,4 @@ graph TD
 | 2026-12-11 | 审计修复：G2 拆为来料/G2b 试切；新增 measured 状态与 S09 实测来源；P01 候选不计装机；Astra 未过门槛停止；补 D33/D34 | doc-audit R1 |
 | 2026-12-11 | param-audit 交叉复核：数值转写无高置信度错误；L01 的 2.14/1.28 基准经原图复核维持（audit 判读不成立），0.86 改名 end_tab_length；J 帽径候选14.8写入 basis，数值仍 null | param-audit + 原图 |
 | 2026-12-11 | 审计 R2 结构修复：依赖图与台账对齐；新增 T50b 切缝回填/DXF 修订；G2b/G6 拆清；T42 改阻塞；P01 移出 G2 强制项；补 git 基线/额度/审批检查 | repo-consistency + handoff-review |
+| 2026-12-11 | 最终复核：L01 height 降 null、J 起面/帽径措辞统一、G2/O09/P01 澄清、T06 关闭；C03 超时无结论 | final-data/final-handoff |
