@@ -16,7 +16,7 @@
 ## 转交前检查（每轮）
 
 - [ ] `git pull`，运行 `git rev-parse HEAD` 并把 hash 写进转交消息；工作区干净，无并发编辑。
-- [ ] **额度**：Codex/Astra 已有用户批准的轮次；Sol 不受 Codex 额度约束。未批准的轮次不派发。
+- [ ] **额度**：Codex 轮次已获用户批准；Sol/Astra 不受 Codex 额度约束。Astra 的 G1/G2 门槛是技术原因，不是额度。
 - [ ] **老师审批点**：G2b 试切、G4 电气（供电/电平/上拉/电流/电池）、G6 加工；未签字前不得通电/焊接/激光加工。
 - [ ] **写权限**：main 还是分支/PR；无直连通道时由谁转交、谁更新台账。
 - [ ] **G1/G2 证据**：manifest + validation + assumptions、measurement-plan 回填、O14/O05/O06 等影响布局项已关闭或列入敏感性；不能只看文件存在。

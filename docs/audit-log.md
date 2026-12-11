@@ -23,13 +23,13 @@
 
 | ID | 审计方 | 发现 | 处置 | 状态 |
 |---|---|---|---|---|
-| B01 | l01-forensic | 2.14=连接端高度、1.28=灯条宽、0.86=沿板长段长，均与现行库一致；侧视 1.28 与详图 1.26 可能含/不含 PCB | 保留 L01 轴向判定；`height` 保留 12.6 并加 12.8/12.6 的 `raw_annotations`，待实测 | 已修 |
+| B01 | l01-forensic | 2.14=连接端高度、1.28=灯条宽、0.86=沿板长段长，均与现行库一致；侧视 1.28 与详图 1.26 可能含/不含 PCB | 保留 L01 轴向判定；`dims.height` 降为 `null`，12.8/12.6 候选进 `raw_annotations`，待实测 | 已修 |
 | B02 | joy-m02-forensic | 摇杆侧视旋转 90°确认；2.95 起面可能含 0.9 板厚（前表面约 28.6）；1.48 更像帽径 14.8；1.98 未确认 | 更新 J basis/raw；帽径仍 null；M02 `board_separation` 改名 `stack_gap`；6.28/0.85/0.24 降级为装配链/连接器候选 | 已修 |
 | B03 | repo-consistency | 移交提示词固定旧 hash；依赖图与台账不一致；T50 后无 DXF 回填 | 提示词改为 `git rev-parse HEAD`；重画依赖图；新增 T50b；T42 改 BLOCKED；P01 移出 G2 强制项 | 已修 |
 | B04 | repo-consistency | Astra 守卫只查 O01/O02/O04，manifest 存在≠G1 通过 | 改为核对 task-board G1/G2 + O01/02/03/04/05/06/14 + O09 板厚/幅面；未过只读回报 | 已修 |
 | B05 | handoff-review | `handwritten-notes.md` 用"宽度"描述 0.86/2.14，与 Sol 提示词的轴定义冲突 | 在 Sol 提示词与 references README 明确优先级：原图+components > 提示词 > transcript；transcript 仅历史 | 已修 |
 | B06 | handoff-review | Sol/Codex 基线漂移；J 起面缺失；raw_annotations 规则未写入 | Sol 提示词补 2.95 起面、帽径、raw_annotations 与优先级；基线改为动态 HEAD | 已修 |
-| B07 | handoff-review | Codex 提示词称"唯一额度方"、侵入 T41 真实驱动、CI 验收不可执行 | 改为 Codex/Astra 均有限额；ESP32 仅 stub；CI 仅在授权时要求；写权限分支 | 已修 |
+| B07 | handoff-review | Codex 提示词的额度表述与 task-board 的 Astra 表述冲突；且侵入 T41 真实驱动、CI 验收不可执行 | 按用户 2026-12-11 政策统一为“Codex 为唯一额度方”；ESP32 仅 stub；CI 仅在授权时要求；写权限分支 | 已修 |
 | B08 | handoff-review | Astra 提示词缺 R06/R07、J 起面、constraints 假设，且让 Astra 改台账 | 补 R06/R07/起面/假设；改为只回报 lead | 已修 |
 | B09 | checker-review | 脚本重复 ID、空对象、GPIO 语义、measured 来源、BOM 类型、链接解析等盲区 | 加固脚本；新增注入测试；`tests/test_check_repo.py` 通过 | 已修 |
 
@@ -45,3 +45,11 @@
 2. 审计结论与原图/实测冲突时，以原图和实测为准，并在本表记录否决理由。
 3. 任何 `measured` 只能引用 S09；S08 永远是释读。
 4. 任何加工文件在 G6 前保持 `NOT FOR FABRICATION`。
+
+## R2b 最终复核（2026-12-11，HEAD `9fcce2c`）
+
+| ID | 审计方 | 发现 | 处置 | 状态 |
+|---|---|---|---|---|
+| C01 | final-data | L01 高度 12.6/12.8 存在含/不含 PCB 歧义，1.28 在平面/侧视两处含义不同；J 说明仍有旧起面/19.8 残留；S08 规则允许不确定值用 hand_sketch | L01 `dims.height` 降 null，候选进 raw；J notes 统一“PCB 外缘、疑含 0.9”；删 19.8 候选；S08/落库规则改为“不确定一律 null” | 已修 |
+| C02 | final-handoff | 工作区脏；Sol 冲突处置与 L01 裁决表述打架；Astra G2 转述漏 P01/O09 细节；Codex T42 与游戏要求冲突；README 状态把 Astra 写成可转交 | 提交后再转交；Sol 改为“第5节已裁决除外”；Astra G2 逐字引用并限定 O09 仅来料；Codex C 降为 T40 后 stretch；README 改为 Sol 可转/Codex 待批/Astra 暂缓 | 已修 |
+| C03 | final-consistency | 待返回 | — | 进行中 |

@@ -1,6 +1,6 @@
 # Sol · 参数化元件库任务书
 
-目标：在 Astra 消耗整机设计额度之前，生成可复用、可计算干涉的机械元件库。不是画外观效果图，不做整机设计，不重新选型。
+目标：在 Astra 开始整机设计之前，生成可复用、可计算干涉的机械元件库。不是画外观效果图，不做整机设计，不重新选型。
 
 ## 输入
 - AGENTS.md、hardware/components.json、hardware/bom.json、hardware/constraints.json、hardware/photo-index.json、docs/source-register.md、docs/open-issues.md。

@@ -7,9 +7,9 @@
 ## 当前状态（2026-12-11）
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
 - **尚未完成电气验证、三维碰撞检测或加工放行**；`hardware/models/` 仍只有交付契约，没有模型。
-- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Sol/Astra 的[移交提示词](docs/handoffs/README.md)已备好、待用户转交；Codex 固件可并行但尚未派发。
+- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Sol 的[移交提示词](docs/handoffs/README.md)可转交，Codex 待额度批准，Astra 暂缓至 G1+G2。
 - GPT 整理的[手稿释读稿](hardware/references/handwritten-notes.md)已归档并经原图关键点抽查（摇杆侧视旋转 90°、2.95=轴向总高、2.58=裙边）；释读不是实测，不确定项保留在参数库 `raw_annotations`。
-- Sol 元件库 → 到货实测 → Astra 概念布局依次放行；G1+G2 通过前不启动 Astra 整机求解，以节约额度。
+- Sol 元件库 → 到货实测 → Astra 概念布局依次放行；G1+G2 通过前不启动 Astra 整机求解，以避免返工。
 - 2 mm 木板，学校激光切割＋雕刻；AutoCAD。加工、焊接及电源安全由老师负责确认。
 - 所有既有 59 张照片保留原始 Git blob；本轮复核 59/59 存在且 SHA-1 与索引一致。不上传购物/聊天截图中的私人信息。
 
