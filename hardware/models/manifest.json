@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0",
+  "units": "mm",
+  "generator_version": "1.0.0",
+  "source_commit": "d8226d52b4d08338039212d80da25ad23d77d90a",
+  "data_fingerprint": {
+    "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
+    "assumptions_json_sha256": "009af04bb9844dc769356d30853816e52638a844797b7b7d199333a25dbe9901"
+  },
+  "frame_convention": {
+    "machine_frame": "整机正面观察：X 向右、Y 向下、Z 向内（由正面外侧指向内部）；原点由 Astra 定义，本库不锁定",
+    "local_frame_rule": "PCB 外廓中心为 XY 原点，PCB 底面 z=0，+Z 朝元件面；无 PCB 零件取底部外廓中心、底面 z=0",
+    "front_facing_to_machine_rotation": {
+      "rotation_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "determinant": 1.0,
+      "note": "绕局部 X 轴旋转 180°：元件面（+Z）朝整机 -Z（正面外侧）。只用旋转，不用镜像"
+    },
+    "instance_rule": "每个实例可独立平移/绕 Z 旋转；J/K 同一源实例化，颜色不改变几何"
+  },
+  "conventions": {
+    "bbox_tolerance_mm": 0.01,
+    "tolerance_note": "仅导出/复算数值容差，不代表制造公差",
+    "envelope_policy": "Body/Connector 为实体材料包络；Cable 为假设的线束占位；Motion 为采样/回转扫掠的保守禁占空间；Service 分 normal/maintenance 两工况；Mount 为孔/接触面/胶粘区接口。同一元件不同包络允许按功能有意重叠（如 Connector 与 Body 在焊盘处、Mount 接触面与 Body 底面），整机检测不得把所有包络互碰一概判为故障。",
+    "contact_policy": "正常运行允许接触的包络：Body↔Mount 接触面、Connector↔配对 Connector（插入段）；其余按干涉处理",
+    "unknown_policy": "权威未知值保持 null；临时几何只来自 assumptions.json，不得写回 components.json"
+  },
+  "components": [
+    {
+      "id": "M01",
+      "name": "ESP32 30P 开发板",
+      "kind": "component",
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg",
+        "01_ESP32主控板/01-02_ESP32开发板-侧面.jpg",
+        "01_ESP32主控板/01-03_ESP32开发板-接口侧.jpg",
+        "01_ESP32主控板/01-06_ESP32开发板-背面.jpg"
+      ],
+      "local_frame": {
+        "origin": "PCB 几何外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "PCB 长边方向，指向 Micro-USB 短边（主出线）",
+          "+Y": "PCB 宽度方向（右侧排针）",
+          "+Z": "朝元件面（模组/USB 所在面）"
+        },
+        "notes": "排针针尾伸入 -Z；天线在 -X 端。整机正面观察基准变换见 manifest.frame_convention。"
+      },
+      "body_step": "step/M01_esp32_devboard.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/M01_body.step",
+          "solid_count": 8,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/M01_connector.step",
+          "solid_count": 32,
+          "label": "Connector"
+        },
+        "Cable": {
+          "not_applicable": "正常运行无外接线；Micro-USB 编程线属维修工况，已由 Service(maintenance) 覆盖"
+        },
+        "Motion": {
+          "not_applicable": "无用户运动件；BOOT/EN 为维修按键，行程包含在本体包络内（未建模）"
+        },
+        "Mount": {
+          "path": "envelopes/M01_mount.step",
+          "solid_count": 1,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "path": "envelopes/M01_service_normal.step",
+            "solid_count": 1,
+            "label": "Service/normal"
+          },
+          "maintenance": {
+            "path": "envelopes/M01_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -25.55,
+          -14.15,
+          -3.0
+        ],
+        "max": [
+          25.55,
+          14.15,
+          4.7
+        ],
+        "size": [
+          51.1,
+          28.3,
+          7.7
+        ],
+        "scope": "body+connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "pcb_bbox_mm": {
+        "size": [
+          51.1,
+          28.3,
+          1.6
+        ],
+        "note": "X/Y 来自 components.json；厚度为假设 A-M01-01"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "M01-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            51.1,
+            28.3
+          ],
+          "note": "PCB 底面为安装/支撑接触面；接触方式由 Astra 设计"
+        },
+        {
+          "id": "M01-MI-02",
+          "type": "pin_header_interface",
+          "rows": 2,
+          "pins_per_row": 15,
+          "pitch_mm": 2.54,
+          "row_y_mm": [
+            12.7,
+            -12.7
+          ],
+          "pin_tip_z_mm": -3.0,
+          "note": "针尾插入 M02 母座；插入深度见组合装配"
+        },
+        {
+          "id": "M01-MI-03",
+          "type": "mounting_holes",
+          "status": "unknown",
+          "note": "四角孔归属 M01/M02 未核，dims.mount_holes=null；本模型不建孔（A-M01-07）"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "M01-CF-01",
+          "type": "male_pin_header",
+          "pins": 15,
+          "pitch_mm": 2.54,
+          "axis": "-Z",
+          "row_y_mm": 12.7,
+          "x_range_mm": [
+            -17.78,
+            17.78
+          ],
+          "z_tip_mm": -3.0
+        },
+        {
+          "id": "M01-CF-02",
+          "type": "male_pin_header",
+          "pins": 15,
+          "pitch_mm": 2.54,
+          "axis": "-Z",
+          "row_y_mm": -12.7,
+          "x_range_mm": [
+            -17.78,
+            17.78
+          ],
+          "z_tip_mm": -3.0
+        },
+        {
+          "id": "M01-CF-03",
+          "type": "micro_usb_receptacle",
+          "axis": "+X",
+          "position_mm": [
+            25.55,
+            0.0,
+            3.1
+          ],
+          "note": "仅按照片定位在 +X 端；针序与开口尺寸未测"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-M01-01",
+        "A-M01-02",
+        "A-M01-03",
+        "A-M01-04",
+        "A-M01-05",
+        "A-M01-06",
+        "A-M01-07",
+        "A-M01-08"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 40,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 4529.1
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 51.1,
+          "actual_mm": 51.1,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 28.3,
+          "actual_mm": 28.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width",
+          "status": "pass"
+        },
+        {
+          "name": "pin_count",
+          "expected_mm": 30.0,
+          "actual_mm": 30.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "components.json pins",
+          "status": "pass"
+        },
+        {
+          "name": "pin_span",
+          "expected_mm": 35.56,
+          "actual_mm": 35.56,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "15x2.54",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/M01.stl",
+      "notes": "完整高度含针未测；PCB 厚为假设，未复制 M02 的 1.6 作为证据。四角孔归属未核，未建孔。天线净空为保守占位。模型级 provisional，不代表实物验证。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    }
+  ],
+  "partial": true,
+  "expected_modules": [
+    "m01",
+    "m02",
+    "m01_m02",
+    "j",
+    "k",
+    "l01",
+    "a01",
+    "d01",
+    "e01",
+    "p01"
+  ],
+  "missing_modules": [
+    "m02",
+    "m01_m02",
+    "j",
+    "k",
+    "l01",
+    "a01",
+    "d01",
+    "e01",
+    "p01"
+  ],
+  "summary": {
+    "component_count": 1,
+    "ids": [
+      "M01"
+    ],
+    "installed_geometry_qty": 16,
+    "candidate_qty": 1,
+    "note": "P01 为候选几何占位（0 装机 + 1 候选），不计入安装数量"
+  },
+  "disclaimer": "provisional / NOT FOR FABRICATION；本 manifest 仅证明模型级生成与回读一致，不是实物验证、不是加工放行"
+}
