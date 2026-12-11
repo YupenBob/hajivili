@@ -1,6 +1,6 @@
 # Sol · R1 移交提示词（元件参数化模型库）
 
-> 转交方式：把以下全文发给 Sol。仓库：`https://github.com/YupenBob/hajivili`。基线：开工时 `git pull` 后的 HEAD（2026-12-11 为 `26d26fb`；若已更新以最新为准，勿用旧 commit）。
+> 转交方式：把以下全文发给 Sol。仓库：`https://github.com/YupenBob/hajivili`。基线：开工时 `git pull` 后的 HEAD（2026-12-11 为 `5b578b5`；若已更新以最新为准，勿用旧 commit）。
 
 ---
 
