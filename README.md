@@ -4,6 +4,14 @@
 
 高中通用技术结课项目。V1.0 为横版一体式复古木质掌机：现有 ESP32、4 英寸 IPS SPI 屏、双摇杆、八按键、三色状态灯和蜂鸣器。游戏复杂度上限为马里奥式原创 2D 平台跳跃；3D、Linux、复杂模拟器不在本期范围。
 
+## 元器件数字重建 · Codex Sol R1
+
+![Codex Sol R1 元器件模型总览](docs/preview/hajivili_codex_sol_r1.svg)
+
+九类元件及 ESP32 主控组合，共十项实际 STL 网格的统一视角渲染（源版本 `aa54b9b`）；各件独立缩放，灰蓝色为示意着色。模型仍为 provisional / NOT FOR FABRICATION，不代表实物测量或整机设计。
+
+[查看大图](docs/preview/hajivili_codex_sol_r1.svg) · [STEP 模型库](hardware/models/step/) · [G1 验收记录](docs/sol-r1-acceptance.md)
+
 ## 当前状态（2026-12-11）
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
 - **尚未完成电气验证、三维碰撞检测或加工放行**；Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与修订，并通过 G1 模型级验收（见 [记录](docs/sol-r1-acceptance.md)）。
