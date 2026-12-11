@@ -8,14 +8,23 @@
 | 轮次 | 接收方 | 文件 | 触发条件 | 状态 |
 |---|---|---|---|---|
 | R1 | Sol | `sol-r1.md` | 立即 | 可转交 |
-| R1 | Codex | `codex-r1.md` | 立即（Codex 额度有限，建议先批准再派发） | 可转交 |
-| R1 | Astra | `astra-r1.md` | G1 模型库验收 + G2 关键尺寸实测通过 | 暂缓 |
+| R1 | Codex | `codex-r1.md` | 用户批准额度后 | 可转交（待批准） |
+| R1 | Astra | `astra-r1.md` | task-board 的 G1 + G2 均通过；manifest 存在不等于 G1 通过 | 暂缓 |
 | — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
 | — | STEM 老师 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 
+## 转交前检查（每轮）
+
+- [ ] `git pull`，运行 `git rev-parse HEAD` 并把 hash 写进转交消息；工作区干净，无并发编辑。
+- [ ] **额度**：Codex/Astra 已有用户批准的轮次；Sol 不受 Codex 额度约束。未批准的轮次不派发。
+- [ ] **老师审批点**：G2b 试切、G4 电气（供电/电平/上拉/电流/电池）、G6 加工；未签字前不得通电/焊接/激光加工。
+- [ ] **写权限**：main 还是分支/PR；无直连通道时由谁转交、谁更新台账。
+- [ ] **G1/G2 证据**：manifest + validation + assumptions、measurement-plan 回填、O14/O05/O06 等影响布局项已关闭或列入敏感性；不能只看文件存在。
+- [ ] **基线冻结**：转交期间不改 `components.json`/`gpio-map.json`/测量值；发现冲突先回报。
+
 ## 转交规则
 
-1. 转交时连同仓库地址与当前 commit 一起给出；接收方先 `git pull` 再开工。
+1. 转交时给出仓库地址与 `git rev-parse HEAD`；接收方先 `git pull` 再开工，不使用旧 hash。
 2. 接收方不得修改 `docs/requirements.md` 的冻结需求；发现冲突先报告。
 3. 交付必须提交到仓库，并回报 commit、文件、命令、测试结果、限制。
 4. lead 验收后才更新任务状态；口头"已完成"不算。

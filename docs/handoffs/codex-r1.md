@@ -1,7 +1,8 @@
 # Codex · R1 移交提示词（固件骨架 + 主机仿真 + 仓库自动化）
 
-> 转交方式：把以下全文发给 Codex。仓库：`https://github.com/YupenBob/hajivili`。基线：开工时 `git pull` 后的 HEAD（2026-12-11 为 `5b578b5`；若已更新以最新为准，勿用旧 commit）。
-> 额度说明：Codex 是本项目唯一需要控制额度的执行方。本轮只做下面 R1 范围，**不要**顺手做 CAD、布局、硬件调试或大重构；先交可运行骨架与一个可玩原型，再等验收。
+> 转交方式：把以下全文发给 Codex。仓库：`https://github.com/YupenBob/hajivili`。基线：开工时 `git pull` 后运行 `git rev-parse HEAD`，把 hash 写进交付报告；**不要使用旧 hash 或旧 commit checkout**。若 HEAD 早于 `9d051f0` 或工作区不干净，先停下回报。
+> 额度说明：Codex 与 Astra 均有限额；用户 2026-12-11 明确“除 Codex 外不设额度顾虑”，因此 Codex 按批准轮次执行，单轮只做下面 R1 范围，**不要**顺手做 CAD、布局、硬件调试或大重构。
+> 写权限：优先在分支 `codex/r1` 提交；未获分支/PR 权限时不要直推 `main`，把 patch 与 commit 报告 lead。
 
 ---
 
@@ -29,15 +30,15 @@
 ### A. 仓库数据校验与 CI（小）
 
 - 审查 `tools/check_repo.py`，补单元测试（pytest 或纯 unittest），覆盖：BOM/计数、GPIO 冲突、照片索引、D01 比例、PCF 端口完整性。
-- 增加 `.github/workflows/data-check.yml`：在 push/PR 上运行 `python3 tools/check_repo.py` 与测试；不引入付费服务。
-- 修正脚本缺陷可以，但**不得削弱检查项**来让 CI 变绿；发现权威数据错误时报告 lead，不擅自改测量值。
+- 增加 `.github/workflows/data-check.yml`：在 push/PR 上运行 `python3 tools/check_repo.py` 与测试；不引入付费服务。**若没有 push/PR 权限，只做本地可复现验证并在报告中说明权限阻塞，不声称 GitHub CI 已通过。**
+- 修正脚本缺陷可以，但**不得削弱检查项**来让 CI 变绿；**不得修改 `components.json`/`gpio-map.json`/实测值**，发现数据错误报告 lead。
 
 ### B. 固件骨架与主机仿真（主体）
 
 在 `firmware/` 下建立可长期演进的结构，要求：
 
 1. **平台无关核心**（C++17，尽量无动态分配）：输入状态、消抖、摇杆死区/校准、固定时间步游戏循环、碰撞、关卡数据、暂停/退出、状态机。
-2. **硬件抽象层**：Display、Input（PCF8574 整字节 + 摇杆 ADC + 下压）、StatusLED、Buzzer。ESP32 目标实现可用 Arduino/PlatformIO 或 ESP-IDF，二者选一并说明理由；主机实现用于无硬件仿真。
+2. **硬件抽象层**：定义 Display、Input（PCF8574 整字节 + 摇杆 ADC + 下压）、StatusLED、Buzzer 的接口与主机实现。**ESP32 目标本轮只提供可编译 stub/配置骨架**；真实 GPIO/屏幕针序/PCF 极性驱动属于 T41，等 G2 实测后实现，不在 R1 冒充可用驱动。ESP32 框架在 Arduino/PlatformIO 或 ESP-IDF 中二选一，说明理由。
 3. **显示策略**：480×320 RGB565 全帧 300 KiB，片内 SRAM 不可全用；必须采用分块/瓦片/局部刷新或扫描线渲染，不能假设全帧缓冲。SPI 时钟做成可配置（20/40/80 MHz 候选），性能数值只作目标，不写成实测。
 4. **输入映射**：从 `hardware/gpio-map.json` 生成或校验配置（生成脚本 + 测试，防止手抄漂移）；PCF 端口极性未知，做成可配置并默认"待确认"，不假设推挽/上拉。
 5. **主机仿真**：无硬件、无显示器也能跑；脚本化输入序列可复现一局；能把帧导出为 PPM/PNG（小体积、gitignore 或测试产物）；CI 可 headless 运行。
@@ -61,10 +62,10 @@
 
 ## 4. 验收标准
 
-1. 全新 clone 后按文档命令可构建主机仿真并跑通测试；CI 在 GitHub 上通过。
+1. 全新 clone 后按文档命令可构建主机仿真并跑通测试；GitHub CI 仅在获得 push/PR 权限时要求，否则本地验证 + 报告权限阻塞。
 2. 脚本化输入能跑完一局并输出帧；游戏逻辑测试可重复、无随机未固定种子。
 3. 配置由 `gpio-map.json` 生成/校验，测试能捕获手改漂移。
-4. ESP32 目标有明确构建说明与状态（成功/因环境失败的原因）；不伪造。
+4. ESP32 目标有明确构建说明与状态（成功/因环境失败的原因）；R1 只要求 stub 可编译，不要求真实驱动。
 5. 文档 `docs/firmware-impl.md`（或 `firmware/README.md`）写清架构、构建、运行、测试、已知限制、待硬件确认项。
 6. 提交信息清楚，回报 commit、文件、命令、测试输出、限制。
 

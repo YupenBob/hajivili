@@ -31,6 +31,20 @@
           "source": null,
           "basis": "含针及元件完整高度",
           "status": "unknown"
+        },
+        "pcb": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "PCB厚度未测；不得复制M02的1.6",
+          "status": "unknown"
+        },
+        "mount_holes": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "四角孔归属待核（手稿画在内框，可能属M01）；孔距未测",
+          "status": "unknown"
         }
       },
       "pins": [
@@ -65,7 +79,7 @@
         "GND",
         "3V3"
       ],
-      "notes": "典型4MB Flash未实测；MicroUSB下载、BOOT/EN可达性；保留天线净空。手稿画的是开发板装在扩展底板上，不是UNO单板；完整高度含针未测。"
+      "notes": "典型4MB Flash未实测；MicroUSB下载、BOOT/EN可达性；保留天线净空。手稿画的是开发板装在扩展底板上，不是UNO单板；完整高度含针未测；PCB厚未测，勿复制M02的1.6；四角孔归属待核。"
     },
     {
       "id": "M02",
@@ -94,11 +108,11 @@
           "basis": "PCB厚",
           "status": "hand_sketch"
         },
-        "board_separation": {
+        "stack_gap": {
           "value": 12,
           "unit": "mm",
           "source": "S02",
-          "basis": "手稿1.20为右侧组合侧视横向基准，可能是板间或针脚带；未确认，非总高",
+          "basis": "手稿1.20为堆叠侧视横向间隙/针脚带；非总高，是否含PCB厚待核",
           "status": "hand_sketch"
         },
         "assembly_height": {
@@ -112,7 +126,7 @@
           "value": null,
           "unit": "mm",
           "source": null,
-          "basis": "四角安装孔/孔距未测；手稿6.28不能直接当孔距",
+          "basis": "四角孔归属待核（手稿画在内框，可能属M01）；孔距未测",
           "status": "unknown"
         }
       },
@@ -120,7 +134,7 @@
         {
           "label": "6.28 cm",
           "value_mm": 62.8,
-          "role": "底板顶边到主控底边的装配偏移；不是零件尺寸或孔距",
+          "role": "装配链尺寸；两端待核；不是零件尺寸或孔距",
           "status": "unresolved",
           "basis": "14-02 ③ 主控/底板视图",
           "source": "S02"
@@ -128,7 +142,7 @@
         {
           "label": "0.85 cm",
           "value_mm": 8.5,
-          "role": "圆口附近横向标注；具体基准待核",
+          "role": "板边连接器体宽候选；具体基准待核",
           "status": "unresolved",
           "basis": "14-02 ③ 主控/底板视图",
           "source": "S02"
@@ -136,7 +150,7 @@
         {
           "label": "0.24 cm",
           "value_mm": 2.4,
-          "role": "圆口附近相对板边的小段突出；方向与端点待核",
+          "role": "板边连接器突出候选；方向与端点待核",
           "status": "unresolved",
           "basis": "14-02 ③ 主控/底板视图",
           "source": "S02"
@@ -147,7 +161,7 @@
         "V",
         "S"
       ],
-      "notes": "垂直排针，DC6.5–16V丝印，MicroUSB/USB-C及DC口；不是GPIO扩展器。主控装在较大底板上，不是UNO单板；12mm为板间尺寸非总高；接口突出与安装孔待实测。"
+      "notes": "垂直排针，DC6.5–16V丝印，MicroUSB/USB-C及DC口；不是GPIO扩展器。主控装在较大底板上，不是UNO单板；6.28为装配链、1.20为堆叠间隙；接口突出与安装孔待实测。"
     },
     {
       "id": "J",
@@ -173,7 +187,7 @@
           "value": 29.5,
           "unit": "mm",
           "source": "S02",
-          "basis": "侧视旋转90°后的轴向总高；自PCB前表面起量，是否含PCB/焊点待核；未含线",
+          "basis": "手稿侧视旋转90°后的轴向总高；2.95自PCB外缘起量，疑含0.9板厚；前表面口径约28.6待核",
           "status": "hand_sketch"
         },
         "skirt_diameter": {
@@ -187,14 +201,14 @@
           "value": 0.9,
           "unit": "mm",
           "source": "S02",
-          "basis": "PCB厚",
+          "basis": "PCB厚；手稿0.9mm，待实测",
           "status": "hand_sketch"
         },
         "cap_diameter": {
           "value": null,
           "unit": "mm",
           "source": null,
-          "basis": "手稿1.48跨帽体竖向，倾向帽径14.8；1.98为另一候选；字迹/基准待实测，数值保持null",
+          "basis": "手稿1.48跨帽体径向，倾向帽径14.8；1.98为旧释读存疑；数值保持null",
           "status": "unknown"
         },
         "mount_holes": {
@@ -214,14 +228,22 @@
       },
       "raw_annotations": [
         {
-          "label": "1.48 / 1.98 cm（中间数字待核）",
-          "value_mm": [
-            14.8,
-            19.8
-          ],
-          "role": "侧视径向短尺寸，尺寸线跨帽径方向；不能确定帽径",
+          "label": "1.48 cm（旧释读另见 1.98）",
+          "value_mm": 14.8,
+          "role": "侧视径向，跨帽体上下缘；帽径候选14.8；1.98本次未确认",
           "status": "unresolved",
           "basis": "14-02 ② 摇杆侧视；字迹涂改",
+          "source": "S02"
+        },
+        {
+          "label": "2.95 cm 起点口径",
+          "value_mm": [
+            29.5,
+            28.6
+          ],
+          "role": "PCB 外缘起量疑含0.9板厚 vs 前表面口径；差约0.9",
+          "status": "unresolved",
+          "basis": "14-02 ② 摇杆侧视；起面未画线",
           "source": "S02"
         },
         {
@@ -361,7 +383,7 @@
           "value": 21.4,
           "unit": "mm",
           "source": "S02",
-          "basis": "异形连接端最大横向外廓（手稿2.14）；不是灯条宽度",
+          "basis": "连接端块含上下外凸的最大横向外廓（T形，手稿2.14）；不是灯条宽度",
           "status": "hand_sketch"
         },
         "light_region_length": {
@@ -382,14 +404,14 @@
           "value": 8.6,
           "unit": "mm",
           "source": "S02",
-          "basis": "连接端沿板长方向段长（手稿0.86）；不是横向宽度",
+          "basis": "左外缘至连接端块右侧竖线的沿板长段长（手稿0.86）；不是横向宽度",
           "status": "hand_sketch"
         },
         "height": {
           "value": 12.6,
           "unit": "mm",
           "source": "S02",
-          "basis": "灯珠侧视高度；是否含PCB/安装面待核",
+          "basis": "手稿1.26为灯珠侧视高度；侧视1.28可能含PCB，末位/基准待实测",
           "status": "hand_sketch"
         },
         "pcb": {
@@ -421,6 +443,19 @@
           "status": "unknown"
         }
       },
+      "raw_annotations": [
+        {
+          "label": "侧视 1.28 / 1.26 cm（末位待核）",
+          "value_mm": [
+            12.8,
+            12.6
+          ],
+          "role": "灯珠侧视高度；可能含PCB总高；端点与末位待核",
+          "status": "unresolved",
+          "basis": "14-02 L01右侧侧视与灯珠详图",
+          "source": "S02"
+        }
+      ],
       "pins": [
         "G",
         "Y",

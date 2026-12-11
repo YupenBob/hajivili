@@ -36,3 +36,4 @@
 | D32 | 手稿释读归档规则 | GPT 整理的手稿释读稿归档于 `hardware/references/`，原图优先、释读不升级为实测；字迹/单位/端点不确定的标注进 `raw_annotations`，权威字段保持 `null` 或 `hand_sketch`，只有卡尺实测才改 `measured` |
 | D33 | CAD 交付格式 | 不改变 R05：AutoCAD 仍是学校端审核/编辑与加工交换工具。Astra 必须交付 DXF 1:1 分层（工具允许时附 DWG）；Sol 的参数化 B-rep 源 + STEP 是元件库交付，不替代整机 DWG；DXF 在放行前标 NOT FOR FABRICATION |
 | D34 | BOM 计数口径 | `installed` 仅计已选定并获准进入 V1 的件（16）；P01 电池盒为 `candidate`（1），未获教师供电批准前不计入装机；`spare` 单列（1）；components.qty = installed + candidate |
+| D35 | 执行额度与转交 | 用户 2026-12-11 明确：除 Codex 外不设额度顾虑；Codex 按批准轮次（默认单轮 R1），Astra 仍省额度、G1+G2 后一次性派发；Sol/Codex 每轮附 `git rev-parse HEAD` 与干净工作区，不按旧 hash 开工 |
