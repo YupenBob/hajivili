@@ -180,7 +180,37 @@ def main(argv: list[str] | None = None) -> int:
         stats = check_step_file(step_path)
         if stats:
             check_bbox_match(cid, "body", stats["bbox"], entry["bbox_mm"])
-            ok(f"{cid}: STEP 可重读，实体 {stats['solid_count']} 个，全部有效/闭合")
+            ok(f"{cid}: body_step 可重读，实体 {stats['solid_count']} 个，全部有效/闭合")
+            body_env = (entry.get("envelopes") or {}).get("Body") or {}
+            if body_env.get("path"):
+                if body_env.get("solid_count") != stats["solid_count"]:
+                    err(
+                        f"{cid}: body_step 实体数 {stats['solid_count']} "
+                        f"!= Body 包络实体数 {body_env.get('solid_count')}"
+                    )
+                else:
+                    ok(f"{cid}: body_step 实体数与 Body 包络一致（{stats['solid_count']}）")
+            else:
+                err(f"{cid}: Body 包络不应为 not_applicable")
+
+        mat_rel = entry.get("material_step")
+        if not mat_rel:
+            err(f"{cid}: 缺少 material_step")
+        else:
+            mat_stats = check_step_file(base / mat_rel)
+            if mat_stats:
+                check_bbox_match(cid, "material", mat_stats["bbox"], entry["material_bbox_mm"])
+                conn_env = (entry.get("envelopes") or {}).get("Connector") or {}
+                expected = stats["solid_count"] if stats else 0
+                if conn_env.get("solid_count"):
+                    expected += conn_env["solid_count"]
+                if mat_stats["solid_count"] != expected:
+                    err(
+                        f"{cid}: material_step 实体数 {mat_stats['solid_count']} "
+                        f"!= Body+Connector {expected}"
+                    )
+                else:
+                    ok(f"{cid}: material_step 实体数 = Body+Connector（{expected}）")
 
         # 3.2 六类包络
         envelopes = entry.get("envelopes") or {}
@@ -265,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
             ok("K: 有实例化示例")
     if "M01_M02" in ids:
         asm = next(e for e in entries if e["id"] == "M01_M02")
-        iface = (asm.get("extra") or {}).get("interface_checks") or asm.get("interface_checks") or []
+        iface = asm.get("interface_checks") or []
         if not iface:
             err("M01_M02: 缺少组合接口检查记录")
         else:

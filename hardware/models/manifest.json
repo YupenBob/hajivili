@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "units": "mm",
   "generator_version": "1.0.0",
-  "source_commit": "d8226d52b4d08338039212d80da25ad23d77d90a",
+  "source_commit": "2870576427b413e051361f21a0c5bb053dfa60e1",
   "data_fingerprint": {
     "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
     "assumptions_json_sha256": "009af04bb9844dc769356d30853816e52638a844797b7b7d199333a25dbe9901"
@@ -64,7 +64,8 @@
         },
         "notes": "排针针尾伸入 -Z；天线在 -X 端。整机正面观察基准变换见 manifest.frame_convention。"
       },
-      "body_step": "step/M01_esp32_devboard.step",
+      "body_step": "step/M01_body.step",
+      "material_step": "step/M01_esp32_devboard.step",
       "envelopes": {
         "Body": {
           "path": "envelopes/M01_body.step",
@@ -104,6 +105,24 @@
         "min": [
           -25.55,
           -14.15,
+          0.0
+        ],
+        "max": [
+          25.55,
+          14.15,
+          4.7
+        ],
+        "size": [
+          51.1,
+          28.3,
+          4.7
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -25.55,
+          -14.15,
           -3.0
         ],
         "max": [
@@ -116,8 +135,9 @@
           28.3,
           7.7
         ],
-        "scope": "body+connector material (excludes Cable/Motion/Service/Mount)"
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
       },
+      "interface_checks": [],
       "pcb_bbox_mm": {
         "size": [
           51.1,
@@ -210,6 +230,12 @@
       ],
       "validation_status": "model_level_pass_not_physical_validation",
       "geometry_stats": {
+        "solid_count": 8,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 3976.708
+      },
+      "material_geometry_stats": {
         "solid_count": 40,
         "all_valid": true,
         "all_closed": true,

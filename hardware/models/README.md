@@ -27,7 +27,7 @@ schema_version、units、generator_version、source_commit、components数组；
 | `src/common.py` | 参数只读访问、假设解析、几何基元、STEP/STL 导出与回读、包围盒统计 |
 | `src/build_all.py` | 生成入口：导出 STEP → 立即回读校验 → 写包络/预览 → 写 `manifest.json` |
 | `src/*.py` | 每类元件一个生成器（M01、M02、M01_M02、J、K、L01、A01、D01、E01、P01） |
-| `step/` | 每类独立 STEP；`M01_M02_assembly.step` 为组合装配；`instances_*.step` 为实例化示例 |
+| `step/` | 每类 `{ID}_body.step`（**Body-only**，`manifest.body_step`）与 `{ID}_{slug}.step`（Body+Connector 材料，`manifest.material_step`）；`M01_M02_assembly.step` 为组合装配；`instances_*.step` 为实例化示例 |
 | `envelopes/` | `{ID}_{body,connector,cable,motion,mount,service_normal,service_maintenance}.step` |
 | `preview/` | 粗略 STL 预览（小体积，仅查看，不用于测量） |
 | `tests/check_models.py` | 模型级校验：可重读、几何有效、包围盒复算、包络齐全、假设引用、数据指纹 |
@@ -50,6 +50,7 @@ cd ..
 
 ## 约定
 
+- `manifest.bbox_mm` 只对应 `body_step`（Body 包络），`material_bbox_mm` 对应 `material_step`（Body+Connector 材料）；两者都逐件回读复算。
 - 单位 mm；每个元件独立局部坐标：PCB 外廓中心为 XY 原点、PCB 底面 z=0、+Z 朝元件面；
   `+X` 优先指向主出线边，多接口/异形板在 `manifest.local_frame` 与 `connector_frames` 逐接口记录轴向。
 - 与整机基准（正面观察 X 右 / Y 下 / Z 向内）的转换只用旋转：`R = diag(1,-1,-1)`（绕局部 X 转 180°），

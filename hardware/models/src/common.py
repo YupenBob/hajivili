@@ -364,6 +364,7 @@ class Component:
     na_reasons: dict[str, str] = field(default_factory=dict)
     active_area: dict | None = None
     instances: dict | None = None
+    interface_checks: list[dict] = field(default_factory=list)
 
     def material(self) -> list[cq.Solid]:
         return list(self.body) + list(self.connector)

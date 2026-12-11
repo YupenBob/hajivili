@@ -60,18 +60,38 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
     if not comp.body:
         raise SystemExit(f"[FATAL] {comp.id}: body 为空，拒绝生成空文件")
 
-    step_path = out / "step" / f"{comp.id}_{comp.slug}.step"
-    material = compound(comp.material())
-    export_step(material, step_path)
+    # body_step 必须是 Body-only；整体材料另存 material_step（二者都可回读）
+    body_step_path = out / "step" / f"{comp.id}_body.step"
+    body_shape = compound(comp.body)
+    export_step(body_shape, body_step_path)
+    body_reread = import_step(body_step_path)
+    body_stats = shape_stats(body_reread)
+    body_bb = bbox_dict(body_reread)
+    if body_stats["solid_count"] != len(comp.body):
+        raise SystemExit(
+            f"[FATAL] {comp.id}: body_step 实体数 {body_stats['solid_count']} != Body 实体数 {len(comp.body)}"
+        )
+    if body_stats["solid_count"] == 0 or not body_stats["all_valid"] or not body_stats["all_closed"]:
+        raise SystemExit(f"[FATAL] {comp.id}: Body STEP 回读校验失败 {body_stats}")
+    if body_stats["min_solid_volume_mm3"] <= 0:
+        raise SystemExit(f"[FATAL] {comp.id}: Body 存在零体积实体 {body_stats}")
 
-    # 立即回读：不接受未经验证的导出
-    reread = import_step(step_path)
-    stats = shape_stats(reread)
-    bb = bbox_dict(reread)
-    if stats["solid_count"] == 0 or not stats["all_valid"] or not stats["all_closed"]:
-        raise SystemExit(f"[FATAL] {comp.id}: STEP 回读校验失败 {stats}")
-    if stats["min_solid_volume_mm3"] <= 0:
-        raise SystemExit(f"[FATAL] {comp.id}: 存在零体积实体 {stats}")
+    material = compound(comp.material())
+    material_step_path = out / "step" / f"{comp.id}_{comp.slug}.step"
+    if comp.connector:
+        export_step(material, material_step_path)
+        material_reread = import_step(material_step_path)
+        material_stats = shape_stats(material_reread)
+        material_bb = bbox_dict(material_reread)
+        if not material_stats["all_valid"] or not material_stats["all_closed"]:
+            raise SystemExit(f"[FATAL] {comp.id}: material STEP 回读校验失败 {material_stats}")
+        if material_stats["solid_count"] != len(comp.body) + len(comp.connector):
+            raise SystemExit(f"[FATAL] {comp.id}: material STEP 实体数不符")
+        material_step_rel = rel(material_step_path)
+    else:
+        material_stats = body_stats
+        material_bb = body_bb
+        material_step_rel = rel(body_step_path)
 
     env_dir = out / "envelopes"
     envelopes: dict[str, dict] = {}
@@ -124,7 +144,11 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
         export_stl(material, preview_path)
 
     check_status = all(c["status"] == "pass" for c in comp.checks) if comp.checks else True
-    validation_status = VALIDATION_STATUS if (check_status and stats["all_valid"]) else "model_level_check_failed"
+    validation_status = (
+        VALIDATION_STATUS
+        if (check_status and body_stats["all_valid"] and material_stats["all_valid"])
+        else "model_level_check_failed"
+    )
 
     entry = {
         "id": comp.id,
@@ -134,12 +158,18 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
         "status": comp.status,
         "source_paths": comp.source_paths,
         "local_frame": comp.local_frame,
-        "body_step": rel(step_path),
+        "body_step": rel(body_step_path),
+        "material_step": material_step_rel,
         "envelopes": envelopes,
         "bbox_mm": {
-            **bb,
-            "scope": "body+connector material (excludes Cable/Motion/Service/Mount)",
+            **body_bb,
+            "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)",
         },
+        "material_bbox_mm": {
+            **material_bb,
+            "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)",
+        },
+        "interface_checks": comp.interface_checks,
         "pcb_bbox_mm": comp.pcb_bbox_mm,
         "mounting_interfaces": comp.mounting_interfaces,
         "connector_frames": comp.connector_frames,
@@ -148,10 +178,16 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
         "assumption_ids": comp.assumption_ids,
         "validation_status": validation_status,
         "geometry_stats": {
-            "solid_count": stats["solid_count"],
-            "all_valid": stats["all_valid"],
-            "all_closed": stats["all_closed"],
-            "total_solid_volume_mm3": stats["total_solid_volume_mm3"],
+            "solid_count": body_stats["solid_count"],
+            "all_valid": body_stats["all_valid"],
+            "all_closed": body_stats["all_closed"],
+            "total_solid_volume_mm3": body_stats["total_solid_volume_mm3"],
+        },
+        "material_geometry_stats": {
+            "solid_count": material_stats["solid_count"],
+            "all_valid": material_stats["all_valid"],
+            "all_closed": material_stats["all_closed"],
+            "total_solid_volume_mm3": material_stats["total_solid_volume_mm3"],
         },
         "checks": comp.checks,
         "instances": comp.instances,
@@ -160,8 +196,8 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
         "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造",
     }
     print(
-        f"  {comp.id:<10} solids={stats['solid_count']:<3} "
-        f"bbox={bb['size']} status={validation_status}"
+        f"  {comp.id:<10} body_solids={body_stats['solid_count']:<3} "
+        f"body_bbox={body_bb['size']} material_bbox={material_bb['size']} status={validation_status}"
     )
     return entry
 
