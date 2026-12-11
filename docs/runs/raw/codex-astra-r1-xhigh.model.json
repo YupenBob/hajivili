@@ -1,0 +1,13 @@
+{
+  "role": "Astra",
+  "channel": "Codex CLI",
+  "model": "gpt-6.2-astra",
+  "reasoning_effort": "xhigh",
+  "provider": "openai",
+  "session_id": "01a265eb-a92d-7be3-b607-13c8631d1c37",
+  "cwd": "/home/ubuntu/hajivili-codex-astra",
+  "started_at": "2026-12-11T16:24:32.822Z",
+  "command": "codex exec -m gpt-6.2-astra -c model_reasoning_effort=xhigh -s danger-full-access --dangerously-bypass-approvals-and-sandbox --dangerously-bypass-hook-trust -C /home/ubuntu/hajivili-codex-astra --json",
+  "raw_event_log": "/home/ubuntu/hajivili-runs/raw/codex-astra-r1-xhigh.jsonl",
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/11/rollout-2026-12-11T16-24-32-01a265eb-a92d-7be3-b607-13c8631d1c37.jsonl"
+}
