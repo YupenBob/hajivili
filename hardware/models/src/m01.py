@@ -14,11 +14,10 @@ from common import (
     check_known,
     compound,
     cyl,
-    pin_row,
+    reference_face,
 )
 
 CID = "M01"
-L, W = Params(CID).need("length"), Params(CID).need("width")
 
 
 def build() -> Component:
@@ -32,38 +31,35 @@ def build() -> Component:
     pitch = p.assume("A-M01-05")
     keep = p.assume_raw("A-M01-06")
     misc_h = p.assume("A-M01-08")
+    pin = p.assume_raw("A-M01-09")
+    detail = p.assume_raw("A-M01-10")
 
     half_l, half_w = L / 2, W / 2
-    row_y = 12.7  # 两排排针中心距 25.4（A-M01-05/A-M01-06 系列推导，标准 30P 布局）
-    per_row = 15
+    row_y = pin["row_y"]
+    per_row = len(p.data["pins"]) // 2
     pin_span = (per_row - 1) * pitch
     x_start = -pin_span / 2
     mod_l, mod_w, mod_h = mod["length"], mod["width"], mod["height"]
     usb_w, usb_h, usb_d = usb["width"], usb["height"], usb["depth"]
 
-    # ---- Body：PCB + 模组 + USB + 按键 + 代表性贴片 ----
     body = [box(-half_l, half_l, -half_w, half_w, 0.0, t)]
     body.append(box(-half_l, -half_l + mod_l, -mod_w / 2, mod_w / 2, t, t + mod_h))
-    body.append(box(half_l - usb_d, half_l, -usb_w / 2, usb_w / 2, t, t + usb_h))
-    # BOOT / EN 两只贴片按键（位置为示意，不影响包络）
-    body.append(box_center(17.0, -8.0, t, 4.0, 4.0, 1.5))
-    body.append(box_center(17.0, 8.0, t, 4.0, 4.0, 1.5))
-    # 代表性贴片（LDO/USB-UART/阻容）最大高度占位
-    body.append(box_center(12.0, 0.0, t, 5.0, 4.0, misc_h))
-    body.append(box_center(8.0, -6.0, t, 3.0, 3.0, misc_h))
-    body.append(box_center(8.0, 6.0, t, 3.0, 3.0, misc_h))
+    for y in (-detail["button_y"], detail["button_y"]):
+        body.append(box_center(detail["button_x"], y, t, detail["button_width"],
+                               detail["button_width"], detail["button_height"]))
+    for x, y, w, d in detail["misc_xy_size"]:
+        body.append(box_center(x, y, t, w, d, misc_h))
 
-    # ---- Connector：两排 15P 排针（塑料座 + 贯穿针），针尾向 -Z 伸入 M02 母座 ----
+    usb_solid = box(half_l - usb_d, half_l, -usb_w / 2, usb_w / 2, t, t + usb_h)
     connector = []
     for y in (row_y, -row_y):
         for i in range(per_row):
-            connector.append(
-                cyl(x_start + i * pitch, y, -tail, 0.64, tail + t + 2.5, "Z")
-            )
-        connector.append(
-            box(x_start - pitch / 2, x_start + pin_span + pitch / 2,
-                y - 1.27, y + 1.27, t, t + 2.5)
-        )
+            connector.append(cyl(x_start + i * pitch, y, -tail, pin["diameter"],
+                                 tail + t + pin["above"]))
+        connector.append(box(x_start - pitch / 2, x_start + pin_span + pitch / 2,
+                             y - pin["housing_width"] / 2, y + pin["housing_width"] / 2,
+                             -pin["housing_depth_below"], 0.0))
+    connector.append(usb_solid)
 
     # ---- Cable：正常运行无外接线（USB 编程线属维修工况） ----
     cable: list = []
@@ -72,27 +68,32 @@ def build() -> Component:
     motion = None
 
     # ---- Service ----
-    top = t + max(mod_h, usb_h, misc_h)
+    top = t + max(mod_h, usb_h, misc_h, detail["button_height"])
     service_normal = [
-        # 天线净空：模组端 -X 向外 15、宽 18、模组顶面以上 5
-        box(-half_l - keep["depth"], -half_l, -keep["width"] / 2, keep["width"] / 2,
-            t, top + keep["height"]),
+        # 天线端周围的概念净空，覆盖板边内外。
+        box(-half_l - keep["depth"], -half_l + keep["over_board"],
+            -keep["width"] / 2, keep["width"] / 2, -keep["height"], top + keep["height"]),
     ]
     service_maintenance = [
         # Micro-USB 插头插拔走廊（+X 端）
-        box(half_l, half_l + 14.0, -6.0, 6.0, 0.0, 7.0),
+        box(half_l, half_l + detail["usb_run"], -detail["usb_width"] / 2,
+            detail["usb_width"] / 2, 0.0, detail["usb_height"]),
         # M01 整体上提/拆卸走廊
-        box(-half_l, half_l, -half_w, half_w, top, top + 20.0),
+        box(-half_l, half_l, -half_w, half_w, top, top + detail["lift"]),
     ]
 
+    for y in (-detail["button_y"], detail["button_y"]):
+        service_maintenance.append(box_center(detail["button_x"], y, t + detail["button_height"],
+                                               detail["button_access_width"], detail["button_access_width"],
+                                               detail["button_access"]))
+
     # ---- Mount：PCB 底面接触面；孔归属未核，不建孔 ----
-    mount = [box(-half_l, half_l, -half_w, half_w, -0.1, 0.0)]
+    mount = [reference_face(p, L, W)]
 
     checks = [
-        check_known("pcb_length", 51.1, L, source="components.json length"),
-        check_known("pcb_width", 28.3, W, source="components.json width"),
+        check_known("pcb_length", L, body[0].BoundingBox().xlen, source="components.json length"),
+        check_known("pcb_width", W, body[0].BoundingBox().ylen, source="components.json width"),
         check_known("pin_count", 30, 2 * per_row, tol=0.0, source="components.json pins"),
-        check_known("pin_span", pin_span, (per_row - 1) * pitch, tol=0.0, source="15x2.54"),
     ]
 
     return Component(
@@ -123,7 +124,7 @@ def build() -> Component:
                 "type": "bottom_contact_face",
                 "plane": "z=0",
                 "size_mm": [round(L, 3), round(W, 3)],
-                "note": "PCB 底面为安装/支撑接触面；接触方式由 Astra 设计",
+                "note": "PCB 底面是定位基准，支承必须避让针尾与针座。",
             },
             {
                 "id": "M01-MI-02",
@@ -131,7 +132,7 @@ def build() -> Component:
                 "rows": 2,
                 "pins_per_row": per_row,
                 "pitch_mm": pitch,
-                "row_y_mm": [12.7, -12.7],
+                "row_y_mm": [row_y, -row_y],
                 "pin_tip_z_mm": round(-tail, 3),
                 "note": "针尾插入 M02 母座；插入深度见组合装配",
             },
@@ -149,7 +150,7 @@ def build() -> Component:
                 "pins": per_row,
                 "pitch_mm": pitch,
                 "axis": "-Z",
-                "row_y_mm": 12.7,
+                "row_y_mm": row_y,
                 "x_range_mm": [round(x_start, 3), round(x_start + pin_span, 3)],
                 "z_tip_mm": round(-tail, 3),
             },
@@ -159,7 +160,7 @@ def build() -> Component:
                 "pins": per_row,
                 "pitch_mm": pitch,
                 "axis": "-Z",
-                "row_y_mm": -12.7,
+                "row_y_mm": -row_y,
                 "x_range_mm": [round(x_start, 3), round(x_start + pin_span, 3)],
                 "z_tip_mm": round(-tail, 3),
             },
@@ -171,10 +172,7 @@ def build() -> Component:
                 "note": "仅按照片定位在 +X 端；针序与开口尺寸未测",
             },
         ],
-        assumption_ids=[
-            "A-M01-01", "A-M01-02", "A-M01-03", "A-M01-04", "A-M01-05",
-            "A-M01-06", "A-M01-07", "A-M01-08",
-        ],
+        assumption_ids=sorted(p.used_assumptions | {"A-M01-07"}),
         source_paths=[
             "hardware/components.json",
             "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",

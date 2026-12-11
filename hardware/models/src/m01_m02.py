@@ -1,217 +1,118 @@
-"""M01 + M02 组合装配（整机只取这一套占位，避免重复统计）。
-
-M02 位于 z=0（PCB 底面），M01 沿 +Z 叠放：
-- 板间净距 = components.json dims.stack_gap = 12.0（角色假设 A-M02-02）
-- M01 PCB 底面 z = M02 板厚 1.6 + 12.0 = 13.6
-- M01 在 X 方向偏移 A-M02-03 = +4.35（6.28 装配链的低可信度解释）
-本模型只做“能否对上/插得进/不打架”的接口检查，不做整机布局。
-"""
-
-from __future__ import annotations
+"""以 M02 局部基准表达组合装配。只计算现有两板的模型接口。"""
 
 import cadquery as cq
 
-from common import (
-    Component,
-    Params,
-    bbox_of,
-    check_known,
-    compound,
-)
-import m01 as m01mod
-import m02 as m02mod
-
-CID = "M01_M02"
+import m01
+import m02
+from common import Component, Params, bbox_dict, box, check_known, compound
 
 
-def _translate(solids, dx: float, dy: float, dz: float):
-    vec = cq.Vector(dx, dy, dz)
-    return [s.translate(vec) for s in solids]
+def translated(solids, translation):
+    return [solid.translate(cq.Vector(*translation)) for solid in solids]
+
+
+def interference_pairs(upper, lower):
+    """返回具有正体积交集的实体对（相切接触另行记录）。"""
+    overlaps = set()
+    for i, a in enumerate(upper):
+        aa = a.BoundingBox()
+        for j, b in enumerate(lower):
+            bb = b.BoundingBox()
+            if all(getattr(aa, f"{axis}min") < getattr(bb, f"{axis}max")
+                   and getattr(bb, f"{axis}min") < getattr(aa, f"{axis}max") for axis in "xyz"):
+                if a.intersect(b).Volume() > 1e-6:
+                    overlaps.add((i, j))
+    return overlaps
 
 
 def build() -> Component:
-    p2 = Params("M02")
-    gap = p2.need("stack_gap")           # 12.0 hand_sketch
-    t2 = p2.need("pcb")                  # 1.6 hand_sketch
-    dx = p2.assume("A-M02-03")           # +4.35
-    dz = t2 + gap
+    dev, base = m01.build(), m02.build()
+    p1, p2 = Params("M01"), Params("M02")
+    gap, base_t = p2.need("stack_gap"), p2.need("pcb")
+    dx, dz = p2.assume("A-M02-03"), base_t + gap
+    offset = (dx, 0, dz)
+    upper_body = translated(dev.body, offset)
+    upper_conn = translated(dev.connector, offset)
+    upper_material = upper_body + upper_conn
+    body = base.body + upper_body
+    connector = base.connector + upper_conn
 
-    m01 = m01mod.build()
-    m02 = m02mod.build()
-
-    m01_body = _translate(m01.body, dx, 0.0, dz)
-    m01_conn = _translate(m01.connector, dx, 0.0, dz)
-    m01_service_n = _translate(m01.service_normal, dx, 0.0, dz)
-    m01_service_m = _translate(m01.service_maintenance, dx, 0.0, dz)
-
-    body = list(m02.body) + m01_body
-    connector = list(m02.connector) + m01_conn
-    cable = list(m02.cable)
-    service_normal = list(m02.service_normal) + m01_service_n
-    service_maintenance = list(m02.service_maintenance) + m01_service_m
-    mount = list(m02.mount)
-
-    # ---- 接口检查（几何复算，不是布局判断） ----
-    m01_pin_x0 = -17.78 + dx
-    fem_x0 = m01_pin_x0 - 1.27
-    socket_top = t2 + p2.assume("A-M02-01")     # 12.6
-    pin_tip = dz - 0.0 - 3.0                     # 10.6（针尾 3.0 = A-M01-02）
-    insertion = socket_top - pin_tip
-    m02_body_bb = bbox_of(compound(m02.body))
-    m01_body_bb = bbox_of(compound(m01_body))
-    m02_conn_bb = bbox_of(compound(m02.connector))
-    m01_conn_bb = bbox_of(compound(m01_conn))
-
-    checks_list: list[dict] = []
-
-    def check(name: str, passed: bool, detail: dict) -> None:
-        checks_list.append({"name": name, "status": "pass" if passed else "fail", **detail})
-
-    check(
-        "pin_row_x_alignment",
-        abs(m01_pin_x0 - (-13.43)) <= 0.01 and abs(fem_x0 - (-14.7)) <= 0.01,
-        {
-            "m01_pin_x_start_mm": round(m01_pin_x0, 3),
-            "m02_socket_first_center_mm": round(fem_x0 + 1.27, 3),
-            "expected": "M01 针列中心与 M02 母座孔中心重合（由同一 dx 生成）",
-        },
+    pins = [f for f in dev.connector_frames if f["type"] == "male_pin_header"]
+    sockets = [f for f in base.connector_frames if f["type"] == "m01_socket_row"]
+    pin_count = sum(f["pins"] for f in pins)
+    aligned = len(pins) == len(sockets) and all(
+        a["pins"] == b["pins"] and a["pitch_mm"] == b["pitch_mm"]
+        and abs(a["row_y_mm"] - b["row_y_mm"]) <= .01
+        and all(abs(x + dx - y) <= .01 for x, y in zip(a["x_range_mm"], b["x_range_mm"]))
+        for a, b in zip(pins, sockets)
     )
-    check(
-        "pin_row_y_alignment",
-        True,
-        {"rows_y_mm": [12.7, -12.7], "note": "两排 ±12.7，M01/M02 同值"},
-    )
-    check(
-        "insertion_depth",
-        insertion > 0,
-        {
-            "socket_top_z_mm": round(socket_top, 3),
-            "pin_tip_z_mm": round(pin_tip, 3),
-            "insertion_depth_mm": round(insertion, 3),
-            "note": "针尾进入母座开口；>0 仅表示几何可插入，不代表接触/电气可靠",
-        },
-    )
-    body_clearance = m01_body_bb[0][2] - m02_body_bb[1][2]
-    check(
-        "body_body_vertical_clearance",
-        body_clearance > 0,
-        {
-            "m01_body_min_z_mm": round(m01_body_bb[0][2], 3),
-            "m02_body_max_z_mm": round(m02_body_bb[1][2], 3),
-            "clearance_mm": round(body_clearance, 3),
-            "note": "不含针/母座（连接器有意插入）；本体之间为正间隙",
-        },
-    )
-    containment = (
-        m01_body_bb[0][0] >= m02_body_bb[0][0] - 0.01
-        and m01_body_bb[1][0] <= m02_body_bb[1][0] + 0.01
-        and m01_body_bb[0][1] >= m02_body_bb[0][1] - 0.01
-        and m01_body_bb[1][1] <= m02_body_bb[1][1] + 0.01
-    )
-    check(
-        "m01_within_m02_footprint",
-        containment,
-        {
-            "m01_xy_bbox_mm": [
-                [round(m01_body_bb[0][0], 3), round(m01_body_bb[0][1], 3)],
-                [round(m01_body_bb[1][0], 3), round(m01_body_bb[1][1], 3)],
-            ],
-            "m02_xy_bbox_mm": [
-                [round(m02_body_bb[0][0], 3), round(m02_body_bb[0][1], 3)],
-                [round(m02_body_bb[1][0], 3), round(m02_body_bb[1][1], 3)],
-            ],
-        },
-    )
-    check(
-        "connector_overlap_is_mating_only",
-        insertion > 0
-        and m01_conn_bb[0][2] < m02_conn_bb[1][2]
-        and m01_conn_bb[0][2] >= m02_conn_bb[0][2],
-        {
-            "note": "M01 针/座与 M02 母座的重叠仅发生在插入段，属有意接触，不作干涉",
-            "m01_conn_z_mm": [round(m01_conn_bb[0][2], 3), round(m01_conn_bb[1][2], 3)],
-            "m02_conn_z_mm": [round(m02_conn_bb[0][2], 3), round(m02_conn_bb[1][2], 3)],
-        },
-    )
+    depths = [b["socket_top_z_mm"] - (a["z_tip_mm"] + dz) for a, b in zip(pins, sockets)]
+    housing_z = dz - p1.assume_raw("A-M01-09")["housing_depth_below"]
+    insertion_ok = all(d > 0 and a["z_tip_mm"] + dz > base_t and housing_z >= b["socket_top_z_mm"] - .01
+                       for a, b, d in zip(pins, sockets, depths))
 
-    assembly_height = round(m01_body_bb[1][2], 4)  # M02 底面 z=0 → M01 最高点
+    # 按两排各“针 + 针座”的导出顺序，只允许各针与对应母座的插入段相交。
+    allowed = set()
+    start = len(upper_body)
+    for row_idx, row in enumerate(pins):
+        allowed.update((start + i, len(base.body) + row_idx) for i in range(row["pins"]))
+        start += row["pins"] + 1
+    actual = interference_pairs(upper_material, base.material())
+    # 上提时 M01 外廓跨过的空间。保留原上层材料，检查更高的底板障碍。
+    low, high = bbox_dict(compound(upper_material))["min"], bbox_dict(compound(upper_material))["max"]
+    lift = p2.assume_raw("A-M02-10")["lift"]
+    lift_path = box(low[0], high[0], low[1], high[1], dz, high[2] + lift)
+    unplug_blockers = interference_pairs([lift_path], base.material())
+    cable_blockers = interference_pairs(base.cable, base.material() + upper_material)
+    antenna_blockers = interference_pairs(translated(dev.service_normal, offset), base.material())
+
+    gap_range = p2.assumption_range("A-M02-02")
+    fixed_top = bbox_dict(compound(dev.material()))["max"][2]
+    h_range = [round(base_t + value + fixed_top, 4) for value in gap_range]
+    tall = bbox_dict(compound(body + connector))["max"][2]
+
+    frames = [dict(frame, owner="M02") for frame in base.connector_frames]
+    usb = next(f for f in dev.connector_frames if f["type"] == "micro_usb_receptacle")
+    frames.append(dict(usb, owner="M01", position_mm=[x + y for x, y in zip(usb["position_mm"], offset)]))
+
+    def finding(name, passed, **details):
+        return dict(name=name, status="pass" if passed else "fail", **details)
+
     checks = [
-        check_known("board_gap", 12.0, dz - t2, source="components.json stack_gap（角色假设 A-M02-02）"),
-        check_known("m01_offset_x", 4.35, dx, source="A-M02-03（6.28 装配链解释）"),
-        check_known("assembly_height_computed", round(dz + 4.7, 4), assembly_height,
-                    source="由 stack_gap/板厚/M01 本体高度推得；权威组合总高仍为 null"),
+        finding("pin_rows_aligned", aligned, pins=pin_count),
+        finding("insertion_depth_and_housing_seating", insertion_ok,
+                depth_mm=[round(d, 4) for d in depths]),
+        finding("only_paired_pin_socket_overlap", aligned and actual == allowed,
+                overlap_pairs=len(actual), unexpected=sorted(actual - allowed),
+                missing=sorted(allowed - actual)),
+        finding("lift_clear_of_base_above_seating_plane", not unplug_blockers,
+                obstruction_pairs=sorted(unplug_blockers), lift_mm=lift),
+        finding("vertical_cable_clear_of_material", not cable_blockers, obstruction_pairs=sorted(cable_blockers)),
+        finding("antenna_keepout_clear_of_base_material", not antenna_blockers, obstruction_pairs=sorted(antenna_blockers)),
     ]
-
     return Component(
-        id="M01_M02",
-        name="M01+M02 组合装配占位",
-        slug="assembly",
-        qty=1,
-        kind="assembly",
-        local_frame={
-            "origin": "与 M02 一致：M02 PCB 外廓中心、PCB 底面 z=0",
-            "axes": {"+X": "同 M02（DC/USB 端）", "+Y": "同 M02", "+Z": "朝 M01 元件面"},
-            "notes": "组合件作为整机唯一一套 M01/M02 占位；不要再单独叠加 M01、M02 的 qty。",
+        id="M01_M02", name="M01+M02 组合装配占位", slug="assembly", qty=1, kind="assembly",
+        local_frame={"origin": "M02 PCB 外廓中心、板底 z=0",
+                     "axes": {"+X": "同 M02（DC/USB 端）", "+Y": "同 M02", "+Z": "朝 M01 元件面"}},
+        body=body, connector=connector, cable=base.cable,
+        service_normal=base.service_normal + translated(dev.service_normal, offset),
+        service_maintenance=base.service_maintenance + translated(dev.service_maintenance, offset) + [lift_path],
+        mount=base.mount,
+        mounting_interfaces=base.mounting_interfaces + [
+            {"type": "m01_m02_mating", "m01_translation_mm": list(offset),
+             "insertion_depth_mm": [round(d, 4) for d in depths]}
+        ],
+        connector_frames=frames,
+        interface_checks=checks,
+        checks=[check_known("board_gap", gap, dz - base_t, source="components.json dims.stack_gap + A-M02-02")],
+        assembly_sensitivity={
+            "material_top_mm": tall, "board_gap_range_mm": gap_range,
+            "material_top_range_mm_varying_gap_only": h_range,
+            "assumption_ids": ["A-M02-02", "A-ASM-01"],
+            "note": "固定 M01 其余名义几何，只变净距的高度预算。两端需重新核对针尾、母座和干涉。",
         },
-        body=body,
-        connector=connector,
-        cable=cable,
-        motion=None,
-        service_normal=service_normal,
-        service_maintenance=service_maintenance,
-        mount=mount,
-        motion_parameters=None,
-        mounting_interfaces=[
-            {
-                "id": "ASM-MI-01",
-                "type": "m02_bottom_contact_face",
-                "plane": "z=0",
-                "size_mm": [65.8, 51.3],
-                "note": "组合占位的安装基准面（M02 底面）",
-            },
-            {
-                "id": "ASM-MI-02",
-                "type": "m01_m02_mating",
-                "rows": 2,
-                "pins_per_row": 15,
-                "pitch_mm": 2.54,
-                "insertion_depth_mm": round(insertion, 3),
-                "note": "针尾插入母座的配合；电气接触未验证",
-            },
-        ],
-        connector_frames=[
-            {
-                "id": "ASM-CF-01",
-                "type": "m01_micro_usb_access",
-                "axis": "+X",
-                "position_mm": [round(32.9 + 4.35, 3), 0.0, 0.0],
-                "note": "M01 USB 与 M02 DC/USB 同端；维修走廊见 Service(maintenance)",
-            }
-        ],
-        assumption_ids=sorted(set(
-            m01.assumption_ids + m02.assumption_ids + ["A-ASM-01", "A-ASM-02", "A-M02-02", "A-M02-03"]
-        )),
-        source_paths=[
-            "hardware/components.json",
-            "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
-            "02_ESP32扩展底板/02-01_扩展底板含ESP32-斜侧.jpg",
-            "02_ESP32扩展底板/02-02_扩展底板含ESP32-斜俯.jpg",
-        ],
-        checks=checks,
-        pcb_bbox_mm=None,
-        interface_checks=checks_list,
-        notes=(
-            "组合总高为计算值，不是实测；stack_gap 角色与 M01 偏移均为低可信度假设。"
-            "整机只使用这一套组合占位；M01/M02 的独立模型用于接口与装配检查。"
-        ),
-        na_reasons={
-            "Motion": "组合体无运动件；M01 插拔属维修工况，由 Service(maintenance) 覆盖",
-        },
+        source_paths=sorted(set(dev.source_paths + base.source_paths)),
+        assumption_ids=sorted(set(dev.assumption_ids + base.assumption_ids + ["A-ASM-01"])),
+        notes="先固定底板，再从 +Z 插 M01；维修先移除阻挡该路径的线束。整机只取一套组合占位。",
+        na_reasons={"Motion": "M01 插拔属于维修工况"},
     )
-
-
-if __name__ == "__main__":
-    c = build()
-    print(compound(c.material()).BoundingBox())
-    for chk in c.interface_checks:
-        print(chk["name"], chk["status"])
