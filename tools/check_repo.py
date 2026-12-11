@@ -51,6 +51,7 @@ def check_required_files() -> None:
         "docs/task-board.md",
         "docs/measurement-plan.md",
         "docs/audit-log.md",
+        "docs/sol-r1-acceptance.md",
         "hardware/components.json",
         "hardware/bom.json",
         "hardware/constraints.json",
