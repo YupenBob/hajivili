@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "units": "mm",
   "generator_version": "1.0.0",
-  "source_commit": "3cde7ec1e3559af93d6911f2d37f9038bc50f788",
+  "source_commit": "584f791423e1018ebae0976b69d0d6875219ef8b",
   "data_fingerprint": {
     "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
     "assumptions_json_sha256": "ea2008030d5c742ee2203fba54d2c6e8e94d335bb0e531f9d163304370041f4d"
@@ -850,6 +850,656 @@
       "preview": "preview/M01_M02.stl",
       "notes": "组合总高为计算值，不是实测；stack_gap 角色与 M01 偏移均为低可信度假设。整机只使用这一套组合占位；M01/M02 的独立模型用于接口与装配检查。",
       "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "J",
+      "name": "PS2 双轴摇杆",
+      "kind": "component",
+      "qty": 2,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "06_PS2双轴摇杆模块/06-01_摇杆模块-斜侧.jpg",
+        "06_PS2双轴摇杆模块/06-02_摇杆模块-侧前.jpg",
+        "06_PS2双轴摇杆模块/06-03_摇杆模块-正面.jpg",
+        "06_PS2双轴摇杆模块/06-06_摇杆模块-正视.jpg"
+      ],
+      "local_frame": {
+        "origin": "PCB 几何外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "PCB 长边方向",
+          "+Y": "PCB 宽度方向（针排在对侧 -Y）",
+          "+Z": "朝摇杆面（帽/裙边）"
+        },
+        "notes": "5 针排针沿 -Y 长边侧向出线；帽/裙边同轴于 (0,0)。摇杆旋转中心假设在 z=13.0。"
+      },
+      "body_step": "step/J_body.step",
+      "material_step": "step/J_ps2_joystick.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/J_body.step",
+          "solid_count": 5,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/J_connector.step",
+          "solid_count": 6,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/J_cable.step",
+          "solid_count": 2,
+          "label": "Cable"
+        },
+        "Motion": {
+          "path": "envelopes/J_motion.step",
+          "solid_count": 11,
+          "label": "Motion"
+        },
+        "Mount": {
+          "path": "envelopes/J_mount.step",
+          "solid_count": 5,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "not_applicable": "正常运行无插拔/访问需求；运动包络已单独给出"
+          },
+          "maintenance": {
+            "path": "envelopes/J_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -16.7,
+          -13.4,
+          0.0
+        ],
+        "max": [
+          16.7,
+          13.4,
+          29.5
+        ],
+        "size": [
+          33.4,
+          26.8,
+          29.5
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -16.7,
+          -18.4,
+          0.0
+        ],
+        "max": [
+          16.7,
+          13.4,
+          29.5
+        ],
+        "size": [
+          33.4,
+          31.8,
+          29.5
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          33.4,
+          26.8,
+          0.9
+        ],
+        "note": "均来自 components.json（hand_sketch）"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "J-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            33.4,
+            26.8
+          ]
+        },
+        {
+          "id": "J-MI-02",
+          "type": "mounting_holes_assumed",
+          "count": 4,
+          "diameter_mm": 2.5,
+          "positions_mm": [
+            [
+              -13.2,
+              -9.9
+            ],
+            [
+              -13.2,
+              9.9
+            ],
+            [
+              13.2,
+              -9.9
+            ],
+            [
+              13.2,
+              9.9
+            ]
+          ],
+          "status": "assumed_not_measured",
+          "note": "手稿可见四角孔，孔距/孔径未测；不得用于开孔（A-J-10）"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "J-CF-01",
+          "type": "male_pin_header",
+          "pins": 5,
+          "pitch_mm": 2.54,
+          "axis": "-Y",
+          "position_mm": [
+            [
+              0.0,
+              -13.4,
+              2.15
+            ]
+          ],
+          "pin_tip_y_mm": -18.4,
+          "note": "GND/+5V/VRx/VRy/SW 顺序按手稿俯视；电气兼容未验证"
+        }
+      ],
+      "motion_parameters": {
+        "deflection_deg": {
+          "value": 25.0,
+          "range": [
+            20.0,
+            35.0
+          ],
+          "assumption": "A-J-08",
+          "status": "placeholder_not_measured"
+        },
+        "press_travel_mm": {
+          "value": 1.0,
+          "range": [
+            0.5,
+            1.5
+          ],
+          "assumption": "A-J-09",
+          "status": "placeholder_not_measured"
+        },
+        "pivot_local_mm": [
+          0.0,
+          0.0,
+          13.0
+        ],
+        "pivot_basis": "假设：裙边底面/电位器顶面",
+        "envelope_method": "帽与杆截面在 0/12.5/25° 三档倾角下绕 Z 轴回转，取并集；方位角全覆盖，属保守包络",
+        "precision_claim": "none"
+      },
+      "active_area": null,
+      "assumption_ids": [
+        "A-J-01",
+        "A-J-02",
+        "A-J-03",
+        "A-J-04",
+        "A-J-05",
+        "A-J-06",
+        "A-J-07",
+        "A-J-08",
+        "A-J-09",
+        "A-J-10",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 5,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 9810.359
+      },
+      "material_geometry_stats": {
+        "solid_count": 11,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 9903.132
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 33.4,
+          "actual_mm": 33.4,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 26.8,
+          "actual_mm": 26.8,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness",
+          "expected_mm": 0.9,
+          "actual_mm": 0.9,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json pcb",
+          "status": "pass"
+        },
+        {
+          "name": "total_height",
+          "expected_mm": 29.5,
+          "actual_mm": 29.5,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json height（手稿）",
+          "status": "pass"
+        },
+        {
+          "name": "skirt_diameter",
+          "expected_mm": 25.8,
+          "actual_mm": 25.8,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json skirt_diameter",
+          "status": "pass"
+        },
+        {
+          "name": "cap_diameter_assumed",
+          "expected_mm": 14.8,
+          "actual_mm": 14.8,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "A-J-05（候选 14.8，非实测）",
+          "status": "pass"
+        },
+        {
+          "name": "pot_top_assumed",
+          "expected_mm": 13.0,
+          "actual_mm": 13.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.001,
+          "source": "A-J-02",
+          "status": "pass"
+        }
+      ],
+      "instances": {
+        "count": 2,
+        "step": "step/instances_J_examples.step",
+        "placements": [
+          {
+            "id": "J-EX-01",
+            "translation_mm": [
+              -40.0,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0
+          },
+          {
+            "id": "J-EX-02",
+            "translation_mm": [
+              40.0,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0
+          }
+        ],
+        "solid_count": 22,
+        "note": "同一源实例化 2 个的示例：间距 80 mm 仅用于验证变换与互不重叠，不是整机布局；每个实例可独立平移/绕 Z 旋转，颜色不改变几何。"
+      },
+      "preview": "preview/J.stl",
+      "notes": "总高 29.5 为手稿值、自 PCB 外缘起量；前表面口径 28.6 为另一读法（A-J-01）。帽径 14.8 只是候选（1.98 旧释读存疑）。Motion 为显式假设的保守扫掠，不是精确运动包络，不得据此冻结面板开孔。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "K",
+      "name": "三针实体按钮",
+      "kind": "component",
+      "qty": 8,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-01_尺寸图-按键-LED-电池盒.jpg",
+        "04_蓝色按键模块/04-01_按键模块-斜侧.jpg",
+        "04_蓝色按键模块/04-02_按键模块-正面.jpg",
+        "04_蓝色按键模块/04-03_按键模块-近景.jpg",
+        "04_蓝色按键模块/04-04_按键模块-背面.jpg"
+      ],
+      "local_frame": {
+        "origin": "PCB 几何外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "PCB 长边方向（帽在 +Z，针在 -X 短边）",
+          "+Y": "PCB 宽度方向",
+          "+Z": "朝按钮帽"
+        },
+        "notes": "三针统一同一方向横向排针；同组四键排针同向（需求），但整机朝向由 Astra 决定。"
+      },
+      "body_step": "step/K_body.step",
+      "material_step": "step/K_tactile_button_module.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/K_body.step",
+          "solid_count": 3,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/K_connector.step",
+          "solid_count": 4,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/K_cable.step",
+          "solid_count": 2,
+          "label": "Cable"
+        },
+        "Motion": {
+          "path": "envelopes/K_motion.step",
+          "solid_count": 2,
+          "label": "Motion"
+        },
+        "Mount": {
+          "path": "envelopes/K_mount.step",
+          "solid_count": 2,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "not_applicable": "正常运行无插拔/访问需求；按压运动由 Motion 表达"
+          },
+          "maintenance": {
+            "path": "envelopes/K_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -9.95,
+          -6.65,
+          0.0
+        ],
+        "max": [
+          9.95,
+          6.65,
+          14.0
+        ],
+        "size": [
+          19.9,
+          13.3,
+          14.0
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -14.95,
+          -6.65,
+          0.0
+        ],
+        "max": [
+          9.95,
+          6.65,
+          14.0
+        ],
+        "size": [
+          24.9,
+          13.3,
+          14.0
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          19.9,
+          13.3,
+          1.5
+        ],
+        "note": "均来自 components.json（hand_sketch）"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "K-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            19.9,
+            13.3
+          ]
+        },
+        {
+          "id": "K-MI-02",
+          "type": "adhesive_zone",
+          "plane": "z=0",
+          "inset_mm": 2.0,
+          "size_mm": [
+            15.9,
+            9.3
+          ],
+          "note": "模块无固定孔，按胶粘安装（方案由老师指导）；胶粘区为占位"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "K-CF-01",
+          "type": "male_pin_header",
+          "pins": 3,
+          "pitch_mm": 2.54,
+          "axis": "-X",
+          "position_mm": [
+            -9.95,
+            0.0,
+            2.75
+          ],
+          "pin_tip_x_mm": -14.95,
+          "note": "VCC/OUT/GND 顺序按手稿俯视；实际接插件方向按视角对应"
+        }
+      ],
+      "motion_parameters": {
+        "travel_mm": {
+          "value": 1.0,
+          "range": [
+            0.6,
+            1.5
+          ],
+          "assumption": "A-K-01",
+          "status": "placeholder_not_measured"
+        },
+        "motion_type": "linear along -Z (cap press)",
+        "envelope_method": "帽静止位置与最大下压位置实体并集",
+        "precision_claim": "none"
+      },
+      "active_area": null,
+      "assumption_ids": [
+        "A-K-01",
+        "A-K-02",
+        "A-K-03",
+        "A-K-04",
+        "A-K-05",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 3,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 1943.814
+      },
+      "material_geometry_stats": {
+        "solid_count": 7,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 1999.478
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 19.9,
+          "actual_mm": 19.9,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 13.3,
+          "actual_mm": 13.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness",
+          "expected_mm": 1.5,
+          "actual_mm": 1.5,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json pcb",
+          "status": "pass"
+        },
+        {
+          "name": "total_height",
+          "expected_mm": 14.0,
+          "actual_mm": 14.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json height（手稿，基准待复核）",
+          "status": "pass"
+        },
+        {
+          "name": "cap_diameter",
+          "expected_mm": 11.3,
+          "actual_mm": 11.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json cap_diameter（手稿顶宽）",
+          "status": "pass"
+        },
+        {
+          "name": "lower_structure_width",
+          "expected_mm": 11.9,
+          "actual_mm": 11.9,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json lower_structure_width",
+          "status": "pass"
+        },
+        {
+          "name": "solder_protrusion_assumed",
+          "expected_mm": 1.0,
+          "actual_mm": 1.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "A-K-02",
+          "status": "pass"
+        }
+      ],
+      "instances": {
+        "count": 8,
+        "step": "step/instances_K_examples.step",
+        "placements": [
+          {
+            "id": "K-EX-01",
+            "translation_mm": [
+              -87.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "black"
+          },
+          {
+            "id": "K-EX-02",
+            "translation_mm": [
+              -62.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "black"
+          },
+          {
+            "id": "K-EX-03",
+            "translation_mm": [
+              -37.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "black"
+          },
+          {
+            "id": "K-EX-04",
+            "translation_mm": [
+              -12.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "black"
+          },
+          {
+            "id": "K-EX-05",
+            "translation_mm": [
+              12.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "color_placeholder"
+          },
+          {
+            "id": "K-EX-06",
+            "translation_mm": [
+              37.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "color_placeholder"
+          },
+          {
+            "id": "K-EX-07",
+            "translation_mm": [
+              62.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "color_placeholder"
+          },
+          {
+            "id": "K-EX-08",
+            "translation_mm": [
+              87.5,
+              0.0,
+              0.0
+            ],
+            "rotation_z_deg": 0.0,
+            "color_variant": "color_placeholder"
+          }
+        ],
+        "solid_count": 56,
+        "note": "同一源实例化 8 个的示例：25 mm 间距仅为验证变换/互不重叠，不是按键簇排布；颜色只是变体标记，不改变几何。R03 的按键簇宽度问题由 Astra 处理。"
+      },
+      "preview": "preview/K.stl",
+      "notes": "1.19 是下部结构宽度，不是帽底缘直径；0.10 薄缘单位未定。行程/焊点凸出未测，Motion 与最低点为显式占位。胶粘固定，不建孔。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
     }
   ],
   "partial": true,
@@ -866,8 +1516,6 @@
     "p01"
   ],
   "missing_modules": [
-    "j",
-    "k",
     "l01",
     "a01",
     "d01",
@@ -875,11 +1523,13 @@
     "p01"
   ],
   "summary": {
-    "component_count": 3,
+    "component_count": 5,
     "ids": [
       "M01",
       "M02",
-      "M01_M02"
+      "M01_M02",
+      "J",
+      "K"
     ],
     "installed_geometry_qty": 16,
     "candidate_qty": 1,

@@ -138,6 +138,29 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
         service_entry[cond] = entry
     envelopes["Service"] = service_entry
 
+    if comp.instance_placements:
+        inst_solids = []
+        for pl in comp.instance_placements:
+            for solid in comp.material():
+                shp = solid
+                rot = float(pl.get("rotation_z_deg", 0.0) or 0.0)
+                if rot:
+                    shp = shp.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), rot)
+                shp = shp.translate(cq.Vector(*[float(v) for v in pl["translation_mm"]]))
+                inst_solids.append(shp)
+        inst_path = out / "step" / f"instances_{comp.id}_examples.step"
+        export_step(compound(inst_solids), inst_path)
+        inst_stats = shape_stats(import_step(inst_path))
+        if not inst_stats["all_valid"] or inst_stats["solid_count"] == 0:
+            raise SystemExit(f"[FATAL] {comp.id}: 实例化示例 STEP 回读失败 {inst_stats}")
+        comp.instances = {
+            "count": len(comp.instance_placements),
+            "step": rel(inst_path),
+            "placements": comp.instance_placements,
+            "solid_count": inst_stats["solid_count"],
+            "note": comp.instances_note,
+        }
+
     preview_path = None
     if preview:
         preview_path = out / "preview" / f"{comp.id}.stl"

@@ -250,6 +250,99 @@ def l_bracket_solids(
     return solids
 
 
+
+
+# ---------------------------------------------------------------------------
+# 运动包络：绕 Z 轴回转的保守径向轮廓
+# ---------------------------------------------------------------------------
+
+
+def _rotate_xz(pts: list[tuple[float, float]], theta_deg: float,
+               pivot_z: float) -> list[tuple[float, float]]:
+    th = math.radians(theta_deg)
+    c, s_ = math.cos(th), math.sin(th)
+    out = []
+    for x, z in pts:
+        dz = z - pivot_z
+        out.append((x * c + dz * s_, pivot_z - x * s_ + dz * c))
+    return out
+
+
+def _clip_x_ge_zero(pts: list[tuple[float, float]]) -> list[tuple[float, float]]:
+    """Sutherland–Hodgman：把 XZ 多边形裁到 x>=0，供绕 Z 回转。"""
+    out: list[tuple[float, float]] = []
+    n = len(pts)
+    for i in range(n):
+        a = pts[i]
+        b = pts[(i + 1) % n]
+        a_in = a[0] >= 0.0
+        b_in = b[0] >= 0.0
+        if a_in:
+            out.append(a)
+        if a_in != b_in:
+            t = (0.0 - a[0]) / (b[0] - a[0])
+            out.append((0.0, a[1] + t * (b[1] - a[1])))
+    return out
+
+
+def revolve_radial_profile(
+    x0: float, x1: float, z0: float, z1: float,
+    theta_deg: float, pivot_z: float,
+) -> list[cq.Solid]:
+    """把 (x0..x1)×(z0..z1) 的截面按 theta 倾斜后，取径向轮廓并绕 Z 轴 360° 回转。
+
+    倾斜后截面与其关于 x=0 的镜像都裁到 x>=0 再分别回转：这样得到的是
+    “该倾角下任意方位角”的扫掠体，包含翘起的一侧（若只取原截面会漏掉）。
+    """
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_MakeFace, BRepBuilderAPI_MakePolygon
+    from OCP.BRepPrimAPI import BRepPrimAPI_MakeRevol
+    from OCP.gp import gp_Ax1, gp_Dir, gp_Pnt
+
+    rect = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+    rotated = _rotate_xz(rect, theta_deg, pivot_z)
+    mirrored = [(-x, z) for x, z in rotated]
+    solids: list[cq.Solid] = []
+    for poly_pts in (rotated, mirrored):
+        clipped = _clip_x_ge_zero(poly_pts)
+        clean: list[tuple[float, float]] = []
+        for pt in clipped:
+            if not clean or abs(pt[0] - clean[-1][0]) > 1e-9 or abs(pt[1] - clean[-1][1]) > 1e-9:
+                clean.append(pt)
+        if len(clean) > 2 and abs(clean[0][0] - clean[-1][0]) < 1e-9 and abs(clean[0][1] - clean[-1][1]) < 1e-9:
+            clean.pop()
+        if len(clean) < 3:
+            continue
+        poly = BRepBuilderAPI_MakePolygon()
+        for x, z in clean:
+            poly.Add(gp_Pnt(x, 0.0, z))
+        poly.Close()
+        face = BRepBuilderAPI_MakeFace(poly.Wire()).Face()
+        axis = gp_Ax1(gp_Pnt(0, 0, pivot_z), gp_Dir(0, 0, 1))
+        shape = BRepPrimAPI_MakeRevol(face, axis, 2.0 * math.pi, True).Shape()
+        solid = cq.Shape.cast(shape)
+        if not solid.Solids() or not solid.isValid():
+            raise ParamError("回转运动包络生成失败")
+        solids.append(solid.Solids()[0])
+    if not solids:
+        raise ParamError("回转运动包络为空（截面退化）")
+    return solids
+
+
+def motion_sweep_axisymmetric(
+    sections: list[tuple[float, float, float, float]],
+    angles_deg: list[float],
+    pivot_z: float,
+) -> list[cq.Solid]:
+    """对若干 (x0,x1,z0,z1) 截面在若干倾角下回转，返回包络实体列表。"""
+    solids: list[cq.Solid] = []
+    for x0, x1, z0, z1 in sections:
+        for ang in angles_deg:
+            solids.extend(revolve_radial_profile(x0, x1, z0, z1, ang, pivot_z))
+    if not solids:
+        raise ParamError("运动包络为空")
+    return solids
+
+
 # ---------------------------------------------------------------------------
 # 导出、回读与统计
 # ---------------------------------------------------------------------------
@@ -364,6 +457,8 @@ class Component:
     na_reasons: dict[str, str] = field(default_factory=dict)
     active_area: dict | None = None
     instances: dict | None = None
+    instance_placements: list[dict] = field(default_factory=list)
+    instances_note: str = ""
     interface_checks: list[dict] = field(default_factory=list)
 
     def material(self) -> list[cq.Solid]:
