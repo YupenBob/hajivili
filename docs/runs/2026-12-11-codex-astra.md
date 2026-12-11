@@ -14,7 +14,7 @@
 | 时间（UTC） | 恢复轮次配置 2026-12-11 20:59:44.355；工程提交完成 2026-12-11 21:11:14。时间终点取实际 Git 提交。 |
 | session / thread | `01a265eb-a92d-7be3-b607-13c8631d1c37`，沿用中断前线程 |
 | 产物 commit | `e73cf37b5d67b4057d5fdae5523324e81c4e11be`，包含报告、D40、间隙脚本增量、复算与碰撞说明。 |
-| 退出码 | 工程验收与 Git 提交命令为 **0**，见快照末条 `item.completed`；间隙复算、敏感性取样、材料预算、仓库检查及 7 项单元测试均为 **0**。中断前外层 CLI 为 **1**。本次外层 CLI 进程在写清单时仍运行，其 OS 退出码为 `null`，供 lead 在进程退出后登记。 |
+| 退出码 | 工程验收与 Git 提交命令为 **0**，见快照末条 `item.completed`；间隙复算、敏感性取样、材料预算、仓库检查及 7 项单元测试均为 **0**。中断前外层 CLI 为 **1**。本次外层 CLI 退出码 **0**（lead 启动器记录；恢复轮次于 2026-12-11 21:13 UTC 结束）。 |
 | 原始 CLI 事件 | lead 启动器输出到 `/home/ubuntu/hajivili-runs/raw/codex-astra-r1-resume.jsonl`；仓内保存从恢复开始到工程提交成功的连续原始前缀，共 104 个事件、208,493 字节。 |
 | 快照校验 | SHA-256 `2445c995bb366b47fa776340679eacd352646624dd5cf9b76e5d68ee809cd325`。配置摘录含对应 rollout 路径，仅保留身份核验字段。 |
 | 工程日志 | `/home/ubuntu/hajivili-runs/validation/astra-r1-resume/`，含 `nominal.tsv`（含全部实例对和坐标，SHA-256 `14bec985328352e1c1527cb039bf50a0a23f7273ee54e47ed754addb7ec47d91`）、`sensitivity.log`、`material.log`、`repo.log`、`unit.log`。 |
