@@ -1,0 +1,8 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本机构建产物（源码、STEP 与预览仍应入库）
+build/

@@ -6,6 +6,7 @@
 - AGENTS.md、hardware/components.json、hardware/bom.json、hardware/constraints.json、hardware/photo-index.json、docs/source-register.md、docs/open-issues.md。
 - 原始59张实物及手稿照片；必要时逐张读取有关视角，保留来源路径。4寸ST7796S屏及PCF8574T红板的商家细节待补。
 - 团队哈基维利；产品名未定。只建模V1选用模块。
+- 当前参数歧义与派发状态见 docs/task-board.md 第6节及 docs/handoffs/sol-r1.md；不得自行裁定歧义或把估算写成实测。
 
 ## 范围（9类）
 M01 ESP32、M02扩展底板及其组合装配；J双轴摇杆（同一源实例化2个）；K按钮（同一源实例化8个，颜色为变体）；L01异形三色灯；A01蜂鸣器；D01 4寸屏；E01 PCF8574T红板；P01双18650盒候选占位。P01仅几何，不设计或指导锂电池接线/改造。模型无需展示芯片内部、丝印或无关细节。

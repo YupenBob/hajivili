@@ -6,17 +6,20 @@
 
 ## 当前状态（2026-12-11）
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
-- 允许开展概念布局与参数化建模；**尚未完成电气验证、三维碰撞检测或加工放行**。
+- **尚未完成电气验证、三维碰撞检测或加工放行**；`hardware/models/` 仍只有交付契约，没有模型。
+- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Sol/Astra 本轮通过[移交提示词](docs/handoffs/README.md)转交，Codex 固件可并行但尚未派发。
+- Sol 元件库 → 到货实测 → Astra 概念布局依次放行；G1+G2 通过前不启动 Astra 整机求解，以节约额度。
 - 2 mm 木板，学校激光切割＋雕刻；AutoCAD。加工、焊接及电源安全由老师负责确认。
-- 所有既有 59 张照片保留原始 Git blob；修正误分类和两张放大手稿文件名。不上传购物/聊天截图中的私人信息。
+- 所有既有 59 张照片保留原始 Git blob；本轮复核 59/59 存在且 SHA-1 与索引一致。不上传购物/聊天截图中的私人信息。
 
 ## 设计入口
 1. [AGENTS.md](AGENTS.md) — 智能体工作约束
-2. [需求](docs/requirements.md) · [设计基线](docs/design-baseline.md) · [决策历史](docs/design-decisions.md)
-3. [元件数据库](hardware/components.json) · [BOM](hardware/bom.json) · [结构约束](hardware/constraints.json) · [GPIO 方案](hardware/gpio-map.json)
-4. [电气设计](docs/electrical.md) · [制造规范](docs/manufacturing.md) · [固件范围](docs/firmware.md)
-5. [证据与采购规格](docs/source-register.md) · [照片索引](hardware/photo-index.json) · [待验证事项](docs/open-issues.md)
-6. **[Sol 元件建模任务书](docs/sol-modeling.md)** → [模型交付契约](hardware/models/README.md) → **[Astra 整机设计任务书](docs/astra-handoff.md)** · [验收测试](tests/acceptance.md)
+2. **[任务台账](docs/task-board.md)** · [移交队列](docs/handoffs/README.md) · [到货测量清单](docs/measurement-plan.md)
+3. [需求](docs/requirements.md) · [设计基线](docs/design-baseline.md) · [决策历史](docs/design-decisions.md)
+4. [元件数据库](hardware/components.json) · [BOM](hardware/bom.json) · [结构约束](hardware/constraints.json) · [GPIO 方案](hardware/gpio-map.json)
+5. [电气设计](docs/electrical.md) · [制造规范](docs/manufacturing.md) · [固件范围](docs/firmware.md)
+6. [证据与采购规格](docs/source-register.md) · [照片索引](hardware/photo-index.json) · [待验证事项](docs/open-issues.md)
+7. **[Sol 元件建模任务书](docs/sol-modeling.md)** → [模型交付契约](hardware/models/README.md) → **[Astra 整机设计任务书](docs/astra-handoff.md)** · [验收测试](tests/acceptance.md)
 
 ## 照片档案
 原始照片分类与图像处理历史见 [旧版 README 存档](docs/archive/original-readme.md)。存档中的识别错误不再作为设计输入。实测手稿优先参照 14_放大；参数库区分手稿标注、商家标称、照片推断、设计假设与未知。

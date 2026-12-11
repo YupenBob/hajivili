@@ -1,6 +1,7 @@
 # Astra 移交任务书
 
 目标：让 Astra 集中资源于真实机械/工业设计与可制造性，不重复需求分析。先读 AGENTS、requirements、baseline、components.json、constraints.json、gpio-map.json、source-register、open-issues。照片索引已整理。团队名固定，掌机名未定。
+派发门槛：G1（Sol 模型库验收）+ G2（关键尺寸实测）通过后再启动；轮次与状态见 docs/task-board.md，本轮提示词见 docs/handoffs/astra-r1.md。G1/G2 未通过前只做只读检查，不做整机布局求解。
 
 ## 任务顺序
 1. 接收 Sol 交付的参数化元件库（hardware/models/，契约见该目录 README）。检查 manifest、生成脚本、模型级校验与待测字段；直接实例化复用，无须重新逐个建模。只有明确缺陷才修补并记录。若库未交付，先做可逆布局研究，不冒充已建模或已校验。

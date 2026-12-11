@@ -1,6 +1,6 @@
 # 工程智能体说明
 
-先按任务读取 docs/sol-modeling.md（元件建模）或 docs/astra-handoff.md（整机设计），并读 docs/requirements.md、docs/open-issues.md 和 hardware/*.json；原始 README 仅为历史档案。团队为哈基维利，产品名未定，禁止擅自命名或雕刻最终名称。输出中文工程说明，CAD 单位 mm。以版本可追踪、可编辑的参数化文件为主。
+先按任务读取 docs/sol-modeling.md（元件建模）或 docs/astra-handoff.md（整机设计），并读 docs/task-board.md（当前状态、任务编号与放行门槛）、docs/requirements.md、docs/open-issues.md 和 hardware/*.json；原始 README 仅为历史档案。团队为哈基维利，产品名未定，禁止擅自命名或雕刻最终名称。输出中文工程说明，CAD 单位 mm。以版本可追踪、可编辑的参数化文件为主。
 
 - 不重新选型或扩展 V1 功能，除非出现已证实的工程冲突。所有变更写入决策记录并注明依据。
 - 数值必须带来源、基准、可信度；未知为 null，不把照片推算或商家标称冒充实测。不能从无比例照片导出精确孔位。
@@ -12,3 +12,5 @@
 
 ## 阶段分工
 Sol 负责可复用参数化元件库、安装包络、导出及模型级检查；Astra 接收已验证的模型库，负责整机布局、机械设计及装配级碰撞检测。Astra 不应重复建模，除非发现明确缺陷；记录必要修正。模型交付契约见 hardware/models/README.md。元件模型验证不等于实物验证。
+
+Codex 负责平台无关固件核心、主机仿真、工程脚本、自动化测试与复杂代码；不生成 CAD 模型、不做布局与结构。Astra/Sol 的派发轮次与门槛以 docs/task-board.md 为准，移交提示词在 docs/handoffs/；未接入通道时由用户转交，不得声称已委派。
