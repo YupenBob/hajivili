@@ -53,6 +53,7 @@ def check_required_files() -> None:
         "docs/audit-log.md",
         "docs/runs/README.md",
         "docs/handoffs/codex-sol-r1.md",
+        "docs/handoffs/codex-astra-r1.md",
         "docs/sol-r1-acceptance.md",
         "hardware/components.json",
         "hardware/bom.json",
