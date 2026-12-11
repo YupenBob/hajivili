@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "units": "mm",
   "generator_version": "1.0.0",
-  "source_commit": "2870576427b413e051361f21a0c5bb053dfa60e1",
+  "source_commit": "3cde7ec1e3559af93d6911f2d37f9038bc50f788",
   "data_fingerprint": {
     "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
-    "assumptions_json_sha256": "009af04bb9844dc769356d30853816e52638a844797b7b7d199333a25dbe9901"
+    "assumptions_json_sha256": "ea2008030d5c742ee2203fba54d2c6e8e94d335bb0e531f9d163304370041f4d"
   },
   "frame_convention": {
     "machine_frame": "整机正面观察：X 向右、Y 向下、Z 向内（由正面外侧指向内部）；原点由 Astra 定义，本库不锁定",
@@ -283,6 +283,573 @@
       "preview": "preview/M01.stl",
       "notes": "完整高度含针未测；PCB 厚为假设，未复制 M02 的 1.6 作为证据。四角孔归属未核，未建孔。天线净空为保守占位。模型级 provisional，不代表实物验证。",
       "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "M02",
+      "name": "ESP32S 30P 扩展底板",
+      "kind": "component",
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "02_ESP32扩展底板/02-01_扩展底板含ESP32-斜侧.jpg",
+        "02_ESP32扩展底板/02-02_扩展底板含ESP32-斜俯.jpg",
+        "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg"
+      ],
+      "local_frame": {
+        "origin": "PCB 几何外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "PCB 长边方向，指向 DC/USB 接口短边（主出线）",
+          "+Y": "PCB 宽度方向（垂直 I/O 排针一侧）",
+          "+Z": "朝元件面（母座/接口所在面）"
+        },
+        "notes": "M01 从 +Z 方向插入；母座排与 M01 针列对位。接口位置为坡位假设，见 connector_frames。"
+      },
+      "body_step": "step/M02_body.step",
+      "material_step": "step/M02_esp32s_expansion_board.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/M02_body.step",
+          "solid_count": 3,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/M02_connector.step",
+          "solid_count": 21,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/M02_cable.step",
+          "solid_count": 1,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "底板无运动件；M01 插拔属维修工况，已由 Service(maintenance) 覆盖"
+        },
+        "Mount": {
+          "path": "envelopes/M02_mount.step",
+          "solid_count": 5,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "path": "envelopes/M02_service_normal.step",
+            "solid_count": 2,
+            "label": "Service/normal"
+          },
+          "maintenance": {
+            "path": "envelopes/M02_service_maintenance.step",
+            "solid_count": 1,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -32.9,
+          -25.65,
+          0.0
+        ],
+        "max": [
+          32.9,
+          25.65,
+          12.6
+        ],
+        "size": [
+          65.8,
+          51.3,
+          12.6
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -32.9,
+          -25.65,
+          0.0
+        ],
+        "max": [
+          32.9,
+          25.65,
+          12.6
+        ],
+        "size": [
+          65.8,
+          51.3,
+          12.6
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          65.8,
+          51.3,
+          1.6
+        ],
+        "note": "X/Y/厚度均来自 components.json（hand_sketch）"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "M02-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            65.8,
+            51.3
+          ],
+          "note": "底板底面；固定方式由 Astra 设计"
+        },
+        {
+          "id": "M02-MI-02",
+          "type": "mounting_holes_assumed",
+          "count": 4,
+          "diameter_mm": 3.2,
+          "positions_mm": [
+            [
+              -29.4,
+              -22.15
+            ],
+            [
+              -29.4,
+              22.15
+            ],
+            [
+              29.4,
+              -22.15
+            ],
+            [
+              29.4,
+              22.15
+            ]
+          ],
+          "status": "assumed_not_measured",
+          "note": "照片可见四角孔，孔距/孔径未测；孔目标区为占位，不得用于加工（A-M02-08）"
+        },
+        {
+          "id": "M02-MI-03",
+          "type": "m01_socket_interface",
+          "rows": 2,
+          "pins_per_row": 15,
+          "pitch_mm": 2.54,
+          "row_y_mm": [
+            12.7,
+            -12.7
+          ],
+          "socket_top_z_mm": 12.6,
+          "note": "M01 针尾从 +Z 插入；母座内部簧片未建模，母座按实体块保守占位"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "M02-CF-01",
+          "type": "female_header_2x15",
+          "axis": "+Z",
+          "pitch_mm": 2.54,
+          "row_y_mm": [
+            12.7,
+            -12.7
+          ],
+          "x_range_mm": [
+            -13.43,
+            22.13
+          ],
+          "socket_top_z_mm": 12.6
+        },
+        {
+          "id": "M02-CF-02",
+          "type": "vertical_io_header_1x15_assumed",
+          "axis": "+Z",
+          "pins": 15,
+          "pitch_mm": 2.54,
+          "y_mm": 18.0,
+          "z_top_mm": 4.1,
+          "note": "数量/位置按照片占位，未点数"
+        },
+        {
+          "id": "M02-CF-03",
+          "type": "dc_barrel_jack_assumed",
+          "axis": "+X",
+          "position_mm": [
+            32.9,
+            -18.0,
+            7.1
+          ],
+          "note": "接口位置/型号未测；DC6.5–16V 丝印仅记录，不构成电气结论"
+        },
+        {
+          "id": "M02-CF-04",
+          "type": "usb_c_receptacle_assumed",
+          "axis": "+X",
+          "position_mm": [
+            32.9,
+            12.5,
+            3.2
+          ]
+        },
+        {
+          "id": "M02-CF-05",
+          "type": "micro_usb_receptacle_assumed",
+          "axis": "+X",
+          "position_mm": [
+            32.9,
+            21.75,
+            3.1
+          ]
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-M02-01",
+        "A-M02-02",
+        "A-M02-03",
+        "A-M02-04",
+        "A-M02-05",
+        "A-M02-06",
+        "A-M02-07",
+        "A-M02-08",
+        "A-M02-09",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 3,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 6086.658
+      },
+      "material_geometry_stats": {
+        "solid_count": 24,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 9931.731
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 65.8,
+          "actual_mm": 65.8,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 51.3,
+          "actual_mm": 51.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness",
+          "expected_mm": 1.6,
+          "actual_mm": 1.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json pcb",
+          "status": "pass"
+        },
+        {
+          "name": "stack_gap_value",
+          "expected_mm": 12.0,
+          "actual_mm": 12.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json stack_gap",
+          "status": "pass"
+        },
+        {
+          "name": "fem_header_top",
+          "expected_mm": 12.6,
+          "actual_mm": 12.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.001,
+          "source": "A-M02-01",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/M02.stl",
+      "notes": "6.58×5.13 与 1.6 板厚为手稿值；6.28 为装配链、1.20 为堆叠间隙，均不是孔距或总高。母座高度/四角孔/接口位置为假设。组合总高见 M01_M02 条目，仍为 null 的权威值未回填。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "M01_M02",
+      "name": "M01+M02 组合装配占位",
+      "kind": "assembly",
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "02_ESP32扩展底板/02-01_扩展底板含ESP32-斜侧.jpg",
+        "02_ESP32扩展底板/02-02_扩展底板含ESP32-斜俯.jpg"
+      ],
+      "local_frame": {
+        "origin": "与 M02 一致：M02 PCB 外廓中心、PCB 底面 z=0",
+        "axes": {
+          "+X": "同 M02（DC/USB 端）",
+          "+Y": "同 M02",
+          "+Z": "朝 M01 元件面"
+        },
+        "notes": "组合件作为整机唯一一套 M01/M02 占位；不要再单独叠加 M01、M02 的 qty。"
+      },
+      "body_step": "step/M01_M02_body.step",
+      "material_step": "step/M01_M02_assembly.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/M01_M02_body.step",
+          "solid_count": 11,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/M01_M02_connector.step",
+          "solid_count": 53,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/M01_M02_cable.step",
+          "solid_count": 1,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "组合体无运动件；M01 插拔属维修工况，由 Service(maintenance) 覆盖"
+        },
+        "Mount": {
+          "path": "envelopes/M01_M02_mount.step",
+          "solid_count": 5,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "path": "envelopes/M01_M02_service_normal.step",
+            "solid_count": 3,
+            "label": "Service/normal"
+          },
+          "maintenance": {
+            "path": "envelopes/M01_M02_service_maintenance.step",
+            "solid_count": 3,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -32.9,
+          -25.65,
+          0.0
+        ],
+        "max": [
+          32.9,
+          25.65,
+          18.3
+        ],
+        "size": [
+          65.8,
+          51.3,
+          18.3
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -32.9,
+          -25.65,
+          0.0
+        ],
+        "max": [
+          32.9,
+          25.65,
+          18.3
+        ],
+        "size": [
+          65.8,
+          51.3,
+          18.3
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [
+        {
+          "name": "pin_row_x_alignment",
+          "status": "pass",
+          "m01_pin_x_start_mm": -13.43,
+          "m02_socket_first_center_mm": -13.43,
+          "expected": "M01 针列中心与 M02 母座孔中心重合（由同一 dx 生成）"
+        },
+        {
+          "name": "pin_row_y_alignment",
+          "status": "pass",
+          "rows_y_mm": [
+            12.7,
+            -12.7
+          ],
+          "note": "两排 ±12.7，M01/M02 同值"
+        },
+        {
+          "name": "insertion_depth",
+          "status": "pass",
+          "socket_top_z_mm": 12.6,
+          "pin_tip_z_mm": 10.6,
+          "insertion_depth_mm": 2.0,
+          "note": "针尾进入母座开口；>0 仅表示几何可插入，不代表接触/电气可靠"
+        },
+        {
+          "name": "body_body_vertical_clearance",
+          "status": "pass",
+          "m01_body_min_z_mm": 13.6,
+          "m02_body_max_z_mm": 12.6,
+          "clearance_mm": 1.0,
+          "note": "不含针/母座（连接器有意插入）；本体之间为正间隙"
+        },
+        {
+          "name": "m01_within_m02_footprint",
+          "status": "pass",
+          "m01_xy_bbox_mm": [
+            [
+              -21.2,
+              -14.15
+            ],
+            [
+              29.9,
+              14.15
+            ]
+          ],
+          "m02_xy_bbox_mm": [
+            [
+              -32.9,
+              -25.65
+            ],
+            [
+              32.9,
+              25.65
+            ]
+          ]
+        },
+        {
+          "name": "connector_overlap_is_mating_only",
+          "status": "pass",
+          "note": "M01 针/座与 M02 母座的重叠仅发生在插入段，属有意接触，不作干涉",
+          "m01_conn_z_mm": [
+            10.6,
+            17.7
+          ],
+          "m02_conn_z_mm": [
+            1.6,
+            12.6
+          ]
+        }
+      ],
+      "pcb_bbox_mm": null,
+      "mounting_interfaces": [
+        {
+          "id": "ASM-MI-01",
+          "type": "m02_bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            65.8,
+            51.3
+          ],
+          "note": "组合占位的安装基准面（M02 底面）"
+        },
+        {
+          "id": "ASM-MI-02",
+          "type": "m01_m02_mating",
+          "rows": 2,
+          "pins_per_row": 15,
+          "pitch_mm": 2.54,
+          "insertion_depth_mm": 2.0,
+          "note": "针尾插入母座的配合；电气接触未验证"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "ASM-CF-01",
+          "type": "m01_micro_usb_access",
+          "axis": "+X",
+          "position_mm": [
+            37.25,
+            0.0,
+            0.0
+          ],
+          "note": "M01 USB 与 M02 DC/USB 同端；维修走廊见 Service(maintenance)"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-ASM-01",
+        "A-ASM-02",
+        "A-GLOBAL-01",
+        "A-M01-01",
+        "A-M01-02",
+        "A-M01-03",
+        "A-M01-04",
+        "A-M01-05",
+        "A-M01-06",
+        "A-M01-07",
+        "A-M01-08",
+        "A-M02-01",
+        "A-M02-02",
+        "A-M02-03",
+        "A-M02-04",
+        "A-M02-05",
+        "A-M02-06",
+        "A-M02-07",
+        "A-M02-08",
+        "A-M02-09"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 11,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 10063.366
+      },
+      "material_geometry_stats": {
+        "solid_count": 64,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 14460.83
+      },
+      "checks": [
+        {
+          "name": "board_gap",
+          "expected_mm": 12.0,
+          "actual_mm": 12.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json stack_gap（角色假设 A-M02-02）",
+          "status": "pass"
+        },
+        {
+          "name": "m01_offset_x",
+          "expected_mm": 4.35,
+          "actual_mm": 4.35,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "A-M02-03（6.28 装配链解释）",
+          "status": "pass"
+        },
+        {
+          "name": "assembly_height_computed",
+          "expected_mm": 18.3,
+          "actual_mm": 18.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "由 stack_gap/板厚/M01 本体高度推得；权威组合总高仍为 null",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/M01_M02.stl",
+      "notes": "组合总高为计算值，不是实测；stack_gap 角色与 M01 偏移均为低可信度假设。整机只使用这一套组合占位；M01/M02 的独立模型用于接口与装配检查。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
     }
   ],
   "partial": true,
@@ -299,8 +866,6 @@
     "p01"
   ],
   "missing_modules": [
-    "m02",
-    "m01_m02",
     "j",
     "k",
     "l01",
@@ -310,9 +875,11 @@
     "p01"
   ],
   "summary": {
-    "component_count": 1,
+    "component_count": 3,
     "ids": [
-      "M01"
+      "M01",
+      "M02",
+      "M01_M02"
     ],
     "installed_geometry_qty": 16,
     "candidate_qty": 1,

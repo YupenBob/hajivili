@@ -241,11 +241,14 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     check_env_path(cid, kind, base, value)
 
-        # 3.3 假设引用
+        # 3.3 假设引用（组合件允许引用其构成件的假设）
+        allowed = {cid, "GLOBAL"}
+        if entry.get("kind") == "assembly":
+            allowed |= set(cid.split("_"))
         for aid in entry.get("assumption_ids") or []:
             if aid not in assumptions:
                 err(f"{cid}: 引用了未登记的 assumption {aid}")
-            elif assumptions[aid].get("component") not in (cid, "GLOBAL"):
+            elif assumptions[aid].get("component") not in allowed:
                 err(f"{cid}: assumption {aid} 属于 {assumptions[aid].get('component')}")
         ok(f"{cid}: assumption 引用 {len(entry.get('assumption_ids') or [])} 项")
 
