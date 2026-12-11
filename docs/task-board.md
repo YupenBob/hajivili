@@ -62,7 +62,7 @@
 
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
-| T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Codex Astra `gpt-6.2-astra` | IN_PROGRESS | G1 已过；G2 未完成，按 D36 启动 | 形态学矩阵、≥4 套组合/2 finalist、关键冲突 Plan A/B/C、G2 复核清单；**不含最终结构/开孔冻结** |
+| T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Codex Astra `gpt-6.2-astra` | **BLOCKED** | G1 已过；G2 未完成；**Codex 用量上限，8:58 PM 重置** | 多分类/冗余未完成；WIP 在 `astra/codex-r1` commit `9dcbe44`，不得当最终布局 |
 | T31 | 布局方案选定与冻结 | York/ZTY + lead | BLOCKED | T30 | 决策记录新增条目；外廓/布局参数版本化 |
 | T32 | 详细结构、侧壁、支架、预补偿 DXF、装配图 | Astra | BLOCKED | T31 | 参数化源、STEP、预切缝补偿 DXF 分层 1:1、爆炸图、装配说明；最终版由 T50b 修订；全程 NOT FOR FABRICATION |
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
@@ -133,7 +133,7 @@ graph TD
 | 2 | Codex | T40/T42 固件骨架与主机仿真 | 待用户批准额度后转交 | `docs/handoffs/codex-r1.md` |
 | 3 | York/ZTY | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
 | 4 | STEM 老师 | T23 电源/电平/加工审核 | 等到货 | `docs/measurement-plan.md` 附录 |
-| 5 | Codex Astra `gpt-6.2-astra` | T30 布局 Round 1 | **启动中（pre-G2，D36）** | `docs/handoffs/astra-r1.md` |
+| 5 | Codex Astra `gpt-6.2-astra` | T30 布局 Round 1 | **暂停：Codex 用量上限（8:58 PM 重置）**；WIP `9dcbe44` | `docs/handoffs/astra-r1.md` |
 
 **工具链更正**：此前 DSH Astra 已停，G1 由 DSH Sol 代跑、未关闭。Astra 必须等 Codex Sol 复核/重做后，用 Codex `gpt-6.2-astra` 启动；D36 的多分类/冗余要求保留。
 
