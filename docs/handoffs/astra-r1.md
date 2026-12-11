@@ -1,6 +1,7 @@
 # Astra · R1 提前启动（G2 前可逆概念布局）
 
-> **启动模式（用户 2026-12-11 决定，D36）**：G1 已通过，G2 **未完成**。现在启动，但只做**可逆概念布局**：不得冻结外廓/开孔/结构，不得输出 DXF/加工图；所有依赖未测项的结论必须写成敏感性，G2 后复核。
+> **2026-12-11 工具链更正**：此前 DSH Sol 代跑产物**不是 Codex GPT-6.2-Sol，G1 未关闭**；DSH Astra 已停。Astra **只允许 Codex `gpt-6.2-astra` 在 Codex Sol 完成后启动**。本任务书保留多分类/冗余要求。
+> **启动模式（用户 2026-12-11 决定，D36）**：G1 关闭后、G2 **未完成**时，做**可逆概念布局**：不得冻结外廓/开孔/结构，不得输出 DXF/加工图；所有依赖未测项的结论必须写成敏感性，G2 后复核。
 > 开工核对：`git rev-parse HEAD` 不早于 `b7f9e30` 且工作区干净；G1 验收记录见 `docs/sol-r1-acceptance.md`；Sol manifest 应 `partial=false`。G2 未完成是已知前提，**不再是停工理由**，但报告中必须逐项列出“哪个实测会改变推荐”。
 > 仓库：`https://github.com/YupenBob/hajivili`。开工前 `git pull`，以 `git rev-parse HEAD` 为准。
 

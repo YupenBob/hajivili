@@ -7,10 +7,10 @@
 ## 1. 当前快照
 
 - **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**未完成电气验证、三维装配级碰撞检查或加工放行**。
-- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D35、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 元件库已交付并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）。
+- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D35、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 元件库已由 DSH 子代理产出并通过技术自检，但执行模型不是 Codex GPT-6.2-Sol；G1 未关闭**（`hardware/models/` 仅作 preliminary，记录见 `docs/sol-r1-acceptance.md`）。
 - **尚不存在**：实测参数、整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
 - **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、老师对电源与加工的审核。
-- **智能体通道**：Sol R1 已由本会话名为 `sol` 的 high/full-access 子代理在独立 worktree 执行并交付；Astra 未接入；Codex CLI 存在，本轮**未擅自派发**。
+- **智能体通道**：**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；本会话此前的 `sol`/`astra` 只是 DSH 子代理名，底层是 DeepSeek V4.1 Flash，**不是 Codex 模型**。DSH Sol 产物保留为 preliminary；DSH Astra 已停止。Codex CLI 已登录，模型目录确认存在两个 6.2 模型，待用户确认额度后派发。
 - **总门槛**：在实物复核与老师放行前，任何 DXF/加工文件保持 `NOT FOR FABRICATION`；电源安全、焊接、热熔胶、激光操作由老师负责。
 
 ## 2. 里程碑与放行门槛
@@ -18,7 +18,7 @@
 | 门槛 | 名称 | 关闭条件 | 状态 |
 |---|---|---|---|
 | G0 | 需求与资料基线 | 需求冻结、照片入库、决策记录完整 | **已通过 2026-12-11** |
-| G1 | 元件模型库验收 | Sol 交付 9 类模型、脚本可复现、manifest/校验报告完整，lead 抽查通过 | **已通过 2026-12-11（模型级；见 `docs/sol-r1-acceptance.md`）** |
+| G1 | 元件模型库验收 | **Codex GPT-6.2-Sol** 交付 9 类模型、脚本可复现、manifest/校验报告完整，lead 抽查通过 | **未关闭：DSH 代跑产物仅 preliminary；待 Codex Sol 复核/重做** |
 | G2 | 来料关键尺寸实测 | 屏幕、PCF、摇杆、按键、灯、蜂鸣器、M01/M02 及来料板厚/幅面完成实测并回填；P01 仅在保留候选时测，老师否决则记录并移出 G2；**不含切缝** | 等待到货 |
 | G2b | 试切工艺参数 | T50 试切测得切缝/公差/螺丝配合，T50b 回填并修订 DXF，激光文件规则确认；在 T50b 后关闭 | 未开始 |
 | G3 | 布局方案选定 | Astra 至少两套量化方案 + 风险比较，York/ZTY 确认 | 未开始 |
@@ -44,10 +44,10 @@
 
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
-| T10 | 9 类元件参数化建模（M01/M02/J/K/L01/A01/D01/E01/P01） | Sol | DONE | T03、G0 | `hardware/models/`：脚本、STEP、六类包络、manifest、assumptions、validation；commit `2878fe2` |
-| T11 | 模型级自检与交付报告 | Sol | DONE | T10 内并行 | `check_models.py` 161/0；`check_repro.py` 全库 0 差异；`validation.md` |
-| T12 | 模型库总控验收 | lead | DONE | T10 | 文件完整性、manifest 路径、body/material 分离、复跑测试；记录 `docs/sol-r1-acceptance.md` |
-| T13 | 模型库缺陷复核（仅明确缺陷） | Sol | DONE | T12 退回 | 首发 body_step 混装已由 `3cde7ec` 修正；无其他明确缺陷，未触发重做 |
+| T10 | 9 类元件参数化建模（M01/M02/J/K/L01/A01/D01/E01/P01） | Codex Sol `gpt-6.2-sol` | IN_PROGRESS | T03、G0；DSH 产物仅参考 | 先复核/重做 `hardware/models/`；交付脚本、STEP、六类包络、manifest、assumptions、validation |
+| T11 | 模型级自检与交付报告 | Codex Sol | BLOCKED | T10 | 几何有效、包围盒复算、命令可复现、未知字段清单；DSH 的 161/0 只作参考 |
+| T12 | 模型库总控验收 | lead | BLOCKED | T10、Codex Sol 交付 | 复核 Codex Sol 产物；DSH 产物不作 G1 关闭依据 |
+| T13 | 模型库缺陷复核（仅明确缺陷） | Codex Sol | BLOCKED | T12 退回 | 修订记录 + 新 commit；不得借机重选型 |
 
 ### C. 到货与测量
 
@@ -62,7 +62,7 @@
 
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
-| T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Astra | IN_PROGRESS | G1 已过；G2 未完成，按 D36 提前启动 | 形态学矩阵、≥4 套组合/2 finalist、关键冲突 Plan A/B/C、长宽厚/装配/维修/材料/碰撞初检、primary+fallback、G2 复核清单；**不含最终结构/开孔冻结** |
+| T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Codex Astra `gpt-6.2-astra` | BLOCKED | **G1 未关闭**；DSH Astra 已停 | 形态学矩阵、≥4 套组合/2 finalist、关键冲突 Plan A/B/C、G2 复核清单；**不含最终结构/开孔冻结** |
 | T31 | 布局方案选定与冻结 | York/ZTY + lead | BLOCKED | T30 | 决策记录新增条目；外廓/布局参数版本化 |
 | T32 | 详细结构、侧壁、支架、预补偿 DXF、装配图 | Astra | BLOCKED | T31 | 参数化源、STEP、预切缝补偿 DXF 分层 1:1、爆炸图、装配说明；最终版由 T50b 修订；全程 NOT FOR FABRICATION |
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
@@ -129,13 +129,13 @@ graph TD
 
 | 顺序 | 接收方 | 任务 | 状态 | 文件 |
 |---|---|---|---|---|
-| 1 | Sol | T10/T11 元件库 Round 1 | **已交付并通过 G1**；后续仅缺陷修订 | `docs/handoffs/sol-r1.md` |
+| 1 | Codex Sol `gpt-6.2-sol` | T10/T11 元件库重做/复核 | **待 Codex 派发**；DSH 产物仅 preliminary | `docs/handoffs/sol-r1.md` |
 | 2 | Codex | T40/T42 固件骨架与主机仿真 | 待用户批准额度后转交 | `docs/handoffs/codex-r1.md` |
 | 3 | York/ZTY | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
 | 4 | STEM 老师 | T23 电源/电平/加工审核 | 等到货 | `docs/measurement-plan.md` 附录 |
-| 5 | Astra | T30 布局 Round 1 | **进行中（pre-G2，D36）** | `docs/handoffs/astra-r1.md` |
+| 5 | Codex Astra `gpt-6.2-astra` | T30 布局 Round 1 | **BLOCKED**，等 G1 + Codex Sol | `docs/handoffs/astra-r1.md` |
 
-**Astra 提前启动的边界（D36）**：G2 未完成，因此本轮只比较可逆概念，所有关键净空与开孔都标未测/敏感性；G2 回填后必须复核，推荐可能翻转。
+**工具链更正**：此前 DSH Astra 已停，G1 由 DSH Sol 代跑、未关闭。Astra 必须等 Codex Sol 复核/重做后，用 Codex `gpt-6.2-astra` 启动；D36 的多分类/冗余要求保留。
 
 ## 6. 预审关注点（仅算术核对，不是设计结论）
 
@@ -194,5 +194,5 @@ graph TD
 | 2026-12-11 | param-audit 交叉复核：数值转写无高置信度错误；L01 的 2.14/1.28 基准经原图复核维持（audit 判读不成立），0.86 改名 end_tab_length；J 帽径候选14.8写入 basis，数值仍 null | param-audit + 原图 |
 | 2026-12-11 | 审计 R2 结构修复：依赖图与台账对齐；新增 T50b 切缝回填/DXF 修订；G2b/G6 拆清；T42 改阻塞；P01 移出 G2 强制项；补 git 基线/额度/审批检查 | repo-consistency + handoff-review |
 | 2026-12-11 | 最终复核：L01 height 降 null、J 起面/帽径措辞统一、G2/O09/P01 澄清、T06 关闭；C03 超时无结论 | final-data/final-handoff |
-| 2026-12-11 | Sol R1 交付合并：9 类 + M01_M02 组合；161 项模型测试、复现 0 差异；G1 模型级通过 | commit `2878fe2` / merge `391afba` |
-| 2026-12-11 | Astra 按 D36 提前启动：G2 前只做可逆概念，禁止冻结/加工 | 用户决定；`docs/handoffs/astra-r1.md` |
+| 2026-12-11 | Sol R1（DSH 代跑）合并：9 类 + M01_M02；161 项测试、复现 0 差异；**技术自检通过，但执行模型不符，G1 未关闭** | commit `2878fe2` / merge `391afba` |
+| 2026-12-11 | **工具链更正**：DSH 子代理 `sol`/`astra` 不是 Codex GPT-6.2；DSH Sol 仅 preliminary，DSH Astra 已停；G1 重开 | 用户指出；`docs/audit-log.md` R3 |

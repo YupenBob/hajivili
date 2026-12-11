@@ -53,3 +53,9 @@
 | C01 | final-data | L01 高度 12.6/12.8 存在含/不含 PCB 歧义，1.28 在平面/侧视两处含义不同；J 说明仍有旧起面/19.8 残留；S08 规则允许不确定值用 hand_sketch | L01 `dims.height` 降 null，候选进 raw；J notes 统一“PCB 外缘、疑含 0.9”；删 19.8 候选；S08/落库规则改为“不确定一律 null” | 已修 |
 | C02 | final-handoff | 工作区脏；Sol 冲突处置与 L01 裁决表述打架；Astra G2 转述漏 P01/O09 细节；Codex T42 与游戏要求冲突；README 状态把 Astra 写成可转交 | 提交后再转交；Sol 改为“第5节已裁决除外”；Astra G2 逐字引用并限定 O09 仅来料；Codex C 降为 T40 后 stretch；README 改为 Sol 可转/Codex 待批/Astra 暂缓 | 已修 |
 | C03 | final-consistency | 运行超时，已中断，无独立结论 | 由 C01/C02 与 repo-consistency 覆盖；未发现新的未修项 | 已关闭（无结论） |
+
+## R3 工具链更正（2026-12-11，HEAD `7079584`）
+
+| ID | 审计方 | 发现 | 处置 | 状态 |
+|---|---|---|---|---|
+| D01 | 用户/lead | 项目要求的 Sol/Astra 是 Codex `gpt-6.2-sol` / `gpt-6.2-astra`；此前 `sol`/`astra` 是 DSH 子代理名，底层为 DeepSeek V4.1 Flash；DSH Sol 产物被误记 G1 通过 | 停止 DSH Astra；DSH Sol 产物标 preliminary；G1 重开；台账/README/验收记录更正；新增 D37 执行模型绑定；待 Codex Sol 重做/复核后重新验收 | 已修 |
