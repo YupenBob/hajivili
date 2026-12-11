@@ -229,8 +229,9 @@ def check_assembly(audit, entries):
                   "M01_M02 组合 STEP 与两单件材料平移拼合一致")
     records = {c["name"]: c for c in asm["interface_checks"]}
     audit.check(set(records) == {"pin_rows_aligned", "insertion_depth_and_housing_seating",
-                                 "only_paired_pin_socket_overlap", "lift_clear_of_base_above_seating_plane"}
-                and all(c["status"] == "pass" for c in records.values()), "M01_M02 四项接口记录")
+                                 "only_paired_pin_socket_overlap", "lift_clear_of_base_above_seating_plane",
+                                 "vertical_cable_clear_of_material", "antenna_keepout_clear_of_base_material"}
+                and all(c["status"] == "pass" for c in records.values()), "M01_M02 六项接口、走线及天线记录")
     audit.check(all(d > 0 for d in mating["insertion_depth_mm"])
                 and records["only_paired_pin_socket_overlap"]["overlap_pairs"] == records["pin_rows_aligned"]["pins"],
                 "M01_M02 仅各针与对应母座块有正体积交集")

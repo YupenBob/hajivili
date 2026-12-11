@@ -63,6 +63,8 @@ def build() -> Component:
     lift = p2.assume_raw("A-M02-10")["lift"]
     lift_path = box(low[0], high[0], low[1], high[1], dz, high[2] + lift)
     unplug_blockers = interference_pairs([lift_path], base.material())
+    cable_blockers = interference_pairs(base.cable, base.material() + upper_material)
+    antenna_blockers = interference_pairs(translated(dev.service_normal, offset), base.material())
 
     gap_range = p2.assumption_range("A-M02-02")
     fixed_top = bbox_dict(compound(dev.material()))["max"][2]
@@ -85,6 +87,8 @@ def build() -> Component:
                 missing=sorted(allowed - actual)),
         finding("lift_clear_of_base_above_seating_plane", not unplug_blockers,
                 obstruction_pairs=sorted(unplug_blockers), lift_mm=lift),
+        finding("vertical_cable_clear_of_material", not cable_blockers, obstruction_pairs=sorted(cable_blockers)),
+        finding("antenna_keepout_clear_of_base_material", not antenna_blockers, obstruction_pairs=sorted(antenna_blockers)),
     ]
     return Component(
         id="M01_M02", name="M01+M02 组合装配占位", slug="assembly", qty=1, kind="assembly",

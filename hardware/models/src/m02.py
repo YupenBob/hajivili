@@ -56,11 +56,11 @@ def build() -> Component:
                            position_mm=[center_x, (y0+y1)/2, z], pitch_mm=pitch,
                            row_centers_y_mm=rows_y, pins_per_row=pins_per_row))
 
-    for sign in (-1, 1):
+    for sign, aux_x in zip((-1, 1), io["aux_x_by_side"], strict=True):
         side = "L" if sign < 0 else "R"
         add_bank(side, "vertical_gvs_bank_assumed", offset - io["pitch"],
                  [sign*y for y in io["y"]], io["pins_per_row"])
-        add_bank(f"{side}-AUX", "auxiliary_bank_assumed", io["aux_x"],
+        add_bank(f"{side}-AUX", "auxiliary_bank_assumed", aux_x,
                  [sign*y for y in io["aux_rows_y"]], io["aux_pins_per_row"])
 
     for aid, name, access in (
