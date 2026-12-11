@@ -7,9 +7,9 @@
 
 | 轮次 | 接收方 | 文件 | 触发条件 | 状态 |
 |---|---|---|---|---|
-| R1 | Codex Sol `gpt-6.2-sol` | `sol-r1.md` | G1 重开 | 待 Codex 派发；DSH 产物 preliminary |
+| R1 | Codex Sol `gpt-6.2-sol` | `sol-r1.md` | — | 已完成；G1 通过（`25d59b0`） |
 | R1 | Codex | `codex-r1.md` | 用户批准额度后 | 可转交（待批准） |
-| R1 | Codex Astra `gpt-6.2-astra` | `astra-r1.md` | 等 Codex Sol 与 G1 | 暂缓 |
+| R1 | Codex Astra `gpt-6.2-astra` | `astra-r1.md` | G1 已过；G2 前按 D36 可逆概念 | 启动中 |
 | — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
 | — | STEM 老师 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 

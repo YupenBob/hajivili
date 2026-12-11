@@ -1,8 +1,8 @@
 # Astra · R1 任务书（Codex `gpt-6.2-astra`，G2 前可逆概念）
 
-> **执行模型（强制）**：必须由 **Codex `gpt-6.2-astra`**、reasoning `high`、full access 执行；运行前核对 `codex login status` 与 `codex debug models`，运行开始后核对日志实际模型 ID。DSH 子代理名 `astra` 不是模型，禁止替代。日志按 `docs/runs/README.md` 保存。Astra 必须在 Codex Sol 完成、G1 关闭后启动。
+> **执行模型（强制）**：必须由 **Codex `gpt-6.2-astra`**、reasoning `high`、full access 执行；运行前核对 `codex login status` 与 `codex debug models`，运行开始后核对日志实际模型 ID。DSH 子代理名 `astra` 不是模型，禁止替代。日志按 `docs/runs/README.md` 保存。G1 已关闭（Codex Sol，2026-12-11）；按 D36 启动。
 > **启动模式（用户 2026-12-11 决定，D36）**：G1 关闭后、G2 **未完成**时，做**可逆概念布局**：不得冻结外廓/开孔/结构，不得输出 DXF/加工图；所有依赖未测项的结论必须写成敏感性，G2 后复核。
-> 开工核对：`git rev-parse HEAD` 不早于 Codex Sol 的验收 commit 且工作区干净；G1 验收记录由 lead 在 Codex Sol 通过后写入；Sol manifest 应 `partial=false`。G2 未完成是已知前提，**不再是停工理由**，但报告中必须逐项列出“哪个实测会改变推荐”。
+> 开工核对：`git rev-parse HEAD` 不早于 `7affc03` 且工作区干净；G1 记录见 `docs/sol-r1-acceptance.md`；Sol manifest 应 `partial=false`。G2 未完成是已知前提，**不再是停工理由**，但报告中必须逐项列出“哪个实测会改变推荐”。
 > 仓库：`https://github.com/YupenBob/hajivili`。开工前 `git pull`，以 `git rev-parse HEAD` 为准。
 
 ---

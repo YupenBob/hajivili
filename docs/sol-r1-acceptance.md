@@ -1,63 +1,63 @@
-# Sol R1 元件模型库 · 初步技术验收记录（工具链不符，待 Codex Sol）
-
-> **2026-12-11 工具链更正（重要）**：本文件验收的 Sol R1 实际由 **DSH 子代理（DeepSeek V4.1 Flash）** 执行，**不是 Codex `gpt-6.2-sol`**。技术检查（161 项、复现 0 差异）有效，但不满足项目指定的执行模型；**G1 不能据此关闭**。产物保留为 preliminary，待 Codex Sol 复核/重做后重新验收。
+# Sol R1 元件模型库 · Codex Sol 验收记录
 
 - 验收日期：2026-12-11
-- 验收人：lead（项目总控）；**执行模型：DSH 子代理 / DeepSeek V4.1 Flash（非 Codex Sol）**
-- 交付分支：`sol/models-r1`，交付 commit `2878fe2`；合并 commit `391afba`
-- 范围：M01、M02、M01_M02 组合、J、K、L01、A01、D01、E01、P01（9 类 + 1 组合）
-- 结论：**仅技术自检通过；G1 未关闭**。执行模型不符合要求；本记录不能作为 G1 关闭依据。
+- 验收人：lead（项目总控）
+- 结论：**G1 模型级验收通过**。这是模型级通过，**不是实物验证、不是装配级碰撞、不是电气或制造放行**。
 
-## 1. 验收检查
+## 1. 执行身份与证据
+
+| 项 | 记录 |
+|---|---|
+| 角色 | Sol（Codex GPT-6.2-Sol） |
+| 渠道 | Codex CLI 0.169.0，`session_meta.originator=codex_exec` |
+| 模型 / 档位 | `gpt-6.2-sol` / `high`（`turn_context` 与 session rollout 核验） |
+| 提供方 / 认证 | `openai`；`codex login status` = `Logged in using ChatGPT` |
+| 工作目录 / 分支 | `/home/ubuntu/hajivili-codex-sol` / `sol/codex-r1` |
+| 基线 / 生成源提交 | `c4861ba` / `3d64f78` |
+| 交付 commit | `25d59b0`（模型库）；`00dc12c`（运行清单） |
+| 合并 commit | `7affc03` |
+| Session | `01a265d3-99db-71e2-9422-ff25ec30420b` |
+| 运行清单 | [docs/runs/2026-12-11-codex-sol.md](runs/2026-12-11-codex-sol.md) |
+| 原始日志 / 模型摘录 | [raw/codex-sol-r1.jsonl](runs/raw/codex-sol-r1.jsonl) / [raw/codex-sol-r1.model.json](runs/raw/codex-sol-r1.model.json) |
+
+模型 ID 与推理档位不是推测：`turn_context` 与 session rollout 均为 `gpt-6.2-sol` / `high` / provider `openai`；运行清单记录了命令、session、基线与退出码。此前的 DSH preliminary 产物只作为被审查输入，未被直接验收。
+
+## 2. 审查方式
+
+Codex Sol 没有推倒重建，而是逐类独立复核 DSH preliminary 库：
+
+- 对照 `hardware/components.json`、S01/S02、S03 照片和 S08 规则；
+- 逐件回读 body/material/envelopes，检查有效性、壳闭合、正体积、Body/Connector 分离；
+- 复跑并扩展 `check_models.py` / `check_repro.py`；
+- 保留 24 个 STEP 的原始几何与 DATA 区（仅补文件头制造状态），其余 55 个按证据修订；
+- 修订记录写入 `hardware/models/validation.md`，决策记录 D39。
+
+**未修改** `components.json` / `bom.json` / `gpio-map.json` / 冻结需求；无 `measured` 值；无 DXF/DWG/NC。所有导出标记 `provisional / NOT FOR FABRICATION`。
+
+## 3. 独立复验结果
 
 | 检查 | 结果 |
 |---|---|
-| 变更范围 | `git diff --name-only d8226d5..2878fe2` 只有 `hardware/models/`；未改 components/bom/gpio/需求 |
-| manifest | 10 条，`partial=false`，所有 body/material/envelope 路径存在 |
-| body/material 分离 | 每个条目有 Body-only `body_step` 与 Body+Connector `material_step`；M01 首发曾混装，已由 `3cde7ec` 修正 |
-| 六类包络 | Body/Connector/Cable/Motion/Service(normal+maintenance)/Mount 齐全或带 `not_applicable` 原因 |
-| 模型级测试 | `check_models.py`：161 项通过 / 0 失败 / 0 警告 |
-| 复现性 | `check_repro.py`：临时目录整库重生成，10 项包围盒/实体数/体积差 0.000000 |
-| 数据边界 | 无 `measured`；未修改权威 JSON；P01 为 candidate；全部 provisional / NOT FOR FABRICATION |
-| 禁止产物 | 无 DXF/DWG/NC/加工文件；无整机布局/侧壁/支架 |
-| 仓库校验 | `tools/check_repo.py`：0 错误 / 0 警告（合并后主工作区） |
+| manifest | 10 条（9 类 + M01_M02），`partial=false`，路径全部存在 |
+| 模型级检查 | `check_models.py`：**449 项通过 / 0 失败** |
+| 复现性 | `check_repro.py`：**79 个 STEP 全部逐实体复现，0 失败** |
+| 仓库检查 | `tools/check_repo.py`：0 错误 / 0 警告 |
+| 单元测试 | 仓库 7 项通过 |
+| 假设 | 72 条，均有来源/依据/影响/回填/可信度，且被 manifest 引用 |
+| 权威数据 | 指纹一致；无 `measured`；无越界修改 |
+| 依赖 | CadQuery 2.7.0 + OCP 7.9.3.1.1；`pip check` 1 项声明区间差异，已记录 |
 
-## 2. 包围盒（导出后回读）
+## 4. 关键修订与仍需 G2 的项
 
-| ID | qty | body bbox (mm) | material bbox (mm) | 备注 |
-|---|---|---|---|---|
-| M01 | 1 | 51.1×28.3×4.7 | 51.1×28.3×7.7 | 针尾到 −3.0，含于 material |
-| M02 | 1 | 65.8×51.3×12.6 | 65.8×51.3×12.6 | 母座高度为假设 |
-| M01_M02 | 1 | 65.8×51.3×18.3 | 65.8×51.3×18.3 | 组合占位只此一套 |
-| J | 2 | 33.4×26.8×29.5 | 33.4×31.8×29.5 | Motion 为保守回转包络 |
-| K | 8 | 19.9×13.3×14.0 | 24.9×13.3×14.0 | Motion 为静止+下压并集 |
-| L01 | 1 | 55.7×21.4×12.8 | 60.7×21.4×12.8 | 总高 12.8 为假设 |
-| A01 | 1 | 18.5×15.6×10.1 | 18.5×19.92×11.6 | 总高/8.7 基准为假设 |
-| D01 | 1 | 108.04×61.74×4.6 | 108.04×61.74×11.7 | AA 居中为假设 |
-| E01 | 1 | 37.0×16.0×4.1 | 42.0×16.0×11.0 | 针序/地址未知 |
-| P01 | 0 装+1 候选 | 76.2×41.0×20.3 | 99.7×41.0×20.3 | 仅几何；未获老师供电批准 |
+- M01/M02：针座/针尾、I/O 排、DC/辅助排针干涉、M01 在 M02 上的实际刚体变换与 USB 位置。
+- J/K：摇杆轴向与裙/杆/帽连续运动包络；按键中段、焊点、胶区避让与下压扫掠。
+- L01：连接耳—窄颈—灯区轮廓；灯心仍为低可信占位。
+- A01/D01/E01：连接器/线束方向、D01 背面贴合、E01 侧向 I2C 电缆。
+- **G2 仍必须实测**：D01 AA 偏移/孔/厚度、J 帽径/起面/运动、K 行程/焊点、L01 灯心/总高、M01/M02 板厚/母座/堆叠、E01 针序、A01 总高、P01 候选；不得据本模型冻结开孔或外廓。
 
-## 3. 必须带入 Astra 的低可信假设
+## 5. 放行
 
-1. **M02 母座/堆叠**：`stack_gap=12` 被当作板面净距，母座高 11.0（A-M02-01/02）；若实为 8.5 普通母座，组合高与插入深度都要改。
-2. **M02 的 6.28**：解释为装配链，M01 偏移 +4.35（A-M02-03，低可信度，非孔距）。
-3. **J**：29.5 自 PCB 外缘、疑含 0.9 板厚；1.3/2.00 端点、±25°、下压 1.0 mm 均为占位（A-J-01/02/03/08/09）；帽径/孔位/运动仍 null。
-4. **L01**：总高按 12.8（含 PCB）占位；三灯中心按三等分占位（A-L01-01/02）；LED 中心权威值仍 null。
-5. **D01**：AA 居中只是假设（A-D01-02）；AA 垂直边距估算仅约 3.03 mm，实测前禁止开前框孔。
-6. **E01**：针序/地址/上拉未知；模型只做到通用包络。
-7. **A01**：8.7 解释为 PCB 顶面→发声体顶面，总高 10.1 为计算值（A-A01-02）。
-8. **P01**：线缆/插头仅几何占位；候选，0 装机；未获老师批准不得供电。
-
-## 4. 已知限制
-
-- `manifest.source_commit` 为 `9380008`（最后生成时的 HEAD）；交付 commit 为 `2878fe2`。两者之间只增加 D01/E01/P01 源码与最终证据提交；`check_repro.py` 已从当前源码全量重生成并逐项一致，可复现性成立。后续生成时固定 source_commit。
-- 预览图为 matplotlib 临时渲染，M01 板面深色三角是共面实体着色伪影；以 STEP 回读与 `check_models.py` 为准。
-- 没有实测、没有装配级碰撞、没有重心/天线实测、没有电气验证、没有加工放行。
-- 孔目标区（M01/M02/J/L01/A01/D01 部分）是假设位置，**禁止直接开孔**；P01 不得供电。
-
-## 5. 下一步
-
-1. G2：按 `docs/measurement-plan.md` 实测屏幕/PCF/摇杆/灯/按键/主控/板厚，回填 S09。
-2. G2 通过后，Astra 才能消费模型库做布局 Round 1；低可信假设必须列入敏感性。
-3. Codex 可独立推进主机仿真，真实驱动等 T41/G2。
-4. 任何 DXF/加工文件在 G6 前保持 NOT FOR FABRICATION。
+- **G1 关闭（模型级）**：Codex Sol 产物通过独立复验，可作为 Astra 输入。
+- **G2 未开始**：来料实测仍待完成；Astra 按 D36 只做可逆概念，不冻结。
+- **G3 未开始**：布局方案需 Astra 交付后由 York/ZTY/lead 选择。
+- 任何 DXF/加工文件在 G6 前保持 `NOT FOR FABRICATION`。

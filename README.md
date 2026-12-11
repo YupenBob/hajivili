@@ -6,10 +6,10 @@
 
 ## 当前状态（2026-12-11）
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
-- **尚未完成电气验证、三维碰撞检测或加工放行**；Sol R1 有一版技术自检通过的 provisional 模型库，但它由 DSH 子代理而非 Codex GPT-6.2-Sol 执行，**G1 未关闭**（见 [记录](docs/sol-r1-acceptance.md)）。
-- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Codex Sol/Astra 待额度确认后按 `gpt-6.2-sol` / `gpt-6.2-astra` 重跑；DSH 代跑产物只作 preliminary。
+- **尚未完成电气验证、三维碰撞检测或加工放行**；Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与修订，并通过 G1 模型级验收（见 [记录](docs/sol-r1-acceptance.md)）。
+- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Codex Sol 已完成；Codex Astra 正在按 `gpt-6.2-astra` / high 启动；每次运行核验模型并留日志。
 - GPT 整理的[手稿释读稿](hardware/references/handwritten-notes.md)已归档并经原图关键点抽查（摇杆侧视旋转 90°、2.95=轴向总高、2.58=裙边）；释读不是实测，不确定项保留在参数库 `raw_annotations`。
-- Sol 元件库 → 到货实测 → Astra 概念布局依次放行；G1+G2 通过前不启动 Astra 整机求解，以避免返工。
+- Astra 按 D36 先做可逆概念布局；G2 实测后必须复核，G2 前不冻结外廓/开孔。
 - 2 mm 木板，学校激光切割＋雕刻；AutoCAD。加工、焊接及电源安全由老师负责确认。
 - 所有既有 59 张照片保留原始 Git blob；本轮复核 59/59 存在且 SHA-1 与索引一致。不上传购物/聊天截图中的私人信息。
 
