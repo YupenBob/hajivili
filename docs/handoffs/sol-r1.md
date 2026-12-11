@@ -1,6 +1,8 @@
-# Sol · R1 移交提示词（元件参数化模型库）
+# Sol · R1 任务书（元件参数化模型库，Codex `gpt-6.2-sol`）
 
-> 转交方式：把以下全文发给 Sol。仓库：`https://github.com/YupenBob/hajivili`。基线：开工时 `git pull` 后运行 `git rev-parse HEAD`，把 hash 写进交付报告；**不要使用任何旧 hash 或旧 commit checkout**。若工作区不干净或 HEAD 早于 `9d051f0`（L01/J 修订），先停下回报。
+> **执行模型（强制）**：必须由 **Codex `gpt-6.2-sol`**、reasoning `high`、full access 执行；运行前核对 `codex login status` 与 `codex debug models`，运行开始后核对日志中的实际模型 ID。DSH 子代理名 `sol` 不是模型，禁止替代。日志与运行清单按 `docs/runs/README.md` 保存。
+> **工作方式（2026-12-11 用户决定）**：`hardware/models/` 已有一版 **DSH 代跑的 preliminary 库**。本轮不是无条件推倒重建，而是**独立审查 + 必要修订**：逐类复核数据来源、几何、包络、manifest/测试；能保留的保留，必须重建的说明证据并只改必要部分。不得删除仍有效的成果来“重置”。
+> 仓库：`https://github.com/YupenBob/hajivili`。基线：开工时 `git pull` 后运行 `git rev-parse HEAD`，把 hash 写进交付报告；**不要使用任何旧 hash 或旧 commit checkout**。若工作区不干净或 HEAD 早于 `5949bba`（工具链更正后），先停下回报。
 
 ---
 
@@ -42,6 +44,16 @@
 | P01 | 双 18650 电池盒 | 0 装机 + 1 候选 | **仅几何占位**；不做电路、不做接线、不指导电池改造 |
 
 每个元件分离六类实体/包络：**Body、Connector、Cable、Motion、Service、Mount**。实际材料实体与禁占空间分开存放；允许按功能有意重叠，但要在 manifest 里说明。整机统计时 M01/M02 只取组合占位一套，避免重复。
+
+## 2A. 审查基线（硬性）
+
+现有 `hardware/models/` 是 preliminary，不是 G1 通过。必须逐类独立复核，不得因为“看起来能跑”就整库接受：
+
+1. 对照 `hardware/components.json`、`raw_annotations`、S08/S09 规则、照片与手稿，检查每个尺寸的来源/基准/状态；不得把假设写成实测。
+2. 回读每个 body/material STEP，检查实体有效性、壳闭合、bbox 与 manifest 一致；检查 body_step 只含 Body、material_step 含 Body+Connector。
+3. 检查六类包络、运行/维修工况、Mount/Service 的语义；检查 assumptions 是否逐项引用、是否有未登记的临时值。
+4. 复跑 `check_models.py`、`check_repro.py`；必要时补测试。记录每一项的接受/修订/重建及理由。
+5. 保留仍然有效的模型/包络/测试；只有出现明确错误、无法追溯或违反契约时才重建该部分。禁止以“重新开始”为由删除全部产物。
 
 ## 3. 坐标、单位与接口约定
 
@@ -128,3 +140,5 @@ hardware/models/
 8. 明确声明：未做布局、未做制造放行、模型级验证≠实物验证。
 
 有阻塞先报告，不要静默交付半成品。
+
+- 运行日志目录：`docs/runs/`（每次委派必须记录渠道、模型 ID、档位、命令、session、HEAD、原始日志）

@@ -38,4 +38,5 @@
 | D34 | BOM 计数口径 | `installed` 仅计已选定并获准进入 V1 的件（16）；P01 电池盒为 `candidate`（1），未获教师供电批准前不计入装机；`spare` 单列（1）；components.qty = installed + candidate |
 | D35 | 执行额度与转交 | 用户 2026-12-11 明确：Codex 是唯一需控制额度的执行方；其余不设额度顾虑。Astra 按 D36 在 G2 前做可逆概念、G2 后复核；Sol/Codex 每轮附 `git rev-parse HEAD` 与干净工作区，不按旧 hash 开工 |
 | D37 | 执行模型绑定 | 项目指定的 Sol/Astra 是 **Codex `gpt-6.2-sol` / `gpt-6.2-astra`**；DSH 子代理名 `sol`/`astra` 不是模型，底层模型不同时不得冒充。派发前必须核对 Codex 模型 slug 与 reasoning；DSH 代跑产物只能标 preliminary，不得关闭 G1/G3 |
+| D38 | 跨模型运行日志 | 每次委派保留渠道、模型 ID、推理档位、命令、认证、worktree/branch、HEAD、session/thread id、原始日志；日志存 `docs/runs/`。运行开始先核对实际模型，不一致立即停止。禁止 DSH 子代理冒名 |
 | D36 | Astra 提前启动（G2 前） | 用户 2026-12-11 决定：G1 已过、G2 未完成时允许 Astra 做**可逆概念布局**；禁止冻结外廓/开孔/结构、禁止 DXF/加工图；所有未测项列敏感性，G2 后必须复核；本轮要求多分类 + 冗余备选，不是单一方案。目的：提前暴露空间冲突，不等全部实测 |

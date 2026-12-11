@@ -1,8 +1,8 @@
-# Astra · R1 提前启动（G2 前可逆概念布局）
+# Astra · R1 任务书（Codex `gpt-6.2-astra`，G2 前可逆概念）
 
-> **2026-12-11 工具链更正**：此前 DSH Sol 代跑产物**不是 Codex GPT-6.2-Sol，G1 未关闭**；DSH Astra 已停。Astra **只允许 Codex `gpt-6.2-astra` 在 Codex Sol 完成后启动**。本任务书保留多分类/冗余要求。
+> **执行模型（强制）**：必须由 **Codex `gpt-6.2-astra`**、reasoning `high`、full access 执行；运行前核对 `codex login status` 与 `codex debug models`，运行开始后核对日志实际模型 ID。DSH 子代理名 `astra` 不是模型，禁止替代。日志按 `docs/runs/README.md` 保存。Astra 必须在 Codex Sol 完成、G1 关闭后启动。
 > **启动模式（用户 2026-12-11 决定，D36）**：G1 关闭后、G2 **未完成**时，做**可逆概念布局**：不得冻结外廓/开孔/结构，不得输出 DXF/加工图；所有依赖未测项的结论必须写成敏感性，G2 后复核。
-> 开工核对：`git rev-parse HEAD` 不早于 `b7f9e30` 且工作区干净；G1 验收记录见 `docs/sol-r1-acceptance.md`；Sol manifest 应 `partial=false`。G2 未完成是已知前提，**不再是停工理由**，但报告中必须逐项列出“哪个实测会改变推荐”。
+> 开工核对：`git rev-parse HEAD` 不早于 Codex Sol 的验收 commit 且工作区干净；G1 验收记录由 lead 在 Codex Sol 通过后写入；Sol manifest 应 `partial=false`。G2 未完成是已知前提，**不再是停工理由**，但报告中必须逐项列出“哪个实测会改变推荐”。
 > 仓库：`https://github.com/YupenBob/hajivili`。开工前 `git pull`，以 `git rev-parse HEAD` 为准。
 
 ---
@@ -23,7 +23,7 @@
 3. `docs/requirements.md`、`docs/design-baseline.md`、`docs/design-decisions.md`
 4. `docs/task-board.md`（当前状态与门槛）
 5. `hardware/components.json`、`bom.json`、`constraints.json`、`gpio-map.json`
-6. `hardware/models/manifest.json`、`validation.md`、`assumptions.json`（Sol 交付）、`docs/sol-r1-acceptance.md`
+6. `hardware/models/manifest.json`、`validation.md`、`assumptions.json`（Codex Sol 交付后）
 7. `docs/measurement-plan.md`（尚未回填；G2 待做）
 8. `docs/source-register.md`、`docs/open-issues.md`、`docs/manufacturing.md`、`tests/acceptance.md`
 9. `hardware/references/handwritten-notes.md`（手稿释读；原图优先，不是实测）
@@ -107,7 +107,7 @@
 - 本轮只做概念比较，不细化零件、不做完整 CAD；G2 完成后必须重新核对关键净空与开孔。
 - 不重复 Sol 的建模工作；不逐个重画元件。
 - 一次交付完整报告；有阻塞先说明，不要反复来回。
-- 交付回报：commit、文件清单、两套方案关键数字、推荐、G2 复核清单、明确限制；无 push 权限时交 patch/commit bundle，不直推 main。
+- 交付回报：commit、文件清单、方案关键数字、推荐、G2 复核清单、明确限制、模型核验结果与日志路径；无 push 权限时交 patch/commit bundle，不直推 main。
 
 ## 8. 不做清单
 
