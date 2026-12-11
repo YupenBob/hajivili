@@ -1,0 +1,360 @@
+{
+  "source_commit": "1ed72a3fb3f84948705da2f8ad5924cd22831134",
+  "images": [
+    {
+      "path": "00_总览.jpg",
+      "original_path": "00_总览.jpg",
+      "blob_sha": "6c2c3af0b9cc6a02d57e8a3dc4b693430872f696",
+      "classification": "00_总览.jpg"
+    },
+    {
+      "path": "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg",
+      "original_path": "01_ESP32主控板/01-01_ESP32开发板-俯视正面.jpg",
+      "blob_sha": "783425f7d9108fd481f91915c3cba51cd0fbef8c",
+      "classification": "01_ESP32主控板"
+    },
+    {
+      "path": "01_ESP32主控板/01-02_ESP32开发板-侧面.jpg",
+      "original_path": "01_ESP32主控板/01-02_ESP32开发板-侧面.jpg",
+      "blob_sha": "58c97c83e39d493d65dda9541936c51ffb3d1114",
+      "classification": "01_ESP32主控板"
+    },
+    {
+      "path": "01_ESP32主控板/01-03_ESP32开发板-接口侧.jpg",
+      "original_path": "01_ESP32主控板/01-03_ESP32开发板-接口侧.jpg",
+      "blob_sha": "40d9f716bbeb1e87d75d9fed8ae728d567b64fde",
+      "classification": "01_ESP32主控板"
+    },
+    {
+      "path": "01_ESP32主控板/01-04_ESP32开发板-斜前.jpg",
+      "original_path": "01_ESP32主控板/01-04_ESP32开发板-斜前.jpg",
+      "blob_sha": "a4226a04ebf800eb7202a17ba168a5c4a5c48cfa",
+      "classification": "01_ESP32主控板"
+    },
+    {
+      "path": "01_ESP32主控板/01-05_ESP32开发板-斜侧.jpg",
+      "original_path": "01_ESP32主控板/01-05_ESP32开发板-斜侧.jpg",
+      "blob_sha": "334136bb55412f6b4507e3debcc07faeb267abda",
+      "classification": "01_ESP32主控板"
+    },
+    {
+      "path": "01_ESP32主控板/01-06_ESP32开发板-背面.jpg",
+      "original_path": "01_ESP32主控板/01-06_ESP32开发板-背面.jpg",
+      "blob_sha": "b3e9610c3dc8b08fc9fc0b0a68d1a2e2e728cd1f",
+      "classification": "01_ESP32主控板"
+    },
+    {
+      "path": "02_ESP32扩展底板/02-01_扩展底板含ESP32-斜侧.jpg",
+      "original_path": "02_ESP32扩展底板/02-01_扩展底板含ESP32-斜侧.jpg",
+      "blob_sha": "c02532596c0bb7f15aa6797fde20aaa9c45cbd51",
+      "classification": "02_ESP32扩展底板"
+    },
+    {
+      "path": "02_ESP32扩展底板/02-02_扩展底板含ESP32-斜俯.jpg",
+      "original_path": "02_ESP32扩展底板/02-02_扩展底板含ESP32-斜俯.jpg",
+      "blob_sha": "4fcf6691c09778004e083c3239cd200e93a17709",
+      "classification": "02_ESP32扩展底板"
+    },
+    {
+      "path": "03_三色LED交通灯模块/03-01_三色LED交通灯-正面.jpg",
+      "original_path": "03_三色LED交通灯模块/03-01_三色LED交通灯-正面.jpg",
+      "blob_sha": "2dfe83d3a3a95afd2a52c067cdf483e3296a348d",
+      "classification": "03_三色LED交通灯模块"
+    },
+    {
+      "path": "03_三色LED交通灯模块/03-02_三色LED交通灯-斜侧.jpg",
+      "original_path": "03_三色LED交通灯模块/03-02_三色LED交通灯-斜侧.jpg",
+      "blob_sha": "24a322d84ce2d3e75393cdfb3041817c05bc54d8",
+      "classification": "03_三色LED交通灯模块"
+    },
+    {
+      "path": "04_蓝色按键模块/04-01_按键模块-斜侧.jpg",
+      "original_path": "04_蓝色按键模块/04-01_按键模块-斜侧.jpg",
+      "blob_sha": "7dc10a50bf1e8e654eb73ee34bde32c276d7f38f",
+      "classification": "04_蓝色按键模块"
+    },
+    {
+      "path": "04_蓝色按键模块/04-02_按键模块-正面.jpg",
+      "original_path": "04_蓝色按键模块/04-02_按键模块-正面.jpg",
+      "blob_sha": "83c2bf3c909b58a4dcf70381b8f5b9f8dc5f2b53",
+      "classification": "04_蓝色按键模块"
+    },
+    {
+      "path": "04_蓝色按键模块/04-03_按键模块-近景.jpg",
+      "original_path": "04_蓝色按键模块/04-03_按键模块-近景.jpg",
+      "blob_sha": "ec70ff3de2aa45d26f10d0450ead7aef69c33335",
+      "classification": "04_蓝色按键模块"
+    },
+    {
+      "path": "04_蓝色按键模块/04-04_按键模块-背面.jpg",
+      "original_path": "04_蓝色按键模块/04-04_按键模块-背面.jpg",
+      "blob_sha": "c2d91c1c255545d40f609bd9cce61bb594c5e431",
+      "classification": "04_蓝色按键模块"
+    },
+    {
+      "path": "05_单色LED模块/05-01_红色LED-正面.jpg",
+      "original_path": "05_单色LED模块/05-01_红色LED-正面.jpg",
+      "blob_sha": "3aa84fd898df91d9aba62bb43623ed5c496daa3b",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-02_四色LED集合.jpg",
+      "original_path": "05_单色LED模块/05-02_四色LED集合.jpg",
+      "blob_sha": "316be7e27c83559dc06e6a588320db61d0c76c7c",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-03_绿色LED-斜侧.jpg",
+      "original_path": "05_单色LED模块/05-03_绿色LED-斜侧.jpg",
+      "blob_sha": "3f792fc31ee98d210b5dc46e34c8d5d50afc2d14",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-04_绿色LED-正面.jpg",
+      "original_path": "05_单色LED模块/05-04_绿色LED-正面.jpg",
+      "blob_sha": "4d709a004f9a9de135ab3555f32de9deac977d2b",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-05_蓝色LED-斜侧.jpg",
+      "original_path": "05_单色LED模块/05-05_蓝色LED-斜侧.jpg",
+      "blob_sha": "66f75543e0029046981e69c124316ad109ef4c19",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-06_蓝色LED-俯视.jpg",
+      "original_path": "05_单色LED模块/05-06_蓝色LED-俯视.jpg",
+      "blob_sha": "4597567bca64779f46095711d4dab620fb0582bf",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-07_蓝色LED-正面.jpg",
+      "original_path": "05_单色LED模块/05-07_蓝色LED-正面.jpg",
+      "blob_sha": "f0fe0f5fad344275005b7975e1925b343f718e43",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-08_蓝色LED-另一角度.jpg",
+      "original_path": "05_单色LED模块/05-08_蓝色LED-另一角度.jpg",
+      "blob_sha": "201e175614ff3e451faf509e8e7c9a9f50bd6cef",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-09_蓝绿LED对照.jpg",
+      "original_path": "05_单色LED模块/05-09_蓝绿LED对照.jpg",
+      "blob_sha": "57f4c042990616804fe54b564b1a252ec3974f90",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-10_黄色LED-正面.jpg",
+      "original_path": "05_单色LED模块/05-10_黄色LED-正面.jpg",
+      "blob_sha": "58e6d89420b70dcea46888fd3a9d0dc0b618b409",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-11_黄色LED-斜侧.jpg",
+      "original_path": "05_单色LED模块/05-11_黄色LED-斜侧.jpg",
+      "blob_sha": "407a7b5d8489ba32b16ea44c601f33706db61ac3",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-12_黄色LED-俯视.jpg",
+      "original_path": "05_单色LED模块/05-12_黄色LED-俯视.jpg",
+      "blob_sha": "75c6650828ef995b14146c35e5798c672f07afd9",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "05_单色LED模块/05-13_黄红LED对照.jpg",
+      "original_path": "05_单色LED模块/05-13_黄红LED对照.jpg",
+      "blob_sha": "bc1b8f883239431f048db49c64f2724392179ed8",
+      "classification": "05_单色LED模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-01_摇杆模块-斜侧.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-01_摇杆模块-斜侧.jpg",
+      "blob_sha": "5fcab3d5e3cab8742f4d1e76cbfad214e87a3d56",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-02_摇杆模块-侧前.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-02_摇杆模块-侧前.jpg",
+      "blob_sha": "fb8f21a2126689f8578e8e658ce3b114a8a8895f",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-03_摇杆模块-正面.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-03_摇杆模块-正面.jpg",
+      "blob_sha": "51a2e8c805b4bbd5df4bdcce32de4821722f519d",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-04_摇杆模块-底面.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-04_摇杆模块-底面.jpg",
+      "blob_sha": "df8698a9f5e22074763234625f600d3bbda4b533",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-05_摇杆模块-斜前.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-05_摇杆模块-斜前.jpg",
+      "blob_sha": "5b2d3b72aaf1729c03f08bdec540724e9d18a0fb",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-06_摇杆模块-正视.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-06_摇杆模块-正视.jpg",
+      "blob_sha": "6c8a127b5ad2563215409a154ee643f370deff1c",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-07_摇杆模块-正前.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-07_摇杆模块-正前.jpg",
+      "blob_sha": "4dc951a2838058ed8361a733c703298a30e2c746",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "06_PS2双轴摇杆模块/06-08_摇杆模块-竖放.jpg",
+      "original_path": "06_PS2双轴摇杆模块/06-08_摇杆模块-竖放.jpg",
+      "blob_sha": "3a6b02cd8b70c2cfa1936f25bd97d67eb7ef8a4e",
+      "classification": "06_PS2双轴摇杆模块"
+    },
+    {
+      "path": "07_蓝色四位数码管/07-01_四位数码管-正面.jpg",
+      "original_path": "07_蓝色四位数码管/07-01_四位数码管-正面.jpg",
+      "blob_sha": "dfeec97013bc6538e70e52fe0b54b29c555e954e",
+      "classification": "07_蓝色四位数码管"
+    },
+    {
+      "path": "08_黑色四位数码管显示模块/08-01_数码管模块-俯拍.jpg",
+      "original_path": "08_黑色四位数码管显示模块/08-01_数码管模块-俯拍.jpg",
+      "blob_sha": "4131d542cc34b656bf478a9fe6015bb23da82ff3",
+      "classification": "08_黑色四位数码管显示模块"
+    },
+    {
+      "path": "08_黑色四位数码管显示模块/08-02_数码管模块-正面.jpg",
+      "original_path": "08_黑色四位数码管显示模块/08-02_数码管模块-正面.jpg",
+      "blob_sha": "948eca5a93c368a1fcaab1fc65fbba8c08da2ade",
+      "classification": "08_黑色四位数码管显示模块"
+    },
+    {
+      "path": "08_黑色四位数码管显示模块/08-03_数码管模块-侧面.jpg",
+      "original_path": "08_黑色四位数码管显示模块/08-03_数码管模块-侧面.jpg",
+      "blob_sha": "7a7509c54d36d88c9e6c7cb915202d281e69ae8c",
+      "classification": "08_黑色四位数码管显示模块"
+    },
+    {
+      "path": "08_黑色四位数码管显示模块/08-04_数码管模块-斜侧.jpg",
+      "original_path": "08_黑色四位数码管显示模块/08-04_数码管模块-斜侧.jpg",
+      "blob_sha": "f79090ddc654f4d708f557985d06e2bd17f8f88d",
+      "classification": "08_黑色四位数码管显示模块"
+    },
+    {
+      "path": "09_TM1637数码管驱动板/09-01_TM1637数码管驱动板-背面.jpg",
+      "original_path": "09_麦克风声音传感器模块/09-01_麦克风模块-俯拍.jpg",
+      "blob_sha": "0a38f288ffb9924feea1c4204128a5ad1210b858",
+      "classification": "09_TM1637数码管驱动板"
+    },
+    {
+      "path": "10_锂聚合物电池/10-01_锂电池-黑色-俯视.jpg",
+      "original_path": "10_锂聚合物电池/10-01_锂电池-黑色-俯视.jpg",
+      "blob_sha": "04fb798443d2c176f559491c490f5b9536e20bc2",
+      "classification": "10_锂聚合物电池"
+    },
+    {
+      "path": "10_锂聚合物电池/10-02_锂电池-银色-俯视.jpg",
+      "original_path": "10_锂聚合物电池/10-02_锂电池-银色-俯视.jpg",
+      "blob_sha": "8a4339a40433bee982b7500a5c66c26d003a6f3c",
+      "classification": "10_锂聚合物电池"
+    },
+    {
+      "path": "10_锂聚合物电池/10-03_锂电池-银色-带线.jpg",
+      "original_path": "10_锂聚合物电池/10-03_锂电池-银色-带线.jpg",
+      "blob_sha": "c3f7349bad4e52cc948e71fba398c58d03a1c479",
+      "classification": "10_锂聚合物电池"
+    },
+    {
+      "path": "10_锂聚合物电池/10-04_锂电池-银色-斜放.jpg",
+      "original_path": "10_锂聚合物电池/10-04_锂电池-银色-斜放.jpg",
+      "blob_sha": "6c8daf425b26da89f23e02170df2e69bd9b7e230",
+      "classification": "10_锂聚合物电池"
+    },
+    {
+      "path": "11_有源蜂鸣器模块/11-01_蜂鸣器-正面.jpg",
+      "original_path": "11_有源蜂鸣器模块/11-01_蜂鸣器-正面.jpg",
+      "blob_sha": "b7bb812656e8f6a3578ba77ebaf3429a75ddaaff",
+      "classification": "11_有源蜂鸣器模块"
+    },
+    {
+      "path": "11_有源蜂鸣器模块/11-02_蜂鸣器-背面.jpg",
+      "original_path": "11_有源蜂鸣器模块/11-02_蜂鸣器-背面.jpg",
+      "blob_sha": "c7bd69afbbea054a34c862a85c1763a8bc975e07",
+      "classification": "11_有源蜂鸣器模块"
+    },
+    {
+      "path": "11_有源蜂鸣器模块/11-03_蜂鸣器-侧面.jpg",
+      "original_path": "11_有源蜂鸣器模块/11-03_蜂鸣器-侧面.jpg",
+      "blob_sha": "0b0e55d090eec23024927fb5ff474ae4b7c5652f",
+      "classification": "11_有源蜂鸣器模块"
+    },
+    {
+      "path": "11_有源蜂鸣器模块/11-04_蜂鸣器-斜侧.jpg",
+      "original_path": "11_有源蜂鸣器模块/11-04_蜂鸣器-斜侧.jpg",
+      "blob_sha": "224b44d7da190f1ba07d07ca493af2ac5553aa0d",
+      "classification": "11_有源蜂鸣器模块"
+    },
+    {
+      "path": "12_双18650电池盒/12-01_电池盒-正面.jpg",
+      "original_path": "12_AA电池盒/12-01_电池盒-正面.jpg",
+      "blob_sha": "dc6ccd40b240aa05ec2159833b0f66bd6ae08d5d",
+      "classification": "12_双18650电池盒"
+    },
+    {
+      "path": "12_双18650电池盒/12-02_电池盒-斜侧.jpg",
+      "original_path": "12_AA电池盒/12-02_电池盒-斜侧.jpg",
+      "blob_sha": "99617f964b634d4905cf0df6f2644797ee2f0d8c",
+      "classification": "12_双18650电池盒"
+    },
+    {
+      "path": "12_双18650电池盒/12-03_电池盒-带DC线.jpg",
+      "original_path": "12_AA电池盒/12-03_电池盒-带DC线.jpg",
+      "blob_sha": "bdca7b8df60cf67c9a5f89d8b264032f24e5c65d",
+      "classification": "12_双18650电池盒"
+    },
+    {
+      "path": "12_双18650电池盒/12-04_电池盒-装电池俯视.jpg",
+      "original_path": "12_AA电池盒/12-04_电池盒-装电池俯视.jpg",
+      "blob_sha": "c93de80fe19a531bcdf50588de1dab6c9ad58000",
+      "classification": "12_双18650电池盒"
+    },
+    {
+      "path": "12_双18650电池盒/12-05_电池盒-装电池斜视.jpg",
+      "original_path": "12_AA电池盒/12-05_电池盒-装电池斜视.jpg",
+      "blob_sha": "d06820e0b710b902d1b51ae492183d32fb0c7a0e",
+      "classification": "12_双18650电池盒"
+    },
+    {
+      "path": "13_手绘电路笔记/13-01_尺寸草图-蜂鸣器与ESP32扩展板.jpg",
+      "original_path": "13_手绘电路笔记/13-01_尺寸草图-蜂鸣器与ESP32扩展板.jpg",
+      "blob_sha": "a4da84c454b4ea3aa873c4fcde8339f58407a0b7",
+      "classification": "13_手绘电路笔记"
+    },
+    {
+      "path": "13_手绘电路笔记/13-02_尺寸草图-按键与电池盒.jpg",
+      "original_path": "13_手绘电路笔记/13-02_尺寸草图-按键与电池盒.jpg",
+      "blob_sha": "02031f0253e94be4f69593bf8a0da769954b28e2",
+      "classification": "13_手绘电路笔记"
+    },
+    {
+      "path": "14_放大/14-01_尺寸图-按键-LED-电池盒.jpg",
+      "original_path": "14_放大/14-01_尺寸图-ESP32扩展板与各模块.jpg",
+      "blob_sha": "46949fb39953d751022986b41024664e63d86668",
+      "classification": "14_放大"
+    },
+    {
+      "path": "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+      "original_path": "14_放大/14-02_尺寸图-按键-LED-电池盒.jpg",
+      "blob_sha": "8c0dc179a06981c62165282550fd0bc3b1adffbd",
+      "classification": "14_放大"
+    }
+  ],
+  "notes": "保留全部图像blob；09、12及14两图更名；13原始手稿不改。未逐张高清复审，不将目录名当精确规格。"
+}

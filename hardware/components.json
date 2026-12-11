@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "unit": "mm",
+  "status": "pre_design",
+  "provenance": "S01/S02 hand sketches; S03 photos/early sketches; S04/S05 seller; S07 decisions; null unknown",
+  "components": [
+    {
+      "id": "M01",
+      "name": "ESP32 30P 开发板",
+      "model": "ESP32-WROOM-32 class (photo inference)",
+      "qty": 1,
+      "source": "S02/S03",
+      "dims": {
+        "length": {
+          "value": 51.1,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "开发板长度",
+          "status": "hand_sketch"
+        },
+        "width": {
+          "value": 28.3,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "开发板宽度",
+          "status": "hand_sketch"
+        },
+        "height": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "含针及元件完整高度",
+          "status": "unknown"
+        }
+      },
+      "pins": [
+        "EN",
+        "36",
+        "39",
+        "34",
+        "35",
+        "32",
+        "33",
+        "25",
+        "26",
+        "27",
+        "14",
+        "12",
+        "13",
+        "GND",
+        "VIN",
+        "23",
+        "22",
+        "1",
+        "3",
+        "21",
+        "19",
+        "18",
+        "5",
+        "17",
+        "16",
+        "4",
+        "2",
+        "15",
+        "GND",
+        "3V3"
+      ],
+      "notes": "典型4MB Flash未实测；MicroUSB下载、BOOT/EN可达性；保留天线净空。"
+    },
+    {
+      "id": "M02",
+      "name": "ESP32S 30P 扩展底板",
+      "qty": 1,
+      "source": "S02/S03",
+      "dims": {
+        "length": {
+          "value": 65.8,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "图示外廓，是否含DC突出待核",
+          "status": "hand_sketch"
+        },
+        "width": {
+          "value": 51.3,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "板外宽",
+          "status": "hand_sketch"
+        },
+        "pcb": {
+          "value": 1.6,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "PCB厚",
+          "status": "hand_sketch"
+        },
+        "board_separation": {
+          "value": 12,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "图示板间尺寸，非完整高度",
+          "status": "hand_sketch"
+        },
+        "assembly_height": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "M01+M02+针脚+插头",
+          "status": "unknown"
+        }
+      },
+      "pins": [
+        "G",
+        "V",
+        "S"
+      ],
+      "notes": "垂直排针，DC6.5–16V丝印，MicroUSB/USB-C及DC口；不是GPIO扩展器。"
+    },
+    {
+      "id": "J",
+      "name": "PS2双轴摇杆",
+      "qty": 2,
+      "source": "S02/S03",
+      "dims": {
+        "length": {
+          "value": 33.4,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "PCB",
+          "status": "hand_sketch"
+        },
+        "width": {
+          "value": 26.8,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "PCB",
+          "status": "hand_sketch"
+        },
+        "height": {
+          "value": 29.5,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "轴向总高，未含线",
+          "status": "hand_sketch"
+        },
+        "skirt_diameter": {
+          "value": 25.8,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "侧视径向标注",
+          "status": "hand_sketch"
+        },
+        "pcb": {
+          "value": 0.9,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "PCB厚",
+          "status": "hand_sketch"
+        },
+        "cap_diameter": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "手稿细字有歧义，勿采用旧14.8估值",
+          "status": "unknown"
+        },
+        "mount_holes": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "四孔坐标",
+          "status": "unknown"
+        },
+        "motion": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "偏转及下压包络",
+          "status": "unknown"
+        }
+      },
+      "pins": [
+        "GND",
+        "+5V",
+        "VRx",
+        "VRy",
+        "SW"
+      ],
+      "notes": "横向针；3.3V信号兼容待教师确认。"
+    },
+    {
+      "id": "K",
+      "name": "三针实体按钮",
+      "qty": 8,
+      "source": "S01/S03",
+      "dims": {
+        "length": {
+          "value": 19.9,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "模块长度标注，针脚包络另计",
+          "status": "hand_sketch"
+        },
+        "width": {
+          "value": 13.3,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "俯视板宽",
+          "status": "hand_sketch"
+        },
+        "height": {
+          "value": 14,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "总高",
+          "status": "hand_sketch"
+        },
+        "pcb": {
+          "value": 1.5,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "PCB",
+          "status": "hand_sketch"
+        },
+        "cap_diameter": {
+          "value": 11.3,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "放大图帽顶宽",
+          "status": "hand_sketch"
+        },
+        "cap_flange": {
+          "value": 11.9,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "放大图下部宽，基准待复核",
+          "status": "hand_sketch"
+        },
+        "cap_height": {
+          "value": 5.3,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "放大帽侧视高度",
+          "status": "hand_sketch"
+        },
+        "stem_width": {
+          "value": 6.8,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "放大中段宽",
+          "status": "hand_sketch"
+        },
+        "solder_protrusion": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "底面焊点最大高度",
+          "status": "unknown"
+        },
+        "travel": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "按压行程",
+          "status": "unknown"
+        }
+      },
+      "pins": [
+        "VCC",
+        "OUT",
+        "GND"
+      ],
+      "notes": "左4黑右4彩；没有固定孔；同组统一横向排针；胶粘安装。"
+    },
+    {
+      "id": "L01",
+      "name": "红黄绿交通灯",
+      "qty": 1,
+      "source": "S02/S03",
+      "dims": {
+        "length": {
+          "value": 55.7,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "异形PCB总长",
+          "status": "hand_sketch"
+        },
+        "width": {
+          "value": 21.4,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "异形端部最大外廓，图示",
+          "status": "hand_sketch"
+        },
+        "light_region_length": {
+          "value": 35.5,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "灯组PCB长度非灯中心距",
+          "status": "hand_sketch"
+        },
+        "light_region_width": {
+          "value": 12.8,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "灯组PCB宽",
+          "status": "hand_sketch"
+        },
+        "end_tab_width": {
+          "value": 8.6,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "异形附属端部宽",
+          "status": "hand_sketch"
+        },
+        "height": {
+          "value": 12.6,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "灯侧视高度，基准待复核",
+          "status": "hand_sketch"
+        },
+        "pcb": {
+          "value": 1.4,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "PCB厚",
+          "status": "hand_sketch"
+        },
+        "led_body_diameter": {
+          "value": 7.5,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "灯体",
+          "status": "hand_sketch"
+        },
+        "led_base_diameter": {
+          "value": 8.5,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "底缘",
+          "status": "hand_sketch"
+        },
+        "led_centers": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "三灯中心坐标",
+          "status": "unknown"
+        }
+      },
+      "pins": [
+        "G",
+        "Y",
+        "R",
+        "GND"
+      ],
+      "notes": "旋转180度，正面红黄绿，异形连接端在右。"
+    },
+    {
+      "id": "A01",
+      "name": "有源蜂鸣器",
+      "model": "TMB12A05 (hand sketch)",
+      "qty": 1,
+      "source": "S02/S03",
+      "dims": {
+        "length": {
+          "value": 18.5,
+          "unit": "mm",
+          "source": "S03",
+          "basis": "早期手绘估值",
+          "status": "early_sketch"
+        },
+        "width": {
+          "value": 15.6,
+          "unit": "mm",
+          "source": "S03",
+          "basis": "早期手绘估值",
+          "status": "early_sketch"
+        },
+        "pcb": {
+          "value": 1.4,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "PCB厚",
+          "status": "hand_sketch"
+        },
+        "side_dimension": {
+          "value": 8.7,
+          "unit": "mm",
+          "source": "S02",
+          "basis": "侧视轴向标注，基准待核，不是直径",
+          "status": "hand_sketch"
+        },
+        "height": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "安装总高",
+          "status": "unknown"
+        }
+      },
+      "pins": null,
+      "notes": "右上发声孔，具体丝印、驱动与电流待核。"
+    },
+    {
+      "id": "D01",
+      "name": "4寸 IPS SPI TFT",
+      "model": "ST7796S; exact SKU pending",
+      "qty": 1,
+      "source": "S04/S07",
+      "dims": {
+        "length": {
+          "value": 108.04,
+          "unit": "mm",
+          "source": "S04",
+          "basis": "横置PCB长",
+          "status": "seller"
+        },
+        "width": {
+          "value": 61.74,
+          "unit": "mm",
+          "source": "S04",
+          "basis": "横置PCB宽",
+          "status": "seller"
+        },
+        "active_width": {
+          "value": 83.52,
+          "unit": "mm",
+          "source": "S04",
+          "basis": "横置有效显示宽",
+          "status": "seller"
+        },
+        "active_height": {
+          "value": 55.68,
+          "unit": "mm",
+          "source": "S04",
+          "basis": "横置有效显示高",
+          "status": "seller"
+        },
+        "height": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "完整高度及排针",
+          "status": "unknown"
+        },
+        "mount_holes": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "四角孔直径和坐标",
+          "status": "unknown"
+        },
+        "active_offset": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "AA相对PCB偏移",
+          "status": "unknown"
+        }
+      },
+      "resolution": [
+        480,
+        320
+      ],
+      "pins": null,
+      "logical_signals": [
+        "SCK",
+        "MOSI",
+        "CS",
+        "DC",
+        "RST"
+      ],
+      "notes": "商家标称3.3V/IPS/无触摸/4-wire SPI；有SD座但不启用；具体针序与背光待资料；弯针优先但未确认本SKU。"
+    },
+    {
+      "id": "E01",
+      "name": "PCF8574T 红板",
+      "qty": 1,
+      "spare": 1,
+      "source": "S05/S07",
+      "dims": {
+        "length": {
+          "value": 37,
+          "unit": "mm",
+          "source": "S05",
+          "basis": "红板PCB长",
+          "status": "seller"
+        },
+        "width": {
+          "value": 16,
+          "unit": "mm",
+          "source": "S05",
+          "basis": "红板PCB宽",
+          "status": "seller"
+        },
+        "height": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "拨码与垂直排针/插头总高",
+          "status": "unknown"
+        }
+      },
+      "pins": null,
+      "logical_signals": [
+        "SDA",
+        "SCL",
+        "P0",
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "P7"
+      ],
+      "notes": "8位准双向，红板拨码，蓝板48×15备选取消；针序和电压/上拉/地址待商家与实物。"
+    },
+    {
+      "id": "P01",
+      "name": "双18650电池盒（仅候选占位）",
+      "qty": 1,
+      "source": "S01/S03",
+      "dims": {
+        "length": {
+          "value": 76.2,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "盒体长度",
+          "status": "hand_sketch"
+        },
+        "width": {
+          "value": 41,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "盒体宽",
+          "status": "hand_sketch"
+        },
+        "height": {
+          "value": 20.3,
+          "unit": "mm",
+          "source": "S01",
+          "basis": "含电池，不含线及DC头",
+          "status": "hand_sketch"
+        }
+      },
+      "pins": null,
+      "notes": "教师审核前不得用于供电，另预留连接线/维修空间。"
+    }
+  ]
+}

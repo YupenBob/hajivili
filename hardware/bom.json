@@ -1,0 +1,99 @@
+{
+  "team": "哈基维利",
+  "product_name": null,
+  "product_model": null,
+  "version": "1.0",
+  "installed_component_count": 17,
+  "spares": 1,
+  "items": [
+    {
+      "id": "M01",
+      "name": "ESP32 30P 开发板",
+      "installed": 1,
+      "spare": 0,
+      "source": "school",
+      "status": "selected_unvalidated"
+    },
+    {
+      "id": "M02",
+      "name": "ESP32S 30P 扩展底板",
+      "installed": 1,
+      "spare": 0,
+      "source": "school",
+      "status": "selected_unvalidated"
+    },
+    {
+      "id": "J",
+      "name": "PS2双轴摇杆",
+      "installed": 2,
+      "spare": 0,
+      "source": "school",
+      "status": "selected_unvalidated"
+    },
+    {
+      "id": "K",
+      "name": "三针实体按钮",
+      "installed": 8,
+      "spare": 0,
+      "source": "school",
+      "status": "selected_unvalidated"
+    },
+    {
+      "id": "L01",
+      "name": "红黄绿交通灯",
+      "installed": 1,
+      "spare": 0,
+      "source": "school",
+      "status": "selected_unvalidated"
+    },
+    {
+      "id": "A01",
+      "name": "有源蜂鸣器",
+      "installed": 1,
+      "spare": 0,
+      "source": "school",
+      "status": "selected_unvalidated"
+    },
+    {
+      "id": "D01",
+      "name": "4寸 IPS SPI TFT",
+      "installed": 1,
+      "spare": 0,
+      "source": "purchased_reported_sku_pending",
+      "status": "awaiting_delivery_and_docs"
+    },
+    {
+      "id": "E01",
+      "name": "PCF8574T 红板",
+      "installed": 1,
+      "spare": 1,
+      "source": "purchased_reported_sku_pending",
+      "status": "awaiting_delivery_and_docs"
+    },
+    {
+      "id": "P01",
+      "name": "双18650电池盒（仅候选占位）",
+      "installed": 1,
+      "spare": 0,
+      "source": "school",
+      "status": "mechanical_candidate_teacher_approval"
+    }
+  ],
+  "additional_unquantified": [
+    "2mm木板",
+    "螺丝/支撑",
+    "杜邦排线",
+    "教师认可的固定材料",
+    "电源开关及教师批准的供电配件"
+  ],
+  "excluded": [
+    "无人机软包",
+    "单色LED",
+    "RGB灯带",
+    "数码管",
+    "肩键/扳机",
+    "MP3",
+    "树莓派",
+    "第二ESP32"
+  ]
+}

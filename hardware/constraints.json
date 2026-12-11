@@ -1,0 +1,70 @@
+{
+  "units": "mm",
+  "coordinate": "front view upper-left origin, X right Y down Z inward from front outside",
+  "team": "哈基维利",
+  "product_name": null,
+  "hard": {
+    "wood_nominal_thickness": 2,
+    "landscape": true,
+    "one_piece": true,
+    "joysticks": 2,
+    "buttons": 8,
+    "removable_back": true,
+    "engrave_assembly_guides": true,
+    "button_group_same_connector_direction": true,
+    "button_precision_slots": false,
+    "screen_center_active_area": true,
+    "teacher_approval_before_fabrication": true
+  },
+  "initial_search": {
+    "width": [
+      220,
+      226
+    ],
+    "height": 124,
+    "thickness": 42,
+    "corner_radius_range": [
+      12,
+      18
+    ],
+    "superellipse_exponent": 3.5,
+    "joystick_exposure": 11.5,
+    "button_exposure": 2.5,
+    "estimated_connector_length": 14,
+    "estimated_cable_bend_radius_range": [
+      3,
+      10
+    ],
+    "estimated_clearance_range": [
+      2,
+      6
+    ],
+    "status": "design_assumptions_not_measurements_not_bounds"
+  },
+  "envelopes": [
+    "Body",
+    "Connector",
+    "Cable",
+    "Motion",
+    "Service",
+    "Mount"
+  ],
+  "preferences": [
+    "asymmetric joystick layout",
+    "group wires inward",
+    "reverse ESP32 for access",
+    "mixed straight wall and laminated corners",
+    "local reinforcement",
+    "balanced weight",
+    "separate harness regions"
+  ],
+  "unknown": [
+    "kerf",
+    "actual stock thickness",
+    "screen hole coordinates and active offset",
+    "all cable envelope dimensions",
+    "PCF height",
+    "battery approval",
+    "actual movement ranges"
+  ]
+}

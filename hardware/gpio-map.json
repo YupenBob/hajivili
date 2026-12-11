@@ -1,0 +1,69 @@
+{
+  "status": "logical_candidate_not_wiring_approved",
+  "controller": "ESP32 classic 30P",
+  "physical_pins": 30,
+  "exposed_gpio": 25,
+  "preferred_gpio": 19,
+  "used_gpio": 17,
+  "esp32_gpio": {
+    "14": "BUZZER",
+    "16": "LED_R",
+    "17": "LED_Y",
+    "18": "LCD_SCK",
+    "19": "LED_G",
+    "21": "IO_SDA",
+    "22": "IO_SCL",
+    "23": "LCD_MOSI",
+    "25": "LCD_RST",
+    "26": "LCD_DC",
+    "27": "LCD_CS",
+    "32": "J_LEFT_SW",
+    "33": "J_RIGHT_SW",
+    "34": "J_RIGHT_X",
+    "35": "J_RIGHT_Y",
+    "36": "J_LEFT_X",
+    "39": "J_LEFT_Y"
+  },
+  "reserved": [
+    4,
+    13
+  ],
+  "avoid_boot": [
+    2,
+    5,
+    12,
+    15
+  ],
+  "reserve_uart": [
+    1,
+    3
+  ],
+  "input_only": [
+    34,
+    35,
+    36,
+    39
+  ],
+  "pcf8574": {
+    "port_map": {
+      "P0": "UP",
+      "P1": "RIGHT",
+      "P2": "DOWN",
+      "P3": "LEFT",
+      "P4": "X",
+      "P5": "A",
+      "P6": "B",
+      "P7": "Y"
+    },
+    "address": null,
+    "bus_hz_candidate": 100000,
+    "polarity": null,
+    "board_pin_order": null
+  },
+  "display": {
+    "actual_pin_order": null,
+    "backlight": "constant_if_supported_teacher_verified",
+    "sd_enabled": false
+  },
+  "safety": "teacher checks supply, signal levels, current, pullups before wiring or power"
+}
