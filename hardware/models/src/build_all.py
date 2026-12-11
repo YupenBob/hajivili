@@ -177,6 +177,7 @@ def build_component(modname: str, out: Path, preview: bool) -> dict:
         "id": comp.id,
         "name": comp.name,
         "kind": comp.kind,
+        "candidate": comp.candidate,
         "qty": comp.qty,
         "status": comp.status,
         "source_paths": comp.source_paths,

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "units": "mm",
   "generator_version": "1.0.0",
-  "source_commit": "aac7d394284fd8a3588641ab058fa2eed93ea43c",
+  "source_commit": "9380008352c861e4ec9c3fbf89f4f3d0245cc6a5",
   "data_fingerprint": {
     "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
     "assumptions_json_sha256": "5df5c5f1d4adc42db1de69b54da729ea6db08d21e53d51d2eafb58af28db65d7"
@@ -45,6 +45,7 @@
       "id": "M01",
       "name": "ESP32 30P 开发板",
       "kind": "component",
+      "candidate": false,
       "qty": 1,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -288,6 +289,7 @@
       "id": "M02",
       "name": "ESP32S 30P 扩展底板",
       "kind": "component",
+      "candidate": false,
       "qty": 1,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -582,6 +584,7 @@
       "id": "M01_M02",
       "name": "M01+M02 组合装配占位",
       "kind": "assembly",
+      "candidate": false,
       "qty": 1,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -855,6 +858,7 @@
       "id": "J",
       "name": "PS2 双轴摇杆",
       "kind": "component",
+      "candidate": false,
       "qty": 2,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -1167,6 +1171,7 @@
       "id": "K",
       "name": "三针实体按钮",
       "kind": "component",
+      "candidate": false,
       "qty": 8,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -1505,6 +1510,7 @@
       "id": "L01",
       "name": "异形三色灯板",
       "kind": "component",
+      "candidate": false,
       "qty": 1,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -1777,6 +1783,7 @@
       "id": "A01",
       "name": "有源蜂鸣器",
       "kind": "component",
+      "candidate": false,
       "qty": 1,
       "status": "provisional_NOT_FOR_FABRICATION",
       "source_paths": [
@@ -2016,9 +2023,689 @@
       "preview": "preview/A01.stl",
       "notes": "外廓 18.5×15.6 仅早期草图；8.7 是侧视轴向不是直径；总高无证据，用显式假设 10.1。发声体直径按 TMB12A05 标称 12 占位。声孔坐标/针序/驱动电流未定。",
       "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "D01",
+      "name": "4.0 寸 IPS SPI 屏",
+      "kind": "component",
+      "candidate": false,
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "docs/source-register.md"
+      ],
+      "local_frame": {
+        "origin": "PCB 外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "横置长边（PCB 108.04 方向）",
+          "+Y": "横置短边（PCB 61.74 方向）",
+          "+Z": "朝显示面；排针/排线在 -Z 背面"
+        },
+        "notes": "AA 尺寸按商家标称，位置居中仅为假设；AA 单独记录在 active_area。"
+      },
+      "body_step": "step/D01_body.step",
+      "material_step": "step/D01_tft_40_st7796s.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/D01_body.step",
+          "solid_count": 2,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/D01_connector.step",
+          "solid_count": 16,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/D01_cable.step",
+          "solid_count": 1,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "屏幕无运动件"
+        },
+        "Mount": {
+          "path": "envelopes/D01_mount.step",
+          "solid_count": 5,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "path": "envelopes/D01_service_normal.step",
+            "solid_count": 1,
+            "label": "Service/normal"
+          },
+          "maintenance": {
+            "path": "envelopes/D01_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -54.02,
+          -30.87,
+          0.0
+        ],
+        "max": [
+          54.02,
+          30.87,
+          4.6
+        ],
+        "size": [
+          108.04,
+          61.74,
+          4.6
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -54.02,
+          -30.87,
+          -7.1
+        ],
+        "max": [
+          54.02,
+          30.87,
+          4.6
+        ],
+        "size": [
+          108.04,
+          61.74,
+          11.7
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          108.04,
+          61.74,
+          1.6
+        ],
+        "note": "X/Y 为商家标称；厚度为假设"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "D01-MI-01",
+          "type": "back_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            108.04,
+            61.74
+          ],
+          "note": "PCB 背面为安装/压紧面（显示面朝外）"
+        },
+        {
+          "id": "D01-MI-02",
+          "type": "mounting_holes_assumed",
+          "count": 4,
+          "diameter_mm": 3.0,
+          "positions_mm": [
+            [
+              -50.52,
+              -27.37
+            ],
+            [
+              -50.52,
+              27.37
+            ],
+            [
+              50.52,
+              -27.37
+            ],
+            [
+              50.52,
+              27.37
+            ]
+          ],
+          "status": "assumed_not_measured",
+          "note": "商家照片可见四角孔，孔坐标/孔径未给出；不得从无比例照片导出（A-D01-06）"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "D01-CF-01",
+          "type": "generic_pin_header_assumed",
+          "pins": 14,
+          "pitch_mm": 2.54,
+          "axis": "-Z",
+          "position_mm": [
+            0.0,
+            -30.87,
+            -1.6
+          ],
+          "note": "针数/针序/朝向未知，仅按 14P 2.54 占位；不代表真实接口"
+        },
+        {
+          "id": "D01-CF-02",
+          "type": "fpc_connector_assumed",
+          "axis": "-Z",
+          "position_mm": [
+            29.02,
+            14.87,
+            -1.6
+          ],
+          "note": "白色排线座位置/尺寸为占位"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": {
+        "width_mm": 83.52,
+        "height_mm": 55.68,
+        "center_offset_mm": [
+          0.0,
+          0.0
+        ],
+        "plane_z_mm": 4.6,
+        "offset_assumption": "A-D01-02",
+        "status": "centered_is_assumption_not_measurement",
+        "note": "AA 不能默认居中；实测偏移前不得用于前框开孔"
+      },
+      "assumption_ids": [
+        "A-D01-01",
+        "A-D01-02",
+        "A-D01-03",
+        "A-D01-04",
+        "A-D01-05",
+        "A-D01-06",
+        "A-D01-07",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 2,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 25507.623
+      },
+      "material_geometry_stats": {
+        "solid_count": 18,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 26158.2
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 108.04,
+          "actual_mm": 108.04,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length（商家标称）",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 61.74,
+          "actual_mm": 61.74,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width（商家标称）",
+          "status": "pass"
+        },
+        {
+          "name": "aa_width",
+          "expected_mm": 83.52,
+          "actual_mm": 83.52,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json active_width（商家标称）",
+          "status": "pass"
+        },
+        {
+          "name": "aa_height",
+          "expected_mm": 55.68,
+          "actual_mm": 55.68,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json active_height（商家标称）",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness_assumed",
+          "expected_mm": 1.6,
+          "actual_mm": 1.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "A-D01-01",
+          "status": "pass"
+        },
+        {
+          "name": "panel_stack_height_assumed",
+          "expected_mm": 4.6,
+          "actual_mm": 4.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "A-D01-03 + A-D01-01",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/D01.stl",
+      "notes": "PCB 与 AA 为商家标称；AA 偏移、孔位、厚度、针序、背光全部未知。AA 居中只是假设。总高 4.6 为板厚+面板叠层假设，权威 height 仍为 null。不得把本模型的孔位/AA 边界用于前框加工。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "E01",
+      "name": "PCF8574T 红板",
+      "kind": "component",
+      "candidate": false,
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "docs/source-register.md",
+        "docs/open-issues.md"
+      ],
+      "local_frame": {
+        "origin": "PCB 外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "PCB 长边（37 mm），I²C 侧排针在 -X",
+          "+Y": "PCB 短边（16 mm）",
+          "+Z": "朝元件面（拨码与 I/O 排针）"
+        },
+        "notes": "I²C 侧向出线；8 位 I/O 垂直向上。针序/地址/上拉未知。"
+      },
+      "body_step": "step/E01_body.step",
+      "material_step": "step/E01_pcf8574t_red_board.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/E01_body.step",
+          "solid_count": 2,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/E01_connector.step",
+          "solid_count": 14,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/E01_cable.step",
+          "solid_count": 2,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "无用户运动件；拨码开关仅维修设定，行程包含在维修走廊内"
+        },
+        "Mount": {
+          "path": "envelopes/E01_mount.step",
+          "solid_count": 2,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "not_applicable": "正常运行无插拔/访问需求"
+          },
+          "maintenance": {
+            "path": "envelopes/E01_service_maintenance.step",
+            "solid_count": 3,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -18.5,
+          -8.0,
+          0.0
+        ],
+        "max": [
+          18.5,
+          8.0,
+          4.1
+        ],
+        "size": [
+          37.0,
+          16.0,
+          4.1
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -23.5,
+          -8.0,
+          0.0
+        ],
+        "max": [
+          18.5,
+          8.0,
+          11.0
+        ],
+        "size": [
+          42.0,
+          16.0,
+          11.0
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          37.0,
+          16.0,
+          1.6
+        ],
+        "note": "X/Y 为商家标称；厚度为假设"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "E01-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            37.0,
+            16.0
+          ]
+        },
+        {
+          "id": "E01-MI-02",
+          "type": "adhesive_zone",
+          "plane": "z=0",
+          "inset_mm": 2.0,
+          "size_mm": [
+            33.0,
+            12.0
+          ],
+          "note": "现有证据不可辨孔位，不建孔；固定方式由 Astra 设计"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "E01-CF-01",
+          "type": "vertical_header_assumed",
+          "pins": 8,
+          "pitch_mm": 2.54,
+          "axis": "+Z",
+          "position_mm": [
+            0.0,
+            5.0,
+            1.6
+          ],
+          "top_z_mm": 11.0,
+          "note": "I/O 针数/顺序未确认；地址拨码与上拉未建模"
+        },
+        {
+          "id": "E01-CF-02",
+          "type": "side_header_assumed",
+          "pins": 4,
+          "pitch_mm": 2.54,
+          "axis": "-X",
+          "position_mm": [
+            -18.5,
+            0.0,
+            2.85
+          ],
+          "note": "I²C 侧针（VCC/GND/SDA/SCL）顺序未确认"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-E01-01",
+        "A-E01-02",
+        "A-E01-03",
+        "A-E01-04",
+        "A-E01-05",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 2,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 1072.2
+      },
+      "material_geometry_stats": {
+        "solid_count": 16,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 1308.903
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 37.0,
+          "actual_mm": 37.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length（商家标称）",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 16.0,
+          "actual_mm": 16.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width（商家标称）",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness_assumed",
+          "expected_mm": 1.6,
+          "actual_mm": 1.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "A-E01-01",
+          "status": "pass"
+        },
+        {
+          "name": "total_height_assumed",
+          "expected_mm": 11.0,
+          "actual_mm": 11.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "A-E01-02（总高 11.0 为占位）",
+          "status": "pass"
+        },
+        {
+          "name": "io_pin_count",
+          "expected_mm": 8.0,
+          "actual_mm": 8.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "8 位 I/O；针数未标称",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/E01.stl",
+      "notes": "仅 37×16 标称；厚度、针高、针序、地址、上拉未知。总高 11.0 为占位。红板拨码地址、上拉与供电由老师/商家资料确认；本模型不推断电气。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "P01",
+      "name": "双 18650 电池盒（仅候选占位）",
+      "kind": "candidate",
+      "candidate": true,
+      "qty": 1,
+      "status": "candidate_provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-01_尺寸图-按键-LED-电池盒.jpg",
+        "12_双18650电池盒/12-01_电池盒-正面.jpg",
+        "12_双18650电池盒/12-03_电池盒-带DC线.jpg",
+        "12_双18650电池盒/12-04_电池盒-装电池俯视.jpg"
+      ],
+      "local_frame": {
+        "origin": "盒体外廓中心，盒底 z=0",
+        "axes": {
+          "+X": "引线出线方向",
+          "+Y": "盒体宽度方向",
+          "+Z": "朝盖/电池装入方向"
+        },
+        "notes": "无 PCB；按底部包围盒中心取原点。电源方案未批准，禁止用于供电设计。"
+      },
+      "body_step": "step/P01_body.step",
+      "material_step": "step/P01_dual_18650_holder.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/P01_body.step",
+          "solid_count": 1,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/P01_connector.step",
+          "solid_count": 1,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/P01_cable.step",
+          "solid_count": 1,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "电池盒为静态件；开盖/取电池属维修工况"
+        },
+        "Mount": {
+          "path": "envelopes/P01_mount.step",
+          "solid_count": 1,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "not_applicable": "正常运行无插拔/访问需求"
+          },
+          "maintenance": {
+            "path": "envelopes/P01_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -38.1,
+          -20.5,
+          0.0
+        ],
+        "max": [
+          38.1,
+          20.5,
+          20.3
+        ],
+        "size": [
+          76.2,
+          41.0,
+          20.3
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -38.1,
+          -20.5,
+          0.0
+        ],
+        "max": [
+          61.6,
+          20.5,
+          20.3
+        ],
+        "size": [
+          99.7,
+          41.0,
+          20.3
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": null,
+      "mounting_interfaces": [
+        {
+          "id": "P01-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            76.2,
+            41.0
+          ],
+          "note": "固定方式/安装耳未知，不建孔（A-P01-03）；电池方案由老师决定"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "P01-CF-01",
+          "type": "dc_barrel_plug_assumed",
+          "axis": "+X",
+          "position_mm": [
+            56.85,
+            -10.0,
+            10.15
+          ],
+          "note": "手稿“圆头线”仅物理接口线索；插头型号/极性/线长未测，不构成电气兼容"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-P01-01",
+        "A-P01-02",
+        "A-P01-03"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 1,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 63421.26
+      },
+      "material_geometry_stats": {
+        "solid_count": 2,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 63646.964
+      },
+      "checks": [
+        {
+          "name": "box_length",
+          "expected_mm": 76.2,
+          "actual_mm": 76.2,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length（手稿）",
+          "status": "pass"
+        },
+        {
+          "name": "box_width",
+          "expected_mm": 41.0,
+          "actual_mm": 41.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width（手稿）",
+          "status": "pass"
+        },
+        {
+          "name": "box_height",
+          "expected_mm": 20.3,
+          "actual_mm": 20.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json height（手稿，含电池）",
+          "status": "pass"
+        },
+        {
+          "name": "body_height_incl_cells",
+          "expected_mm": 20.3,
+          "actual_mm": 20.3,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json height（含电池，不含线/DC 头）",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/P01.stl",
+      "notes": "仅几何候选占位：76.2×41×20.3（含电池）。0 装机 + 1 候选，不计入安装数量。不设计电池电路、不接线、不指导充电；供电/保护/充电由老师审核（O07）。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
     }
   ],
-  "partial": true,
+  "partial": false,
   "expected_modules": [
     "m01",
     "m02",
@@ -2031,13 +2718,9 @@
     "e01",
     "p01"
   ],
-  "missing_modules": [
-    "d01",
-    "e01",
-    "p01"
-  ],
+  "missing_modules": [],
   "summary": {
-    "component_count": 7,
+    "component_count": 10,
     "ids": [
       "M01",
       "M02",
@@ -2045,7 +2728,10 @@
       "J",
       "K",
       "L01",
-      "A01"
+      "A01",
+      "D01",
+      "E01",
+      "P01"
     ],
     "installed_geometry_qty": 16,
     "candidate_qty": 1,

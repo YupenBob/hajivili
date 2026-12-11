@@ -454,6 +454,7 @@ class Component:
     notes: str = ""
     status: str = STATUS_PROVISIONAL
     kind: str = "component"
+    candidate: bool = False
     na_reasons: dict[str, str] = field(default_factory=dict)
     active_area: dict | None = None
     instances: dict | None = None
