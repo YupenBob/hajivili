@@ -62,7 +62,7 @@
 
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
-| T30 | 布局 Round 1：两套量化方案比较 | Astra | HOLD | G1、G2 | 长宽厚、装配/维修、握持、材料用量、碰撞初检、推荐理由；**不含最终结构** |
+| T30 | 布局 Round 1：两套量化方案比较（G2 前可逆） | Astra | IN_PROGRESS | G1 已过；G2 未完成，按 D36 提前启动 | 长宽厚、装配/维修、握持、材料用量、碰撞初检、推荐理由、G2 复核清单；**不含最终结构/开孔冻结** |
 | T31 | 布局方案选定与冻结 | York/ZTY + lead | BLOCKED | T30 | 决策记录新增条目；外廓/布局参数版本化 |
 | T32 | 详细结构、侧壁、支架、预补偿 DXF、装配图 | Astra | BLOCKED | T31 | 参数化源、STEP、预切缝补偿 DXF 分层 1:1、爆炸图、装配说明；最终版由 T50b 修订；全程 NOT FOR FABRICATION |
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
@@ -133,9 +133,9 @@ graph TD
 | 2 | Codex | T40/T42 固件骨架与主机仿真 | 待用户批准额度后转交 | `docs/handoffs/codex-r1.md` |
 | 3 | York/ZTY | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
 | 4 | STEM 老师 | T23 电源/电平/加工审核 | 等到货 | `docs/measurement-plan.md` 附录 |
-| 5 | Astra | T30 布局 Round 1 | **暂缓**，G1 已过、等 G2 | `docs/handoffs/astra-r1.md` |
+| 5 | Astra | T30 布局 Round 1 | **进行中（pre-G2，D36）** | `docs/handoffs/astra-r1.md` |
 
-**为什么 Astra 暂缓**：G1 已通过，但布局方案仍需要屏幕厚度/AA 偏移、PCF 高度、摇杆真实总高与运动包络；这些恰是 G2 的内容。G2 通过后一次性派发，比现在先做再改更少返工。
+**Astra 提前启动的边界（D36）**：G2 未完成，因此本轮只比较可逆概念，所有关键净空与开孔都标未测/敏感性；G2 回填后必须复核，推荐可能翻转。
 
 ## 6. 预审关注点（仅算术核对，不是设计结论）
 
@@ -195,3 +195,4 @@ graph TD
 | 2026-12-11 | 审计 R2 结构修复：依赖图与台账对齐；新增 T50b 切缝回填/DXF 修订；G2b/G6 拆清；T42 改阻塞；P01 移出 G2 强制项；补 git 基线/额度/审批检查 | repo-consistency + handoff-review |
 | 2026-12-11 | 最终复核：L01 height 降 null、J 起面/帽径措辞统一、G2/O09/P01 澄清、T06 关闭；C03 超时无结论 | final-data/final-handoff |
 | 2026-12-11 | Sol R1 交付合并：9 类 + M01_M02 组合；161 项模型测试、复现 0 差异；G1 模型级通过 | commit `2878fe2` / merge `391afba` |
+| 2026-12-11 | Astra 按 D36 提前启动：G2 前只做可逆概念，禁止冻结/加工 | 用户决定；`docs/handoffs/astra-r1.md` |
