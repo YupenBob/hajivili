@@ -2,10 +2,10 @@
   "schema_version": "1.0",
   "units": "mm",
   "generator_version": "1.0.0",
-  "source_commit": "584f791423e1018ebae0976b69d0d6875219ef8b",
+  "source_commit": "aac7d394284fd8a3588641ab058fa2eed93ea43c",
   "data_fingerprint": {
     "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
-    "assumptions_json_sha256": "ea2008030d5c742ee2203fba54d2c6e8e94d335bb0e531f9d163304370041f4d"
+    "assumptions_json_sha256": "5df5c5f1d4adc42db1de69b54da729ea6db08d21e53d51d2eafb58af28db65d7"
   },
   "frame_convention": {
     "machine_frame": "整机正面观察：X 向右、Y 向下、Z 向内（由正面外侧指向内部）；原点由 Astra 定义，本库不锁定",
@@ -1500,6 +1500,522 @@
       "preview": "preview/K.stl",
       "notes": "1.19 是下部结构宽度，不是帽底缘直径；0.10 薄缘单位未定。行程/焊点凸出未测，Motion 与最低点为显式占位。胶粘固定，不建孔。",
       "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "L01",
+      "name": "异形三色灯板",
+      "kind": "component",
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "03_三色LED交通灯模块/03-01_三色LED交通灯-正面.jpg",
+        "03_三色LED交通灯模块/03-02_三色LED交通灯-斜侧.jpg"
+      ],
+      "local_frame": {
+        "origin": "异形 PCB 外包矩形中心（55.7×21.4），PCB 底面 z=0",
+        "axes": {
+          "+X": "沿板长，指向灯条端",
+          "+Y": "板宽方向（连接端外凸方向）",
+          "+Z": "朝灯面"
+        },
+        "notes": "连接端在 -X；实际装机时整块旋转 180°，正面灯序为红黄绿。轮廓为简化 provisional，不等于最终异形板。"
+      },
+      "body_step": "step/L01_body.step",
+      "material_step": "step/L01_traffic_light_module.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/L01_body.step",
+          "solid_count": 14,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/L01_connector.step",
+          "solid_count": 5,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/L01_cable.step",
+          "solid_count": 2,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "灯板无运动件"
+        },
+        "Mount": {
+          "path": "envelopes/L01_mount.step",
+          "solid_count": 3,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "path": "envelopes/L01_service_normal.step",
+            "solid_count": 1,
+            "label": "Service/normal"
+          },
+          "maintenance": {
+            "path": "envelopes/L01_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -27.85,
+          -10.7,
+          0.0
+        ],
+        "max": [
+          27.85,
+          10.7,
+          12.8
+        ],
+        "size": [
+          55.7,
+          21.4,
+          12.8
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -32.85,
+          -10.7,
+          0.0
+        ],
+        "max": [
+          27.85,
+          10.7,
+          12.8
+        ],
+        "size": [
+          60.7,
+          21.4,
+          12.8
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          55.7,
+          21.4,
+          1.4
+        ],
+        "note": "外包尺寸来自 components.json；异形轮廓为简化 provisional"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "L01-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            55.7,
+            21.4
+          ]
+        },
+        {
+          "id": "L01-MI-02",
+          "type": "mounting_holes_assumed",
+          "count": 2,
+          "diameter_mm": 2.2,
+          "positions_mm": [
+            [
+              -23.55,
+              7.6
+            ],
+            [
+              -23.55,
+              -7.6
+            ]
+          ],
+          "status": "assumed_not_measured",
+          "note": "手稿连接端两孔，坐标/孔径未标注；不得用于加工（A-L01-06）"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "L01-CF-01",
+          "type": "male_pin_header",
+          "pins": 4,
+          "pitch_mm": 2.54,
+          "axis": "-X",
+          "position_mm": [
+            -27.85,
+            0.0,
+            2.65
+          ],
+          "pin_tip_x_mm": -32.85,
+          "note": "G/Y/R/GND 四针；针序按手稿，电气未验证"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-L01-01",
+        "A-L01-02",
+        "A-L01-03",
+        "A-L01-04",
+        "A-L01-05",
+        "A-L01-06",
+        "A-L01-07",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 14,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 2592.158
+      },
+      "material_geometry_stats": {
+        "solid_count": 19,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 2666.376
+      },
+      "checks": [
+        {
+          "name": "pcb_total_length",
+          "expected_mm": 55.7,
+          "actual_mm": 55.7,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length",
+          "status": "pass"
+        },
+        {
+          "name": "connector_end_width",
+          "expected_mm": 21.4,
+          "actual_mm": 21.4,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width",
+          "status": "pass"
+        },
+        {
+          "name": "light_bar_width",
+          "expected_mm": 12.8,
+          "actual_mm": 12.8,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json light_region_width",
+          "status": "pass"
+        },
+        {
+          "name": "light_region_length",
+          "expected_mm": 35.5,
+          "actual_mm": 35.5,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json light_region_length",
+          "status": "pass"
+        },
+        {
+          "name": "end_tab_length",
+          "expected_mm": 8.6,
+          "actual_mm": 8.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json end_tab_length",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness",
+          "expected_mm": 1.4,
+          "actual_mm": 1.4,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json pcb",
+          "status": "pass"
+        },
+        {
+          "name": "total_height_assumed",
+          "expected_mm": 12.8,
+          "actual_mm": 12.8,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "A-L01-02（候选 12.8，dims.height 仍为 null）",
+          "status": "pass"
+        },
+        {
+          "name": "led_body_diameter",
+          "expected_mm": 7.5,
+          "actual_mm": 7.5,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json led_body_diameter",
+          "status": "pass"
+        },
+        {
+          "name": "led_base_diameter",
+          "expected_mm": 8.5,
+          "actual_mm": 8.5,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json led_base_diameter",
+          "status": "pass"
+        },
+        {
+          "name": "led_pitch_assumed",
+          "expected_mm": 11.8333,
+          "actual_mm": 11.8333,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "A-L01-01",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/L01.stl",
+      "notes": "灯区长度 35.5 不是三灯中心距；LED 中心坐标为 null，模型按灯区三等分等距占位。过渡段 11.6 = 55.7-8.6-35.5 的算术余量。总高 12.8 只是候选假设。轮廓为简化 T 形 + 过渡楔，不得据此下料。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
+    },
+    {
+      "id": "A01",
+      "name": "有源蜂鸣器",
+      "kind": "component",
+      "qty": 1,
+      "status": "provisional_NOT_FOR_FABRICATION",
+      "source_paths": [
+        "hardware/components.json",
+        "14_放大/14-02_尺寸图-ESP32扩展板与各模块.jpg",
+        "11_有源蜂鸣器模块/11-01_蜂鸣器-正面.jpg",
+        "11_有源蜂鸣器模块/11-02_蜂鸣器-背面.jpg",
+        "11_有源蜂鸣器模块/11-03_蜂鸣器-侧面.jpg"
+      ],
+      "local_frame": {
+        "origin": "PCB 外廓中心，PCB 底面 z=0",
+        "axes": {
+          "+X": "PCB 长边方向",
+          "+Y": "PCB 宽边方向（弯针在 -Y）",
+          "+Z": "朝发声体"
+        },
+        "notes": "发声体中心按 PCB 中心占位（实际偏移未知）；3 针弯针 -Y 出线后向下。"
+      },
+      "body_step": "step/A01_body.step",
+      "material_step": "step/A01_active_buzzer.step",
+      "envelopes": {
+        "Body": {
+          "path": "envelopes/A01_body.step",
+          "solid_count": 2,
+          "label": "Body"
+        },
+        "Connector": {
+          "path": "envelopes/A01_connector.step",
+          "solid_count": 7,
+          "label": "Connector"
+        },
+        "Cable": {
+          "path": "envelopes/A01_cable.step",
+          "solid_count": 2,
+          "label": "Cable"
+        },
+        "Motion": {
+          "not_applicable": "蜂鸣器无运动件（发声体不建模振动位移）"
+        },
+        "Mount": {
+          "path": "envelopes/A01_mount.step",
+          "solid_count": 5,
+          "label": "Mount"
+        },
+        "Service": {
+          "normal": {
+            "path": "envelopes/A01_service_normal.step",
+            "solid_count": 1,
+            "label": "Service/normal"
+          },
+          "maintenance": {
+            "path": "envelopes/A01_service_maintenance.step",
+            "solid_count": 2,
+            "label": "Service/maintenance"
+          }
+        }
+      },
+      "bbox_mm": {
+        "min": [
+          -9.25,
+          -7.8,
+          0.0
+        ],
+        "max": [
+          9.25,
+          7.8,
+          10.1
+        ],
+        "size": [
+          18.5,
+          15.6,
+          10.1
+        ],
+        "scope": "Body envelope only (matches body_step; excludes Connector/Cable/Motion/Service/Mount)"
+      },
+      "material_bbox_mm": {
+        "min": [
+          -9.25,
+          -12.12,
+          -1.5
+        ],
+        "max": [
+          9.25,
+          7.8,
+          10.1
+        ],
+        "size": [
+          18.5,
+          19.92,
+          11.6
+        ],
+        "scope": "Body + Connector material (excludes Cable/Motion/Service/Mount)"
+      },
+      "interface_checks": [],
+      "pcb_bbox_mm": {
+        "size": [
+          18.5,
+          15.6,
+          1.4
+        ],
+        "note": "18.5×15.6 仅早期草图，不是实测"
+      },
+      "mounting_interfaces": [
+        {
+          "id": "A01-MI-01",
+          "type": "bottom_contact_face",
+          "plane": "z=0",
+          "size_mm": [
+            18.5,
+            15.6
+          ]
+        },
+        {
+          "id": "A01-MI-02",
+          "type": "mounting_holes_assumed",
+          "count": 4,
+          "diameter_mm": 2.0,
+          "positions_mm": [
+            [
+              -6.5,
+              -4.5
+            ],
+            [
+              -6.5,
+              4.5
+            ],
+            [
+              6.5,
+              -4.5
+            ],
+            [
+              6.5,
+              4.5
+            ]
+          ],
+          "status": "assumed_not_measured",
+          "note": "手稿正视可见板角孔，数量/孔距/孔径未标；四孔为占位，不得用于加工（A-A01-04）"
+        }
+      ],
+      "connector_frames": [
+        {
+          "id": "A01-CF-01",
+          "type": "bent_male_pin_header",
+          "pins": 3,
+          "pitch_mm": 2.54,
+          "axis": "-Y then -Z",
+          "position_mm": [
+            0.0,
+            -7.8,
+            2.65
+          ],
+          "out_mm": 4.0,
+          "drop_mm": 4.0,
+          "note": "极性与针序未确认；仅几何"
+        }
+      ],
+      "motion_parameters": null,
+      "active_area": null,
+      "assumption_ids": [
+        "A-A01-01",
+        "A-A01-02",
+        "A-A01-03",
+        "A-A01-04",
+        "A-A01-05",
+        "A-GLOBAL-01"
+      ],
+      "validation_status": "model_level_pass_not_physical_validation",
+      "geometry_stats": {
+        "solid_count": 2,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 1387.987
+      },
+      "material_geometry_stats": {
+        "solid_count": 9,
+        "all_valid": true,
+        "all_closed": true,
+        "total_solid_volume_mm3": 1446.932
+      },
+      "checks": [
+        {
+          "name": "pcb_length",
+          "expected_mm": 18.5,
+          "actual_mm": 18.5,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json length（早期草图）",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_width",
+          "expected_mm": 15.6,
+          "actual_mm": 15.6,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json width（早期草图）",
+          "status": "pass"
+        },
+        {
+          "name": "pcb_thickness",
+          "expected_mm": 1.4,
+          "actual_mm": 1.4,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "components.json pcb",
+          "status": "pass"
+        },
+        {
+          "name": "body_axial_height_assumed",
+          "expected_mm": 8.7,
+          "actual_mm": 8.7,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.001,
+          "source": "A-A01-02（side_dimension 角色假设）",
+          "status": "pass"
+        },
+        {
+          "name": "body_diameter_assumed",
+          "expected_mm": 12.0,
+          "actual_mm": 12.0,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.0,
+          "source": "A-A01-01",
+          "status": "pass"
+        },
+        {
+          "name": "total_height_assumed",
+          "expected_mm": 10.1,
+          "actual_mm": 10.1,
+          "delta_mm": 0.0,
+          "tolerance_mm": 0.01,
+          "source": "A-A01-02 + components.json pcb；权威 height 仍为 null",
+          "status": "pass"
+        }
+      ],
+      "instances": null,
+      "preview": "preview/A01.stl",
+      "notes": "外廓 18.5×15.6 仅早期草图；8.7 是侧视轴向不是直径；总高无证据，用显式假设 10.1。发声体直径按 TMB12A05 标称 12 占位。声孔坐标/针序/驱动电流未定。",
+      "disclaimer": "provisional / NOT FOR FABRICATION；模型级检查通过不等于实物验证或可制造"
     }
   ],
   "partial": true,
@@ -1516,20 +2032,20 @@
     "p01"
   ],
   "missing_modules": [
-    "l01",
-    "a01",
     "d01",
     "e01",
     "p01"
   ],
   "summary": {
-    "component_count": 5,
+    "component_count": 7,
     "ids": [
       "M01",
       "M02",
       "M01_M02",
       "J",
-      "K"
+      "K",
+      "L01",
+      "A01"
     ],
     "installed_geometry_qty": 16,
     "candidate_qty": 1,

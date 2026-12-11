@@ -672,10 +672,10 @@
       "field": "led_stack",
       "value": {
         "base_height": 2.0,
-        "body_height": 6.0,
-        "dome_height": 3.4
+        "body_height": 5.65,
+        "dome_radius": 3.75
       },
-      "basis": "由总高 12.8、PCB 1.4、灯体 d7.5、底缘 d8.5 推得的简化分段；原图未标各段高度",
+      "basis": "由总高 12.8、PCB 1.4、灯体 d7.5 推得：底缘 2.0 + 主体 5.65 + 半径 3.75 半球；原图未标各段高度",
       "impact": "灯珠外廓；灯窗与遮光",
       "backfill": "实测灯珠底缘/主体/圆顶分段",
       "confidence": "low",
