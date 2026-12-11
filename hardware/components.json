@@ -65,7 +65,7 @@
         "GND",
         "3V3"
       ],
-      "notes": "典型4MB Flash未实测；MicroUSB下载、BOOT/EN可达性；保留天线净空。"
+      "notes": "典型4MB Flash未实测；MicroUSB下载、BOOT/EN可达性；保留天线净空。手稿画的是开发板装在扩展底板上，不是UNO单板；完整高度含针未测。"
     },
     {
       "id": "M02",
@@ -107,14 +107,47 @@
           "source": null,
           "basis": "M01+M02+针脚+插头",
           "status": "unknown"
+        },
+        "mount_holes": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "四角安装孔/孔距未测；手稿6.28不能直接当孔距",
+          "status": "unknown"
         }
       },
+      "raw_annotations": [
+        {
+          "label": "6.28 cm",
+          "value_mm": 62.8,
+          "role": "同方向基准尺寸；不能直接假定为孔距",
+          "status": "unresolved",
+          "basis": "14-02 ③ 主控/底板视图",
+          "source": "S02"
+        },
+        {
+          "label": "0.85 cm",
+          "value_mm": 8.5,
+          "role": "圆口附近横向标注；具体基准待核",
+          "status": "unresolved",
+          "basis": "14-02 ③ 主控/底板视图",
+          "source": "S02"
+        },
+        {
+          "label": "0.24 cm",
+          "value_mm": 2.4,
+          "role": "圆口附近相对板边的小段突出；方向与端点待核",
+          "status": "unresolved",
+          "basis": "14-02 ③ 主控/底板视图",
+          "source": "S02"
+        }
+      ],
       "pins": [
         "G",
         "V",
         "S"
       ],
-      "notes": "垂直排针，DC6.5–16V丝印，MicroUSB/USB-C及DC口；不是GPIO扩展器。"
+      "notes": "垂直排针，DC6.5–16V丝印，MicroUSB/USB-C及DC口；不是GPIO扩展器。主控装在较大底板上，不是UNO单板；12mm为板间尺寸非总高；接口突出与安装孔待实测。"
     },
     {
       "id": "J",
@@ -140,14 +173,14 @@
           "value": 29.5,
           "unit": "mm",
           "source": "S02",
-          "basis": "轴向总高，未含线",
+          "basis": "侧视旋转90°后的轴向总高；未含线；未实测",
           "status": "hand_sketch"
         },
         "skirt_diameter": {
           "value": 25.8,
           "unit": "mm",
           "source": "S02",
-          "basis": "侧视径向标注",
+          "basis": "侧视径向尺寸，对应裙边外廓；未实测",
           "status": "hand_sketch"
         },
         "pcb": {
@@ -161,7 +194,7 @@
           "value": null,
           "unit": "mm",
           "source": null,
-          "basis": "手稿细字有歧义，勿采用旧14.8估值",
+          "basis": "手稿 1.48/1.98 字迹待核，尺寸线跨帽径方向；不得采用旧14.8估值或直接定为实测",
           "status": "unknown"
         },
         "mount_holes": {
@@ -179,6 +212,35 @@
           "status": "unknown"
         }
       },
+      "raw_annotations": [
+        {
+          "label": "1.48 / 1.98 cm（中间数字待核）",
+          "value_mm": [
+            14.8,
+            19.8
+          ],
+          "role": "侧视径向短尺寸，尺寸线跨帽径方向；不能确定帽径",
+          "status": "unresolved",
+          "basis": "14-02 ② 摇杆侧视；字迹涂改",
+          "source": "S02"
+        },
+        {
+          "label": "1.3 cm",
+          "value_mm": 13.0,
+          "role": "PCB 至本体/内部结构边界的轴向尺寸；端点待核",
+          "status": "unresolved",
+          "basis": "14-02 ② 摇杆侧视",
+          "source": "S02"
+        },
+        {
+          "label": "2.00 cm",
+          "value_mm": 20.0,
+          "role": "PCB 至裙边/内部结构附近的轴向尺寸；端点待核",
+          "status": "unresolved",
+          "basis": "14-02 ② 摇杆侧视",
+          "source": "S02"
+        }
+      ],
       "pins": [
         "GND",
         "+5V",
@@ -186,7 +248,7 @@
         "VRy",
         "SW"
       ],
-      "notes": "横向针；3.3V信号兼容待教师确认。"
+      "notes": "横向针；侧视旋转90°绘制。2.95轴向总高、2.58裙边；帽径未定；1.3/2.00端点待核。3.3V信号兼容待教师确认，不得由静态裙边推精确开孔。"
     },
     {
       "id": "K",
@@ -212,7 +274,7 @@
           "value": 14,
           "unit": "mm",
           "source": "S01",
-          "basis": "总高",
+          "basis": "侧视底部基准至按钮顶部；基准待复核",
           "status": "hand_sketch"
         },
         "pcb": {
@@ -226,28 +288,28 @@
           "value": 11.3,
           "unit": "mm",
           "source": "S01",
-          "basis": "放大图帽顶宽",
+          "basis": "顶部帽宽/直径方向；圆形帽直径需结合俯视",
           "status": "hand_sketch"
         },
-        "cap_flange": {
+        "lower_structure_width": {
           "value": 11.9,
           "unit": "mm",
           "source": "S01",
-          "basis": "放大图下部宽，基准待复核",
+          "basis": "放大图下部结构横向宽度；不能直接认定为帽底缘",
           "status": "hand_sketch"
         },
         "cap_height": {
           "value": 5.3,
           "unit": "mm",
           "source": "S01",
-          "basis": "放大帽侧视高度",
+          "basis": "放大帽侧视高度；是否含薄缘待核",
           "status": "hand_sketch"
         },
         "stem_width": {
           "value": 6.8,
           "unit": "mm",
           "source": "S01",
-          "basis": "放大中段宽",
+          "basis": "放大中段连接宽度；不是行程",
           "status": "hand_sketch"
         },
         "solder_protrusion": {
@@ -265,12 +327,22 @@
           "status": "unknown"
         }
       },
+      "raw_annotations": [
+        {
+          "label": "薄缘 0.10…（单位涂改）",
+          "value_mm": null,
+          "role": "帽缘薄层厚度候选；若单位确认为 cm 则约 1.0 mm",
+          "status": "unresolved",
+          "basis": "14-01 右上按钮局部放大图；单位字迹涂改",
+          "source": "S01"
+        }
+      ],
       "pins": [
         "VCC",
         "OUT",
         "GND"
       ],
-      "notes": "左4黑右4彩；没有固定孔；同组统一横向排针；胶粘安装。"
+      "notes": "左4黑右4彩；没有固定孔；同组统一横向排针；胶粘安装。1.33为PCB短边不是帽径；1.19为下部结构宽度；0.10薄缘单位待核；焊点/行程未测。"
     },
     {
       "id": "L01",
@@ -289,35 +361,35 @@
           "value": 21.4,
           "unit": "mm",
           "source": "S02",
-          "basis": "异形端部最大外廓，图示",
+          "basis": "异形连接端最大外廓；非灯区宽度",
           "status": "hand_sketch"
         },
         "light_region_length": {
           "value": 35.5,
           "unit": "mm",
           "source": "S02",
-          "basis": "灯组PCB长度非灯中心距",
+          "basis": "灯组长条PCB区域长度，非三灯中心距",
           "status": "hand_sketch"
         },
         "light_region_width": {
           "value": 12.8,
           "unit": "mm",
           "source": "S02",
-          "basis": "灯组PCB宽",
+          "basis": "灯组长条PCB区域宽度",
           "status": "hand_sketch"
         },
         "end_tab_width": {
           "value": 8.6,
           "unit": "mm",
           "source": "S02",
-          "basis": "异形附属端部宽",
+          "basis": "连接端局部宽度",
           "status": "hand_sketch"
         },
         "height": {
           "value": 12.6,
           "unit": "mm",
           "source": "S02",
-          "basis": "灯侧视高度，基准待复核",
+          "basis": "灯珠侧视高度；是否含PCB/安装面待核",
           "status": "hand_sketch"
         },
         "pcb": {
@@ -345,7 +417,7 @@
           "value": null,
           "unit": "mm",
           "source": null,
-          "basis": "三灯中心坐标",
+          "basis": "三灯中心坐标；手稿未标注，3.55不能当中心距",
           "status": "unknown"
         }
       },
@@ -355,7 +427,7 @@
         "R",
         "GND"
       ],
-      "notes": "旋转180度，正面红黄绿，异形连接端在右。"
+      "notes": "旋转180度，正面红黄绿，异形连接端在右。左端为异形连接板+过渡段+灯区；55.7×21.4外包矩形不能替代轮廓；LED中心未知。"
     },
     {
       "id": "A01",
@@ -398,10 +470,17 @@
           "source": null,
           "basis": "安装总高",
           "status": "unknown"
+        },
+        "mount_holes": {
+          "value": null,
+          "unit": "mm",
+          "source": null,
+          "basis": "正视图可见板角孔，孔距/孔径未知",
+          "status": "unknown"
         }
       },
       "pins": null,
-      "notes": "右上发声孔，具体丝印、驱动与电流待核。"
+      "notes": "右上发声孔；正视图可见三针接口与板角孔，针序/孔距/声孔坐标待核；0.87为侧视轴向尺寸，不是直径；具体丝印、驱动与电流待核。"
     },
     {
       "id": "D01",
@@ -547,7 +626,7 @@
         }
       },
       "pins": null,
-      "notes": "教师审核前不得用于供电，另预留连接线/维修空间。"
+      "notes": "教师审核前不得用于供电，另预留连接线/维修空间。手稿标注圆头线与扩展板供电口适配，仅是物理接口线索，不构成电气兼容或安全证明。"
     }
   ]
 }

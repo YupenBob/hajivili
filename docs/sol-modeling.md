@@ -4,6 +4,7 @@
 
 ## 输入
 - AGENTS.md、hardware/components.json、hardware/bom.json、hardware/constraints.json、hardware/photo-index.json、docs/source-register.md、docs/open-issues.md。
+- hardware/references/handwritten-notes.md（两张手稿的逐区域释读；原图优先，释读不是实测）。
 - 原始59张实物及手稿照片；必要时逐张读取有关视角，保留来源路径。4寸ST7796S屏及PCF8574T红板的商家细节待补。
 - 团队哈基维利；产品名未定。只建模V1选用模块。
 - 当前参数歧义与派发状态见 docs/task-board.md 第6节及 docs/handoffs/sol-r1.md；不得自行裁定歧义或把估算写成实测。
@@ -20,6 +21,14 @@ M01 ESP32、M02扩展底板及其组合装配；J双轴摇杆（同一源实例�
 - Service: 插拔/拆卸访问、天线净空等；区分正常运行和维修工况。
 - Mount: 孔、安装面、胶粘区、接触面等接口几何；不替Astra设计整机支架。
 未知尺寸仍在权威数据中保持null；若需临时生成模型，在单独assumptions文件中列取值、范围、依据、影响和回填方法。不得伪造精度。屏幕AA偏移、孔位、PCF厚度、摇杆动态及接线包络需特别标记。
+
+## 手稿释读要点（2026-12-11）
+- 摇杆侧视是旋转90°绘制：`2.95 cm` 为轴向总高、`2.58 cm` 为裙边径向尺寸；`1.48/1.98 cm` 为帽径候选、字迹待核。不要把 25.8 当总高，也不要把 29.5 当裙边。
+- 交通灯 `3.55 cm` 是灯组长条板区域长度，不是三灯中心距；LED 中心仍未知。
+- 按键 `1.19 cm` 是下部结构横向宽度，不是帽底缘直径；`0.10…` 薄缘单位涂改。
+- 主控 `6.28 cm` 是基准尺寸，不能直接当孔距；`1.20 cm` 是板间尺寸，不是组合总高。
+- 蜂鸣器 `0.87 cm` 是侧视轴向尺寸，不是直径。
+- 以上不确定项在 `components.json` 的 `raw_annotations` 中；权威字段保持原状态，不得自行升级为实测。
 
 ## 输出
 遵循 hardware/models/README.md。输出可运行生成脚本、依赖清单、每类独立STEP、独立包络、模型manifest、模型级测试与预览、待测尺寸清单。STL/GLB可用于预览但不能替代STEP及源代码。工具不能运行时应明确标记缺失产物，不得声称导出或测试成功。

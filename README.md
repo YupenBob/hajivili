@@ -8,6 +8,7 @@
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
 - **尚未完成电气验证、三维碰撞检测或加工放行**；`hardware/models/` 仍只有交付契约，没有模型。
 - 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Sol/Astra 本轮通过[移交提示词](docs/handoffs/README.md)转交，Codex 固件可并行但尚未派发。
+- GPT 整理的[手稿释读稿](hardware/references/handwritten-notes.md)已归档并经原图核验（摇杆侧视旋转 90°、2.95=轴向总高、2.58=裙边）；释读不是实测，不确定项保留在参数库 `raw_annotations`。
 - Sol 元件库 → 到货实测 → Astra 概念布局依次放行；G1+G2 通过前不启动 Astra 整机求解，以节约额度。
 - 2 mm 木板，学校激光切割＋雕刻；AutoCAD。加工、焊接及电源安全由老师负责确认。
 - 所有既有 59 张照片保留原始 Git blob；本轮复核 59/59 存在且 SHA-1 与索引一致。不上传购物/聊天截图中的私人信息。
@@ -18,7 +19,7 @@
 3. [需求](docs/requirements.md) · [设计基线](docs/design-baseline.md) · [决策历史](docs/design-decisions.md)
 4. [元件数据库](hardware/components.json) · [BOM](hardware/bom.json) · [结构约束](hardware/constraints.json) · [GPIO 方案](hardware/gpio-map.json)
 5. [电气设计](docs/electrical.md) · [制造规范](docs/manufacturing.md) · [固件范围](docs/firmware.md)
-6. [证据与采购规格](docs/source-register.md) · [照片索引](hardware/photo-index.json) · [待验证事项](docs/open-issues.md)
+6. [证据与采购规格](docs/source-register.md) · [照片索引](hardware/photo-index.json) · [手稿释读](hardware/references/handwritten-notes.md) · [待验证事项](docs/open-issues.md)
 7. **[Sol 元件建模任务书](docs/sol-modeling.md)** → [模型交付契约](hardware/models/README.md) → **[Astra 整机设计任务书](docs/astra-handoff.md)** · [验收测试](tests/acceptance.md)
 
 ## 照片档案
