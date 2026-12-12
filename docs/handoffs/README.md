@@ -9,7 +9,8 @@
 |---|---|---|---|---|
 | R1 | Codex Sol `gpt-6.2-sol` | `sol-r1.md` | — | 已完成；G1 通过（`25d59b0`） |
 | R1 | Codex | `codex-r1.md` | 用户批准额度后 | 可转交（待批准） |
-| R1 | Codex Astra `gpt-6.2-astra` | `astra-r1.md` | G1 已过；G2 前按 D36 可逆概念 | 已完成：B 首选/A 后备，待 G2 后选案 |
+| R1 | Codex Astra `gpt-6.2-astra` | `astra-r1.md` | G1 已过；G2 前按 D36 可逆概念 | 已完成但不作最终：A/B 均否决 |
+| R2 | Codex Astra `gpt-6.2-astra` | `astra-r2.md` | 用户 R2 任务书；xhigh | 启动中 |
 | — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
 | — | STEM 老师 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 
