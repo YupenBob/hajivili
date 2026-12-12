@@ -7,7 +7,7 @@
 ## 1. 当前快照
 
 - **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**R2 已有名义装配级碰撞复算，实测复核、电气验证及加工放行仍待完成**。
-- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D56、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；[R2.2](astra-round2.2.md) 保留回退，**[R2.2.1 短弧与方向标、品牌减重](astra-round2.2.1.md)已交付/验收**；**R2.2.2 启动：三叶草退出，星核 H 正背统一 + 品牌资源体系**。
+- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D57、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；[R2.2](astra-round2.2.md) 保留回退，**[R2.2.1 短弧与方向标、品牌减重](astra-round2.2.1.md)已交付/验收**；**R2.2.2 启动：三叶草退出，星核 H 正背统一 + 品牌资源体系**。
 - **尚不存在**：实测参数、冻结的整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
 - **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、老师对电源与加工的审核。
 - **智能体通道**：R2 依 D44 单独升级至 Codex `gpt-6.3-astra` / xhigh。历史轮次见下。**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行；Codex Astra 已用 `gpt-6.2-astra` / xhigh 完成 R1，均留日志。每次运行按 `docs/runs/` 核验模型与档位。
@@ -223,3 +223,4 @@ graph TD
 | 2026-12-12 | **R2.2.2 范围升级**：三叶草退出，正背统一星核 H；品牌目录/BRAND.md/GitHub 资源；WIP `93d4b7b` | D53、`docs/brand/` |
 | 2026-12-12 | **R2.2.2 完成/验收**：正 11.5 / 背 20 mm 星核 H；宣传图 8 张；verify 通过；T57/T58/T60 完成 | D53、[R2.2.2 报告](astra-round2.2.2.md) |
 | 2026-12-12 | **R3 已排程**：14:30 UTC 定时触发新 `gpt-6.3-astra` / xhigh 工程会话；R2.2.2 为基线 | `docs/handoffs/astra-r3.md` |
+| 2026-12-12 | **补充协议**：采用 MIT License；版权人 HajiVILI；第三方/商标/加工放行边界见 `docs/license.md` | `LICENSE` |

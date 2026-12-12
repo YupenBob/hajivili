@@ -14,6 +14,7 @@
   <img alt="NOT FOR FABRICATION" src="https://img.shields.io/badge/NOT_FOR_FABRICATION-concept-B31B1B?style=for-the-badge" />
   <img alt="Codex Astra" src="https://img.shields.io/badge/Codex-gpt--6.3--astra-111111?style=for-the-badge" />
   <img alt="Laser cut" src="https://img.shields.io/badge/2_mm_wood-laser_cut_%2B_engrave-C08A3E?style=for-the-badge" />
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2EA44F?style=for-the-badge" />
 </p>
 
 <p align="center">
@@ -124,7 +125,7 @@
 - [R2.2.2 参数化源码与复算](hardware/assembly/round2.2.2/README.md)
 - [R3 可制造性任务书](docs/astra-r3-brief.md)
 - [R3 激光切雕分层规范](docs/r3-layer-spec.md)
-- [任务台账](docs/task-board.md) · [决策记录](docs/design-decisions.md) · [到货测量清单](docs/measurement-plan.md)
+- [任务台账](docs/task-board.md) · [决策记录](docs/design-decisions.md) · [到货测量清单](docs/measurement-plan.md) · [许可与边界](docs/license.md)
 - [Sol 元件模型库](hardware/models/) · [G1 验收](docs/sol-r1-acceptance.md)
 
 ### 设计边界
@@ -134,6 +135,10 @@
 - 电源、焊接、胶合、激光加工由教师确认；V1 无内置电池、无充电。
 
 ---
+
+## 许可
+
+代码与团队原创工程文件采用 **MIT License**；第三方模块/字体/参考素材保留各自许可。MIT 不构成加工放行，硬件文件继续 `NOT FOR FABRICATION`。详见 [LICENSE](LICENSE) 与 [许可边界](docs/license.md)。
 
 ## 团队
 
