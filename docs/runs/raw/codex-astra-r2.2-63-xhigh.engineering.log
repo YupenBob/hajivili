@@ -1,0 +1,199 @@
+T47 · 2026-12-12 · NOT FOR FABRICATION · mm
+
+=== unit.py 20 | /tmp/t47-20.log ===
+R20-N300 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+R20-N300 {'module': [2.0585, 'X/Body.1', 'A/Body.1'], 'material': [2.0585, 'X/Body.1', 'A/Body.1'], 'motion': [4.133, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [1.6689, 'Left/Cable.1', 'Frame/Boss.2'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+R20-N300 {'volume_cm3': 1051.38, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 19.799, 'reach': 57.44977371582938, 'wood_area_eq_mm2': 73798.42, 'wood_count': 55, 'wood_cg': [110.05, 59.0, 21.72], 'mass_cases': [{'g': 157.66, 'xyz': [110.48, 61.47, 13.95], 'delta': [0.48, 2.47, -6.3]}, {'g': 233.8, 'xyz': [110.32, 61.17, 13.83], 'delta': [0.32, 2.17, -6.42]}, {'g': 309.94, 'xyz': [110.24, 61.02, 13.77], 'delta': [0.24, 2.02, -6.48]}], 'no_ballast': {'g': 233.8, 'xyz': [110.32, 61.17, 13.83], 'delta': [0.32, 2.17, -6.42]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+boss center 9.0
+exit=0
+
+=== unit.py 24 | /tmp/t47-24.log ===
+R24-N325 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+R24-N325 {'module': [2.0585, 'X/Body.1', 'A/Body.1'], 'material': [2.0585, 'X/Body.1', 'A/Body.1'], 'motion': [4.133, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [1.0604, 'Left/Cable.1', 'Frame/Boss.2'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+R24-N325 {'volume_cm3': 1051.38, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 19.799, 'reach': 57.44977371582938, 'wood_area_eq_mm2': 73656.23, 'wood_count': 55, 'wood_cg': [110.05, 59.0, 21.72], 'mass_cases': [{'g': 157.56, 'xyz': [110.48, 61.48, 13.95], 'delta': [0.48, 2.48, -6.3]}, {'g': 233.66, 'xyz': [110.32, 61.17, 13.82], 'delta': [0.32, 2.17, -6.43]}, {'g': 309.75, 'xyz': [110.24, 61.02, 13.76], 'delta': [0.24, 2.02, -6.49]}], 'no_ballast': {'g': 233.66, 'xyz': [110.32, 61.17, 13.82], 'delta': [0.32, 2.17, -6.43]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+boss center 9.5
+exit=0
+
+=== unit.py 28 | /tmp/t47-28.log ===
+R28-N350 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+R28-N350 {'module': [2.0585, 'X/Body.1', 'A/Body.1'], 'material': [2.0585, 'X/Body.1', 'A/Body.1'], 'motion': [4.133, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [0.5447, 'Left/Cable.1', 'Frame/Boss.2'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+R28-N350 {'volume_cm3': 1051.38, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 19.799, 'reach': 57.44977371582938, 'wood_area_eq_mm2': 73530.15, 'wood_count': 55, 'wood_cg': [110.05, 59.0, 21.72], 'mass_cases': [{'g': 157.47, 'xyz': [110.48, 61.48, 13.94], 'delta': [0.48, 2.48, -6.31]}, {'g': 233.53, 'xyz': [110.32, 61.18, 13.82], 'delta': [0.32, 2.18, -6.43]}, {'g': 309.59, 'xyz': [110.24, 61.02, 13.76], 'delta': [0.24, 2.02, -6.49]}], 'no_ballast': {'g': 233.53, 'xyz': [110.32, 61.18, 13.82], 'delta': [0.32, 2.18, -6.43]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+boss center 10.0
+exit=0
+
+=== unit.py 32 | /tmp/t47-32.log ===
+R32-N375 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+R32-N375 {'module': [2.0585, 'X/Body.1', 'A/Body.1'], 'material': [2.0585, 'X/Body.1', 'A/Body.1'], 'motion': [4.133, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [0.2947, 'Left/Cable.1', 'Frame/Boss.2'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+R32-N375 {'volume_cm3': 1051.38, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 19.799, 'reach': 57.44977371582938, 'wood_area_eq_mm2': 73417.47, 'wood_count': 55, 'wood_cg': [110.05, 59.0, 21.73], 'mass_cases': [{'g': 157.39, 'xyz': [110.48, 61.48, 13.94], 'delta': [0.48, 2.48, -6.31]}, {'g': 233.42, 'xyz': [110.32, 61.18, 13.82], 'delta': [0.32, 2.18, -6.43]}, {'g': 309.44, 'xyz': [110.24, 61.02, 13.76], 'delta': [0.24, 2.02, -6.49]}], 'no_ballast': {'g': 233.42, 'xyz': [110.32, 61.18, 13.82], 'delta': [0.32, 2.18, -6.43]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+boss center 10.25
+exit=0
+
+=== unit.py grid | /tmp/t47-grid.log ===
+{'code': 'C14', 'corner': 16, 'n': 3.5, 'b': 8, 'old_common': 0, 'new_common': 0, 'rim_gap': 0.6854622201382352, 'hole_edge': 5.748361679577825, 'post_wood': 1.5, 'skin_min_diagonal': 2.3202587723203254, 'curve_radius': 7.424828071425042}
+{'code': 'R20-N300', 'corner': 20, 'n': 3.0, 'b': 9.0, 'old_common': 38.493087691752976, 'new_common': 0, 'rim_gap': 0.40532699634536845, 'hole_edge': 5.392891780083411, 'post_wood': 1.5, 'skin_min_diagonal': 2.244924096618746, 'curve_radius': 11.22462048309373}
+{'code': 'R24-N325', 'corner': 24, 'n': 3.25, 'b': 9.5, 'old_common': 116.0853146748937, 'new_common': 0, 'rim_gap': 0.388240632991702, 'hole_edge': 5.416061135976535, 'post_wood': 1.5, 'skin_min_diagonal': 2.2851798158655345, 'curve_radius': 12.187625684616185}
+{'code': 'R28-N350', 'corner': 28, 'n': 3.5, 'b': 10.0, 'old_common': 219.59277003849618, 'new_common': 0, 'rim_gap': 0.46487923032923817, 'hole_edge': 5.527778689768851, 'post_wood': 1.5, 'skin_min_diagonal': 2.3202587723203254, 'curve_radius': 12.993449124993822}
+{'code': 'R32-N375', 'corner': 32, 'n': 3.75, 'b': 10.25, 'old_common': 327.5486154236836, 'new_common': 0, 'rim_gap': 0.2646515197741579, 'hole_edge': 5.358388019460659, 'post_wood': 1.5, 'skin_min_diagonal': 2.3510958125672174, 'curve_radius': 13.679102909481992}
+exit=0
+
+=== unit.py H1 | /tmp/t47-final-H1.log ===
+HajiVILI-H1 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+HajiVILI-H1 {'module': [2.0585, 'X/Body.1', 'A/Body.1'], 'material': [2.0585, 'X/Body.1', 'A/Body.1'], 'motion': [4.133, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [2.0547, 'Up/Cable.1', 'Frame/Shell.1'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+HajiVILI-H1 {'volume_cm3': 1051.38, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 19.799, 'reach': 57.44977371582938, 'wood_area_eq_mm2': 73156.39, 'wood_count': 55, 'wood_cg': [110.05, 59.0, 21.73], 'mass_cases': [{'g': 157.21, 'xyz': [110.48, 61.48, 13.93], 'delta': [0.48, 2.48, -6.32]}, {'g': 233.16, 'xyz': [110.32, 61.18, 13.81], 'delta': [0.32, 2.18, -6.44]}, {'g': 309.1, 'xyz': [110.24, 61.03, 13.75], 'delta': [0.24, 2.03, -6.5]}], 'no_ballast': {'g': 233.16, 'xyz': [110.32, 61.18, 13.81], 'delta': [0.32, 2.18, -6.44]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+boss center 10
+exit=0
+
+=== unit.py detail | /tmp/t47-final-detail.log ===
+exit=0
+
+=== section_check.py | /tmp/t47-section.log ===
+{'post': 'Frame/Boss.1', 'shaft': 'Back/Fastener.1', 'x': np.float64(10.0), 'y': np.float64(8.75), 'nearest': (10.350000000000001, 'J-L/Body.1'), 'rim': 0.536522884276518, 'radial': 0.14999999999999905}
+{'post': 'Frame/Boss.2', 'shaft': 'Back/Fastener.2', 'x': np.float64(10.0), 'y': np.float64(109.25), 'nearest': (2.066255039662252, 'Left/Cable.1'), 'rim': 0.5365228808006128, 'radial': 0.1499999999999892}
+{'post': 'Frame/Boss.3', 'shaft': 'Back/Fastener.3', 'x': np.float64(210.0), 'y': np.float64(8.75), 'nearest': (2.0662550396622663, 'A/Cable.1'), 'rim': 0.5365228808006285, 'radial': 0.14999999999998212}
+{'post': 'Frame/Boss.4', 'shaft': 'Back/Fastener.4', 'x': np.float64(210.0), 'y': np.float64(109.25), 'nearest': (10.349999999999994, 'J-R/Body.1'), 'rim': 0.5365228842765332, 'radial': 0.1499999999999754}
+[{'error': 0, 'rim_gap': 0.5365228808006128, 'wire_gap': 2.066255039662252, 'screw_radial_budget': 0.15, 'wall_thickness_if_bore_shifts': 1.5}, {'error': 0.05, 'rim_gap': 0.48726208992907283, 'wire_gap': 2.0179745947437517, 'screw_radial_budget': 0.09999999999999999, 'wall_thickness_if_bore_shifts': 1.45}, {'error': 0.1, 'rim_gap': 0.43799528370116064, 'wire_gap': 1.9696941498252656, 'screw_radial_budget': 0.04999999999999999, 'wall_thickness_if_bore_shifts': 1.4}, {'error': 0.2, 'rim_gap': 0.33944390023198034, 'wire_gap': 1.8731332599882788, 'screw_radial_budget': -0.05000000000000002, 'wall_thickness_if_bore_shifts': 1.3}, {'error': 0.3, 'rim_gap': 0.24086927034477432, 'wire_gap': 1.7765723701512928, 'screw_radial_budget': -0.15, 'wall_thickness_if_bore_shifts': 1.2}, {'error': 0.5, 'rim_gap': 0.043652355286251325, 'wire_gap': 1.58345059047732, 'screw_radial_budget': -0.35, 'wall_thickness_if_bore_shifts': 1.0}] {'net_area_mm2': 28.931416529422965, 'Ix_Iy_mm4': 104.02392179780041, 'ligament_mm': 1.5} {'net_area_mm2': 23.811416529422964, 'Ix_Iy_mm4': 72.14338846446707, 'ligament_mm': 1.5}
+exit=0
+
+=== graphics.py + curves.py + geometry.py | /tmp/t47-graphics.log ===
+engraving.step 4256 edges, total length error 0.0003820960428129183
+option-C.step 464 edges, total length error 1.0174971976084635e-11
+HajiVILI-H1 165436 481 [159287   2968    622    410    425    410    410    904]
+C14 167900 481 [160615   2968    622    694    709    694    694    904]
+R20-N300 166946 481 [159821   2972    626    652    667    652    652    904]
+R24-N325 167488 481 [160203   2968    622    694    709    694    694    904]
+R28-N350 165372 481 [159223   2968    622    410    425    410    410    904]
+R32-N375 165370 481 [159237   2964    618    408    423    408    408    904]
+exit=0
+
+=== studio.py hero orthos structure | /tmp/t47-plates.log ===
+HajiVILI-H1 B closed 2250 1510 (-0.34, -0.54, 1) s 63.15
+HajiVILI-H1 B closed 2250 1510 (0.37, 0.47, -1) s 24.86
+HajiVILI-H1 B closed 2350 1280 (0, 0, 1) s 61.05
+HajiVILI-H1 B closed 2350 1280 (0, 0, -1) s 11.29
+HajiVILI-H1 B closed 2290 620 (0, 1, 0) s 7.95
+HajiVILI-H1 B closed 2290 620 (0, -1, 0) s 9.92
+HajiVILI-H1 B closed 1125 570 (1, 0, 0) s 4.49
+HajiVILI-H1 B closed 1125 570 (-1, 0, 0) s 4.12
+HajiVILI-H1 B inside 2060 1140 (0, 0, -1) s 142.81
+HajiVILI-H1 B boards 2060 1140 (0, 0, -1) s 85.3
+HajiVILI-H1 B explode 2960 1360 (-1.52, -0.52, 1) s 13.82
+exit=0
+
+=== proofs.py | /tmp/t47-proofs.log ===
+HajiVILI-H1 A closed 1350 745 (0, 0, 1) s 33.81
+HajiVILI-H1 B closed 1350 745 (0, 0, 1) s 34.49
+C14 old closed 1350 745 (0, 0, 1) s 44.93
+HajiVILI-H1 C closed 1350 745 (0, 0, 1) s 37.18
+C14 B closed 786 425 (0, 0, 1) s 13.56
+C14 B closed 384 322 (0, 0, -1) s 1.28
+C14 B inside 384 322 (0, 0, -1) s 5.43
+R20-N300 B closed 786 425 (0, 0, 1) s 12.21
+R20-N300 B closed 384 322 (0, 0, -1) s 1.52
+R20-N300 B inside 384 322 (0, 0, -1) s 7.1
+R24-N325 B closed 786 425 (0, 0, 1) s 10.16
+R24-N325 B closed 384 322 (0, 0, -1) s 1.06
+R24-N325 B inside 384 322 (0, 0, -1) s 6.77
+R28-N350 B closed 786 425 (0, 0, 1) s 10.88
+R28-N350 B closed 384 322 (0, 0, -1) s 0.93
+R28-N350 B inside 384 322 (0, 0, -1) s 5.38
+R32-N375 B closed 786 425 (0, 0, 1) s 11.49
+R32-N375 B closed 384 322 (0, 0, -1) s 0.82
+R32-N375 B inside 384 322 (0, 0, -1) s 5.19
+HajiVILI-H1 B closed 786 425 (0, 0, 1) s 9.8
+HajiVILI-H1 B closed 384 322 (0, 0, -1) s 0.86
+HajiVILI-H1 B inside 384 322 (0, 0, -1) s 5.15
+exit=0
+
+=== turntable.py | /tmp/t47-viewer.log ===
+WebGL 2 165436 triangles, 3202692 characters
+exit=0
+
+=== evidence.py | /tmp/t47-final-evidence.log ===
+front-A 8.969 {'outside': 1.8, 'display': 0.3093, 'buttons': 5.52, 'sticks': 9.2, 'lights': 3.1858, 'sound': 3.08, 'rim_lines': 0.45, 'text_to_frame': 1.6025, 'screen_lines': 0.71, 'logo_header': 3.0743, 'name_to_ground': 1.88}
+front-B 9.019 {'outside': 1.8, 'display': 0.3093, 'buttons': 5.52, 'sticks': 9.2, 'lights': 3.1858, 'sound': 3.08, 'rim_lines': 0.45, 'text_to_frame': 1.6025, 'screen_lines': 0.71, 'logo_header': 3.0743, 'name_to_ground': 1.88}
+front-C 9.289 {'outside': 1.8, 'display': 0.3093, 'buttons': 0.4, 'sticks': 1.5579, 'lights': 3.1858, 'sound': 3.08, 'rim_lines': 0.45, 'text_to_frame': 1.6025, 'screen_lines': 0.71, 'logo_header': 3.0743, 'name_to_ground': 1.88}
+back 7.046 {'outside': 1.8, 'screw': 0.4589, 'rim_lines': 0.45, 'text_to_frame': 3.81}
+top 3.011 {'seam': 2.18}
+bottom 2.906 {'seam': 2.18, 'ports': 3.125}
+left 2.667 {'seam': 2.18}
+right 2.667 {'seam': 2.18}
+caps 0.193 {'cap_edge': 2.9832}
+C14 STEP OK 0 2.0547
+R20-N300 STEP OK 11 1.6689
+R24-N325 STEP OK 11 1.0604
+R28-N350 STEP OK 11 0.5447
+R32-N375 STEP OK 11 0.2947
+HajiVILI-H1 STEP OK 11 2.0547
+exit=0
+
+=== check_browser.py | /tmp/t47-final-browser.log ===
+Chromium 158.0.8127.18
+start 0,1,-1,1,-0.32,-0.47 199462
+0 0,1,0,1,0,0 179375
+1 0,1,1,1,3.141592653589793,0 166828
+2 0,1,2,1,0,1.5707963267948966 68433
+3 0,1,3,1,0,-1.5707963267948966 72413
+4 0,1,4,1,1.5707963267948966,0 83004
+5 0,1,5,1,-1.5707963267948966,0 84237
+A 0,0,0,1,0,0 178283
+B 0,1,0,1,0,0 179375
+C 0,2,0,1,0,0 186360
+mode1 1,2,-1,1,3.141592653589793,0 101194
+mode2 2,2,-1,1,3.141592653589793,0 119769
+mode3 3,2,-1,1,-0.99,-0.28 162467
+mobile 0,1,-1,1,-0.32,-0.47 82797
+mobile / rotation / zoom OK []
+12/12 review plates loaded offline
+exit=0
+
+=== verify_archive.py --record | /tmp/t47-archive.log ===
+front-B SVG and embedded alpha identical 3520 1888
+back SVG and embedded alpha identical 3520 1888
+top SVG and embedded alpha identical 3520 648
+bottom SVG and embedded alpha identical 3520 648
+left SVG and embedded alpha identical 1888 648
+right SVG and embedded alpha identical 1888 648
+caps SVG and embedded alpha identical 3520 1888
+front-A SVG and embedded alpha identical 3520 1888
+front-C SVG and embedded alpha identical 3520 1888
+NOT FOR FABRICATION 55 files verified + archive.json
+exit=0
+
+=== early previews, stderr outside JSON ===
+2026-12-12T05:43:29.206463Z ERROR codex_core::tools::router: error=unable to locate image at `/tmp/hajivili-t47/front2.png`: No such file or directory (os error 2)
+2026-12-12T05:43:49.336797Z ERROR codex_core::tools::router: error=unable to locate image at `/tmp/hajivili-t47/promo2.png`: No such file or directory (os error 2)
