@@ -82,7 +82,7 @@
 | T58 | R2.2.2 总控验收 | lead | DONE | T57 | 独立 verify 496,308 顶点/7 遮罩/5 图/20 文件；正 11.5/背 20 mm、evenodd/菱形、C/机械不变、品牌资源同源 |
 | T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | READY | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
 | T60 | R2.2.2 宣传效果图（真实 CAD 多角度） | lead（本机真实渲染管线） | DONE | T57；最终 R2.2.2 几何 | 8 张：front/back/hero/desk/square/mark/plaque/block；[manifest](../hardware/assembly/round2.2.2/press/manifest.json)；真实 CAD/雕刻层，无虚构细节 |
-| T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（建议新会话） | BLOCKED | 最终 R2.2.2（T58）；用户 R3 任务书 | 混合木壳、角件承力、PVA/连接、内部工程化、公差参数、DXF/SVG/STEP/PDF、板件清单/排版、装配文档、完整验证；**切雕分层按 `docs/r3-layer-spec.md`；定位标记仅内部且必须有；原始图保留标注/件号/说明** |
+| T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | READY | R2.2.2 已验收（T58）；用户 R3 任务书；14:30 UTC 定时触发 | 混合木壳、角件承力、PVA/连接、内部工程化、公差参数、DXF/SVG/STEP/PDF、板件清单/排版、装配文档、完整验证；**切雕分层按 `docs/r3-layer-spec.md`；定位标记仅内部且必须有；原始图保留标注/件号/说明** |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | BLOCKED | T61 | 图纸数量/尺寸/图层/编号/装配/文档一致性；**切雕层零混层；内部定位标记存在且外部不可见；原图保留 REF 内容**；区分名义/实测/放行 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
@@ -222,3 +222,4 @@ graph TD
 | 2026-12-12 | **R2.2.2 启动**：正面 E 型「星核 H」11.5 mm；背面保留 R2.2.1 小描边三叶草；其余不变 | `docs/astra-r2.2.2-brief.md` |
 | 2026-12-12 | **R2.2.2 范围升级**：三叶草退出，正背统一星核 H；品牌目录/BRAND.md/GitHub 资源；WIP `93d4b7b` | D53、`docs/brand/` |
 | 2026-12-12 | **R2.2.2 完成/验收**：正 11.5 / 背 20 mm 星核 H；宣传图 8 张；verify 通过；T57/T58/T60 完成 | D53、[R2.2.2 报告](astra-round2.2.2.md) |
+| 2026-12-12 | **R3 已排程**：14:30 UTC 定时触发新 `gpt-6.3-astra` / xhigh 工程会话；R2.2.2 为基线 | `docs/handoffs/astra-r3.md` |
