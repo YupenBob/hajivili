@@ -18,9 +18,27 @@
       "type": "danger-full-access"
     }
   },
-  "channel": "Codex CLI",
-  "role": "Astra R2",
-  "command": [
+  "channel": "Codex CLI 0.177.3",
+  "role": "Astra R2 6.3",
+  "auth": "Logged in using ChatGPT",
+  "branch": "astra/r2",
+  "base": "575e213e544f9a23a970200f6b76fe758b6f7c7e",
+  "initial_status": "## astra/r2",
+  "raw_event_log": "/home/ubuntu/hajivili-runs/raw/codex-astra-r2-63-xhigh.jsonl",
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T02-14-30-01a26807-c94b-7ed0-a75f-829572b85a43.jsonl",
+  "disclaimer": "NOT FOR FABRICATION",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "xhigh",
+  "provider": "openai",
+  "session_id": "01a26807-c94b-7ed0-a75f-829572b85a43",
+  "cwd": "/home/ubuntu/hajivili-astra-r2",
+  "started_at": "2026-12-12T02:14:30.505Z",
+  "sandbox": {
+    "type": "danger-full-access"
+  },
+  "approval_policy": "never",
+  "command": "codex exec -m gpt-6.3-astra -c model_reasoning_effort=xhigh -s danger-full-access --dangerously-bypass-approvals-and-sandbox --dangerously-bypass-hook-trust -C /home/ubuntu/hajivili-astra-r2 --json",
+  "cli_argv": [
     "codex",
     "exec",
     "-m",
@@ -37,12 +55,5 @@
     "-o",
     "/home/ubuntu/hajivili-runs/codex-astra-r2-63-final.txt",
     "This is a new Astra R2 session using gpt-6.3-astra/xhigh. The prior 6.2 session is paused; do not resume it. Read docs/handoffs/astra-r2.md, docs/astra-r2-brief.md, docs/references/r2/*, the Sol model library, R1 report/collision, and D41-D44. Execute R2 end-to-end: R1 A/B rejected; mandatory standard cross D-pad and diamond ABXY (X yellow, A red, B blue, Y green); extreme compactness with 220x120x40 as a challenge, not a freeze; at least 3 candidates; real STEP/boolean collision; full parametric 3D + front/back/side/internal/exploded views; engraving layers; independent battery vs no-battery comparison; R1 comparison; sensitivity/G2 list. Use Sol components; do not rebuild them. Do not freeze, do not create fabrication files; all NOT FOR FABRICATION. Commit only on astra/r2; no main push; write run manifest/evidence. If usage limit is hit, preserve WIP and stop."
-  ],
-  "auth": "Logged in using ChatGPT",
-  "branch": "astra/r2",
-  "base": "575e213e544f9a23a970200f6b76fe758b6f7c7e",
-  "initial_status": "## astra/r2",
-  "raw_event_log": "/home/ubuntu/hajivili-runs/raw/codex-astra-r2-63-xhigh.jsonl",
-  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T02-14-30-01a26807-c94b-7ed0-a75f-829572b85a43.jsonl",
-  "disclaimer": "NOT FOR FABRICATION"
+  ]
 }
