@@ -62,8 +62,8 @@
   },
   "display": {
     "actual_pin_order": null,
-    "backlight": "constant_if_supported_teacher_verified",
+    "backlight": "constant_if_supported_reviewer_verified",
     "sd_enabled": false
   },
-  "safety": "teacher checks supply, signal levels, current, pullups before wiring or power"
+  "safety": "reviewer checks supply, signal levels, current, pullups before wiring or power"
 }

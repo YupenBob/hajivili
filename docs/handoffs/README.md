@@ -16,13 +16,13 @@
 | R2.2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.1.md` | R2.2 基线；C 正式；D50 | 已完成/验收 |
 | R2.2.2 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.2.md` | R2.2.1 C；E 型徽记；D52 | 进行中 |
 | — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
-| — | STEM 老师 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
+| — | STEM 审核方 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 
 ## 转交前检查（每轮）
 
 - [ ] `git pull`，运行 `git rev-parse HEAD` 并把 hash 写进转交消息；工作区干净，无并发编辑。
 - [ ] **额度**：Codex 轮次已获用户批准；Sol/Astra 不受 Codex 额度约束。Astra 的 G1/G2 门槛是技术原因，不是额度。
-- [ ] **老师审批点**：G2b 试切、G4 电气（供电/电平/上拉/电流/电池）、G6 加工；未签字前不得通电/焊接/激光加工。
+- [ ] **审核方审批点**：G2b 试切、G4 电气（供电/电平/上拉/电流/电池）、G6 加工；未签字前不得通电/焊接/激光加工。
 - [ ] **写权限**：main 还是分支/PR；无直连通道时由谁转交、谁更新台账。
 - [ ] **G1/G2 证据**：manifest + validation + assumptions、measurement-plan 回填、O14/O05/O06 等影响布局项已关闭或列入敏感性；不能只看文件存在。
 - [ ] **基线冻结**：转交期间不改 `components.json`/`gpio-map.json`/测量值；发现冲突先回报。

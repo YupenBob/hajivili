@@ -45,4 +45,4 @@ git worktree add /home/ubuntu/review-<name> <branch>
 - 只有 **分支已合并、worktree 干净、无活动进程** 的目录才移除；分支与提交不删。
 - R3 活动目录、R2.2.2 回退、日志、品牌源、`.venv` 不清理。
 - 不把购物/聊天截图或个人信息放入仓库。
-- 所有设计文件在教师审核前继续 `NOT FOR FABRICATION`。
+- 所有设计文件在审核前继续 `NOT FOR FABRICATION`。

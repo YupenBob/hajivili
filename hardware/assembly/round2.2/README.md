@@ -43,4 +43,4 @@ export OPENBLAS_NUM_THREADS=1
 env -u PYTHONPATH python3 check_browser.py
 ```
 
-示例是本轮临时环境路径，可换为装有这些版本的 Python。浏览器回归另需 Playwright 和 Chromium，可通过 CHROMIUM 指定路径。完整重建用 `bash rebuild.sh`，保留装配只重做曲线、图册和检查用 `bash rebuild.sh views`。临时网格、共享库、贴图放在 `/tmp/hajivili-t47`，不要在同一临时目录并发启动两套重建。OCCT 时间戳会影响 STEP 字节，重建生成新的哈希清单，实体回读和几何指标另查。图层设计、强度和配合须经 G2、G2b 与教师审核。
+示例是本轮临时环境路径，可换为装有这些版本的 Python。浏览器回归另需 Playwright 和 Chromium，可通过 CHROMIUM 指定路径。完整重建用 `bash rebuild.sh`，保留装配只重做曲线、图册和检查用 `bash rebuild.sh views`。临时网格、共享库、贴图放在 `/tmp/hajivili-t47`，不要在同一临时目录并发启动两套重建。OCCT 时间戳会影响 STEP 字节，重建生成新的哈希清单，实体回读和几何指标另查。图层设计、强度和配合须经 G2、G2b 与审核。
