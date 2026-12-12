@@ -63,3 +63,4 @@
 | D57 | MIT 许可 | 用户 2026-12-12 指定补充协议为 MIT。仓库原创代码/文档/CAD/工程图/SVG/渲染素材采用根目录 MIT License，版权人 HajiVILI（HajiVILI_official；LYP & ZTY）。第三方库/字体/模块/参考素材保留各自许可；MIT 不构成加工放行或电气安全认证，硬件继续 NOT FOR FABRICATION；不授予 HajiVILI 名称/标识/星核 H 的商标权。 |
 | D58 | HOS R1 软件线与硬件 R3 并行 | 用户 2026-12-12 启动 HOS R1：ESP-IDF/FreeRTOS/C/C++、480×320 ST7796S、PCF8574/双摇杆/蜂鸣器/灯、中文全屏 UI、SDL2 仿真、4 个 NES 模拟目标 + 4 个原生游戏。硬件 R3 与软件 HOS 使用独立 worktree/branch，禁止互相覆盖；Codex `gpt-6.3-astra` / xhigh 新会话；商业 ROM 不入库；无 PSRAM/SD 假设；不伪造目标编译/真机/帧率；MIT 兼容；HOS R1 直接实现不止计划。 |
 | D59 | R3 大板紧凑总图 | 用户 2026-12-12 要求把 R3 现有零件合并成一张大板总图并批注；实际板材/工作台大于 3×2 m（3×2 只是下限），要求紧凑、少废料、不铺满。追加交付 MASTER 审阅 DXF（CUT/ENGRAVE/MARK/REF）、机器 DXF（无 REF）与大图 PDF/PNG；切雕分层、内部标记、翻面/镜像、边距/切缝和件号不得丢失。加工级排版交 R3 Codex，DSH 不手搓高风险加工 DXF。 |
+| D60 | R3 完整施工方案 | 用户 2026-12-12 追加：R3 除图纸/零件外，必须交付可执行的完整施工方案（备料/切割雕刻/翻面内标/层叠角件 PVA/直板合框/电子装配/背板紧固/质量门/安全/工时风险/批注图），与 BOM/parts.csv/图纸/3D 一致；未实测/未教师签字继续 NOT FOR FABRICATION。并入 T61，不另开硬件任务。 |
