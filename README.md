@@ -21,7 +21,7 @@
 ## 当前状态（2026-12-11）
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
 - **尚未完成电气验证、三维碰撞检测或加工放行**；Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与修订，并通过 G1 模型级验收（见 [记录](docs/sol-r1-acceptance.md)）。
-- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Codex Sol 已完成（G1）；Astra R1 的 A/B **不作为最终布局**（用户 2026-12-12 评审）；R2 已按新任务书启动，但用户于 2026-12-12 02:00 UTC 暂停；session/日志保留在 `astra/r2`，无设计产物。见 [R2 任务书](docs/astra-r2-brief.md)。G2 实测与 G3 选案仍待完成。
+- 已建立 [项目任务台账](docs/task-board.md)、[到货测量清单](docs/measurement-plan.md) 与只读[数据核验脚本](tools/check_repo.py)；Codex Sol 已完成（G1）；Astra R1 的 A/B **不作为最终布局**（用户 2026-12-12 评审）；R2 已按新任务书恢复，执行模型升级为 Codex `gpt-6.3-astra` / xhigh（D44；仅 R2）；6.2 暂停日志保留。见 [R2 任务书](docs/astra-r2-brief.md)。G2 实测与 G3 选案仍待完成。
 - GPT 整理的[手稿释读稿](hardware/references/handwritten-notes.md)已归档并经原图关键点抽查（摇杆侧视旋转 90°、2.95=轴向总高、2.58=裙边）；释读不是实测，不确定项保留在参数库 `raw_annotations`。
 - Astra 按 D36 先做可逆概念布局；G2 实测后必须复核，G2 前不冻结外廓/开孔。
 - 2 mm 木板，学校激光切割＋雕刻；AutoCAD。加工、焊接及电源安全由老师负责确认。
