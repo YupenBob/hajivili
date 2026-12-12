@@ -12,7 +12,7 @@
 | 开始 / 配置核验 | 2026-12-12 01:19:41.038 UTC / 01:19:44.033 UTC。 |
 | 原始事件 / 核验摘录 | [CLI JSONL 快照](raw/codex-sol-report-xhigh.jsonl)收录截至交付验证的原始 JSON 事件，跳过首行 CLI 文本提示。配置见[模型核验摘录](raw/codex-sol-report-xhigh.model.json)。完整原始 CLI 输出由启动器追加至 `/home/ubuntu/hajivili-runs/raw/codex-sol-report-xhigh.jsonl`，原始会话记录在 `/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T01-19-41-01a267d5-97e5-7643-969b-3d9a98a78a80.jsonl`。 |
 | 工程交付 / 提交 | 见本文件在 `sol/report-xhigh` 的首次提交及其 Git 时间戳。 |
-| 退出码 | 本次报告检查及本地 Chromium 导出退出码均为 0。外层 CLI 在提交时仍运行，退出码须由启动器在会话结束后记录。 |
+| 退出码 | 本次报告检查及本地 Chromium 导出退出码均为 0。外层 CLI 退出码 **0**（lead 启动器记录；2026-12-12 01:29 UTC 结束）。 |
 | 产物 | [离线 HTML](../reports/sol-r1-visual.html) · [A4 PDF](../reports/sol-r1-visual.pdf)。原始预览图由 HTML 通过仓库相对路径引用。 |
 | 额度 | 截至报告提交，未观察到用量限制触发。 |
 
