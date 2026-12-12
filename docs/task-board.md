@@ -75,7 +75,7 @@
 | T47 | HajiVILI-H1 R2.2：品牌/边框/Logo/字标/像素艺术/圆角/四侧/背面 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | C14 基线，D48，旧 6.3 会话 | [R2.2 报告](astra-round2.2.md) · [转台与图册](../hardware/assembly/round2.2/results/index.html) · [运行证据](runs/2026-12-12-codex-astra-r2.2-63.md)。推荐复核 B、28 mm 角区、n=3.5，保留 C14 |
 | T48 | R2.2 总控验收 | lead | READY | T47 | 检查品牌文字、C14 机械保留、真实 CAD/雕刻一致、全局协调、圆角碰撞；不通过退回 |
 | T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T48；R2.2.1 重开 | 由 R2.2.1 终审后统一选案；C14/R2.2 保留回退 |
-| T54 | HajiVILI-H1 R2.2.1：C 方案定稿 + 品牌减重/Logo/字标/背面克制 | Codex Astra `gpt-6.3-astra` / xhigh | BLOCKED | R2.2 基线；D50；额度 09:00 UTC 重置 | WIP `8b404b7`；仅 lineage/emblem/structure；无最终图；恢复原 session 继续 |
+| T54 | HajiVILI-H1 R2.2.1：C 方案定稿 + 品牌减重/Logo/字标/背面克制 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2.2 基线；D50；09:23 UTC 恢复 | 从 WIP `8b404b7` 续跑原 session；目标同前 |
 | T55 | R2.2.1 总控验收 | lead | BLOCKED | T54 | 检查 C 保留、品牌减重比例、轮廓非实心、准确文字、机械不变、真实 CAD/层一致；不通过退回 |
 | T56 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T55；G2 回填后复核 | 在 C14/R2.2/R2.2.1 间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
