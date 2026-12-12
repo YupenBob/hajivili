@@ -1,0 +1,57 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.2",
+  "source_commit": "46b5959",
+  "renderer": "press.py",
+  "unit": "mm",
+  "images": {
+    "front": {
+      "file": "press/front.jpg",
+      "sha256": "6be66344418cbc493eb3ff80738f041d18e4dd8875e4cea5656d97c5567044d2",
+      "width": 2420,
+      "height": 1320
+    },
+    "back": {
+      "file": "press/back.jpg",
+      "sha256": "2c1ccbcb717c83bc162e496650b542f71a5527f6d2cda035c186a8e68e0fbcce",
+      "width": 2420,
+      "height": 1320
+    },
+    "hero": {
+      "file": "press/hero.jpg",
+      "sha256": "962e8c11f498ac5653bd07b17fdc47d8cfdbf23d5576b9255f05d4ffcff3f433",
+      "width": 2560,
+      "height": 1440
+    },
+    "desk": {
+      "file": "press/desk.jpg",
+      "sha256": "462f19c432aff5252e2ea0b645e309b6a54563a4e18fb6c7ea81dfb84cde6427",
+      "width": 2400,
+      "height": 1600
+    },
+    "square": {
+      "file": "press/square.jpg",
+      "sha256": "cf1ffaa75955783b09cb2901696c265b407ca63f38d80d2720508e976cdc6b74",
+      "width": 2048,
+      "height": 2048
+    },
+    "mark": {
+      "file": "press/mark.jpg",
+      "sha256": "19a1f8c8492d6bb7e6810b4fdc05990c52223eac4487c1fe0aae11394695146b",
+      "width": 2000,
+      "height": 1100
+    },
+    "plaque": {
+      "file": "press/plaque.jpg",
+      "sha256": "c568c82dfe748be0c27a54cc1e37e670adaf8cb31b4af4eb32582bcbe22aa418",
+      "width": 2000,
+      "height": 1100
+    },
+    "block": {
+      "file": "press/block.jpg",
+      "sha256": "9d9427457d8ce1771b1a8285591bd520204c658f71cd6bf985957bc9cddcd1ff",
+      "width": 2000,
+      "height": 1100
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.2",
+  "unit": "mm",
+  "vertex_stream_sha256": "689c36f9a5be5f54d561af46f8a1aa7f31c8bf30e2591d632d5e09d6c2b85b83",
+  "alpha_scale": 16,
+  "changes": {
+    "front": {
+      "bounds": [
+        90.75,
+        10.1875,
+        129.25,
+        19.8125
+      ],
+      "pixels": 24424
+    },
+    "back": {
+      "bounds": [
+        100.0,
+        25.875,
+        120.0,
+        45.3125
+      ],
+      "pixels": 55449
+    }
+  },
+  "sources": {
+    "front-C": "515010704a5a7178ad1a83ce131954e906ea802e1a823e1e21573555b5b1398d",
+    "back": "bfd23c9e379c98ea6921cfb6ba9980e7c32ef57bc44e1be60097f071403083d3",
+    "top": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+    "bottom": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+    "left": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+    "right": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+    "caps": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+  },
+  "texture_sha256": "c64ea0ef3f1ab29a490c01269b1cc93bc5cc1168282b05c30229c60054f15863"
+}

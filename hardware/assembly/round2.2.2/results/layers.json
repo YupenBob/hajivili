@@ -1,0 +1,284 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.2",
+  "unit": "mm",
+  "scheme": "C",
+  "brand_source": "docs/brand/star-core-h.svg",
+  "brand_sha256": "f3678519dc378f3dc94f8253513c2a1372e3a1baee3f29f2460b0ae3d8540765",
+  "depth": null,
+  "mechanical_sha256": "7a2c8f8be19d63013c3e91f123bf679b6f61e2dddd44da1eeade86eabf9f5fd8",
+  "svg": {
+    "front-C": "515010704a5a7178ad1a83ce131954e906ea802e1a823e1e21573555b5b1398d",
+    "back": "bfd23c9e379c98ea6921cfb6ba9980e7c32ef57bc44e1be60097f071403083d3",
+    "top": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+    "bottom": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+    "left": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+    "right": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+    "caps": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+  },
+  "unchanged_groups": [
+    "front-perimeter",
+    "front-inlay",
+    "front-screen",
+    "front-screen-keyline",
+    "front-sound",
+    "front-ground",
+    "front-vegetation",
+    "front-sprites",
+    "front-starlight",
+    "front-flank",
+    "front-controls",
+    "front-wordmark",
+    "front-nameplate",
+    "back-perimeter",
+    "back-inlay",
+    "back-wordmark",
+    "back-team",
+    "back-credit",
+    "back-repository",
+    "back-rules",
+    "back-star",
+    "top-rules",
+    "top-signal",
+    "bottom-ports",
+    "caps-icons",
+    "sides-edge"
+  ],
+  "sha256": "ccaf788fd7a0d50ebfc4333f2b1abf47b274aba6cb1715919f0f4050965839fe",
+  "reimport": {
+    "edges": 4540,
+    "solids": 0,
+    "length_error": 3.4378899727016687e-10
+  },
+  "layers": {
+    "front-perimeter": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 1258.5845196317762
+    },
+    "front-inlay": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 1243.4136533698174
+    },
+    "front-screen": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 583.6476023780896
+    },
+    "front-screen-keyline": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 608.9068582513951
+    },
+    "front-sound": {
+      "labels": [],
+      "closed": 4,
+      "edges": 16,
+      "length": 40.55999999999995
+    },
+    "front-ground": {
+      "labels": [],
+      "closed": 74,
+      "edges": 296,
+      "length": 571.2000000000005
+    },
+    "front-vegetation": {
+      "labels": [
+        "sprig",
+        "grass",
+        "sprig",
+        "grass"
+      ],
+      "closed": 6,
+      "edges": 120,
+      "length": 85.11999999999988
+    },
+    "front-sprites": {
+      "labels": [
+        "mushroom",
+        "block"
+      ],
+      "closed": 16,
+      "edges": 196,
+      "length": 265.44
+    },
+    "front-starlight": {
+      "labels": [
+        "spark",
+        "glint",
+        "spark",
+        "glint"
+      ],
+      "closed": 4,
+      "edges": 48,
+      "length": 35.84000000000006
+    },
+    "front-flank": {
+      "labels": [
+        "star",
+        "glint",
+        "star",
+        "glint"
+      ],
+      "closed": 6,
+      "edges": 72,
+      "length": 49.28
+    },
+    "front-controls": {
+      "labels": [
+        "glint",
+        "glint"
+      ],
+      "closed": 18,
+      "edges": 464,
+      "length": 275.86449294961926
+    },
+    "front-star-core-H": {
+      "labels": [
+        "E-star-core-H"
+      ],
+      "closed": 2,
+      "edges": 22,
+      "length": 63.98281382741537
+    },
+    "front-header": {
+      "labels": [],
+      "closed": 4,
+      "edges": 16,
+      "length": 84.91999999999999
+    },
+    "front-wordmark": {
+      "labels": [
+        "HajiVILI-H1"
+      ],
+      "closed": 14,
+      "edges": 142,
+      "length": 228.00000000000023
+    },
+    "front-nameplate": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 239.2871656548965
+    },
+    "back-perimeter": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 1258.584519631776
+    },
+    "back-inlay": {
+      "labels": [],
+      "closed": 2,
+      "edges": 232,
+      "length": 1243.4136533698172
+    },
+    "back-star-core-H": {
+      "labels": [
+        "E-star-core-H"
+      ],
+      "closed": 2,
+      "edges": 22,
+      "length": 111.27445883028759
+    },
+    "back-wordmark": {
+      "labels": [
+        "HajiVILI-H1"
+      ],
+      "closed": 14,
+      "edges": 142,
+      "length": 279.3000000000004
+    },
+    "back-team": {
+      "labels": [
+        "HajiVILI_official"
+      ],
+      "closed": 38,
+      "edges": 232,
+      "length": 212.44000000000023
+    },
+    "back-credit": {
+      "labels": [
+        "LYP & ZTY"
+      ],
+      "closed": 30,
+      "edges": 136,
+      "length": 101.48000000000019
+    },
+    "back-repository": {
+      "labels": [
+        "https://github.com/YupenBob/hajivili"
+      ],
+      "closed": 109,
+      "edges": 566,
+      "length": 427.6560000000015
+    },
+    "back-rules": {
+      "labels": [],
+      "closed": 2,
+      "edges": 8,
+      "length": 33.19999999999999
+    },
+    "back-star": {
+      "labels": [
+        "glint",
+        "glint"
+      ],
+      "closed": 2,
+      "edges": 24,
+      "length": 10.799999999999926
+    },
+    "top-rules": {
+      "labels": [],
+      "closed": 2,
+      "edges": 8,
+      "length": 97.68
+    },
+    "top-signal": {
+      "labels": [
+        "glint",
+        "glint",
+        "star"
+      ],
+      "closed": 4,
+      "edges": 48,
+      "length": 35.200000000000024
+    },
+    "bottom-ports": {
+      "labels": [
+        "DC",
+        "MICRO",
+        "USB-C"
+      ],
+      "closed": 41,
+      "edges": 202,
+      "length": 150.49999999999977
+    },
+    "caps-icons": {
+      "labels": [
+        "Up",
+        "Right",
+        "Down",
+        "Left",
+        "X",
+        "A",
+        "B",
+        "Y"
+      ],
+      "closed": 23,
+      "edges": 104,
+      "length": 146.25969240278386
+    },
+    "sides-edge": {
+      "labels": [],
+      "closed": 4,
+      "edges": 32,
+      "length": 2580.5159391829816
+    }
+  }
+}
