@@ -6,7 +6,7 @@
   "installed_component_count": 16,
   "candidate_component_count": 1,
   "spares": 1,
-  "count_notes": "installed 仅指已选定并获准进入 V1 的件；P01 电池盒为候选几何占位，未获教师供电批准，单列 candidate，不计入 installed。",
+  "count_notes": "installed 仅指已选定并获准进入 V1 的件；P01 电池盒为候选几何占位，未获审核方供电批准，单列 candidate，不计入 installed。",
   "items": [
     {
       "id": "M01",
@@ -79,16 +79,16 @@
       "candidate": 1,
       "spare": 0,
       "source": "school",
-      "status": "mechanical_candidate_teacher_approval",
-      "note": "仅机械占位；未获教师供电批准前不计入装机，不得用于供电。"
+      "status": "mechanical_candidate_reviewer_approval",
+      "note": "仅机械占位；未获审核方供电批准前不计入装机，不得用于供电。"
     }
   ],
   "additional_unquantified": [
     "2mm木板",
     "螺丝/支撑",
     "杜邦排线",
-    "教师认可的固定材料",
-    "电源开关及教师批准的供电配件"
+    "审核方认可的固定材料",
+    "电源开关及审核方批准的供电配件"
   ],
   "excluded": [
     "无人机软包",

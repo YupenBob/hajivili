@@ -187,7 +187,7 @@ def sight(m, opaque, maps):
         targets=len(samples),
         pairs=len(pts) * len(targets) // 2,
         visible=fail,
-        assumption="贴合垫为不透光整面，待教师确认；PVA 层按空隙。",
+        assumption="贴合垫为不透光整面，待审核确认；PVA 层按空隙。",
         opposite_count=sum(opposite.values()),
         excluded=["Cable", "Route", "J movable cap/shaft/skirt"],
     )

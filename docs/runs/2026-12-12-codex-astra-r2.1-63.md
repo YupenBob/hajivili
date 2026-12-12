@@ -44,4 +44,4 @@ python3 tools/check_repo.py
 python3 -m unittest discover -s tests
 ```
 
-[环境与独立复算](../../hardware/assembly/round2.1/README.md)。本轮保持 V、Sol、R1 和硬件参数库原样。名义检查不能替代无电全行程、线束、手感、强度、装配和教师审核。
+[环境与独立复算](../../hardware/assembly/round2.1/README.md)。本轮保持 V、Sol、R1 和硬件参数库原样。名义检查不能替代无电全行程、线束、手感、强度、装配和审核。
