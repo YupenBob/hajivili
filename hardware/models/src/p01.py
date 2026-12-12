@@ -4,7 +4,7 @@
 +X 为引线出线面（手稿“圆头线”一侧）。
 
 本模型只做几何：不设计电池电路、不接线、不指导充电/改造。0 装机 + 1 候选，
-未获审核方供电批准前不得用于供电。
+未获创作者供电批准前不得用于供电。
 """
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ def build() -> Component:
                 "type": "bottom_contact_face",
                 "plane": "z=0",
                 "size_mm": [round(L, 3), round(W, 3)],
-                "note": "固定方式/安装耳未知，不建孔（A-P01-03）；电池方案由审核方决定",
+                "note": "固定方式/安装耳未知，不建孔（A-P01-03）；电池方案由创作者决定",
             },
         ],
         connector_frames=[
