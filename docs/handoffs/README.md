@@ -11,7 +11,7 @@
 | R1 | Codex | `codex-r1.md` | 用户批准额度后 | 可转交（待批准） |
 | R1 | Codex Astra `gpt-6.2-astra` | `astra-r1.md` | G1 已过；G2 前按 D36 可逆概念 | 已完成但不作最终：A/B 均否决 |
 | R2 | Codex Astra `gpt-6.3-astra` | `astra-r2.md` | 用户 R2 任务书 + D44；xhigh | 已完成；V 推荐 |
-| R2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.1.md` | R2 V 基线；D46；xhigh | 进行中 |
+| R2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.1.md` | R2 V 基线；D46；xhigh | 已完成；C14 推荐，待 G2 后选案 |
 | — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
 | — | STEM 老师 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 
