@@ -7,7 +7,7 @@
 ## 1. 当前快照
 
 - **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**R2 已有名义装配级碰撞复算，实测复核、电气验证及加工放行仍待完成**。
-- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D52、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；[R2.2](astra-round2.2.md) 保留回退，**[R2.2.1 短弧与方向标、品牌减重](astra-round2.2.1.md)已交付/验收**；**R2.2.2 E 型「星核 H」启动**。
+- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D53、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；[R2.2](astra-round2.2.md) 保留回退，**[R2.2.1 短弧与方向标、品牌减重](astra-round2.2.1.md)已交付/验收**；**R2.2.2 启动：三叶草退出，星核 H 正背统一 + 品牌资源体系**。
 - **尚不存在**：实测参数、冻结的整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
 - **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、老师对电源与加工的审核。
 - **智能体通道**：R2 依 D44 单独升级至 Codex `gpt-6.3-astra` / xhigh。历史轮次见下。**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行；Codex Astra 已用 `gpt-6.2-astra` / xhigh 完成 R1，均留日志。每次运行按 `docs/runs/` 核验模型与档位。
@@ -21,7 +21,7 @@
 | G1 | 元件模型库验收 | **Codex GPT-6.2-Sol** 交付 9 类模型、脚本可复现、manifest/校验报告完整，lead 抽查通过 | **已通过 2026-12-11（Codex `gpt-6.2-sol` / high；模型级；见 `docs/sol-r1-acceptance.md`）** |
 | G2 | 来料关键尺寸实测 | 屏幕、PCF、摇杆、按键、灯、蜂鸣器、M01/M02 及来料板厚/幅面完成实测并回填；P01 仅在保留候选时测，老师否决则记录并移出 G2；**不含切缝** | 等待到货 |
 | G2b | 试切工艺参数 | T50 试切测得切缝/公差/螺丝配合，T50b 回填并修订 DXF，激光文件规则确认；在 T50b 后关闭 | 未开始 |
-| G3 | 布局方案选定 | R1 A/B 不作为最终；R2.2.2 完成正面 E 型徽记终审，York/ZTY 与 lead 在 G2 后选案 | **R2.2.2 进行中；R2.2.1 C 保留基线；G2/G3 未关闭** |
+| G3 | 布局方案选定 | R1 A/B 不作为最终；R2.2.2 完成星核 H 品牌统一终审，York/ZTY 与 lead 在 G2 后选案 | **R2.2.2 品牌统一进行中；R2.2.1 C 保留基线；G2/G3 未关闭** |
 | G4 | 电气安全放行 | 老师确认供电、电平、上拉、电流、电池方案 | 未开始 |
 | G5 | 纸板/无电样机 | 装配顺序、握持、维修、开孔全行程通过 | 未开始 |
 | G6 | 加工放行 | G2b 完成，T50b 修订版 DXF 单位/图层/公差审核完成，教师签字 | 未开始 |
@@ -78,8 +78,8 @@
 | T54 | HajiVILI-H1 R2.2.1：C 方案定稿 + 品牌减重/Logo/字标/背面克制 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | D50、D51，09:23 UTC 从 `8b404b7` 续跑原会话 | [正背与结构复核](astra-round2.2.1.md) · [转台与图册](../hardware/assembly/round2.2.1/results/index.html) · [证据](runs/2026-12-12-codex-astra-r2.2.1-63.md) |
 | T55 | R2.2.1 总控验收 | lead | DONE | T54 | 独立 verify 496,308 顶点/4,732 曲线/9 贴图；比例、轮廓非实心、文字、481 实体不变通过 |
 | T56 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T55；R2.2.2 重开 | 由 R2.2.2 终审后统一选案；C14/R2.2/R2.2.1 保留回退 |
-| T57 | HajiVILI-H1 R2.2.2：正面 E 型星核 H + 顶带平衡 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2.2.1 C；D52；原会话 | 11.5 mm evenodd 徽记、菱形镂空、横线平衡；背标保留；其余不变；正背渲染/图层/最小细节 |
-| T58 | R2.2.2 总控验收 | lead | BLOCKED | T57 | 检查 11.5 mm/路径/evenodd/镂空、背标保留、C/机械不变、真实图层；不通过退回 |
+| T57 | HajiVILI-H1 R2.2.2：星核 H 正背统一 + 品牌体系 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2.2.1 C；D52/D53；原会话；WIP `93d4b7b` | 正面 11.5、背面 20–22 星核 H；三叶草退出；雕刻/渲染/预览；DSH 品牌目录/BRAND.md/GitHub；机械不变 |
+| T58 | R2.2.2 总控验收 | lead | BLOCKED | T57 | 检查 11.5/20–22 mm、路径/evenodd/镂空、正背统一、C/机械不变、品牌资源同源、历史保留；不通过退回 |
 | T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
@@ -216,3 +216,4 @@ graph TD
 | 2026-12-12 | T47 整机设计交 T48，总控未验收。C14 保留回退，G2、G2b、G3、G6 未关闭 | D48、D49、[R2.2 评审](astra-round2.2.md) |
 | 2026-12-12 | T54/T55 完成：C 保留；Logo 66%/64% 轮廓留白；字标 75.75%；481 实体不变；T56 待 G2 后选案 | D50、D51、[R2.2.1 报告](astra-round2.2.1.md) |
 | 2026-12-12 | **R2.2.2 启动**：正面 E 型「星核 H」11.5 mm；背面保留 R2.2.1 小描边三叶草；其余不变 | `docs/astra-r2.2.2-brief.md` |
+| 2026-12-12 | **R2.2.2 范围升级**：三叶草退出，正背统一星核 H；品牌目录/BRAND.md/GitHub 资源；WIP `93d4b7b` | D53、`docs/brand/` |

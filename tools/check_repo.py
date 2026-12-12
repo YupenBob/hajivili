@@ -64,6 +64,9 @@ def check_required_files() -> None:
         "docs/astra-r2.2.2-brief.md",
         "docs/handoffs/astra-r2.2.2.md",
         "docs/requirements-r2.2.2.md",
+        "docs/brand/star-core-h.svg",
+        "docs/brand/BRAND.md",
+        "docs/brand/README.md",
         "docs/astra-r2.2.1-brief.md",
         "docs/handoffs/astra-r2.2.1.md",
         "docs/requirements-r2.2.1.md",
@@ -378,7 +381,7 @@ def check_photo_index() -> None:
         if blob != entry.get("blob_sha"):
             errors.append(f"照片 blob 不匹配: {rel}")
 
-    ignored_dirs = {".git", ".venv", "venv", "__pycache__", "node_modules", "build", "dist", ".pytest_cache", "preview", "references"}
+    ignored_dirs = {".git", ".venv", "venv", "__pycache__", "node_modules", "build", "dist", ".pytest_cache", "preview", "references", "brand"}
     actual = {
         str(p.relative_to(ROOT))
         for p in ROOT.rglob("*")
