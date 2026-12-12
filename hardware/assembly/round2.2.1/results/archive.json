@@ -1,0 +1,32 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.1",
+  "unit": "mm",
+  "sha256": {
+    "back.svg": "172487a23f6f664994c484b58790ff0047d205034337b73c13915a181eea94b4",
+    "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+    "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e",
+    "clover-back.svg": "d3b40bfe4d02cdbae142372eb1f049b2594fbfbe87a93ccca710bb4dca48e783",
+    "clover-front.svg": "885fceeff492de5281941c69fb115c8cf39f7843dae6f3951cf01e5bbb9da295",
+    "engraving.step": "2b4e9fc8ab47eb2819c483e526cf5d42133c04bcac1ae323c8bda9f5d9433ba9",
+    "front-C.svg": "99df78277c56cfbb70d1fd5d19fd4c017692750ac791de71440a9b2f75a2a515",
+    "graphics.json": "31950e89574b7c1a86004895d091685860b0acfc44648f37a405d9892a147515",
+    "index.html": "b02cdb65528709bf04064852de4080fc91f0ffd29f55ec94435b341aad7387af",
+    "layers.json": "75f1b1b271a30a20780c2e230ecd092448d0734380ca1a481aecfcbd24b8d7aa",
+    "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+    "preview/back.jpg": "7d4ae72b7602e08fcf405b1c69e215a45c036103a345d0fa9dc27a936ec91ac1",
+    "preview/clover.jpg": "5aacf748255becdf4be3adf9e5030738036f14ab14ed050d05b2240f7e46b5bb",
+    "preview/compare.jpg": "d38c68ea76708f05ab27b485ce835d4f63c3e5d33e7e60f172b08e33137efbf3",
+    "preview/front.jpg": "1175b3fb2d4cb7aa23621d15dcc3ff74ca4756e709b8a50ae7545b8d7d387cdc",
+    "preview/light-back.jpg": "599b3a2db434f0d8a33584f7f878751b197e52a344e645316eb364de4d50720d",
+    "preview/light-front.jpg": "7f68d75baf8806f32bed66a677773dc83004d403d34b6550ffbd77bd8b91f927",
+    "preview/sides.jpg": "9eb2595c7bb823e1549ca1f65b418da911c4d8ee5965ca3628e4110264dc9bf7",
+    "proof-dark-stem.svg": "12441809134b0c2837b00168c885a46598673234ec40743e14dca9448b95154e",
+    "proof-no-logo.svg": "130a3fbe8d63d9006c9f745d4b78af4495c20c764524cd0de8488067391e10a6",
+    "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+    "structure.json": "9d9ebccdaa5cfd742e05c77bf55d7713a847b6ed7bffb73a90094c18bb88780e",
+    "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+    "validation.json": "94380d34b9490513668fe9a6728cbcbfb75c4f29982e6ce8f03ccf9f74304c2b",
+    "wordmark.svg": "f1c58f7d2a2278314685692311847a0f90c22dad10c669b5c5e19e9832b9d1a1"
+  }
+}

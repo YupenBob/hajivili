@@ -1,0 +1,312 @@
+T54 / Astra R2.2.1 / NOT FOR FABRICATION
+
+--- /tmp/t54-structure.log ---
+NOT FOR FABRICATION /home/ubuntu/hajivili-astra-r2.1/hardware/assembly/round2.2/results/HajiVILI-H1.step 481 valid solids 165436 triangles. R2.2 vertex data identical.
+exit=0
+
+--- /tmp/t54-art.log ---
+12 SVG ['front-C', 'back', 'top', 'bottom', 'left', 'right', 'caps', 'proof-dark-stem', 'proof-no-logo', 'clover-front', 'clover-back', 'wordmark']
+new 310c31e3a6bb683c03f12e4600ff8acd8a288a242305e78297f0e9b059b15f0b
+old 56269b31f8656768b065dbadbc973b4f53ac3b75c88bef813e5816c084750568
+ink 03947c055c145e436cbe948409f19bd949029ef5563fb4828c6d860833b79d2d
+clear a5928cffc6374786a038fb829b1fe10e244749693cacc89ef45f010c237a3de2
+exit=0
+
+--- /tmp/t54-probe.log ---
+HajiVILI-H1 new closed 1440 780 (0, 0, 1) s 4.33
+HajiVILI-H1 new closed 1440 780 (0, 0, -1) s 0.96
+HajiVILI-H1 old closed 660 230 (0, 0, 1) s 1.17
+HajiVILI-H1 ink closed 660 230 (0, 0, 1) s 1.28
+HajiVILI-H1 new closed 660 230 (0, 0, 1) s 1.5
+HajiVILI-H1 clear closed 660 230 (0, 0, 1) s 1.04
+exit=0
+
+--- /tmp/t54-cad.log ---
+engraving.step 4732 edges, total length error 0.00034602804225869477
+31 named CAD groups 435 loops
+exit=0
+
+--- /tmp/t54-plates.log ---
+HajiVILI-H1 new closed 2420 1320 (0, 0, 1) s 68.53
+HajiVILI-H1 new closed 2420 1320 (0, 0, -1) s 9.08
+HajiVILI-H1 new closed 2420 1610 (-0.34, -0.54, 1) s 110.71
+HajiVILI-H1 new closed 2420 1610 (0.37, 0.47, -1) s 36.87
+HajiVILI-H1 new closed 2160 558 (0, 1, 0) s 5.95
+HajiVILI-H1 new closed 2160 558 (0, -1, 0) s 7.44
+HajiVILI-H1 new closed 1170 558 (1, 0, 0) s 4.12
+HajiVILI-H1 new closed 1170 558 (-1, 0, 0) s 4.0
+HajiVILI-H1 old closed 1600 870 (0, 0, 1) s 19.4
+HajiVILI-H1 old closed 1600 870 (0, 0, -1) s 3.97
+HajiVILI-H1 new closed 1600 870 (0, 0, 1) s 17.81
+HajiVILI-H1 new closed 1600 870 (0, 0, -1) s 4.27
+HajiVILI-H1 old closed 1520 348 (0, 0, 1) s 5.1
+HajiVILI-H1 ink closed 1520 348 (0, 0, 1) s 4.67
+HajiVILI-H1 new closed 1520 348 (0, 0, 1) s 4.65
+HajiVILI-H1 clear closed 1520 348 (0, 0, 1) s 4.57
+exit=0
+
+--- /tmp/t54-showcase.log ---
+NOT FOR FABRICATION offline HTML 165436 triangles; 7 new masks + 2 original C masks 3210673
+exit=0
+
+--- /tmp/t54-layers.log ---
+Traceback (most recent call last):
+  File "/home/ubuntu/hajivili-astra-r2.1/hardware/assembly/round2.2.1/inspect_layers.py", line 6, in <module>
+    from lineage import BASE,OUT,p,MARK,PRODUCT,BRAND,art,sha,unit,pin,read,dump
+ImportError: cannot import name 'BRAND' from 'lineage' (/home/ubuntu/hajivili-astra-r2.1/hardware/assembly/round2.2.1/lineage.py)
+exit=1
+
+--- /tmp/t54-inspect.log ---
+front logo / word / branding / ink fraction [0.659999999999999, 0.6600000000000001] [0.7575353427580688, 0.736196319018404] 54.83128044802692 0.3705843248246633
+gaps {'edge': 1.799999999999344, 'screen': 0.30931138312633955, 'keys': 0.7699999999999819, 'sticks': 1.5879174319504918, 'lights': 4.732870570338541, 'speaker': 3.080000000000012, 'logo_rules': 3.113424467534243, 'text_frame': 1.870000000000019, 'ground_frame': 3.579999999999998, 'screen_frame': 4.230000000000004}
+back logo / word / branding / ink fraction [0.6400000000000001, 0.6399999999999997] [0.7414748508098896, 0.7205882352941178] 62.25883243001908 0.37058432482466197
+gaps {'edge': 1.799999999999344, 'screws': 0.4589155809528594, 'text_rules': 4.507499999999994, 'logo_word': 7.0199295556745644, 'word_team': 6.927499999999995, 'team_credit': 4.3799999999999955, 'credit_repo': 13.852999999999993}
+CAD edge sample match 4728 4732
+Traceback (most recent call last):
+  File "/home/ubuntu/hajivili-astra-r2.1/hardware/assembly/round2.2.1/inspect_layers.py", line 148, in <module>
+    proof=verify_layers()
+  File "/home/ubuntu/hajivili-astra-r2.1/hardware/assembly/round2.2.1/inspect_layers.py", line 143, in verify_layers
+    assert got==expected,(list((expected-got).items())[:2],list((got-expected).items())[:2])
+AssertionError: ([(((94.4547, 55.0825, 40.5), (97.3947, 55.0825, 40.5), (94.9547, 55.0825, 40.5)), 1), (((94.4547, 55.0825, 40.5), (94.4547, 56.5525, 40.5), (94.4547, 56.0525, 40.5)), 1)], [(((94.4548, 55.0825, 40.5), (97.3948, 55.0825, 40.5), (94.9548, 55.0825, 40.5)), 1), (((94.4548, 55.0825, 40.5), (94.4548, 56.5525, 40.5), (94.4548, 56.0525, 40.5)), 1)])
+exit=1
+
+--- /tmp/t54-check.log ---
+front logo / word / branding / ink fraction [0.659999999999999, 0.6600000000000001] [0.7575353427580688, 0.736196319018404] 54.83128044802692 0.3705843248246633
+gaps {'edge': 1.799999999999344, 'screen': 0.30931138312633955, 'keys': 0.7699999999999819, 'sticks': 1.5879174319504918, 'lights': 4.732870570338541, 'speaker': 3.080000000000012, 'logo_rules': 3.113424467534243, 'text_frame': 1.870000000000019, 'ground_frame': 3.579999999999998, 'screen_frame': 4.230000000000004}
+back logo / word / branding / ink fraction [0.6400000000000001, 0.6399999999999997] [0.7414748508098896, 0.7205882352941178] 62.25883243001908 0.37058432482466197
+gaps {'edge': 1.799999999999344, 'screws': 0.4589155809528594, 'text_rules': 4.507499999999994, 'logo_word': 7.0199295556745644, 'word_team': 6.927499999999995, 'team_credit': 4.3799999999999955, 'credit_repo': 13.852999999999993}
+CAD edge match 4732 max coordinate delta mm 4.897338807552387e-05
+exit=0
+
+--- /tmp/t54-browser1.log ---
+Chromium 158.0.8127.18
+start 0,0,-1,1,-0.32,-0.47 200837
+0 0,0,0,1,0,0 184256
+1 0,0,1,1,3.141592653589793,0 164811
+2 0,0,2,1,0,1.5707963267948966 68433
+3 0,0,3,1,0,-1.5707963267948966 72413
+4 0,0,4,1,1.5707963267948966,0 83004
+5 0,0,5,1,-1.5707963267948966,0 84237
+face0-0 0,0,0,1,0,0 184256
+face0-1 0,1,0,1,0,0 186360
+face0-0 0,0,0,1,0,0 184256
+face1-0 0,0,1,1,3.141592653589793,0 164811
+face1-1 0,1,1,1,3.141592653589793,0 166828
+face1-0 0,0,1,1,3.141592653589793,0 164811
+detail0-0 0,0,0,1,0,0 101128
+detail0-1 0,1,0,1,0,0 102109
+detail0-0 0,0,0,1,0,0 101128
+detail1-0 0,0,0,1,0,0 119685
+detail1-1 0,1,0,1,0,0 121195
+detail1-0 0,0,0,1,0,0 119685
+detail2-0 0,0,1,1,3.141592653589793,0 195448
+detail2-1 0,1,1,1,3.141592653589793,0 196685
+detail2-0 0,0,1,1,3.141592653589793,0 195448
+mode1 1,0,-1,1,3.141592653589793,0 101194
+mode2 2,0,-1,1,3.141592653589793,0 119769
+mode3 3,0,-1,1,-0.99,-0.28 162042
+mobile 0,0,-1,1,-0.32,-0.47 82945
+mobile / rotation / zoom OK []
+7/7 review plates loaded offline
+exit=0
+
+--- /tmp/t54-verify.log ---
+NOT FOR FABRICATION 496308 identical vertices, normals, materials and indices
+round2.2.1 front-C.svg matching alpha 3520 1888
+round2.2.1 back.svg matching alpha 3520 1888
+round2.2.1 top.svg matching alpha 3520 648
+round2.2.1 bottom.svg matching alpha 3520 648
+round2.2.1 left.svg matching alpha 1888 648
+round2.2.1 right.svg matching alpha 1888 648
+round2.2.1 caps.svg matching alpha 3520 1888
+round2.2 front-C.svg matching alpha 3520 1888
+round2.2 back.svg matching alpha 3520 1888
+OK 25 files, 7 plates, 9 masks, 12 SVGs, 1 curve-only STEP
+exit=0
+
+--- /tmp/t54-recheck.log ---
++ set -euo pipefail
+++ dirname ./rebuild.sh
++ cd .
++ export OPENBLAS_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ py=/tmp/hajivili-codex-r1-venv/bin/python
++ for task in lineage palette layer_step inspect_layers plates showcase
++ echo 'T54  lineage'
+T54  lineage
++ /tmp/hajivili-codex-r1-venv/bin/python -u lineage.py
+NOT FOR FABRICATION /home/ubuntu/hajivili-astra-r2.1/hardware/assembly/round2.2/results/HajiVILI-H1.step 481 valid solids 165436 triangles. R2.2 vertex data identical.
++ for task in lineage palette layer_step inspect_layers plates showcase
++ echo 'T54  palette'
+T54  palette
++ /tmp/hajivili-codex-r1-venv/bin/python -u palette.py
+12 SVG ['front-C', 'back', 'top', 'bottom', 'left', 'right', 'caps', 'proof-dark-stem', 'proof-no-logo', 'clover-front', 'clover-back', 'wordmark']
+new 310c31e3a6bb683c03f12e4600ff8acd8a288a242305e78297f0e9b059b15f0b
+old 56269b31f8656768b065dbadbc973b4f53ac3b75c88bef813e5816c084750568
+ink 03947c055c145e436cbe948409f19bd949029ef5563fb4828c6d860833b79d2d
+clear a5928cffc6374786a038fb829b1fe10e244749693cacc89ef45f010c237a3de2
++ for task in lineage palette layer_step inspect_layers plates showcase
++ echo 'T54  layer_step'
+T54  layer_step
++ /tmp/hajivili-codex-r1-venv/bin/python -u layer_step.py
+engraving.step 4732 edges, total length error 0.00034602804225869477
+31 named CAD groups 435 loops
++ for task in lineage palette layer_step inspect_layers plates showcase
++ echo 'T54  inspect_layers'
+T54  inspect_layers
++ /tmp/hajivili-codex-r1-venv/bin/python -u inspect_layers.py
+front logo / word / branding / ink fraction [0.659999999999999, 0.6600000000000001] [0.7575353427580688, 0.736196319018404] 54.83128044802692 0.3705843248246633
+gaps {'edge': 1.799999999999344, 'screen': 0.30931138312633955, 'keys': 0.7699999999999819, 'sticks': 1.5879174319504918, 'lights': 4.732870570338541, 'speaker': 3.080000000000012, 'logo_rules': 3.113424467534243, 'text_frame': 1.870000000000019, 'ground_frame': 3.579999999999998, 'screen_frame': 4.230000000000004}
+back logo / word / branding / ink fraction [0.6400000000000001, 0.6399999999999997] [0.7414748508098896, 0.7205882352941178] 62.25883243001908 0.37058432482466197
+gaps {'edge': 1.799999999999344, 'screws': 0.4589155809528594, 'text_rules': 4.507499999999994, 'logo_word': 7.0199295556745644, 'word_team': 6.927499999999995, 'team_credit': 4.3799999999999955, 'credit_repo': 13.852999999999993}
+CAD edge match 4732 max coordinate delta mm 4.897338807552387e-05
++ for task in lineage palette layer_step inspect_layers plates showcase
++ echo 'T54  plates'
+T54  plates
++ /tmp/hajivili-codex-r1-venv/bin/python -u plates.py
+HajiVILI-H1 new closed 2420 1320 (0, 0, 1) s 57.81
+HajiVILI-H1 new closed 2420 1320 (0, 0, -1) s 8.57
+HajiVILI-H1 new closed 2420 1610 (-0.34, -0.54, 1) s 98.41
+HajiVILI-H1 new closed 2420 1610 (0.37, 0.47, -1) s 35.96
+HajiVILI-H1 new closed 2160 558 (0, 1, 0) s 7.04
+HajiVILI-H1 new closed 2160 558 (0, -1, 0) s 11.17
+HajiVILI-H1 new closed 1170 558 (1, 0, 0) s 4.84
+HajiVILI-H1 new closed 1170 558 (-1, 0, 0) s 4.37
+HajiVILI-H1 old closed 1600 870 (0, 0, 1) s 19.89
+HajiVILI-H1 old closed 1600 870 (0, 0, -1) s 4.13
+HajiVILI-H1 new closed 1600 870 (0, 0, 1) s 19.36
+HajiVILI-H1 new closed 1600 870 (0, 0, -1) s 3.96
+HajiVILI-H1 old closed 1520 348 (0, 0, 1) s 5.45
+HajiVILI-H1 ink closed 1520 348 (0, 0, 1) s 5.42
+HajiVILI-H1 new closed 1520 348 (0, 0, 1) s 4.68
+HajiVILI-H1 clear closed 1520 348 (0, 0, 1) s 4.72
++ for task in lineage palette layer_step inspect_layers plates showcase
++ echo 'T54  showcase'
+T54  showcase
++ /tmp/hajivili-codex-r1-venv/bin/python -u showcase.py
+NOT FOR FABRICATION offline HTML 165436 triangles; 7 new masks + 2 original C masks 3210673
++ /tmp/hajivili-codex-r1-venv/bin/python -u verify.py --record
+NOT FOR FABRICATION 496308 identical vertices, normals, materials and indices
+round2.2.1 front-C.svg matching alpha 3520 1888
+round2.2.1 back.svg matching alpha 3520 1888
+round2.2.1 top.svg matching alpha 3520 648
+round2.2.1 bottom.svg matching alpha 3520 648
+round2.2.1 left.svg matching alpha 1888 648
+round2.2.1 right.svg matching alpha 1888 648
+round2.2.1 caps.svg matching alpha 3520 1888
+round2.2 front-C.svg matching alpha 3520 1888
+round2.2 back.svg matching alpha 3520 1888
+OK 25 files, 7 plates, 9 masks, 12 SVGs, 1 curve-only STEP
+exit=0
+
+--- /tmp/t54-inspect-serialized.log ---
+front logo / word / branding / ink fraction [0.659999999999999, 0.6600000000000001] [0.7575353427580688, 0.736196319018404] 54.83128044802692 0.3705843248246633
+gaps {'edge': 1.799999999999344, 'screen': 0.30931138312633955, 'keys': 0.7699999999999819, 'sticks': 1.5879174319504918, 'lights': 4.732870570338541, 'speaker': 3.080000000000012, 'logo_rules': 3.113424467534243, 'text_frame': 1.870000000000019, 'sprite_frame': 21.080000000000005, 'ground_frame': 3.579999999999998, 'screen_frame': 4.230000000000004}
+back logo / word / branding / ink fraction [0.6400000000000001, 0.6399999999999997] [0.7414748508098896, 0.7205882352941178] 62.25883243001908 0.37058432482466197
+gaps {'edge': 1.799999999999344, 'screws': 0.4589155809528594, 'text_rules': 4.507499999999994, 'logo_word': 7.0199295556745644, 'word_team': 6.927499999999995, 'team_credit': 4.3799999999999955, 'credit_repo': 13.852999999999993}
+CAD edge match 4732 max coordinate delta mm 4.8278081834496334e-05
+exit=0
+
+--- /tmp/t54-final-checks.log ---
++ set -euo pipefail
++ date -u
+Sat Dec 12 09:40:26 UTC 2026
++ git status -sb
+## astra/r2.2.1
+ M ../../../docs/design-decisions.md
+ M ../../../docs/task-board.md
+ M layer_step.py
+ M palette.py
+ M results/engraving.step
+ M results/layers.json
+?? ../../../docs/astra-round2.2.1.md
+?? README.md
+?? check_browser.py
+?? inspect_layers.py
+?? plates.py
+?? rebuild.sh
+?? results/archive.json
+?? results/index.html
+?? results/preview/
+?? results/validation.json
+?? review.html
+?? showcase.py
+?? verify.py
+++ git branch --show-current
++ test astra/r2.2.1 = astra/r2.2.1
++ python3 -
+STEP products and geometry 2087271 bytes before styles, SHA-256 after timestamp normalization 08b78da941897368724f92185471b99f22e9bb916bbb1aac5c176b1d7533da9e
+changed files after second pass ['engraving.step', 'layers.json', 'validation.json']
+independent rebuild matches 7/7 JPG, 12/12 SVG, vertex and texture bundle, source index, structure audit
++ git show 09f3974:hardware/assembly/round2.2.1/results/engraving.step
++ git show 09f3974:hardware/assembly/round2.2.1/results/layers.json
++ sha256sum results/engraving.step results/layers.json
+2b4e9fc8ab47eb2819c483e526cf5d42133c04bcac1ae323c8bda9f5d9433ba9  results/engraving.step
+75f1b1b271a30a20780c2e230ecd092448d0734380ca1a481aecfcbd24b8d7aa  results/layers.json
++ /tmp/hajivili-codex-r1-venv/bin/python -u inspect_layers.py
+front logo / word / branding / ink fraction [0.659999999999999, 0.6600000000000001] [0.7575353427580688, 0.736196319018404] 54.83128044802692 0.3705843248246633
+gaps {'edge': 1.799999999999344, 'screen': 0.30931138312633955, 'keys': 0.7699999999999819, 'sticks': 1.5879174319504918, 'lights': 4.732870570338541, 'speaker': 3.080000000000012, 'logo_rules': 3.113424467534243, 'text_frame': 1.870000000000019, 'sprite_frame': 21.080000000000005, 'ground_frame': 3.579999999999998, 'screen_frame': 4.230000000000004}
+back logo / word / branding / ink fraction [0.6400000000000001, 0.6399999999999997] [0.7414748508098896, 0.7205882352941178] 62.25883243001908 0.37058432482466197
+gaps {'edge': 1.799999999999344, 'screws': 0.4589155809528594, 'text_rules': 4.507499999999994, 'logo_word': 7.0199295556745644, 'word_team': 6.927499999999995, 'team_credit': 4.3799999999999955, 'credit_repo': 13.852999999999993}
+CAD edge match 4732 max coordinate delta mm 4.8278081834496334e-05
++ /tmp/hajivili-codex-r1-venv/bin/python -u verify.py --record
+NOT FOR FABRICATION 496308 identical vertices, normals, materials and indices
+round2.2.1 front-C.svg matching alpha 3520 1888
+round2.2.1 back.svg matching alpha 3520 1888
+round2.2.1 top.svg matching alpha 3520 648
+round2.2.1 bottom.svg matching alpha 3520 648
+round2.2.1 left.svg matching alpha 1888 648
+round2.2.1 right.svg matching alpha 1888 648
+round2.2.1 caps.svg matching alpha 3520 1888
+round2.2 front-C.svg matching alpha 3520 1888
+round2.2 back.svg matching alpha 3520 1888
+OK 25 files, 7 plates, 9 masks, 12 SVGs, 1 curve-only STEP
++ /tmp/hajivili-codex-r1-venv/bin/python -u verify.py
+NOT FOR FABRICATION 496308 identical vertices, normals, materials and indices
+round2.2.1 front-C.svg matching alpha 3520 1888
+round2.2.1 back.svg matching alpha 3520 1888
+round2.2.1 top.svg matching alpha 3520 648
+round2.2.1 bottom.svg matching alpha 3520 648
+round2.2.1 left.svg matching alpha 1888 648
+round2.2.1 right.svg matching alpha 1888 648
+round2.2.1 caps.svg matching alpha 3520 1888
+round2.2 front-C.svg matching alpha 3520 1888
+round2.2 back.svg matching alpha 3520 1888
+OK 25 files, 7 plates, 9 masks, 12 SVGs, 1 curve-only STEP
++ python3 -
+local HTML references OK 31
++ date -u
+Sat Dec 12 09:40:50 UTC 2026
+exit=0
+
+--- /tmp/t54-browser.log ---
+Chromium 158.0.8127.18
+start 0,0,-1,1,-0.32,-0.47 200837
+0 0,0,0,1,0,0 184256
+1 0,0,1,1,3.141592653589793,0 164811
+2 0,0,2,1,0,1.5707963267948966 68433
+3 0,0,3,1,0,-1.5707963267948966 72413
+4 0,0,4,1,1.5707963267948966,0 83004
+5 0,0,5,1,-1.5707963267948966,0 84237
+face0-0 0,0,0,1,0,0 184256
+face0-1 0,1,0,1,0,0 186360
+face0-0 0,0,0,1,0,0 184256
+face1-0 0,0,1,1,3.141592653589793,0 164811
+face1-1 0,1,1,1,3.141592653589793,0 166828
+face1-0 0,0,1,1,3.141592653589793,0 164811
+detail0-0 0,0,0,1,0,0 101128
+detail0-1 0,1,0,1,0,0 102109
+detail0-0 0,0,0,1,0,0 101128
+detail1-0 0,0,0,1,0,0 119685
+detail1-1 0,1,0,1,0,0 121195
+detail1-0 0,0,0,1,0,0 119685
+detail2-0 0,0,1,1,3.141592653589793,0 195448
+detail2-1 0,1,1,1,3.141592653589793,0 196685
+detail2-0 0,0,1,1,3.141592653589793,0 195448
+mode1 1,0,-1,1,3.141592653589793,0 101194
+mode2 2,0,-1,1,3.141592653589793,0 119769
+mode3 3,0,-1,1,-0.99,-0.28 162042
+mobile 0,0,-1,1,-0.32,-0.47 82945
+mobile / rotation / zoom OK []
+7/7 review plates loaded offline
+exit=0

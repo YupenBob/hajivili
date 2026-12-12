@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 220 40.5" width="2640" height="486">
+<title>HajiVILI-H1 · top · NOT FOR FABRICATION</title>
+<desc>评审投影，未定义雕刻深度。所有字形为路径。</desc>
+<g id="edge" inkscape:groupmode="layer" inkscape:label="edge" fill="#542b19" fill-rule="evenodd">
+<path aria-label="edge" d="M0 4.18L220 4.18L220 4.72L0 4.72Z"/>
+<path aria-label="edge" d="M0 35.78L220 35.78L220 36.32L0 36.32Z"/>
+</g>
+<g id="rules" inkscape:groupmode="layer" inkscape:label="rules" fill="#542b19" fill-rule="evenodd">
+<path aria-label="rules" d="M79 20.04L103 20.04L103 20.46L79 20.46Z"/>
+<path aria-label="rules" d="M117 20.04L141 20.04L141 20.46L117 20.46Z"/>
+</g>
+<g id="signal" inkscape:groupmode="layer" inkscape:label="signal" fill="#542b19" fill-rule="evenodd">
+<path aria-label="glint" d="M105.98 19.41L105.42 19.41L105.42 19.97L104.86 19.97L104.86 20.53L105.42 20.53L105.42 21.09L105.98 21.09L105.98 20.53L106.54 20.53L106.54 19.97L105.98 19.97Z"/>
+<path aria-label="glint" d="M114.58 19.41L114.02 19.41L114.02 19.97L113.46 19.97L113.46 20.53L114.02 20.53L114.02 21.09L114.58 21.09L114.58 20.53L115.14 20.53L115.14 19.97L114.58 19.97Z"/>
+<path aria-label="star" d="M109.66 17.87L109.66 19.23L108.98 19.23L108.98 19.91L107.62 19.91L107.62 20.59L108.98 20.59L108.98 21.27L109.66 21.27L109.66 22.63L110.34 22.63L110.34 21.27L111.02 21.27L111.02 20.59L112.38 20.59L112.38 19.91L111.02 19.91L111.02 19.23L110.34 19.23L110.34 17.87ZM109.66 19.91L110.34 19.91L110.34 20.59L109.66 20.59Z"/>
+</g>
+</svg>
