@@ -68,7 +68,10 @@
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
 | T37 | Astra R2：紧凑化 + 标准操控 + ID 重构 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | 用户 D44；R2 任务书；G1；G2 未完成 | [T37 四案报告](astra-round2.md) · [6.3 新会话证据](runs/2026-12-12-codex-astra-r2-63.md)。R1 及旧会话原样保留，NOT FOR FABRICATION |
 | T38 | R2 总控验收 | lead | READY | T37 | 检查硬约束、真实 STEP 碰撞、三候选/Pareto、无电池比较、文件边界；不通过退回 |
-| T39 | R2 方案选定 | York/ZTY + lead | READY | T38；G2 回填后复核 | 在 U/V/W/P 中选案；V 推荐；G2 后复核并冻结 R2 外廓/布局；G3 关闭 |
+| T39 | R2 方案选定 | York/ZTY + lead | BLOCKED | T38；R2.1 重开 | R2.1 精修后再统一选案；V 保留回退 |
+| T44 | Astra R2.1：雕刻精修 + 摇杆遮蔽 + 八键紧凑 + 整机同步优化 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2 V 基线；D46；G2 未完成 | ≥3 套雕刻、摇杆开孔/遮蔽截面、八键半径 12–15/最小可行/冲突代价、机身压缩、前后对比、STEP/视图/碰撞 |
+| T45 | R2.1 总控验收 | lead | BLOCKED | T44 | 检查 V 保留、标准操控、真实 STEP 布尔、雕刻分层、摇杆行程、八键极限、前后对比；不通过退回 |
+| T46 | R2.1 方案选定 | York/ZTY + lead | BLOCKED | T45；G2 回填后复核 | 在 R2 V/R2.1 间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
 ### E. 固件与游戏（Codex）
