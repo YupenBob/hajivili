@@ -13,7 +13,7 @@
 | R2 | Codex Astra `gpt-6.3-astra` | `astra-r2.md` | 用户 R2 任务书 + D44；xhigh | 已完成；V 推荐 |
 | R2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.1.md` | R2 V 基线；D46；xhigh | 已完成；C14 推荐 |
 | R2.2 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.md` | C14 基线；D48；旧 6.3 会话 | 已完成；B/28/3.5 |
-| R2.2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.1.md` | R2.2 基线；C 正式；D50 | 进行中 |
+| R2.2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.1.md` | R2.2 基线；C 正式；D50 | WIP/额度暂停；09:00 UTC 重置 |
 | — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
 | — | STEM 老师 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 
