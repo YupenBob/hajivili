@@ -1,0 +1,17 @@
+{
+  "role": "HOS R1 resume",
+  "channel": "Codex CLI 0.177.3",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "xhigh",
+  "provider": "openai",
+  "session_id": "01a26aeb-9661-7c12-bb89-88962ff23b99",
+  "cwd": "/home/ubuntu/hajivili-hos-r1",
+  "started_at": "2026-12-12T15:42:34.171Z",
+  "sandbox": {
+    "type": "danger-full-access"
+  },
+  "approval_policy": "never",
+  "command": "codex exec resume 01a26aeb... -m gpt-6.3-astra -c model_reasoning_effort=xhigh (post-quota)",
+  "raw_event_log": "/home/ubuntu/hajivili-runs/raw/codex-hos-r1-63-xhigh-resume.jsonl",
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T15-42-34-01a26aeb-9661-7c12-bb89-88962ff23b99.jsonl"
+}

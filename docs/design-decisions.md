@@ -62,3 +62,6 @@
 | D56 | R3 内部定位标记与参考层保留 | 用户 2026-12-12 明确：定位标记必须有，且只能在内部结构出现、装配后外部不可见；原始设计图必须保留尺寸/件号/说明/图框等参考内容。R3 分层固定 `MARK_POSITION` 仅内部、必须存在；`REF_*` 保留在原图，仅在导出机器文件时过滤。机器文件允许 CUT/ENGRAVE/MARK_POSITION，不得含 REF/标注/件号/图框。详见 `docs/r3-layer-spec.md`。 |
 | D57 | MIT 许可 | 用户 2026-12-12 指定补充协议为 MIT。仓库原创代码/文档/CAD/工程图/SVG/渲染素材采用根目录 MIT License，版权人 HajiVILI（HajiVILI_official；LYP & ZTY）。第三方库/字体/模块/参考素材保留各自许可；MIT 不构成加工放行或电气安全认证，硬件继续 NOT FOR FABRICATION；不授予 HajiVILI 名称/标识/星核 H 的商标权。 |
 | D58 | HOS R1 软件线与硬件 R3 并行 | 用户 2026-12-12 启动 HOS R1：ESP-IDF/FreeRTOS/C/C++、480×320 ST7796S、PCF8574/双摇杆/蜂鸣器/灯、中文全屏 UI、SDL2 仿真、4 个 NES 模拟目标 + 4 个原生游戏。硬件 R3 与软件 HOS 使用独立 worktree/branch，禁止互相覆盖；Codex `gpt-6.3-astra` / xhigh 新会话；商业 ROM 不入库；无 PSRAM/SD 假设；不伪造目标编译/真机/帧率；MIT 兼容；HOS R1 直接实现不止计划。 |
+| D58-HOS-01 | HOS R1 共用核心与全屏显示 | 依据 D58、HOS-01/02/07 及 [自检数据](runs/hos-r1.md)，使用 60 Hz 逻辑目标、480×16 双条带、分块摘要和单份待绘快照。允许跳过显示请求。NES 全图非等比取样，接受形状变宽。SPI、堆和延迟未实测。 |
+| D58-HOS-02 | NES、原生游戏与许可 | 依据 HOS-05/06/12，采用 [agnes MIT 固定版本](../hos/third_party/README.md)，扩展 CNROM、快照和近似 APU。只生成原创诊断程序。四款原创游戏各三关，点阵字形采用 OFL 1.1，星核 H 直接栅格化权威 SVG。 |
+| D58-HOS-03 | 目标候选与存档 | 依据 HOS-04/09/10、候选 GPIO 及 M01 未实测容量，地址 0 禁用 PCF，默认 4 MiB 分区为编译候选，NVS 双份轮换，四个只读 Flash ROM 槽。板端装载流程待创作者确认。本轮仅软件，未修改硬件。 |

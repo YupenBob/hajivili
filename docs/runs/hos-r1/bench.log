@@ -1,0 +1,56 @@
+Sat Dec 12 20:00:10 UTC 2026
+b09d997f194638fddf6bf37c824b6bcd11fcf962
+HOS R1 / host only / NOT FOR FABRICATION
+Sat Dec 12 20:00:10 UTC 2026
+Linux aarch64
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+2.0.20
+PASS debounce, short edges, AB mapping, two axes, calibration and hysteresis
+PASS scene graph, settings reload, interrupted journal recovery, write failure, restart and exit
+PASS probe ADC=0x3f joypad=1 PPU, mapper 0-4 smoke, ROM-bound snapshot, samples=12184 peak=2925 state=23200
+PASS full overwrite game=1 pixels=153600 frame_crc=2ef950cd
+PASS full overwrite game=2 pixels=153600 frame_crc=6c646f12
+PASS full overwrite game=3 pixels=153600 frame_crc=76846a26
+PASS full overwrite game=4 pixels=153600 frame_crc=7cce3094
+PASS full overwrite game=5 pixels=153600 frame_crc=0369583e
+PASS changed region 3840 / 153600 pixels, identical to full render
+race won ticks=1458 score=3300
+snake won ticks=1164 score=480
+star level=3 x=1830 lives=3 ticks=1068 score=1700
+blocks won ticks=355 score=2860
+PASS 200000 randomized native ticks
+host sizeof Game=464 View=520 Renderer=644 Settings=12 agnes_state=23200
+active game=1 matched_full_render=200 update_render_us=37921 RGB565_bytes=44204160
+active game=2 matched_full_render=200 update_render_us=44343 RGB565_bytes=1117440
+active game=3 matched_full_render=200 update_render_us=29409 RGB565_bytes=41274240
+active game=4 matched_full_render=200 update_render_us=20456 RGB565_bytes=846720
+active game=5 matched_full_render=200 update_render_us=309368 RGB565_bytes=4300800
+Virtual pad -> two polls (2 ms gap) -> tick -> SDL_RenderPresent, n=50 p50_us=2516 p95_us=2613 max_us=2656
+PASS SDL virtual controller lifecycle, analog, persisted save, settings, about, missing ROM
+scene_input=0 scale=1 no live input
+SDL frames=300 ticks=300 skipped_present=0 first_present_us=7132 elapsed_us=114364 RGB565_bytes=307200 scene=0
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
+maxrss_kib=9728
+scene_input=1 scale=1 no live input
+SDL frames=300 ticks=300 skipped_present=0 first_present_us=7702 elapsed_us=101966 RGB565_bytes=1873920 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
+maxrss_kib=9856
+scene_input=2 scale=1 no live input
+SDL frames=300 ticks=300 skipped_present=0 first_present_us=13523 elapsed_us=156347 RGB565_bytes=307200 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
+maxrss_kib=9728
+scene_input=3 scale=1 no live input
+SDL frames=300 ticks=300 skipped_present=0 first_present_us=7182 elapsed_us=99514 RGB565_bytes=47237760 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
+maxrss_kib=9728
+scene_input=4 scale=1 no live input
+SDL frames=300 ticks=300 skipped_present=0 first_present_us=7478 elapsed_us=83702 RGB565_bytes=307200 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
+maxrss_kib=9728
+scene_input=5 scale=1 no live input
+SDL frames=300 ticks=300 skipped_present=0 first_present_us=7806 elapsed_us=548457 RGB565_bytes=614400 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
+maxrss_kib=9728
+SDL frames=240 ticks=240 skipped_present=0 first_present_us=84202 elapsed_us=3984647 RGB565_bytes=2229120 scene=0
+mode=paced clock_rebase_us=0 sampled_edges=8 mean_sample_to_present_us=10811 max_sample_to_present_us=18827
+PASS X11 key events -> play -> pause -> disk save -> exit

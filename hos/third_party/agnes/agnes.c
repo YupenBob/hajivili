@@ -562,7 +562,7 @@ bool agnes_load_ines_data(agnes_t *agnes, void *data, size_t data_size) {
 
     cpu_init(&agnes->cpu, agnes);
     ppu_init(&agnes->ppu, agnes);
-    
+
     return true;
 }
 
@@ -626,7 +626,7 @@ bool agnes_tick(agnes_t *agnes, bool *out_new_frame) {
     for (int i = 0; i < ppu_cycles; i++) {
         ppu_tick(&agnes->ppu, out_new_frame);
     }
-    
+
     return true;
 }
 
@@ -711,7 +711,7 @@ int cpu_tick(cpu_t *cpu) {
     if (ins->operation == NULL) {
         return 0;
     }
-    
+
     uint8_t ins_size = instruction_get_size(ins->mode);
     bool page_crossed = false;
     uint16_t addr = get_instruction_operand(cpu, ins->mode, &page_crossed);
@@ -2288,7 +2288,7 @@ static void mapper1_set_offsets(mapper1_t *mapper);
 
 void mapper1_init(mapper1_t *mapper, agnes_t *agnes) {
     mapper->agnes = agnes;
-    
+
     mapper->shift = 0;
     mapper->shift_count = 0;
     mapper->control = 0;

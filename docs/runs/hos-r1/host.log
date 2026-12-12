@@ -1,0 +1,136 @@
++ date -u
+Sat Dec 12 19:57:44 UTC 2026
++ git rev-parse HEAD
+b09d997f194638fddf6bf37c824b6bcd11fcf962
++ cd hos
++ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-hos-r1/hos/build
++ cmake --build build --clean-first -j3
+[1/1] Cleaning all built files...
+Cleaning... 24 files.
+[1/24] Building CXX object CMakeFiles/hos_core.dir/core/render.cpp.o
+[2/24] Building CXX object CMakeFiles/hos_core.dir/core/store.cpp.o
+[3/24] Building CXX object CMakeFiles/hos_core.dir/core/runtime.cpp.o
+[4/24] Building CXX object CMakeFiles/hos_core.dir/games/games.cpp.o
+[5/24] Building CXX object CMakeFiles/hos_core.dir/ui/scenes.cpp.o
+[6/24] Building CXX object CMakeFiles/hos_core.dir/ui/canvas.cpp.o
+[7/24] Building CXX object CMakeFiles/hos_core.dir/games/puzzle.cpp.o
+[8/24] Building CXX object CMakeFiles/hos_core.dir/games/adventure.cpp.o
+[9/24] Building CXX object CMakeFiles/hos_core.dir/games/snake.cpp.o
+[10/24] Building CXX object CMakeFiles/hos_core.dir/nes/nes.cpp.o
+[11/24] Building CXX object CMakeFiles/hos_core.dir/games/race.cpp.o
+[12/24] Building C object CMakeFiles/hos_core.dir/nes/apu.c.o
+[13/24] Building C object CMakeFiles/hos_core.dir/third_party/agnes/agnes.c.o
+[14/24] Linking CXX static library libhos_core.a
+[15/24] Building CXX object CMakeFiles/hos.dir/host/main.cpp.o
+[16/24] Building CXX object CMakeFiles/hos.dir/host/desktop.cpp.o
+[17/24] Linking CXX executable hos
+[18/24] Building CXX object CMakeFiles/hos_tests.dir/tests/tests.cpp.o
+[19/24] Linking CXX executable hos_tests
+[20/24] Building CXX object CMakeFiles/hos_pad.dir/tests/desktop.cpp.o
+[21/24] Building CXX object CMakeFiles/hos_pad.dir/host/desktop.cpp.o
+[22/24] Linking CXX executable hos_pad
+[23/24] Building CXX object CMakeFiles/hos_replay.dir/tests/replay.cpp.o
+[24/24] Linking CXX executable hos_replay
++ ctest --test-dir build -j2 --output-on-failure
+Internal ctest changing into directory: /home/ubuntu/hajivili-hos-r1/hos/build
+Test project /home/ubuntu/hajivili-hos-r1/hos/build
+      Start  2: make_probe
+      Start 10: replay
+ 1/10 Test  #2: make_probe .......................   Passed    0.01 sec
+      Start  9: controller
+ 2/10 Test  #9: controller .......................   Passed    0.56 sec
+      Start  8: sdl_5
+ 3/10 Test  #8: sdl_5 ............................   Passed    0.96 sec
+      Start  7: sdl_4
+ 4/10 Test #10: replay ...........................   Passed    1.82 sec
+      Start  4: sdl_1
+ 5/10 Test  #7: sdl_4 ............................   Passed    0.81 sec
+      Start  5: sdl_2
+ 6/10 Test  #4: sdl_1 ............................   Passed    0.84 sec
+      Start  6: sdl_3
+ 7/10 Test  #5: sdl_2 ............................   Passed    0.78 sec
+      Start  3: sdl_0
+ 8/10 Test  #6: sdl_3 ............................   Passed    0.86 sec
+      Start  1: logic
+ 9/10 Test  #1: logic ............................   Passed    0.25 sec
+10/10 Test  #3: sdl_0 ............................   Passed    0.70 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   3.82 sec
++ bash tools/screens.sh
+about.png 480x320
+error.png 480x320
+game1.png 480x320
+game2.png 480x320
+game3.png 480x320
+game4.png 480x320
+game5.png 480x320
+launcher.png 480x320
+library.png 480x320
+pause.png 480x320
+saves.png 480x320
+settings.png 480x320
++ cmake -S . -B build/san -G Ninja -DCMAKE_BUILD_TYPE=Debug '-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all' '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all'
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-hos-r1/hos/build/san
++ cmake --build build/san --clean-first -j3
+[1/1] Cleaning all built files...
+Cleaning... 19 files.
+[1/24] Building CXX object CMakeFiles/hos_core.dir/core/store.cpp.o
+[2/24] Building CXX object CMakeFiles/hos_core.dir/core/render.cpp.o
+[3/24] Building CXX object CMakeFiles/hos_core.dir/core/runtime.cpp.o
+[4/24] Building CXX object CMakeFiles/hos_core.dir/ui/scenes.cpp.o
+[5/24] Building CXX object CMakeFiles/hos_core.dir/games/games.cpp.o
+[6/24] Building CXX object CMakeFiles/hos_core.dir/ui/canvas.cpp.o
+[7/24] Building CXX object CMakeFiles/hos_core.dir/games/puzzle.cpp.o
+[8/24] Building CXX object CMakeFiles/hos_core.dir/games/adventure.cpp.o
+[9/24] Building CXX object CMakeFiles/hos_core.dir/games/race.cpp.o
+[10/24] Building C object CMakeFiles/hos_core.dir/nes/apu.c.o
+[11/24] Building CXX object CMakeFiles/hos_core.dir/nes/nes.cpp.o
+[12/24] Building CXX object CMakeFiles/hos_core.dir/games/snake.cpp.o
+[13/24] Building C object CMakeFiles/hos_core.dir/third_party/agnes/agnes.c.o
+[14/24] Linking CXX static library libhos_core.a
+[15/24] Building CXX object CMakeFiles/hos.dir/host/main.cpp.o
+[16/24] Building CXX object CMakeFiles/hos.dir/host/desktop.cpp.o
+[17/24] Linking CXX executable hos
+[18/24] Building CXX object CMakeFiles/hos_tests.dir/tests/tests.cpp.o
+[19/24] Linking CXX executable hos_tests
+[20/24] Building CXX object CMakeFiles/hos_pad.dir/tests/desktop.cpp.o
+[21/24] Building CXX object CMakeFiles/hos_pad.dir/host/desktop.cpp.o
+[22/24] Linking CXX executable hos_pad
+[23/24] Building CXX object CMakeFiles/hos_replay.dir/tests/replay.cpp.o
+[24/24] Linking CXX executable hos_replay
++ ctest --test-dir build/san -j2 --output-on-failure
+Internal ctest changing into directory: /home/ubuntu/hajivili-hos-r1/hos/build/san
+Test project /home/ubuntu/hajivili-hos-r1/hos/build/san
+      Start  2: make_probe
+      Start  1: logic
+ 1/10 Test  #2: make_probe .......................   Passed    6.83 sec
+      Start  8: sdl_5
+ 2/10 Test  #1: logic ............................   Passed    8.35 sec
+      Start  3: sdl_0
+ 3/10 Test  #8: sdl_5 ............................   Passed    9.77 sec
+      Start  4: sdl_1
+ 4/10 Test  #3: sdl_0 ............................   Passed    8.31 sec
+      Start  5: sdl_2
+ 5/10 Test  #4: sdl_1 ............................   Passed    3.73 sec
+      Start  7: sdl_4
+ 6/10 Test  #5: sdl_2 ............................   Passed    3.79 sec
+      Start  6: sdl_3
+ 7/10 Test  #7: sdl_4 ............................   Passed    3.70 sec
+      Start  9: controller
+ 8/10 Test  #6: sdl_3 ............................   Passed    3.81 sec
+      Start 10: replay
+ 9/10 Test  #9: controller .......................   Passed    4.05 sec
+10/10 Test #10: replay ...........................   Passed   15.44 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =  39.70 sec
++ date -u
+Sat Dec 12 19:59:01 UTC 2026
