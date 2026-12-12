@@ -1,0 +1,139 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "basis": "D54–56 / T61 设计假设与敏感性试探。实测空值由 G2 或 G2b 回填，禁止直接覆盖 Sol 证据。",
+  "stock": {
+    "ply": 2.0,
+    "layers": 18,
+    "bond": 0.027777777777777776,
+    "lap_gap": 0.08,
+    "lap": 5.0,
+    "web": 2.35,
+    "kerf": 0,
+    "sheet": [
+      420,
+      297
+    ],
+    "gap": 5,
+    "margin": 8
+  },
+  "corner": {
+    "x": 10,
+    "y": 8.75,
+    "front_sum": 24,
+    "rear_sum": 26,
+    "change_layer": 14,
+    "nut_layer": 16,
+    "samples": 44,
+    "ramp": 14.72,
+    "slope": 0.265,
+    "rear_relief": 0.7
+  },
+  "fix": {
+    "clear_d": 2.6,
+    "shaft_d": 2.0,
+    "back_head_d": 3.6,
+    "head_h": 1.25,
+    "nut_af": 4.0,
+    "nut_h": 1.6,
+    "trap_af": 4.4,
+    "rear_length": 9,
+    "key_length": 7,
+    "foot_pad": 0.25,
+    "seat_pad": 0.25
+  },
+  "interface": {
+    "aa_offset": [
+      0,
+      0
+    ],
+    "screen_window_allowance": 0.6,
+    "button_radius": 6.55,
+    "key_stroke": 1.5,
+    "button_d": 11.3,
+    "button_height": 14,
+    "solder": 1.0,
+    "stick_holes_xy": [
+      14,
+      10.6
+    ],
+    "stick_hole_d": 2.5,
+    "stick_lip": 13.6,
+    "stick_cap_d": 14.8,
+    "skirt_d": 25.8,
+    "tilt_deg": 35,
+    "push": 1.5,
+    "port_allowance": 1.0,
+    "plug_extra": 0,
+    "harness_extra": 0,
+    "bus_end": 109.2,
+    "mask_pad": 0.1,
+    "mask_width": 22.8
+  },
+  "scenario": {
+    "ply": [
+      1.9,
+      1.95,
+      1.98,
+      2,
+      2.02,
+      2.05,
+      2.1
+    ],
+    "bond": [
+      0,
+      0.015,
+      0.027777777777777776,
+      0.05,
+      0.08
+    ],
+    "kerf": [
+      0,
+      0.08,
+      0.16,
+      0.24
+    ],
+    "registration": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "cable_growth": [
+      0,
+      0.5,
+      1,
+      2,
+      2.5
+    ],
+    "lip_guard": 0.2,
+    "art_edge": 0.3
+  },
+  "measured": {
+    "ply": null,
+    "sheet": null,
+    "kerf": null,
+    "bond": null,
+    "registration": null,
+    "hole_fit": null,
+    "fasteners": null,
+    "aa_offset": null,
+    "screen_stack": null,
+    "stick_holes": null,
+    "stick_cap": null,
+    "pivot": null,
+    "travel": null,
+    "key_height": null,
+    "solder": null,
+    "plug": null,
+    "loom": null,
+    "mass": null,
+    "cg": null,
+    "led": null,
+    "sound": null,
+    "M01_M02": null,
+    "E01": null
+  },
+  "release": null
+}

@@ -1,0 +1,62 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "source": {
+    "front-C": "515010704a5a7178ad1a83ce131954e906ea802e1a823e1e21573555b5b1398d",
+    "back": "bfd23c9e379c98ea6921cfb6ba9980e7c32ef57bc44e1be60097f071403083d3",
+    "top": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+    "bottom": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+    "left": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+    "right": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+    "caps": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+  },
+  "metrics": {
+    "F01": {
+      "layers": {
+        "ENGRAVE_ART": 94,
+        "ENGRAVE_LOGO": 16
+      },
+      "edge": 0.30931094744385673,
+      "ink_mm2": 2228.713502429603
+    },
+    "F02": {
+      "layers": {
+        "ENGRAVE_ART": 8,
+        "ENGRAVE_LOGO": 193
+      },
+      "edge": 0.6589143763293671,
+      "ink_mm2": 1334.2871474927708,
+      "head_to_ink": 0.1589023103995093
+    },
+    "S01": {
+      "layers": {
+        "ENGRAVE_ART": 8
+      },
+      "edge": 0.65,
+      "ink_mm2": 206.2376
+    },
+    "S02": {
+      "layers": {
+        "ENGRAVE_ART": 43
+      },
+      "edge": 0.65,
+      "ink_mm2": 196.85819999999995
+    },
+    "S03": {
+      "layers": {
+        "ENGRAVE_ART": 2
+      },
+      "edge": 0.6499999999999986,
+      "ink_mm2": 65.38319999999996
+    },
+    "S04": {
+      "layers": {
+        "ENGRAVE_ART": 2
+      },
+      "edge": 0.6499999999999986,
+      "ink_mm2": 65.38319999999996
+    }
+  },
+  "depth": null
+}

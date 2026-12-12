@@ -1,0 +1,7491 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "base": "7a2c8f8be19d63013c3e91f123bf679b6f61e2dddd44da1eeade86eabf9f5fd8",
+  "origin": "正面左上，X右 Y下 Z向背",
+  "outer": [
+    220,
+    118,
+    40.5
+  ],
+  "poses": {
+    "plan": {
+      "code": "HajiVILI-H1",
+      "w": 220,
+      "h": 118,
+      "t": 40.5,
+      "axis": 29.62,
+      "inset": 39.11,
+      "joy": 35.5,
+      "radius": 14,
+      "rot": [
+        -164.93,
+        -74.93,
+        15.07,
+        105.07
+      ],
+      "mx": 9,
+      "tail": 37,
+      "mz": 11.35,
+      "ex": -37,
+      "ey": 74,
+      "ez": 14.5,
+      "battery": false,
+      "corner": 28,
+      "n": 3.5,
+      "dz": 7,
+      "kz": 11.5,
+      "jz": 17.3,
+      "strip": 15,
+      "band_shift": 1.5,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hole": 14.25,
+      "lip": 13.4,
+      "flange": 13.6,
+      "lip_z": 1.0,
+      "back_z": 3.3,
+      "stick_x": 27
+    },
+    "poses": {
+      "D01": {
+        "model": "D01",
+        "x": 110.0,
+        "y": 59.0,
+        "z": 7,
+        "angle": 180,
+        "front": true
+      },
+      "L01": {
+        "model": "L01",
+        "x": 80.3,
+        "y": 15,
+        "z": 15.3,
+        "angle": 180,
+        "front": true
+      },
+      "A01": {
+        "model": "A01",
+        "x": 152.5,
+        "y": 15,
+        "z": 13,
+        "angle": 180,
+        "front": true
+      },
+      "J-L": {
+        "model": "J",
+        "x": 27,
+        "y": 35.5,
+        "z": 17.3,
+        "angle": 0,
+        "front": true
+      },
+      "J-R": {
+        "model": "J",
+        "x": 193,
+        "y": 82.5,
+        "z": 17.3,
+        "angle": 180,
+        "front": true
+      },
+      "M": {
+        "model": "M01_M02",
+        "x": 119.0,
+        "y": 81,
+        "z": 11.35,
+        "angle": 90,
+        "front": false
+      },
+      "E01": {
+        "model": "E01",
+        "x": 73.0,
+        "y": 74,
+        "z": 14.5,
+        "angle": 90,
+        "front": false
+      },
+      "Up": {
+        "model": "K",
+        "x": 28.171586652445214,
+        "y": 64.50000157099657,
+        "z": 11.5,
+        "angle": 195.07,
+        "front": true
+      },
+      "Right": {
+        "model": "K",
+        "x": 44.00999842900343,
+        "y": 77.44158665244521,
+        "z": 11.5,
+        "angle": 285.07,
+        "front": true
+      },
+      "Down": {
+        "model": "K",
+        "x": 31.068413347554788,
+        "y": 93.27999842900343,
+        "z": 11.5,
+        "angle": 15.07,
+        "front": true
+      },
+      "Left": {
+        "model": "K",
+        "x": 15.230001570996576,
+        "y": 80.33841334755479,
+        "z": 11.5,
+        "angle": 105.07,
+        "front": true
+      },
+      "X": {
+        "model": "K",
+        "x": 188.93158665244522,
+        "y": 24.720001570996573,
+        "z": 11.5,
+        "angle": 195.07,
+        "front": true
+      },
+      "A": {
+        "model": "K",
+        "x": 204.7699984290034,
+        "y": 37.661586652445216,
+        "z": 11.5,
+        "angle": 285.07,
+        "front": true
+      },
+      "B": {
+        "model": "K",
+        "x": 191.82841334755477,
+        "y": 53.499998429003426,
+        "z": 11.5,
+        "angle": 15.069999999999993,
+        "front": true
+      },
+      "Y": {
+        "model": "K",
+        "x": 175.99000157099658,
+        "y": 40.55841334755478,
+        "z": 11.5,
+        "angle": 105.07,
+        "front": true
+      }
+    },
+    "targets": {
+      "Up": [
+        29.62,
+        64.89
+      ],
+      "Right": [
+        43.620000000000005,
+        78.89
+      ],
+      "Down": [
+        29.62,
+        92.89
+      ],
+      "Left": [
+        15.620000000000001,
+        78.89
+      ],
+      "X": [
+        190.38,
+        25.11
+      ],
+      "A": [
+        204.38,
+        39.11
+      ],
+      "B": [
+        190.38,
+        53.11
+      ],
+      "Y": [
+        176.38,
+        39.11
+      ]
+    },
+    "colors": {
+      "Up": "#252839",
+      "Right": "#252839",
+      "Down": "#252839",
+      "Left": "#252839",
+      "X": "#ffbe19",
+      "A": "#ea4335",
+      "B": "#2473df",
+      "Y": "#22ac68"
+    }
+  },
+  "parts": {
+    "D01": {
+      "group": "D01",
+      "solids": 19,
+      "volume": 27422.71378975503,
+      "tags": [
+        "D01/Body.1",
+        "D01/Body.2",
+        "D01/Connector.1",
+        "D01/Connector.2",
+        "D01/Connector.3",
+        "D01/Connector.4",
+        "D01/Connector.5",
+        "D01/Connector.6",
+        "D01/Connector.7",
+        "D01/Connector.8",
+        "D01/Connector.9",
+        "D01/Connector.10",
+        "D01/Connector.11",
+        "D01/Connector.12",
+        "D01/Connector.13",
+        "D01/Connector.14",
+        "D01/Connector.15",
+        "D01/Connector.16",
+        "D01/Cable.1"
+      ]
+    },
+    "L01": {
+      "group": "L01",
+      "solids": 17,
+      "volume": 3697.4724599163555,
+      "tags": [
+        "L01/Body.1",
+        "L01/Body.2",
+        "L01/Body.3",
+        "L01/Body.4",
+        "L01/Body.5",
+        "L01/Body.6",
+        "L01/Body.7",
+        "L01/Body.8",
+        "L01/Body.9",
+        "L01/Body.10",
+        "L01/Connector.1",
+        "L01/Connector.2",
+        "L01/Connector.3",
+        "L01/Connector.4",
+        "L01/Connector.5",
+        "L01/Cable.1",
+        "L01/Cable.2"
+      ]
+    },
+    "A01": {
+      "group": "A01",
+      "solids": 10,
+      "volume": 2145.3202707340274,
+      "tags": [
+        "A01/Body.1",
+        "A01/Body.2",
+        "A01/Connector.1",
+        "A01/Connector.2",
+        "A01/Connector.3",
+        "A01/Connector.4",
+        "A01/Connector.5",
+        "A01/Connector.6",
+        "A01/Connector.7",
+        "A01/Cable.1"
+      ]
+    },
+    "J-L": {
+      "group": "J-L",
+      "solids": 13,
+      "volume": 11565.460863515573,
+      "tags": [
+        "J-L/Body.1",
+        "J-L/Body.2",
+        "J-L/Body.3",
+        "J-L/Body.4",
+        "J-L/Body.5",
+        "J-L/Connector.1",
+        "J-L/Connector.2",
+        "J-L/Connector.3",
+        "J-L/Connector.4",
+        "J-L/Connector.5",
+        "J-L/Connector.6",
+        "J-L/Cable.1",
+        "J-L/Cable.2"
+      ]
+    },
+    "J-R": {
+      "group": "J-R",
+      "solids": 13,
+      "volume": 11565.460863515575,
+      "tags": [
+        "J-R/Body.1",
+        "J-R/Body.2",
+        "J-R/Body.3",
+        "J-R/Body.4",
+        "J-R/Body.5",
+        "J-R/Connector.1",
+        "J-R/Connector.2",
+        "J-R/Connector.3",
+        "J-R/Connector.4",
+        "J-R/Connector.5",
+        "J-R/Connector.6",
+        "J-R/Cable.1",
+        "J-R/Cable.2"
+      ]
+    },
+    "M": {
+      "group": "ME",
+      "solids": 155,
+      "volume": 29863.073911601427,
+      "tags": [
+        "M/Body.1",
+        "M/Body.2",
+        "M/Body.3",
+        "M/Body.4",
+        "M/Body.5",
+        "M/Body.6",
+        "M/Body.7",
+        "M/Body.8",
+        "M/Body.9",
+        "M/Body.10",
+        "M/Body.11",
+        "M/Connector.1",
+        "M/Connector.2",
+        "M/Connector.3",
+        "M/Connector.4",
+        "M/Connector.5",
+        "M/Connector.6",
+        "M/Connector.7",
+        "M/Connector.8",
+        "M/Connector.9",
+        "M/Connector.10",
+        "M/Connector.11",
+        "M/Connector.12",
+        "M/Connector.13",
+        "M/Connector.14",
+        "M/Connector.15",
+        "M/Connector.16",
+        "M/Connector.17",
+        "M/Connector.18",
+        "M/Connector.19",
+        "M/Connector.20",
+        "M/Connector.21",
+        "M/Connector.22",
+        "M/Connector.23",
+        "M/Connector.24",
+        "M/Connector.25",
+        "M/Connector.26",
+        "M/Connector.27",
+        "M/Connector.28",
+        "M/Connector.29",
+        "M/Connector.30",
+        "M/Connector.31",
+        "M/Connector.32",
+        "M/Connector.33",
+        "M/Connector.34",
+        "M/Connector.35",
+        "M/Connector.36",
+        "M/Connector.37",
+        "M/Connector.38",
+        "M/Connector.39",
+        "M/Connector.40",
+        "M/Connector.41",
+        "M/Connector.42",
+        "M/Connector.43",
+        "M/Connector.44",
+        "M/Connector.45",
+        "M/Connector.46",
+        "M/Connector.47",
+        "M/Connector.48",
+        "M/Connector.49",
+        "M/Connector.50",
+        "M/Connector.51",
+        "M/Connector.52",
+        "M/Connector.53",
+        "M/Connector.54",
+        "M/Connector.55",
+        "M/Connector.56",
+        "M/Connector.57",
+        "M/Connector.58",
+        "M/Connector.59",
+        "M/Connector.60",
+        "M/Connector.61",
+        "M/Connector.62",
+        "M/Connector.63",
+        "M/Connector.64",
+        "M/Connector.65",
+        "M/Connector.66",
+        "M/Connector.67",
+        "M/Connector.68",
+        "M/Connector.69",
+        "M/Connector.70",
+        "M/Connector.71",
+        "M/Connector.72",
+        "M/Connector.73",
+        "M/Connector.74",
+        "M/Connector.75",
+        "M/Connector.76",
+        "M/Connector.77",
+        "M/Connector.78",
+        "M/Connector.79",
+        "M/Connector.80",
+        "M/Connector.81",
+        "M/Connector.82",
+        "M/Connector.83",
+        "M/Connector.84",
+        "M/Connector.85",
+        "M/Connector.86",
+        "M/Connector.87",
+        "M/Connector.88",
+        "M/Connector.89",
+        "M/Connector.90",
+        "M/Connector.91",
+        "M/Connector.92",
+        "M/Connector.93",
+        "M/Connector.94",
+        "M/Connector.95",
+        "M/Connector.96",
+        "M/Connector.97",
+        "M/Connector.98",
+        "M/Connector.99",
+        "M/Connector.100",
+        "M/Connector.101",
+        "M/Connector.102",
+        "M/Connector.103",
+        "M/Connector.104",
+        "M/Connector.105",
+        "M/Connector.106",
+        "M/Connector.107",
+        "M/Connector.108",
+        "M/Connector.109",
+        "M/Connector.110",
+        "M/Connector.111",
+        "M/Connector.112",
+        "M/Connector.113",
+        "M/Connector.114",
+        "M/Connector.115",
+        "M/Connector.116",
+        "M/Connector.117",
+        "M/Connector.118",
+        "M/Connector.119",
+        "M/Connector.120",
+        "M/Connector.121",
+        "M/Connector.122",
+        "M/Connector.123",
+        "M/Connector.124",
+        "M/Connector.125",
+        "M/Connector.126",
+        "M/Connector.127",
+        "M/Connector.128",
+        "M/Connector.129",
+        "M/Connector.130",
+        "M/Connector.131",
+        "M/Connector.132",
+        "M/Connector.133",
+        "M/Connector.134",
+        "M/Connector.135",
+        "M/Connector.136",
+        "M/Cable.1",
+        "M/Cable.2",
+        "M/Cable.3",
+        "M/Cable.4",
+        "M/Cable.5",
+        "M/Cable.6",
+        "M/Cable.7",
+        "M/Cable.8"
+      ]
+    },
+    "E01": {
+      "group": "ME",
+      "solids": 18,
+      "volume": 3353.2746559999996,
+      "tags": [
+        "E01/Body.1",
+        "E01/Body.2",
+        "E01/Connector.1",
+        "E01/Connector.2",
+        "E01/Connector.3",
+        "E01/Connector.4",
+        "E01/Connector.5",
+        "E01/Connector.6",
+        "E01/Connector.7",
+        "E01/Connector.8",
+        "E01/Connector.9",
+        "E01/Connector.10",
+        "E01/Connector.11",
+        "E01/Connector.12",
+        "E01/Connector.13",
+        "E01/Connector.14",
+        "E01/Cable.1",
+        "E01/Cable.2"
+      ]
+    },
+    "Up": {
+      "group": "K1",
+      "solids": 15,
+      "volume": 2583.40827909492,
+      "tags": [
+        "Up/Body.1",
+        "Up/Body.2",
+        "Up/Body.3",
+        "Up/Body.4",
+        "Up/Body.5",
+        "Up/Body.6",
+        "Up/Body.7",
+        "Up/Body.8",
+        "Up/Body.9",
+        "Up/Connector.1",
+        "Up/Connector.2",
+        "Up/Connector.3",
+        "Up/Connector.4",
+        "Up/Cable.1",
+        "Up/Cable.2"
+      ]
+    },
+    "Right": {
+      "group": "K1",
+      "solids": 15,
+      "volume": 2583.4082790949196,
+      "tags": [
+        "Right/Body.1",
+        "Right/Body.2",
+        "Right/Body.3",
+        "Right/Body.4",
+        "Right/Body.5",
+        "Right/Body.6",
+        "Right/Body.7",
+        "Right/Body.8",
+        "Right/Body.9",
+        "Right/Connector.1",
+        "Right/Connector.2",
+        "Right/Connector.3",
+        "Right/Connector.4",
+        "Right/Cable.1",
+        "Right/Cable.2"
+      ]
+    },
+    "Down": {
+      "group": "K1",
+      "solids": 15,
+      "volume": 2583.408279094921,
+      "tags": [
+        "Down/Body.1",
+        "Down/Body.2",
+        "Down/Body.3",
+        "Down/Body.4",
+        "Down/Body.5",
+        "Down/Body.6",
+        "Down/Body.7",
+        "Down/Body.8",
+        "Down/Body.9",
+        "Down/Connector.1",
+        "Down/Connector.2",
+        "Down/Connector.3",
+        "Down/Connector.4",
+        "Down/Cable.1",
+        "Down/Cable.2"
+      ]
+    },
+    "Left": {
+      "group": "K1",
+      "solids": 15,
+      "volume": 2583.40827909492,
+      "tags": [
+        "Left/Body.1",
+        "Left/Body.2",
+        "Left/Body.3",
+        "Left/Body.4",
+        "Left/Body.5",
+        "Left/Body.6",
+        "Left/Body.7",
+        "Left/Body.8",
+        "Left/Body.9",
+        "Left/Connector.1",
+        "Left/Connector.2",
+        "Left/Connector.3",
+        "Left/Connector.4",
+        "Left/Cable.1",
+        "Left/Cable.2"
+      ]
+    },
+    "X": {
+      "group": "K2",
+      "solids": 15,
+      "volume": 2583.4082790949205,
+      "tags": [
+        "X/Body.1",
+        "X/Body.2",
+        "X/Body.3",
+        "X/Body.4",
+        "X/Body.5",
+        "X/Body.6",
+        "X/Body.7",
+        "X/Body.8",
+        "X/Body.9",
+        "X/Connector.1",
+        "X/Connector.2",
+        "X/Connector.3",
+        "X/Connector.4",
+        "X/Cable.1",
+        "X/Cable.2"
+      ]
+    },
+    "A": {
+      "group": "K2",
+      "solids": 15,
+      "volume": 2583.40827909492,
+      "tags": [
+        "A/Body.1",
+        "A/Body.2",
+        "A/Body.3",
+        "A/Body.4",
+        "A/Body.5",
+        "A/Body.6",
+        "A/Body.7",
+        "A/Body.8",
+        "A/Body.9",
+        "A/Connector.1",
+        "A/Connector.2",
+        "A/Connector.3",
+        "A/Connector.4",
+        "A/Cable.1",
+        "A/Cable.2"
+      ]
+    },
+    "B": {
+      "group": "K2",
+      "solids": 15,
+      "volume": 2583.4082790949205,
+      "tags": [
+        "B/Body.1",
+        "B/Body.2",
+        "B/Body.3",
+        "B/Body.4",
+        "B/Body.5",
+        "B/Body.6",
+        "B/Body.7",
+        "B/Body.8",
+        "B/Body.9",
+        "B/Connector.1",
+        "B/Connector.2",
+        "B/Connector.3",
+        "B/Connector.4",
+        "B/Cable.1",
+        "B/Cable.2"
+      ]
+    },
+    "Y": {
+      "group": "K2",
+      "solids": 15,
+      "volume": 2583.4082790949205,
+      "tags": [
+        "Y/Body.1",
+        "Y/Body.2",
+        "Y/Body.3",
+        "Y/Body.4",
+        "Y/Body.5",
+        "Y/Body.6",
+        "Y/Body.7",
+        "Y/Body.8",
+        "Y/Body.9",
+        "Y/Connector.1",
+        "Y/Connector.2",
+        "Y/Connector.3",
+        "Y/Connector.4",
+        "Y/Cable.1",
+        "Y/Cable.2"
+      ]
+    },
+    "F01": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 36581.92676850861,
+      "tags": [
+        "F01/Ply.1"
+      ]
+    },
+    "CA01": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CA01/Ply.1"
+      ]
+    },
+    "CA02": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CA02/Ply.1"
+      ]
+    },
+    "CA03": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CA03/Ply.1"
+      ]
+    },
+    "CA04": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CA04/Ply.1"
+      ]
+    },
+    "CA05": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CA05/Ply.1"
+      ]
+    },
+    "CA06": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515503,
+      "tags": [
+        "CA06/Ply.1"
+      ]
+    },
+    "CA07": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CA07/Ply.1"
+      ]
+    },
+    "CA08": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CA08/Ply.1"
+      ]
+    },
+    "CA09": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CA09/Ply.1"
+      ]
+    },
+    "CA10": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CA10/Ply.1"
+      ]
+    },
+    "CA11": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CA11/Ply.1"
+      ]
+    },
+    "CA12": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.157308885155,
+      "tags": [
+        "CA12/Ply.1"
+      ]
+    },
+    "CA13": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515503,
+      "tags": [
+        "CA13/Ply.1"
+      ]
+    },
+    "CA14": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 519.385698571414,
+      "tags": [
+        "CA14/Ply.1"
+      ]
+    },
+    "CA15": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.76711540228047,
+      "tags": [
+        "CA15/Ply.1"
+      ]
+    },
+    "HBA": {
+      "group": "Back",
+      "solids": 1,
+      "volume": 40.9977841293468,
+      "tags": [
+        "HBA/Screw.1"
+      ]
+    },
+    "HBAN": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 17.14370209113797,
+      "tags": [
+        "HBAN/Nut.1"
+      ]
+    },
+    "CA16": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 485.8531949368804,
+      "tags": [
+        "CA16/Ply.1"
+      ]
+    },
+    "CA17": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.7671154022804,
+      "tags": [
+        "CA17/Ply.1"
+      ]
+    },
+    "CA18": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.7671154022803,
+      "tags": [
+        "CA18/Ply.1"
+      ]
+    },
+    "CB01": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB01/Ply.1"
+      ]
+    },
+    "CB02": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851554,
+      "tags": [
+        "CB02/Ply.1"
+      ]
+    },
+    "CB03": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB03/Ply.1"
+      ]
+    },
+    "CB04": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CB04/Ply.1"
+      ]
+    },
+    "CB05": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB05/Ply.1"
+      ]
+    },
+    "CB06": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CB06/Ply.1"
+      ]
+    },
+    "CB07": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CB07/Ply.1"
+      ]
+    },
+    "CB08": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CB08/Ply.1"
+      ]
+    },
+    "CB09": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB09/Ply.1"
+      ]
+    },
+    "CB10": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB10/Ply.1"
+      ]
+    },
+    "CB11": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CB11/Ply.1"
+      ]
+    },
+    "CB12": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB12/Ply.1"
+      ]
+    },
+    "CB13": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CB13/Ply.1"
+      ]
+    },
+    "CB14": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 519.3856985714142,
+      "tags": [
+        "CB14/Ply.1"
+      ]
+    },
+    "CB15": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.7671154022804,
+      "tags": [
+        "CB15/Ply.1"
+      ]
+    },
+    "HBB": {
+      "group": "Back",
+      "solids": 1,
+      "volume": 40.997784129346826,
+      "tags": [
+        "HBB/Screw.1"
+      ]
+    },
+    "HBBN": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 17.143702091137836,
+      "tags": [
+        "HBBN/Nut.1"
+      ]
+    },
+    "CB16": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 485.8531949368808,
+      "tags": [
+        "CB16/Ply.1"
+      ]
+    },
+    "CB17": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.76711540228047,
+      "tags": [
+        "CB17/Ply.1"
+      ]
+    },
+    "CB18": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.7671154022804,
+      "tags": [
+        "CB18/Ply.1"
+      ]
+    },
+    "CC01": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC01/Ply.1"
+      ]
+    },
+    "CC02": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC02/Ply.1"
+      ]
+    },
+    "CC03": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC03/Ply.1"
+      ]
+    },
+    "CC04": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851554,
+      "tags": [
+        "CC04/Ply.1"
+      ]
+    },
+    "CC05": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC05/Ply.1"
+      ]
+    },
+    "CC06": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC06/Ply.1"
+      ]
+    },
+    "CC07": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515526,
+      "tags": [
+        "CC07/Ply.1"
+      ]
+    },
+    "CC08": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC08/Ply.1"
+      ]
+    },
+    "CC09": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC09/Ply.1"
+      ]
+    },
+    "CC10": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC10/Ply.1"
+      ]
+    },
+    "CC11": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC11/Ply.1"
+      ]
+    },
+    "CC12": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851554,
+      "tags": [
+        "CC12/Ply.1"
+      ]
+    },
+    "CC13": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851553,
+      "tags": [
+        "CC13/Ply.1"
+      ]
+    },
+    "CC14": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 519.3856985714142,
+      "tags": [
+        "CC14/Ply.1"
+      ]
+    },
+    "CC15": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.76711540228047,
+      "tags": [
+        "CC15/Ply.1"
+      ]
+    },
+    "HBC": {
+      "group": "Back",
+      "solids": 1,
+      "volume": 40.99778412934681,
+      "tags": [
+        "HBC/Screw.1"
+      ]
+    },
+    "HBCN": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 17.14370209113784,
+      "tags": [
+        "HBCN/Nut.1"
+      ]
+    },
+    "CC16": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 485.8531949368808,
+      "tags": [
+        "CC16/Ply.1"
+      ]
+    },
+    "CC17": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.7671154022804,
+      "tags": [
+        "CC17/Ply.1"
+      ]
+    },
+    "CC18": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.7671154022804,
+      "tags": [
+        "CC18/Ply.1"
+      ]
+    },
+    "CD01": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD01/Ply.1"
+      ]
+    },
+    "CD02": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CD02/Ply.1"
+      ]
+    },
+    "CD03": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD03/Ply.1"
+      ]
+    },
+    "CD04": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851552,
+      "tags": [
+        "CD04/Ply.1"
+      ]
+    },
+    "CD05": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD05/Ply.1"
+      ]
+    },
+    "CD06": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD06/Ply.1"
+      ]
+    },
+    "CD07": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD07/Ply.1"
+      ]
+    },
+    "CD08": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CD08/Ply.1"
+      ]
+    },
+    "CD09": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD09/Ply.1"
+      ]
+    },
+    "CD10": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD10/Ply.1"
+      ]
+    },
+    "CD11": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CD11/Ply.1"
+      ]
+    },
+    "CD12": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.1573088851551,
+      "tags": [
+        "CD12/Ply.1"
+      ]
+    },
+    "CD13": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 469.15730888515515,
+      "tags": [
+        "CD13/Ply.1"
+      ]
+    },
+    "CD14": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 519.3856985714141,
+      "tags": [
+        "CD14/Ply.1"
+      ]
+    },
+    "CD15": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.76711540228047,
+      "tags": [
+        "CD15/Ply.1"
+      ]
+    },
+    "HBD": {
+      "group": "Back",
+      "solids": 1,
+      "volume": 40.99778412934678,
+      "tags": [
+        "HBD/Screw.1"
+      ]
+    },
+    "HBDN": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 17.143702091137975,
+      "tags": [
+        "HBDN/Nut.1"
+      ]
+    },
+    "CD16": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 485.8531949368805,
+      "tags": [
+        "CD16/Ply.1"
+      ]
+    },
+    "CD17": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.76711540228047,
+      "tags": [
+        "CD17/Ply.1"
+      ]
+    },
+    "CD18": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 508.76711540228047,
+      "tags": [
+        "CD18/Ply.1"
+      ]
+    },
+    "F02": {
+      "group": "Back",
+      "solids": 1,
+      "volume": 51305.21441278291,
+      "tags": [
+        "F02/Ply.1"
+      ]
+    },
+    "S01": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 11951.21777777778,
+      "tags": [
+        "S01/Ply.1"
+      ]
+    },
+    "S02": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 10999.21777777778,
+      "tags": [
+        "S02/Ply.1"
+      ]
+    },
+    "S03": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 4510.884444444446,
+      "tags": [
+        "S03/Ply.1"
+      ]
+    },
+    "S04": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 4510.884444444446,
+      "tags": [
+        "S04/Ply.1"
+      ]
+    },
+    "K1P1": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 141.12000000000006,
+      "tags": [
+        "K1P1/Ply.1"
+      ]
+    },
+    "K1P2": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 141.12000000000003,
+      "tags": [
+        "K1P2/Ply.1"
+      ]
+    },
+    "K1P3": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 141.12000000000003,
+      "tags": [
+        "K1P3/Ply.1"
+      ]
+    },
+    "K1P4": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 130.50141683086653,
+      "tags": [
+        "K1P4/Ply.1"
+      ]
+    },
+    "K1P5": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 107.58749636546656,
+      "tags": [
+        "K1P5/Ply.1"
+      ]
+    },
+    "K1P6": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 130.5014168308665,
+      "tags": [
+        "K1P6/Ply.1"
+      ]
+    },
+    "HK1": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 37.699111843077496,
+      "tags": [
+        "HK1/Screw.1"
+      ]
+    },
+    "HK1N": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 17.14370209113798,
+      "tags": [
+        "HK1N/Nut.1"
+      ]
+    },
+    "K1T1": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 64.00000000000003,
+      "tags": [
+        "K1T1/Ply.1"
+      ]
+    },
+    "K1G1": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 20.444444444444464,
+      "tags": [
+        "K1G1/Pad.1"
+      ]
+    },
+    "K1T2": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 64.00000000000003,
+      "tags": [
+        "K1T2/Ply.1"
+      ]
+    },
+    "K1G2": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 20.444444444444468,
+      "tags": [
+        "K1G2/Pad.1"
+      ]
+    },
+    "K1T3": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 64.00000000000011,
+      "tags": [
+        "K1T3/Ply.1"
+      ]
+    },
+    "K1G3": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 20.444444444444493,
+      "tags": [
+        "K1G3/Pad.1"
+      ]
+    },
+    "K1T4": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 64.00000000000003,
+      "tags": [
+        "K1T4/Ply.1"
+      ]
+    },
+    "K1G4": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 20.444444444444468,
+      "tags": [
+        "K1G4/Pad.1"
+      ]
+    },
+    "K1R": {
+      "group": "K1",
+      "solids": 1,
+      "volume": 803.4508770962757,
+      "tags": [
+        "K1R/Ply.1"
+      ]
+    },
+    "K2P1": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 141.1199999999999,
+      "tags": [
+        "K2P1/Ply.1"
+      ]
+    },
+    "K2P2": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 141.1199999999999,
+      "tags": [
+        "K2P2/Ply.1"
+      ]
+    },
+    "K2P3": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 141.11999999999986,
+      "tags": [
+        "K2P3/Ply.1"
+      ]
+    },
+    "K2P4": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 130.50141683086633,
+      "tags": [
+        "K2P4/Ply.1"
+      ]
+    },
+    "K2P5": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 107.58749636546656,
+      "tags": [
+        "K2P5/Ply.1"
+      ]
+    },
+    "K2P6": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 130.50141683086633,
+      "tags": [
+        "K2P6/Ply.1"
+      ]
+    },
+    "HK2": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 37.69911184307756,
+      "tags": [
+        "HK2/Screw.1"
+      ]
+    },
+    "HK2N": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 17.143702091137833,
+      "tags": [
+        "HK2N/Nut.1"
+      ]
+    },
+    "K2T1": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 63.99999999999983,
+      "tags": [
+        "K2T1/Ply.1"
+      ]
+    },
+    "K2G1": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 20.4444444444444,
+      "tags": [
+        "K2G1/Pad.1"
+      ]
+    },
+    "K2T2": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 63.999999999999936,
+      "tags": [
+        "K2T2/Ply.1"
+      ]
+    },
+    "K2G2": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 20.444444444444436,
+      "tags": [
+        "K2G2/Pad.1"
+      ]
+    },
+    "K2T3": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 63.999999999999716,
+      "tags": [
+        "K2T3/Ply.1"
+      ]
+    },
+    "K2G3": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 20.44444444444437,
+      "tags": [
+        "K2G3/Pad.1"
+      ]
+    },
+    "K2T4": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 64.0000000000001,
+      "tags": [
+        "K2T4/Ply.1"
+      ]
+    },
+    "K2G4": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 20.444444444444493,
+      "tags": [
+        "K2G4/Pad.1"
+      ]
+    },
+    "K2R": {
+      "group": "K2",
+      "solids": 1,
+      "volume": 803.4508770962749,
+      "tags": [
+        "K2R/Ply.1"
+      ]
+    },
+    "JLC": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 568.9475743588425,
+      "tags": [
+        "JLC/Ply.1"
+      ]
+    },
+    "JLB1": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 76.0,
+      "tags": [
+        "JLB1/Ply.1"
+      ]
+    },
+    "JLBG1": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 3.8000000000000536,
+      "tags": [
+        "JLBG1/Pad.1"
+      ]
+    },
+    "JLB2": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 76.0,
+      "tags": [
+        "JLB2/Ply.1"
+      ]
+    },
+    "JLBG2": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 3.800000000000053,
+      "tags": [
+        "JLBG2/Pad.1"
+      ]
+    },
+    "JLM": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 519.9200000000004,
+      "tags": [
+        "JLM/Ply.1"
+      ]
+    },
+    "JLR1": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 411.56283366173324,
+      "tags": [
+        "JLR1/Ply.1"
+      ]
+    },
+    "JLF1": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 156.23111111111126,
+      "tags": [
+        "JLF1/Ply.1"
+      ]
+    },
+    "JLF1G": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 2.6000000000000014,
+      "tags": [
+        "JLF1G/Pad.1"
+      ]
+    },
+    "JLF2": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 108.16000000000025,
+      "tags": [
+        "JLF2/Ply.1"
+      ]
+    },
+    "JLF2G": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 1.8000000000000005,
+      "tags": [
+        "JLF2G/Pad.1"
+      ]
+    },
+    "JLR2": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 411.5628336617332,
+      "tags": [
+        "JLR2/Ply.1"
+      ]
+    },
+    "JLF3": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 156.2311111111112,
+      "tags": [
+        "JLF3/Ply.1"
+      ]
+    },
+    "JLF3G": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 2.6000000000000014,
+      "tags": [
+        "JLF3G/Pad.1"
+      ]
+    },
+    "JLF4": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 108.15999999999981,
+      "tags": [
+        "JLF4/Ply.1"
+      ]
+    },
+    "JLF4G": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 1.7999999999999967,
+      "tags": [
+        "JLF4G/Pad.1"
+      ]
+    },
+    "HJL1": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 31.415926535897928,
+      "tags": [
+        "HJL1/Screw.1"
+      ]
+    },
+    "HJL1N": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 17.14370209113796,
+      "tags": [
+        "HJL1N/Nut.1"
+      ]
+    },
+    "HJL2": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 31.41592653589792,
+      "tags": [
+        "HJL2/Screw.1"
+      ]
+    },
+    "HJL2N": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 17.14370209113796,
+      "tags": [
+        "HJL2N/Nut.1"
+      ]
+    },
+    "HJL3": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 31.41592653589794,
+      "tags": [
+        "HJL3/Screw.1"
+      ]
+    },
+    "HJL3N": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 17.14370209113797,
+      "tags": [
+        "HJL3N/Nut.1"
+      ]
+    },
+    "HJL4": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 31.415926535897928,
+      "tags": [
+        "HJL4/Screw.1"
+      ]
+    },
+    "HJL4N": {
+      "group": "J-L",
+      "solids": 1,
+      "volume": 17.143702091137975,
+      "tags": [
+        "HJL4N/Nut.1"
+      ]
+    },
+    "JRC": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 568.9475743588423,
+      "tags": [
+        "JRC/Ply.1"
+      ]
+    },
+    "JRB1": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 76.0,
+      "tags": [
+        "JRB1/Ply.1"
+      ]
+    },
+    "JRBG1": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 3.800000000000053,
+      "tags": [
+        "JRBG1/Pad.1"
+      ]
+    },
+    "JRB2": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 76.0,
+      "tags": [
+        "JRB2/Ply.1"
+      ]
+    },
+    "JRBG2": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 3.800000000000053,
+      "tags": [
+        "JRBG2/Pad.1"
+      ]
+    },
+    "JRM": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 519.9199999999985,
+      "tags": [
+        "JRM/Ply.1"
+      ]
+    },
+    "JRR1": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 411.562833661732,
+      "tags": [
+        "JRR1/Ply.1"
+      ]
+    },
+    "JRF1": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 108.15999999999983,
+      "tags": [
+        "JRF1/Ply.1"
+      ]
+    },
+    "JRF1G": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 1.7999999999999967,
+      "tags": [
+        "JRF1G/Pad.1"
+      ]
+    },
+    "JRF2": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 156.23111111111075,
+      "tags": [
+        "JRF2/Ply.1"
+      ]
+    },
+    "JRF2G": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 2.599999999999994,
+      "tags": [
+        "JRF2G/Pad.1"
+      ]
+    },
+    "JRR2": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 411.562833661732,
+      "tags": [
+        "JRR2/Ply.1"
+      ]
+    },
+    "JRF3": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 108.15999999999983,
+      "tags": [
+        "JRF3/Ply.1"
+      ]
+    },
+    "JRF3G": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 1.799999999999997,
+      "tags": [
+        "JRF3G/Pad.1"
+      ]
+    },
+    "JRF4": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 156.23111111111075,
+      "tags": [
+        "JRF4/Ply.1"
+      ]
+    },
+    "JRF4G": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 2.5999999999999943,
+      "tags": [
+        "JRF4G/Pad.1"
+      ]
+    },
+    "HJR1": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 31.41592653589795,
+      "tags": [
+        "HJR1/Screw.1"
+      ]
+    },
+    "HJR1N": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 17.143702091137836,
+      "tags": [
+        "HJR1N/Nut.1"
+      ]
+    },
+    "HJR2": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 31.41592653589795,
+      "tags": [
+        "HJR2/Screw.1"
+      ]
+    },
+    "HJR2N": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 17.143702091137836,
+      "tags": [
+        "HJR2N/Nut.1"
+      ]
+    },
+    "HJR3": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 31.41592653589795,
+      "tags": [
+        "HJR3/Screw.1"
+      ]
+    },
+    "HJR3N": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 17.143702091137836,
+      "tags": [
+        "HJR3N/Nut.1"
+      ]
+    },
+    "HJR4": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 31.41592653589795,
+      "tags": [
+        "HJR4/Screw.1"
+      ]
+    },
+    "HJR4N": {
+      "group": "J-R",
+      "solids": 1,
+      "volume": 17.143702091137836,
+      "tags": [
+        "HJR4N/Nut.1"
+      ]
+    },
+    "DR1": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 312.2222222222224,
+      "tags": [
+        "DR1/Ply.1"
+      ]
+    },
+    "DR1G": {
+      "group": "D01",
+      "solids": 1,
+      "volume": 24.999999999999996,
+      "tags": [
+        "DR1G/Pad.1"
+      ]
+    },
+    "DR2": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 312.2222222222224,
+      "tags": [
+        "DR2/Ply.1"
+      ]
+    },
+    "DR2G": {
+      "group": "D01",
+      "solids": 1,
+      "volume": 24.999999999999996,
+      "tags": [
+        "DR2G/Pad.1"
+      ]
+    },
+    "LR1": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 185.9555555555557,
+      "tags": [
+        "LR1/Ply.1"
+      ]
+    },
+    "LR1G": {
+      "group": "L01",
+      "solids": 1,
+      "volume": 3.9999999999999996,
+      "tags": [
+        "LR1G/Pad.1"
+      ]
+    },
+    "LR2": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 185.95555555555566,
+      "tags": [
+        "LR2/Ply.1"
+      ]
+    },
+    "LR2G": {
+      "group": "L01",
+      "solids": 1,
+      "volume": 3.9999999999999996,
+      "tags": [
+        "LR2G/Pad.1"
+      ]
+    },
+    "LR3": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 185.95555555555566,
+      "tags": [
+        "LR3/Ply.1"
+      ]
+    },
+    "LR3G": {
+      "group": "L01",
+      "solids": 1,
+      "volume": 3.9999999999999996,
+      "tags": [
+        "LR3G/Pad.1"
+      ]
+    },
+    "AR11": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 74.57777777777777,
+      "tags": [
+        "AR11/Ply.1"
+      ]
+    },
+    "AR11G": {
+      "group": "A01",
+      "solids": 1,
+      "volume": 2.0,
+      "tags": [
+        "AR11G/Pad.1"
+      ]
+    },
+    "AR12": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 74.57777777777778,
+      "tags": [
+        "AR12/Ply.1"
+      ]
+    },
+    "AR12G": {
+      "group": "A01",
+      "solids": 1,
+      "volume": 1.9999999999999998,
+      "tags": [
+        "AR12G/Pad.1"
+      ]
+    },
+    "AR21": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 74.57777777777777,
+      "tags": [
+        "AR21/Ply.1"
+      ]
+    },
+    "AR21G": {
+      "group": "A01",
+      "solids": 1,
+      "volume": 2.0,
+      "tags": [
+        "AR21G/Pad.1"
+      ]
+    },
+    "AR22": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 74.57777777777778,
+      "tags": [
+        "AR22/Ply.1"
+      ]
+    },
+    "AR22G": {
+      "group": "A01",
+      "solids": 1,
+      "volume": 1.9999999999999998,
+      "tags": [
+        "AR22G/Pad.1"
+      ]
+    },
+    "ER1": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 56.19999999999996,
+      "tags": [
+        "ER1/Ply.1"
+      ]
+    },
+    "EG1": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 4.5,
+      "tags": [
+        "EG1/Pad.1"
+      ]
+    },
+    "ER2": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 56.19999999999996,
+      "tags": [
+        "ER2/Ply.1"
+      ]
+    },
+    "EG2": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 4.5,
+      "tags": [
+        "EG2/Pad.1"
+      ]
+    },
+    "MF1": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 218.31111111111136,
+      "tags": [
+        "MF1/Ply.1"
+      ]
+    },
+    "MG1": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999998,
+      "tags": [
+        "MG1/Pad.1"
+      ]
+    },
+    "MP11": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999999,
+      "tags": [
+        "MP11/Pad.1"
+      ]
+    },
+    "MP12": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999999,
+      "tags": [
+        "MP12/Pad.1"
+      ]
+    },
+    "MP13": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999999,
+      "tags": [
+        "MP13/Pad.1"
+      ]
+    },
+    "MF2": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 218.31111111111136,
+      "tags": [
+        "MF2/Ply.1"
+      ]
+    },
+    "MG2": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999998,
+      "tags": [
+        "MG2/Pad.1"
+      ]
+    },
+    "MP21": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999999,
+      "tags": [
+        "MP21/Pad.1"
+      ]
+    },
+    "MP22": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999999,
+      "tags": [
+        "MP22/Pad.1"
+      ]
+    },
+    "MP23": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 7.999999999999999,
+      "tags": [
+        "MP23/Pad.1"
+      ]
+    },
+    "MF3": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 136.44444444444443,
+      "tags": [
+        "MF3/Ply.1"
+      ]
+    },
+    "MG3": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 5.0,
+      "tags": [
+        "MG3/Pad.1"
+      ]
+    },
+    "MF4": {
+      "group": "Base",
+      "solids": 1,
+      "volume": 136.44444444444446,
+      "tags": [
+        "MF4/Ply.1"
+      ]
+    },
+    "MG4": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 5.0,
+      "tags": [
+        "MG4/Pad.1"
+      ]
+    },
+    "MR": {
+      "group": "ME",
+      "solids": 1,
+      "volume": 3472.1000000000017,
+      "tags": [
+        "MR/Ply.1"
+      ]
+    },
+    "Keys": {
+      "group": "Wires",
+      "solids": 30,
+      "volume": 17537.919294842864,
+      "tags": [
+        "Keys/Route.1",
+        "Keys/Route.2",
+        "Keys/Route.3",
+        "Keys/Route.4",
+        "Keys/Route.5",
+        "Keys/Route.6",
+        "Keys/Route.7",
+        "Keys/Route.8",
+        "Keys/Route.9",
+        "Keys/Route.10",
+        "Keys/Route.11",
+        "Keys/Route.12",
+        "Keys/Route.13",
+        "Keys/Route.14",
+        "Keys/Route.15",
+        "Keys/Route.16",
+        "Keys/Route.17",
+        "Keys/Route.18",
+        "Keys/Route.19",
+        "Keys/Route.20",
+        "Keys/Route.21",
+        "Keys/Route.22",
+        "Keys/Route.23",
+        "Keys/Route.24",
+        "Keys/Route.25",
+        "Keys/Route.26",
+        "Keys/Route.27",
+        "Keys/Route.28",
+        "Keys/Route.29",
+        "Keys/Route.30"
+      ]
+    },
+    "Signals": {
+      "group": "Wires",
+      "solids": 17,
+      "volume": 5599.199999999999,
+      "tags": [
+        "Signals/Route.1",
+        "Signals/Route.2",
+        "Signals/Route.3",
+        "Signals/Route.4",
+        "Signals/Route.5",
+        "Signals/Route.6",
+        "Signals/Route.7",
+        "Signals/Route.8",
+        "Signals/Route.9",
+        "Signals/Route.10",
+        "Signals/Route.11",
+        "Signals/Route.12",
+        "Signals/Route.13",
+        "Signals/Route.14",
+        "Signals/Route.15",
+        "Signals/Route.16",
+        "Signals/Route.17"
+      ]
+    }
+  },
+  "wood": [
+    {
+      "id": "F01",
+      "group": "Base",
+      "name": "正面板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        0
+      ],
+      "flip": "",
+      "size": [
+        220.0,
+        118.0,
+        2.0
+      ],
+      "area": 18290.963384254323,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          200.0,
+          1.15
+        ],
+        [
+          200.0,
+          116.85
+        ],
+        [
+          20.0,
+          116.85
+        ],
+        [
+          110.0,
+          1.0
+        ],
+        [
+          110.0,
+          117.0
+        ],
+        [
+          1.0,
+          59.0
+        ],
+        [
+          219.0,
+          59.0
+        ],
+        [
+          29.62,
+          78.89
+        ],
+        [
+          190.38,
+          39.11
+        ],
+        [
+          7.300000000000001,
+          24.9
+        ],
+        [
+          46.7,
+          24.099999999999998
+        ],
+        [
+          7.300000000000001,
+          46.1
+        ],
+        [
+          46.7,
+          46.9
+        ],
+        [
+          173.3,
+          71.10000000000001
+        ],
+        [
+          212.7,
+          71.9
+        ],
+        [
+          173.3,
+          93.89999999999999
+        ],
+        [
+          212.7,
+          93.1
+        ],
+        [
+          61.5,
+          59.0
+        ],
+        [
+          158.5,
+          59.0
+        ],
+        [
+          64.283333,
+          15.0
+        ],
+        [
+          76.116667,
+          15.0
+        ],
+        [
+          101.0,
+          15.0
+        ],
+        [
+          145.5,
+          8.4
+        ],
+        [
+          145.5,
+          21.6
+        ],
+        [
+          159.5,
+          8.4
+        ],
+        [
+          159.5,
+          21.6
+        ],
+        [
+          97.0,
+          103.0
+        ],
+        [
+          141.0,
+          103.0
+        ],
+        [
+          85.0,
+          25.0
+        ],
+        [
+          141.0,
+          25.45
+        ]
+      ],
+      "holes": 25
+    },
+    {
+      "id": "CA01",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA02",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        4.055555555555555
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA03",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        6.083333333333333
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA04",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        8.11111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA05",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        10.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA06",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        12.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA07",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        14.194444444444443
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA08",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        16.22222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA09",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        18.25
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA10",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        20.27777777777778
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA11",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        22.305555555555557
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA12",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        24.333333333333332
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA13",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        26.36111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257766,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA14",
+      "group": "Base",
+      "name": "角片·加宽",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        28.38888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 259.69284928570704,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CA15",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        30.416666666666664
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.3835577011403,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CA16",
+      "group": "Base",
+      "name": "角片·锁母",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        32.44444444444444
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 242.92659746843998,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CA17",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        34.47222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.3835577011403,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CA18",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        36.5
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.3835577011403,
+      "marks": [
+        [
+          20.0,
+          1.15
+        ],
+        [
+          1.15,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CB01",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB02",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        4.055555555555555
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB03",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        6.083333333333333
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB04",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        8.11111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB05",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        10.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB06",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        12.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB07",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        14.194444444444443
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB08",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        16.22222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB09",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        18.25
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB10",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        20.27777777777778
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB11",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        22.305555555555557
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB12",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        24.333333333333332
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB13",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        26.36111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257746,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB14",
+      "group": "Base",
+      "name": "角片·加宽",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        28.38888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 259.6928492857069,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CB15",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        30.416666666666664
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114018,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CB16",
+      "group": "Base",
+      "name": "角片·锁母",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        32.44444444444444
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 242.92659746844035,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CB17",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        34.47222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114018,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CB18",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        0.0,
+        36.5
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114018,
+      "marks": [
+        [
+          13.0,
+          1.15
+        ],
+        [
+          31.849999999999994,
+          20.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CC01",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC02",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        4.055555555555555
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC03",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        6.083333333333333
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC04",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        8.11111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC05",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        10.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC06",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        12.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC07",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        14.194444444444443
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC08",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        16.22222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC09",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        18.25
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC10",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        20.27777777777778
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC11",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        22.305555555555557
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC12",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        24.333333333333332
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC13",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        26.36111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.57865444257737,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC14",
+      "group": "Base",
+      "name": "角片·加宽",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        28.38888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 259.69284928570676,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CC15",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        30.416666666666664
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CC16",
+      "group": "Base",
+      "name": "角片·锁母",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        32.44444444444444
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 242.92659746844055,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CC17",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        34.47222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CC18",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        187.0,
+        85.0,
+        36.5
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114,
+      "marks": [
+        [
+          13.0,
+          31.849999999999994
+        ],
+        [
+          31.849999999999994,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CD01",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD02",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        4.055555555555555
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD03",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        6.083333333333333
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD04",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        8.11111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD05",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        10.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD06",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        12.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD07",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        14.194444444444443
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD08",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        16.22222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD09",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        18.25
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD10",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        20.27777777777778
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD11",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        22.305555555555557
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD12",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        24.333333333333332
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD13",
+      "group": "Base",
+      "name": "角片·围板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        26.36111111111111
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 234.5786544425774,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD14",
+      "group": "Base",
+      "name": "角片·加宽",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        28.38888888888889
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 259.6928492857068,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "CD15",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        30.416666666666664
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114006,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CD16",
+      "group": "Base",
+      "name": "角片·锁母",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        32.44444444444444
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 242.92659746844024,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CD17",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        34.47222222222222
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114006,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "CD18",
+      "group": "Base",
+      "name": "角片·通孔",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        85.0,
+        36.5
+      ],
+      "flip": "",
+      "size": [
+        33.0,
+        33.0,
+        2.0
+      ],
+      "area": 254.38355770114006,
+      "marks": [
+        [
+          20.0,
+          31.849999999999994
+        ],
+        [
+          1.15,
+          13.0
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "F02",
+      "group": "Back",
+      "name": "可拆背板",
+      "plane": "XY",
+      "origin": [
+        0.0,
+        0.0,
+        38.5
+      ],
+      "flip": "u",
+      "size": [
+        220.0,
+        118.0,
+        2.0
+      ],
+      "area": 25652.607206391443,
+      "marks": [
+        [
+          200.0,
+          1.15
+        ],
+        [
+          20.0,
+          1.15
+        ],
+        [
+          20.0,
+          116.85
+        ],
+        [
+          200.0,
+          116.85
+        ]
+      ],
+      "holes": 4
+    },
+    {
+      "id": "S01",
+      "group": "Base",
+      "name": "顶边",
+      "plane": "XZ",
+      "origin": [
+        28.08,
+        2.0277777777777777,
+        0
+      ],
+      "flip": "v",
+      "size": [
+        163.84000000000003,
+        36.47222222222222,
+        2.0
+      ],
+      "area": 5975.60888888889,
+      "marks": [
+        [
+          2.4200000000000017,
+          27.36111111111111
+        ],
+        [
+          161.42000000000002,
+          27.36111111111111
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "S02",
+      "group": "Base",
+      "name": "底边",
+      "plane": "XZ",
+      "origin": [
+        28.08,
+        2.0277777777777777,
+        116.0
+      ],
+      "flip": "",
+      "size": [
+        163.84000000000003,
+        36.47222222222222,
+        2.0
+      ],
+      "area": 5499.60888888889,
+      "marks": [
+        [
+          2.4200000000000017,
+          9.11111111111111
+        ],
+        [
+          161.42000000000002,
+          9.11111111111111
+        ]
+      ],
+      "holes": 2
+    },
+    {
+      "id": "S03",
+      "group": "Base",
+      "name": "左边",
+      "plane": "YZ",
+      "origin": [
+        28.08,
+        2.0277777777777777,
+        0
+      ],
+      "flip": "",
+      "size": [
+        61.84,
+        36.47222222222222,
+        2.0
+      ],
+      "area": 2255.4422222222224,
+      "marks": [
+        [
+          2.4200000000000017,
+          9.11111111111111
+        ],
+        [
+          59.42,
+          9.11111111111111
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "S04",
+      "group": "Base",
+      "name": "右边",
+      "plane": "YZ",
+      "origin": [
+        28.08,
+        2.0277777777777777,
+        218.0
+      ],
+      "flip": "u",
+      "size": [
+        61.84,
+        36.47222222222222,
+        2.0
+      ],
+      "area": 2255.4422222222224,
+      "marks": [
+        [
+          59.42,
+          9.11111111111111
+        ],
+        [
+          2.4200000000000017,
+          9.11111111111111
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1P1",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        24.47244702563701,
+        73.74244702563702,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        10.29510594872599,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 70.56000000000003,
+      "marks": [
+        [
+          1.7975529743629899,
+          4.247552974362975
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1P2",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        24.47244702563701,
+        73.74244702563702,
+        4.055555555555555
+      ],
+      "flip": "",
+      "size": [
+        10.29510594872599,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 70.56000000000003,
+      "marks": [
+        [
+          1.7975529743629899,
+          4.247552974362975
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1P3",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        24.47244702563701,
+        73.74244702563702,
+        6.083333333333333
+      ],
+      "flip": "",
+      "size": [
+        10.29510594872599,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 70.56000000000003,
+      "marks": [
+        [
+          1.7975529743629899,
+          4.247552974362975
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1P4",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        24.47244702563701,
+        73.74244702563702,
+        8.11111111111111
+      ],
+      "flip": "",
+      "size": [
+        10.29510594872599,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 65.25070841543328,
+      "marks": [
+        [
+          1.7975529743629899,
+          4.247552974362975
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K1P5",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        24.47244702563701,
+        73.74244702563702,
+        10.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        10.29510594872599,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 53.79374818273327,
+      "marks": [
+        [
+          1.7975529743629899,
+          4.247552974362975
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K1P6",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        24.47244702563701,
+        73.74244702563702,
+        12.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        10.29510594872599,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 65.25070841543328,
+      "marks": [
+        [
+          1.7975529743629899,
+          4.247552974362975
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K1T1",
+      "group": "K1",
+      "name": "Up 键垫",
+      "plane": "XY",
+      "origin": [
+        25.200373045029693,
+        60.11756807217924,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        5.9424272148310315,
+        8.764866997634655,
+        2.0
+      ],
+      "area": 32.000000000000014,
+      "marks": [
+        [
+          2.971213607415521,
+          4.382433498817335
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1T2",
+      "group": "K1",
+      "name": "Right 键垫",
+      "plane": "XY",
+      "origin": [
+        39.62756493018611,
+        74.4703730450297,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        8.764866997634655,
+        5.942427214831028,
+        2.0
+      ],
+      "area": 32.000000000000014,
+      "marks": [
+        [
+          4.382433498817321,
+          2.971213607415507
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1T3",
+      "group": "K1",
+      "name": "Down 键垫",
+      "plane": "XY",
+      "origin": [
+        28.097199740139274,
+        88.89756493018609,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        5.942427214831035,
+        8.76486699763467,
+        2.0
+      ],
+      "area": 32.00000000000005,
+      "marks": [
+        [
+          2.971213607415514,
+          4.382433498817335
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1T4",
+      "group": "K1",
+      "name": "Left 键垫",
+      "plane": "XY",
+      "origin": [
+        10.847568072179243,
+        77.36719974013927,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        8.764866997634655,
+        5.942427214831028,
+        2.0
+      ],
+      "area": 32.000000000000014,
+      "marks": [
+        [
+          4.382433498817333,
+          2.971213607415521
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K1R",
+      "group": "K1",
+      "name": "四臂键托",
+      "plane": "XY",
+      "origin": [
+        10.234764146659838,
+        59.50476414665984,
+        14.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        38.770471706680325,
+        38.770471706680325,
+        2.0
+      ],
+      "area": 401.72543854813773,
+      "marks": [
+        [
+          17.936822505785376,
+          4.995237424336736
+        ],
+        [
+          33.77523428234359,
+          17.936822505785372
+        ],
+        [
+          20.83364920089495,
+          33.77523428234359
+        ],
+        [
+          4.995237424336738,
+          20.833649200894953
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K2P1",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        185.23244702563701,
+        33.962447025637,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        10.295105948725961,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 70.55999999999995,
+      "marks": [
+        [
+          1.7975529743629863,
+          4.247552974363003
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2P2",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        185.23244702563701,
+        33.962447025637,
+        4.055555555555555
+      ],
+      "flip": "",
+      "size": [
+        10.295105948725961,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 70.55999999999995,
+      "marks": [
+        [
+          1.7975529743629863,
+          4.247552974363003
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2P3",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        185.23244702563701,
+        33.962447025637,
+        6.083333333333333
+      ],
+      "flip": "",
+      "size": [
+        10.295105948725961,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 70.55999999999995,
+      "marks": [
+        [
+          1.7975529743629863,
+          4.247552974363003
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2P4",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        185.23244702563701,
+        33.962447025637,
+        8.11111111111111
+      ],
+      "flip": "",
+      "size": [
+        10.295105948725961,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 65.2507084154332,
+      "marks": [
+        [
+          1.7975529743629863,
+          4.247552974363003
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K2P5",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        185.23244702563701,
+        33.962447025637,
+        10.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        10.295105948725961,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 53.79374818273328,
+      "marks": [
+        [
+          1.7975529743629863,
+          4.247552974363003
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K2P6",
+      "group": "Base",
+      "name": "键托柱",
+      "plane": "XY",
+      "origin": [
+        185.23244702563701,
+        33.962447025637,
+        12.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        10.295105948725961,
+        10.29510594872599,
+        2.0
+      ],
+      "area": 65.2507084154332,
+      "marks": [
+        [
+          1.7975529743629863,
+          4.247552974363003
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "K2T1",
+      "group": "K2",
+      "name": "X 键垫",
+      "plane": "XY",
+      "origin": [
+        185.9603730450297,
+        20.337568072179238,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        5.942427214831014,
+        8.764866997634655,
+        2.0
+      ],
+      "area": 31.99999999999991,
+      "marks": [
+        [
+          2.971213607415507,
+          4.382433498817335
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2T2",
+      "group": "K2",
+      "name": "A 键垫",
+      "plane": "XY",
+      "origin": [
+        200.3875649301861,
+        34.6903730450297,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        8.764866997634641,
+        5.942427214831042,
+        2.0
+      ],
+      "area": 31.999999999999968,
+      "marks": [
+        [
+          4.382433498817306,
+          2.971213607415514
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2T3",
+      "group": "K2",
+      "name": "B 键垫",
+      "plane": "XY",
+      "origin": [
+        188.85719974013927,
+        49.11756493018609,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        5.942427214831014,
+        8.76486699763467,
+        2.0
+      ],
+      "area": 31.999999999999858,
+      "marks": [
+        [
+          2.971213607415507,
+          4.382433498817335
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2T4",
+      "group": "K2",
+      "name": "Y 键垫",
+      "plane": "XY",
+      "origin": [
+        171.60756807217925,
+        37.58719974013927,
+        12.13888888888889
+      ],
+      "flip": "",
+      "size": [
+        8.76486699763467,
+        5.942427214831014,
+        2.0
+      ],
+      "area": 32.00000000000005,
+      "marks": [
+        [
+          4.382433498817335,
+          2.971213607415514
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "K2R",
+      "group": "K2",
+      "name": "四臂键托",
+      "plane": "XY",
+      "origin": [
+        170.99476414665986,
+        19.72476414665984,
+        14.166666666666668
+      ],
+      "flip": "",
+      "size": [
+        38.7704717066803,
+        38.770471706680325,
+        2.0
+      ],
+      "area": 401.7254385481374,
+      "marks": [
+        [
+          17.936822505785358,
+          4.995237424336732
+        ],
+        [
+          33.77523428234355,
+          17.936822505785376
+        ],
+        [
+          20.83364920089491,
+          33.77523428234359
+        ],
+        [
+          4.995237424336722,
+          20.833649200894943
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "JLC",
+      "group": "Base",
+      "name": "暗圈",
+      "plane": "XY",
+      "origin": [
+        10.399999999999999,
+        18.9,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        33.2,
+        33.2,
+        2.0
+      ],
+      "area": 284.47378717942104,
+      "marks": [
+        [
+          16.6,
+          1.4000000000000021
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "JLB1",
+      "group": "J-L",
+      "name": "暗片垫条",
+      "plane": "XY",
+      "origin": [
+        17.5,
+        22.05,
+        14.3
+      ],
+      "flip": "",
+      "size": [
+        19.0,
+        2.0,
+        2.0
+      ],
+      "area": 38.0,
+      "marks": [
+        [
+          18.0,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JLB2",
+      "group": "J-L",
+      "name": "暗片垫条",
+      "plane": "XY",
+      "origin": [
+        17.5,
+        46.95,
+        14.3
+      ],
+      "flip": "",
+      "size": [
+        19.0,
+        2.0,
+        2.0
+      ],
+      "area": 38.0,
+      "marks": [
+        [
+          18.0,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JLM",
+      "group": "J-L",
+      "name": "背暗片",
+      "plane": "XY",
+      "origin": [
+        13.0,
+        21.5,
+        12.272222222222222
+      ],
+      "flip": "",
+      "size": [
+        28.0,
+        28.0,
+        2.0
+      ],
+      "area": 259.96000000000015,
+      "marks": [
+        [
+          22.5,
+          1.5
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "JLR1",
+      "group": "J-L",
+      "name": "轴组横梁",
+      "plane": "XY",
+      "origin": [
+        5.5,
+        22.299999999999997,
+        17.3
+      ],
+      "flip": "",
+      "size": [
+        43.0,
+        5.200000000000003,
+        2.0
+      ],
+      "area": 205.78141683086665,
+      "marks": [
+        [
+          1.8000000000000007,
+          2.6000000000000014
+        ],
+        [
+          41.2,
+          2.6000000000000014
+        ]
+      ],
+      "holes": 2
+    },
+    {
+      "id": "JLF1",
+      "group": "J-L",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        22.299999999999997,
+        2.25,
+        6.300000000000001
+      ],
+      "flip": "",
+      "size": [
+        5.200000000000003,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 78.1155555555556,
+      "marks": [
+        [
+          2.600000000000005,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JLF2",
+      "group": "J-L",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        22.299999999999997,
+        2.25,
+        45.7
+      ],
+      "flip": "",
+      "size": [
+        3.6000000000000014,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 54.08000000000002,
+      "marks": [
+        [
+          1.8000000000000007,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JLR2",
+      "group": "J-L",
+      "name": "轴组横梁",
+      "plane": "XY",
+      "origin": [
+        5.5,
+        43.5,
+        17.3
+      ],
+      "flip": "",
+      "size": [
+        43.0,
+        5.200000000000003,
+        2.0
+      ],
+      "area": 205.7814168308666,
+      "marks": [
+        [
+          1.8000000000000007,
+          2.6000000000000014
+        ],
+        [
+          41.2,
+          2.6000000000000014
+        ]
+      ],
+      "holes": 2
+    },
+    {
+      "id": "JLF3",
+      "group": "J-L",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        43.5,
+        2.25,
+        6.300000000000001
+      ],
+      "flip": "",
+      "size": [
+        5.200000000000003,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 78.1155555555556,
+      "marks": [
+        [
+          2.5999999999999943,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JLF4",
+      "group": "J-L",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        45.1,
+        2.25,
+        45.7
+      ],
+      "flip": "",
+      "size": [
+        3.5999999999999943,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 54.07999999999991,
+      "marks": [
+        [
+          1.7999999999999972,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JRC",
+      "group": "Base",
+      "name": "暗圈",
+      "plane": "XY",
+      "origin": [
+        176.4,
+        65.9,
+        2.0277777777777777
+      ],
+      "flip": "",
+      "size": [
+        33.19999999999999,
+        33.19999999999999,
+        2.0
+      ],
+      "area": 284.4737871794215,
+      "marks": [
+        [
+          16.599999999999994,
+          1.3999999999999915
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "JRB1",
+      "group": "J-R",
+      "name": "暗片垫条",
+      "plane": "XY",
+      "origin": [
+        183.5,
+        69.05,
+        14.3
+      ],
+      "flip": "",
+      "size": [
+        19.0,
+        2.0,
+        2.0
+      ],
+      "area": 38.0,
+      "marks": [
+        [
+          18.0,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JRB2",
+      "group": "J-R",
+      "name": "暗片垫条",
+      "plane": "XY",
+      "origin": [
+        183.5,
+        93.95,
+        14.3
+      ],
+      "flip": "",
+      "size": [
+        19.0,
+        2.0,
+        2.0
+      ],
+      "area": 38.0,
+      "marks": [
+        [
+          18.0,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JRM",
+      "group": "J-R",
+      "name": "背暗片",
+      "plane": "XY",
+      "origin": [
+        179.0,
+        68.5,
+        12.272222222222222
+      ],
+      "flip": "",
+      "size": [
+        28.0,
+        28.0,
+        2.0
+      ],
+      "area": 259.95999999999935,
+      "marks": [
+        [
+          22.5,
+          1.5
+        ]
+      ],
+      "holes": 1
+    },
+    {
+      "id": "JRR1",
+      "group": "J-R",
+      "name": "轴组横梁",
+      "plane": "XY",
+      "origin": [
+        171.5,
+        69.30000000000001,
+        17.3
+      ],
+      "flip": "",
+      "size": [
+        43.0,
+        5.199999999999989,
+        2.0
+      ],
+      "area": 205.78141683086605,
+      "marks": [
+        [
+          1.8000000000000114,
+          2.5999999999999943
+        ],
+        [
+          41.19999999999999,
+          2.5999999999999943
+        ]
+      ],
+      "holes": 2
+    },
+    {
+      "id": "JRF1",
+      "group": "J-R",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        69.30000000000001,
+        2.25,
+        172.3
+      ],
+      "flip": "",
+      "size": [
+        3.5999999999999943,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 54.07999999999991,
+      "marks": [
+        [
+          1.7999999999999972,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JRF2",
+      "group": "J-R",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        69.30000000000001,
+        2.25,
+        211.7
+      ],
+      "flip": "",
+      "size": [
+        5.199999999999989,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 78.11555555555539,
+      "marks": [
+        [
+          2.5999999999999943,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JRR2",
+      "group": "J-R",
+      "name": "轴组横梁",
+      "plane": "XY",
+      "origin": [
+        171.5,
+        90.5,
+        17.3
+      ],
+      "flip": "",
+      "size": [
+        43.0,
+        5.199999999999989,
+        2.0
+      ],
+      "area": 205.78141683086602,
+      "marks": [
+        [
+          1.8000000000000114,
+          2.5999999999999943
+        ],
+        [
+          41.19999999999999,
+          2.5999999999999943
+        ]
+      ],
+      "holes": 2
+    },
+    {
+      "id": "JRF3",
+      "group": "J-R",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        92.1,
+        2.25,
+        172.3
+      ],
+      "flip": "",
+      "size": [
+        3.5999999999999943,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 54.07999999999991,
+      "marks": [
+        [
+          1.799999999999983,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "JRF4",
+      "group": "J-R",
+      "name": "轴组立脚",
+      "plane": "YZ",
+      "origin": [
+        90.5,
+        2.25,
+        211.7
+      ],
+      "flip": "",
+      "size": [
+        5.199999999999989,
+        15.022222222222222,
+        2.0
+      ],
+      "area": 78.11555555555539,
+      "marks": [
+        [
+          2.5999999999999943,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "DR1",
+      "group": "Base",
+      "name": "屏边承轨",
+      "plane": "YZ",
+      "origin": [
+        34.0,
+        2.0277777777777777,
+        60.5
+      ],
+      "flip": "",
+      "size": [
+        50.0,
+        3.1222222222222227,
+        2.0
+      ],
+      "area": 156.11111111111114,
+      "marks": [
+        [
+          24.999999999999993,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "DR2",
+      "group": "Base",
+      "name": "屏边承轨",
+      "plane": "YZ",
+      "origin": [
+        34.0,
+        2.0277777777777777,
+        157.5
+      ],
+      "flip": "",
+      "size": [
+        50.0,
+        3.1222222222222227,
+        2.0
+      ],
+      "area": 156.11111111111114,
+      "marks": [
+        [
+          24.999999999999993,
+          1.0
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "LR1",
+      "group": "Base",
+      "name": "灯板承轨",
+      "plane": "YZ",
+      "origin": [
+        11.0,
+        2.027777777777777,
+        63.283333
+      ],
+      "flip": "",
+      "size": [
+        8.0,
+        11.622222222222224,
+        2.0
+      ],
+      "area": 92.97777777777779,
+      "marks": [
+        [
+          3.9999999999999982,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "LR2",
+      "group": "Base",
+      "name": "灯板承轨",
+      "plane": "YZ",
+      "origin": [
+        11.0,
+        2.027777777777777,
+        75.116667
+      ],
+      "flip": "",
+      "size": [
+        8.0,
+        11.622222222222224,
+        2.0
+      ],
+      "area": 92.97777777777779,
+      "marks": [
+        [
+          3.9999999999999982,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "LR3",
+      "group": "Base",
+      "name": "灯板承轨",
+      "plane": "YZ",
+      "origin": [
+        11.0,
+        2.027777777777777,
+        100.0
+      ],
+      "flip": "",
+      "size": [
+        8.0,
+        11.622222222222224,
+        2.0
+      ],
+      "area": 92.97777777777779,
+      "marks": [
+        [
+          3.9999999999999982,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "AR11",
+      "group": "Base",
+      "name": "声板承边",
+      "plane": "XZ",
+      "origin": [
+        143.5,
+        2.027777777777777,
+        7.4
+      ],
+      "flip": "",
+      "size": [
+        4.0,
+        9.322222222222223,
+        2.0
+      ],
+      "area": 37.28888888888889,
+      "marks": [
+        [
+          2.0,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "AR12",
+      "group": "Base",
+      "name": "声板承边",
+      "plane": "XZ",
+      "origin": [
+        143.5,
+        2.027777777777777,
+        20.6
+      ],
+      "flip": "",
+      "size": [
+        4.0,
+        9.322222222222223,
+        2.0
+      ],
+      "area": 37.28888888888889,
+      "marks": [
+        [
+          2.0,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "AR21",
+      "group": "Base",
+      "name": "声板承边",
+      "plane": "XZ",
+      "origin": [
+        157.5,
+        2.027777777777777,
+        7.4
+      ],
+      "flip": "",
+      "size": [
+        4.0,
+        9.322222222222223,
+        2.0
+      ],
+      "area": 37.28888888888889,
+      "marks": [
+        [
+          2.0000000000000284,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "AR22",
+      "group": "Base",
+      "name": "声板承边",
+      "plane": "XZ",
+      "origin": [
+        157.5,
+        2.027777777777777,
+        20.6
+      ],
+      "flip": "",
+      "size": [
+        4.0,
+        9.322222222222223,
+        2.0
+      ],
+      "area": 37.28888888888889,
+      "marks": [
+        [
+          2.0000000000000284,
+          1.0000000000000009
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "ER1",
+      "group": "ME",
+      "name": "扩展板架脚",
+      "plane": "XZ",
+      "origin": [
+        69.5,
+        11.12777777777778,
+        59.0
+      ],
+      "flip": "",
+      "size": [
+        9.0,
+        3.12222222222222,
+        2.0
+      ],
+      "area": 28.09999999999998,
+      "marks": [
+        [
+          4.499999999999986,
+          0.9999999999999982
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "ER2",
+      "group": "ME",
+      "name": "扩展板架脚",
+      "plane": "XZ",
+      "origin": [
+        69.5,
+        11.12777777777778,
+        87.0
+      ],
+      "flip": "",
+      "size": [
+        9.0,
+        3.12222222222222,
+        2.0
+      ],
+      "area": 28.09999999999998,
+      "marks": [
+        [
+          4.499999999999986,
+          0.9999999999999982
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "MF1",
+      "group": "Base",
+      "name": "共架足",
+      "plane": "YZ",
+      "origin": [
+        95.0,
+        2.0277777777777772,
+        96.0
+      ],
+      "flip": "",
+      "size": [
+        16.0,
+        6.822222222222223,
+        2.0
+      ],
+      "area": 109.15555555555557,
+      "marks": [
+        [
+          7.999999999999986,
+          1.0000000000000004
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "MF2",
+      "group": "Base",
+      "name": "共架足",
+      "plane": "YZ",
+      "origin": [
+        95.0,
+        2.0277777777777772,
+        140.0
+      ],
+      "flip": "",
+      "size": [
+        16.0,
+        6.822222222222223,
+        2.0
+      ],
+      "area": 109.15555555555557,
+      "marks": [
+        [
+          7.999999999999986,
+          1.0000000000000004
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "MF3",
+      "group": "Base",
+      "name": "共架上足",
+      "plane": "XZ",
+      "origin": [
+        80.0,
+        2.0277777777777772,
+        24.0
+      ],
+      "flip": "",
+      "size": [
+        10.0,
+        6.822222222222223,
+        2.0
+      ],
+      "area": 68.22222222222223,
+      "marks": [
+        [
+          5.000000000000014,
+          1.0000000000000004
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "MF4",
+      "group": "Base",
+      "name": "共架上足",
+      "plane": "XZ",
+      "origin": [
+        136.0,
+        2.0277777777777772,
+        24.45
+      ],
+      "flip": "",
+      "size": [
+        10.0,
+        6.822222222222223,
+        2.0
+      ],
+      "area": 68.22222222222223,
+      "marks": [
+        [
+          5.0,
+          1.0000000000000004
+        ]
+      ],
+      "holes": 0
+    },
+    {
+      "id": "MR",
+      "group": "ME",
+      "name": "M01/M02 与 E01 共架",
+      "plane": "XY",
+      "origin": [
+        69.0,
+        23.2,
+        9.1
+      ],
+      "flip": "",
+      "size": [
+        77.0,
+        88.8,
+        2.0
+      ],
+      "area": 1736.050000000001,
+      "marks": [
+        [
+          5.0,
+          36.8
+        ],
+        [
+          5.0,
+          64.8
+        ],
+        [
+          28.0,
+          31.8
+        ],
+        [
+          28.0,
+          58.8
+        ],
+        [
+          28.0,
+          81.8
+        ],
+        [
+          72.0,
+          31.8
+        ],
+        [
+          72.0,
+          58.8
+        ],
+        [
+          72.0,
+          81.8
+        ]
+      ],
+      "holes": 1
+    }
+  ],
+  "fasteners": [
+    {
+      "id": "HBA",
+      "group": "Back",
+      "nut": "HBAN",
+      "nut_group": "Base",
+      "xy": [
+        10,
+        8.75
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HBB",
+      "group": "Back",
+      "nut": "HBBN",
+      "nut_group": "Base",
+      "xy": [
+        210,
+        8.75
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HBC",
+      "group": "Back",
+      "nut": "HBCN",
+      "nut_group": "Base",
+      "xy": [
+        210,
+        109.25
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HBD",
+      "group": "Back",
+      "nut": "HBDN",
+      "nut_group": "Base",
+      "xy": [
+        10,
+        109.25
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HK1",
+      "group": "K1",
+      "nut": "HK1N",
+      "nut_group": "Base",
+      "xy": [
+        29.62,
+        78.89
+      ],
+      "seat": 16.166666666666668,
+      "length": 7,
+      "head_d": 4,
+      "nut_z": 10.53888888888889,
+      "tip": 9.166666666666668,
+      "engagement": 1.6
+    },
+    {
+      "id": "HK2",
+      "group": "K2",
+      "nut": "HK2N",
+      "nut_group": "Base",
+      "xy": [
+        190.38,
+        39.11
+      ],
+      "seat": 16.166666666666668,
+      "length": 7,
+      "head_d": 4,
+      "nut_z": 10.53888888888889,
+      "tip": 9.166666666666668,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL1",
+      "group": "J-L",
+      "nut": "HJL1N",
+      "nut_group": "J-L",
+      "xy": [
+        13,
+        24.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL2",
+      "group": "J-L",
+      "nut": "HJL2N",
+      "nut_group": "J-L",
+      "xy": [
+        13,
+        46.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL3",
+      "group": "J-L",
+      "nut": "HJL3N",
+      "nut_group": "J-L",
+      "xy": [
+        41,
+        24.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL4",
+      "group": "J-L",
+      "nut": "HJL4N",
+      "nut_group": "J-L",
+      "xy": [
+        41,
+        46.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR1",
+      "group": "J-R",
+      "nut": "HJR1N",
+      "nut_group": "J-R",
+      "xy": [
+        179,
+        71.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR2",
+      "group": "J-R",
+      "nut": "HJR2N",
+      "nut_group": "J-R",
+      "xy": [
+        179,
+        93.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR3",
+      "group": "J-R",
+      "nut": "HJR3N",
+      "nut_group": "J-R",
+      "xy": [
+        207,
+        71.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR4",
+      "group": "J-R",
+      "nut": "HJR4N",
+      "nut_group": "J-R",
+      "xy": [
+        207,
+        93.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    }
+  ],
+  "pads": [
+    {
+      "id": "K1G1",
+      "group": "K1",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 32.000000000000014,
+      "target": "Up"
+    },
+    {
+      "id": "K1G2",
+      "group": "K1",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 32.000000000000014,
+      "target": "Right"
+    },
+    {
+      "id": "K1G3",
+      "group": "K1",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 32.00000000000005,
+      "target": "Down"
+    },
+    {
+      "id": "K1G4",
+      "group": "K1",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 32.000000000000014,
+      "target": "Left"
+    },
+    {
+      "id": "K2G1",
+      "group": "K2",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 31.99999999999991,
+      "target": "X"
+    },
+    {
+      "id": "K2G2",
+      "group": "K2",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 31.999999999999968,
+      "target": "A"
+    },
+    {
+      "id": "K2G3",
+      "group": "K2",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 31.999999999999858,
+      "target": "B"
+    },
+    {
+      "id": "K2G4",
+      "group": "K2",
+      "z": [
+        11.5,
+        12.13888888888889
+      ],
+      "area": 32.00000000000005,
+      "target": "Y"
+    },
+    {
+      "id": "JLBG1",
+      "group": "J-L",
+      "z": [
+        16.3,
+        16.400000000000002
+      ],
+      "area": 38.0,
+      "target": "J-L"
+    },
+    {
+      "id": "JLBG2",
+      "group": "J-L",
+      "z": [
+        16.3,
+        16.400000000000002
+      ],
+      "area": 38.0,
+      "target": "J-L"
+    },
+    {
+      "id": "JLF1G",
+      "group": "J-L",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 10.400000000000006,
+      "target": "F01"
+    },
+    {
+      "id": "JLF2G",
+      "group": "J-L",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 7.200000000000003,
+      "target": "F01"
+    },
+    {
+      "id": "JLF3G",
+      "group": "J-L",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 10.400000000000006,
+      "target": "F01"
+    },
+    {
+      "id": "JLF4G",
+      "group": "J-L",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 7.199999999999989,
+      "target": "F01"
+    },
+    {
+      "id": "JRBG1",
+      "group": "J-R",
+      "z": [
+        16.3,
+        16.400000000000002
+      ],
+      "area": 38.0,
+      "target": "J-R"
+    },
+    {
+      "id": "JRBG2",
+      "group": "J-R",
+      "z": [
+        16.3,
+        16.400000000000002
+      ],
+      "area": 38.0,
+      "target": "J-R"
+    },
+    {
+      "id": "JRF1G",
+      "group": "J-R",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 7.199999999999989,
+      "target": "F01"
+    },
+    {
+      "id": "JRF2G",
+      "group": "J-R",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 10.399999999999977,
+      "target": "F01"
+    },
+    {
+      "id": "JRF3G",
+      "group": "J-R",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 7.199999999999989,
+      "target": "F01"
+    },
+    {
+      "id": "JRF4G",
+      "group": "J-R",
+      "z": [
+        2.0,
+        2.25
+      ],
+      "area": 10.399999999999977,
+      "target": "F01"
+    },
+    {
+      "id": "DR1G",
+      "group": "D01",
+      "z": [
+        5.15,
+        5.4
+      ],
+      "area": 100.0,
+      "target": "D01"
+    },
+    {
+      "id": "DR2G",
+      "group": "D01",
+      "z": [
+        5.15,
+        5.4
+      ],
+      "area": 100.0,
+      "target": "D01"
+    },
+    {
+      "id": "LR1G",
+      "group": "L01",
+      "z": [
+        13.65,
+        13.9
+      ],
+      "area": 16.0,
+      "target": "L01"
+    },
+    {
+      "id": "LR2G",
+      "group": "L01",
+      "z": [
+        13.65,
+        13.9
+      ],
+      "area": 16.0,
+      "target": "L01"
+    },
+    {
+      "id": "LR3G",
+      "group": "L01",
+      "z": [
+        13.65,
+        13.9
+      ],
+      "area": 16.0,
+      "target": "L01"
+    },
+    {
+      "id": "AR11G",
+      "group": "A01",
+      "z": [
+        11.35,
+        11.6
+      ],
+      "area": 8.0,
+      "target": "A01"
+    },
+    {
+      "id": "AR12G",
+      "group": "A01",
+      "z": [
+        11.35,
+        11.6
+      ],
+      "area": 8.0,
+      "target": "A01"
+    },
+    {
+      "id": "AR21G",
+      "group": "A01",
+      "z": [
+        11.35,
+        11.6
+      ],
+      "area": 8.0,
+      "target": "A01"
+    },
+    {
+      "id": "AR22G",
+      "group": "A01",
+      "z": [
+        11.35,
+        11.6
+      ],
+      "area": 8.0,
+      "target": "A01"
+    },
+    {
+      "id": "EG1",
+      "group": "ME",
+      "z": [
+        14.25,
+        14.5
+      ],
+      "area": 18.0,
+      "target": "E01"
+    },
+    {
+      "id": "EG2",
+      "group": "ME",
+      "z": [
+        14.25,
+        14.5
+      ],
+      "area": 18.0,
+      "target": "E01"
+    },
+    {
+      "id": "MG1",
+      "group": "ME",
+      "z": [
+        8.85,
+        9.1
+      ],
+      "area": 32.0,
+      "target": "MF1"
+    },
+    {
+      "id": "MP11",
+      "group": "ME",
+      "z": [
+        11.1,
+        11.35
+      ],
+      "area": 32.0,
+      "target": "M"
+    },
+    {
+      "id": "MP12",
+      "group": "ME",
+      "z": [
+        11.1,
+        11.35
+      ],
+      "area": 32.0,
+      "target": "M"
+    },
+    {
+      "id": "MP13",
+      "group": "ME",
+      "z": [
+        11.1,
+        11.35
+      ],
+      "area": 32.0,
+      "target": "M"
+    },
+    {
+      "id": "MG2",
+      "group": "ME",
+      "z": [
+        8.85,
+        9.1
+      ],
+      "area": 32.0,
+      "target": "MF2"
+    },
+    {
+      "id": "MP21",
+      "group": "ME",
+      "z": [
+        11.1,
+        11.35
+      ],
+      "area": 32.0,
+      "target": "M"
+    },
+    {
+      "id": "MP22",
+      "group": "ME",
+      "z": [
+        11.1,
+        11.35
+      ],
+      "area": 32.0,
+      "target": "M"
+    },
+    {
+      "id": "MP23",
+      "group": "ME",
+      "z": [
+        11.1,
+        11.35
+      ],
+      "area": 32.0,
+      "target": "M"
+    },
+    {
+      "id": "MG3",
+      "group": "ME",
+      "z": [
+        8.85,
+        9.1
+      ],
+      "area": 20.0,
+      "target": "MF3"
+    },
+    {
+      "id": "MG4",
+      "group": "ME",
+      "z": [
+        8.85,
+        9.1
+      ],
+      "area": 20.0,
+      "target": "MF4"
+    }
+  ],
+  "paths": [
+    [
+      "Keys",
+      [
+        [
+          6.976471333226854,
+          58.79302455991311,
+          20.0
+        ],
+        [
+          6.976471333226854,
+          58.79302455991311,
+          25
+        ],
+        [
+          29.62,
+          58.79302455991311,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          49.716975440086884,
+          56.24647133322684,
+          20.0
+        ],
+        [
+          49.716975440086884,
+          56.24647133322684,
+          25
+        ],
+        [
+          29.62,
+          56.24647133322684,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          52.263528666773155,
+          98.9869754400869,
+          20.0
+        ],
+        [
+          52.263528666773155,
+          98.9869754400869,
+          25
+        ],
+        [
+          29.62,
+          98.9869754400869,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          9.523024559913118,
+          101.53352866677315,
+          20.0
+        ],
+        [
+          9.523024559913118,
+          101.53352866677315,
+          25
+        ],
+        [
+          29.62,
+          101.53352866677315,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          29.62,
+          56.24647133322684,
+          25
+        ],
+        [
+          29.62,
+          101.53352866677315,
+          25
+        ]
+      ],
+      [
+        3,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          29.62,
+          101.53352866677315,
+          25
+        ],
+        [
+          29.62,
+          101.53352866677315,
+          33.0
+        ],
+        [
+          29.62,
+          109.2,
+          33.0
+        ]
+      ],
+      [
+        3.0,
+        2.6,
+        2.5
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          167.73647133322686,
+          19.013024559913106,
+          20.0
+        ],
+        [
+          167.73647133322686,
+          19.013024559913106,
+          25
+        ],
+        [
+          190.38,
+          19.013024559913106,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          210.47697544008685,
+          16.466471333226856,
+          20.0
+        ],
+        [
+          210.47697544008685,
+          16.466471333226856,
+          25
+        ],
+        [
+          190.38,
+          16.466471333226856,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          213.02352866677313,
+          59.20697544008689,
+          20.0
+        ],
+        [
+          213.02352866677313,
+          59.20697544008689,
+          25
+        ],
+        [
+          190.38,
+          59.20697544008689,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          170.28302455991312,
+          61.75352866677314,
+          20.0
+        ],
+        [
+          170.28302455991312,
+          61.75352866677314,
+          25
+        ],
+        [
+          190.38,
+          61.75352866677314,
+          25
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          190.38,
+          16.466471333226856,
+          25
+        ],
+        [
+          190.38,
+          61.75352866677314,
+          25
+        ]
+      ],
+      [
+        3,
+        2,
+        2
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          190.38,
+          61.75352866677314,
+          25
+        ],
+        [
+          190.38,
+          61.75352866677314,
+          33.0
+        ],
+        [
+          190.38,
+          109.2,
+          33.0
+        ]
+      ],
+      [
+        3.0,
+        2.6,
+        2.5
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          29.62,
+          109.2,
+          33.0
+        ],
+        [
+          43,
+          109.2,
+          33.0
+        ],
+        [
+          43,
+          110.8,
+          33.0
+        ],
+        [
+          177,
+          110.8,
+          33.0
+        ],
+        [
+          177,
+          109.2,
+          33.0
+        ],
+        [
+          190.38,
+          109.2,
+          33.0
+        ]
+      ],
+      [
+        2.5,
+        2.6,
+        2.5
+      ]
+    ],
+    [
+      "Keys",
+      [
+        [
+          50.0,
+          110.8,
+          33.0
+        ],
+        [
+          50.0,
+          74.0,
+          33.0
+        ],
+        [
+          58.0,
+          74.0,
+          33.0
+        ],
+        [
+          58.0,
+          74.0,
+          29.5
+        ]
+      ],
+      [
+        4,
+        3,
+        3
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          60.7,
+          35.5,
+          26.800000000000004
+        ],
+        [
+          60.7,
+          35.5,
+          34.35
+        ],
+        [
+          60.7,
+          64,
+          34.35
+        ],
+        [
+          89.0,
+          64,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          159.3,
+          82.5,
+          26.800000000000004
+        ],
+        [
+          159.3,
+          82.5,
+          34.35
+        ],
+        [
+          159.3,
+          82,
+          34.35
+        ],
+        [
+          149.0,
+          82,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          73.0,
+          43.5,
+          19.85
+        ],
+        [
+          73.0,
+          43.5,
+          34.35
+        ],
+        [
+          73.0,
+          64,
+          34.35
+        ],
+        [
+          89.0,
+          64,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          120.15,
+          14.999999999999995,
+          23.8
+        ],
+        [
+          120.15,
+          14.999999999999995,
+          34.35
+        ],
+        [
+          133.0,
+          14.999999999999995,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          128.25,
+          15.000000000000004,
+          10.100000000000001
+        ],
+        [
+          128.25,
+          15.000000000000004,
+          34.35
+        ],
+        [
+          133.0,
+          15.000000000000004,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          123.0,
+          28.5,
+          26.499999999999996
+        ],
+        [
+          123.0,
+          28.5,
+          34.35
+        ],
+        [
+          149.0,
+          28.5,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    [
+      "Signals",
+      [
+        [
+          133.0,
+          15,
+          34.35
+        ],
+        [
+          149.0,
+          15,
+          34.35
+        ],
+        [
+          149.0,
+          61,
+          34.35
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ]
+  ]
+}

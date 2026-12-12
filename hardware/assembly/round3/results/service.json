@@ -1,0 +1,332 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "steps": [
+    {
+      "group": "Back",
+      "pairs": 3060,
+      "sweep_hits": [],
+      "service": [],
+      "tool": []
+    },
+    {
+      "group": "Wires",
+      "pairs": 0,
+      "sweep_hits": [],
+      "service": [],
+      "tool": []
+    },
+    {
+      "group": "ME",
+      "pairs": 70876,
+      "sweep_hits": [],
+      "service": [],
+      "tool": []
+    },
+    {
+      "group": "J-L",
+      "pairs": 12276,
+      "sweep_hits": [],
+      "service": [
+        [
+          "J-L/Service.2",
+          "JLR1/Ply.1",
+          326.1228
+        ],
+        [
+          "J-L/Service.2",
+          "JLR2/Ply.1",
+          326.1228
+        ],
+        [
+          "J-L/Service.2",
+          "HJL1/Screw.1",
+          21.9911
+        ],
+        [
+          "J-L/Service.2",
+          "HJL2/Screw.1",
+          21.9911
+        ],
+        [
+          "J-L/Service.2",
+          "HJL3/Screw.1",
+          21.9911
+        ],
+        [
+          "J-L/Service.2",
+          "HJL4/Screw.1",
+          21.9911
+        ]
+      ],
+      "tool": []
+    },
+    {
+      "group": "J-R",
+      "pairs": 10980,
+      "sweep_hits": [],
+      "service": [
+        [
+          "J-R/Service.2",
+          "JRR1/Ply.1",
+          326.1228
+        ],
+        [
+          "J-R/Service.2",
+          "JRR2/Ply.1",
+          326.1228
+        ],
+        [
+          "J-R/Service.2",
+          "HJR1/Screw.1",
+          21.9911
+        ],
+        [
+          "J-R/Service.2",
+          "HJR2/Screw.1",
+          21.9911
+        ],
+        [
+          "J-R/Service.2",
+          "HJR3/Screw.1",
+          21.9911
+        ],
+        [
+          "J-R/Service.2",
+          "HJR4/Screw.1",
+          21.9911
+        ]
+      ],
+      "tool": []
+    },
+    {
+      "group": "D01",
+      "pairs": 5964,
+      "sweep_hits": [],
+      "service": [],
+      "tool": []
+    },
+    {
+      "group": "K1",
+      "pairs": 14980,
+      "sweep_hits": [],
+      "service": [
+        [
+          "Up/Service.1",
+          "S03/Ply.1",
+          134.6301
+        ],
+        [
+          "Up/Service.2",
+          "K1T1/Ply.1",
+          64.0
+        ],
+        [
+          "Up/Service.2",
+          "K1G1/Pad.1",
+          20.4444
+        ],
+        [
+          "Up/Service.2",
+          "K1R/Ply.1",
+          133.0112
+        ],
+        [
+          "Right/Service.2",
+          "K1T2/Ply.1",
+          64.0
+        ],
+        [
+          "Right/Service.2",
+          "K1G2/Pad.1",
+          20.4444
+        ],
+        [
+          "Right/Service.2",
+          "K1R/Ply.1",
+          133.0112
+        ],
+        [
+          "Down/Service.2",
+          "K1T3/Ply.1",
+          64.0
+        ],
+        [
+          "Down/Service.2",
+          "K1G3/Pad.1",
+          20.4444
+        ],
+        [
+          "Down/Service.2",
+          "K1R/Ply.1",
+          133.0112
+        ],
+        [
+          "Left/Service.1",
+          "CD02/Ply.1",
+          74.2087
+        ],
+        [
+          "Left/Service.1",
+          "CD03/Ply.1",
+          140.606
+        ],
+        [
+          "Left/Service.1",
+          "CD04/Ply.1",
+          140.606
+        ],
+        [
+          "Left/Service.1",
+          "CD05/Ply.1",
+          95.6902
+        ],
+        [
+          "Left/Service.2",
+          "K1T4/Ply.1",
+          64.0
+        ],
+        [
+          "Left/Service.2",
+          "K1G4/Pad.1",
+          20.4444
+        ],
+        [
+          "Left/Service.2",
+          "K1R/Ply.1",
+          133.0112
+        ]
+      ],
+      "tool": []
+    },
+    {
+      "group": "K2",
+      "pairs": 10080,
+      "sweep_hits": [],
+      "service": [
+        [
+          "X/Service.1",
+          "A01/Body.2",
+          95.0629
+        ],
+        [
+          "X/Service.1",
+          "AR22/Ply.1",
+          34.8833
+        ],
+        [
+          "X/Service.1",
+          "AR22G/Pad.1",
+          0.824
+        ],
+        [
+          "X/Service.2",
+          "K2T1/Ply.1",
+          64.0
+        ],
+        [
+          "X/Service.2",
+          "K2G1/Pad.1",
+          20.4444
+        ],
+        [
+          "X/Service.2",
+          "K2R/Ply.1",
+          133.0112
+        ],
+        [
+          "A/Service.1",
+          "CB02/Ply.1",
+          74.2087
+        ],
+        [
+          "A/Service.1",
+          "CB03/Ply.1",
+          140.606
+        ],
+        [
+          "A/Service.1",
+          "CB04/Ply.1",
+          140.606
+        ],
+        [
+          "A/Service.1",
+          "CB05/Ply.1",
+          95.6902
+        ],
+        [
+          "A/Service.2",
+          "K2T2/Ply.1",
+          64.0
+        ],
+        [
+          "A/Service.2",
+          "K2G2/Pad.1",
+          20.4444
+        ],
+        [
+          "A/Service.2",
+          "K2R/Ply.1",
+          133.0112
+        ],
+        [
+          "B/Service.1",
+          "S04/Ply.1",
+          134.6301
+        ],
+        [
+          "B/Service.2",
+          "K2T3/Ply.1",
+          64.0
+        ],
+        [
+          "B/Service.2",
+          "K2G3/Pad.1",
+          20.4444
+        ],
+        [
+          "B/Service.2",
+          "K2R/Ply.1",
+          133.0112
+        ],
+        [
+          "Y/Service.2",
+          "K2T4/Ply.1",
+          64.0
+        ],
+        [
+          "Y/Service.2",
+          "K2G4/Pad.1",
+          20.4444
+        ],
+        [
+          "Y/Service.2",
+          "K2R/Ply.1",
+          133.0112
+        ]
+      ],
+      "tool": []
+    },
+    {
+      "group": "L01",
+      "pairs": 2480,
+      "sweep_hits": [],
+      "service": [
+        [
+          "L01/Service.1",
+          "A01/Cable.1",
+          58.8
+        ]
+      ],
+      "tool": []
+    },
+    {
+      "group": "A01",
+      "pairs": 1540,
+      "sweep_hits": [],
+      "service": [],
+      "tool": []
+    }
+  ]
+}
