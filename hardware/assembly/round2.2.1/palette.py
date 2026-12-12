@@ -3,7 +3,6 @@
 from lineage import (
     p,
     art,
-    BRAND,
     PRODUCT,
     OUT,
     BASE,
@@ -15,6 +14,7 @@ from lineage import (
     WORK,
 )
 import emblem
+from unit import BRAND
 from math import hypot
 import numpy as np
 

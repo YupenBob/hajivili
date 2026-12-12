@@ -1,8 +1,9 @@
 """T54 · 仅导出零厚度分层曲线。与 R2.2 STEP 共用原点。NOT FOR FABRICATION。"""
 
 from unittest.mock import patch
-from lineage import OUT, BASE, PRODUCT, curves, sha, dump, read
+from lineage import OUT, BASE, PRODUCT, sha, dump, read
 from palette import panels
+import curves
 
 
 def export():
