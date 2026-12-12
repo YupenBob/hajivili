@@ -1,0 +1,309 @@
++ set -euo pipefail
+++ dirname rebuild.sh
++ cd .
++ python_bin=/tmp/hajivili-codex-r1-venv/bin/python
++ printf '%s\n' 'NOT FOR FABRICATION'
+NOT FOR FABRICATION
++ date -u
+Sat Dec 12 02:38:15 UTC 2026
++ /tmp/hajivili-codex-r1-venv/bin/python -c 'import sys,cadquery,OCP; print(sys.executable,sys.version,cadquery.__version__,OCP.__version__)'
+/tmp/hajivili-codex-r1-venv/bin/python 3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0] 2.7.0 7.9.3.1
++ /tmp/hajivili-codex-r1-venv/bin/python solve.py
+U 2 4
+V 5 52
+W 12 96
+P 24 104
+{'turn_r14': {'parts': ['Up/Body.1', 'Right/Body.1'], 'box_overlap_xyz': [[37.35, 73.05, 10.0], [41.45, 74.15, 11.5]], 'volume_mm3': 6.765}, 'V_early_dx3': {'parts': ['D01_dx3/Body.1', 'B/Cable.1'], 'box_overlap_xyz': [[168.55, 52.69, 6.0], [169.02, 60.31, 7.0]], 'volume_mm3': 3.5814}, 'flip_z28': {'parts': ['D01/Body.1', 'M_rev/Cable.1'], 'box_overlap_xyz': [[98.25, 56.6, 5.4], [105.87, 89.62, 7.0]], 'volume_mm3': 402.57984}, 'holder_in_V': {'parts': ['P01/Body.1', 'J-L/Body.1'], 'box_overlap_xyz': [[17.5, 22.1, 17.7], [46.7, 48.9, 18.0]], 'volume_mm3': 234.768}}
+++ mktemp -d
++ jobs_dir=/tmp/tmp.3ZtBnbHRPv
++ trap 'rm -rf "$jobs_dir"' EXIT
++ declare -A proc
++ for code in V U W P
++ proc[$code]=1748990
++ for code in V U W P
++ /tmp/hajivili-codex-r1-venv/bin/python build.py V
++ proc[$code]=1748991
++ for code in V U W P
++ /tmp/hajivili-codex-r1-venv/bin/python build.py U
++ proc[$code]=1748992
++ for code in V U W P
++ /tmp/hajivili-codex-r1-venv/bin/python build.py W
++ proc[$code]=1748993
++ status=0
++ for code in V U W P
++ rc=0
++ wait 1748990
++ /tmp/hajivili-codex-r1-venv/bin/python build.py P
++ cat /tmp/tmp.3ZtBnbHRPv/V
+V NOT FOR FABRICATION
+{'pairs': 124678, 'common': 652, 'false_positive': 555, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, '同束合流': 46}
+V {'module': [2.9, 'Up/Body.1', 'Right/Body.1'], 'material': [2.9, 'Up/Body.1', 'Right/Body.1'], 'motion': [3.935, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [3.43, 'D01/Cable.1', 'M/Normal.4'], 'face': [0.4, 'D01/Body.2', 'Face/Shell.1'], 'skin': [2.1, 'M/Body.1', 'Frame/Shell.1'], 'mounts': [2.2389, 'L01/Body.1', 'J-L/Foot.2'], 'routes': [3.12, 'M/Cable.3', 'Keys/Route.23'], 'carrier': [0.0, 'Up/Seat.1', 'Pad-L/Rail.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1']} []
+V {'volume_cm3': 1128.96, 'face_mm2': 26880, 'active_pct': 17.301, 'projected_pitch': 25.456, 'reach': 63.5, 'wood_area_eq_mm2': 77346.51, 'wood_count': 55, 'wood_cg': [112.05, 60.04, 22.59], 'mass_cases': [{'g': 160.14, 'xyz': [112.4, 62.65, 14.68], 'delta': [0.4, 2.65, -6.32]}, {'g': 237.35, 'xyz': [112.24, 62.34, 14.54], 'delta': [0.24, 2.34, -6.46]}, {'g': 314.55, 'xyz': [112.16, 62.19, 14.47], 'delta': [0.16, 2.19, -6.53]}], 'no_ballast': {'g': 237.35, 'xyz': [112.24, 62.34, 14.54], 'delta': [0.24, 2.34, -6.46]}, 'measured_mass': None, 'measured_cg': None} 477 STEP OK
++ echo 'build.py V exit=0'
+build.py V exit=0
++ [[ 0 -ne 0 ]]
++ for code in V U W P
++ rc=0
++ wait 1748991
++ cat /tmp/tmp.3ZtBnbHRPv/U
+U NOT FOR FABRICATION
+{'pairs': 125737, 'common': 656, 'false_positive': 559, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, '同束合流': 46}
+U {'module': [2.4, 'Up/Body.1', 'Left/Body.1'], 'material': [2.4, 'Up/Body.1', 'Left/Body.1'], 'motion': [2.835, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'face': [0.3, 'D01/Body.2', 'Face/Shell.1'], 'skin': [2.0, 'M/Cable.1', 'Back/Shell.1'], 'mounts': [2.0, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'Up/Seat.1', 'Pad-L/Rail.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1']} []
+U {'volume_cm3': 1038.4, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 24.749, 'reach': 61.4, 'wood_area_eq_mm2': 73930.33, 'wood_count': 57, 'wood_cg': [110.05, 58.99, 21.56], 'mass_cases': [{'g': 157.75, 'xyz': [110.47, 61.47, 13.87], 'delta': [0.47, 2.47, -6.13]}, {'g': 233.93, 'xyz': [110.32, 61.17, 13.75], 'delta': [0.32, 2.17, -6.25]}, {'g': 310.11, 'xyz': [110.24, 61.02, 13.69], 'delta': [0.24, 2.02, -6.31]}], 'no_ballast': {'g': 233.93, 'xyz': [110.32, 61.17, 13.75], 'delta': [0.32, 2.17, -6.25]}, 'measured_mass': None, 'measured_cg': None} 479 STEP OK
++ echo 'build.py U exit=0'
+build.py U exit=0
++ [[ 0 -ne 0 ]]
++ for code in V U W P
++ rc=0
++ wait 1748992
++ cat /tmp/tmp.3ZtBnbHRPv/W
+W NOT FOR FABRICATION
+{'pairs': 123623, 'common': 651, 'false_positive': 553, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, '同束合流': 47}
+W {'module': [3.1, 'L01/Cable.1', 'A01/Cable.1'], 'material': [3.4234, 'Up/Body.1', 'Right/Body.1'], 'motion': [5.9329, 'D01/Body.1', 'Right/Motion.1'], 'antenna': [3.93, 'D01/Cable.1', 'M/Normal.4'], 'face': [0.4, 'D01/Body.2', 'Face/Shell.1'], 'skin': [2.2, 'Frame/Shell.1', 'Keys/Route.24'], 'mounts': [2.5, 'D01/Connector.16', 'M/Rail.1'], 'routes': [2.5, 'M/Normal.1', 'Keys/Route.23'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'carrier': [0.0, 'E01/Body.1', 'M/Crossrail.1']} []
+W {'volume_cm3': 1254.88, 'face_mm2': 28520, 'active_pct': 16.306, 'projected_pitch': 26.163, 'reach': 67.0, 'wood_area_eq_mm2': 82956.69, 'wood_count': 53, 'wood_cg': [115.11, 62.01, 23.53], 'mass_cases': [{'g': 164.07, 'xyz': [114.5, 64.23, 15.46], 'delta': [-0.5, 2.23, -6.54]}, {'g': 242.96, 'xyz': [114.52, 63.92, 15.31], 'delta': [-0.48, 1.92, -6.69]}, {'g': 321.84, 'xyz': [114.53, 63.76, 15.24], 'delta': [-0.47, 1.76, -6.76]}], 'no_ballast': {'g': 242.96, 'xyz': [114.52, 63.92, 15.31], 'delta': [-0.48, 1.92, -6.69]}, 'measured_mass': None, 'measured_cg': None} 475 STEP OK
++ echo 'build.py W exit=0'
+build.py W exit=0
++ [[ 0 -ne 0 ]]
++ for code in V U W P
++ rc=0
++ wait 1748993
++ cat /tmp/tmp.3ZtBnbHRPv/P
+P NOT FOR FABRICATION
+{'pairs': 135442, 'common': 687, 'false_positive': 575, '本束端接': 23, '安装参考': 32, '声光窗木桥': 2, '开关接续': 5, '同束合流': 50}
+P {'module': [2.6, 'D01/Cable.1', 'M/Normal.4'], 'material': [3.4234, 'Up/Body.1', 'Right/Body.1'], 'motion': [5.9329, 'D01/Body.1', 'Right/Motion.1'], 'antenna': [2.6, 'D01/Cable.1', 'M/Normal.4'], 'face': [0.4, 'D01/Body.2', 'Face/Shell.1'], 'mounts': [3.0, 'J-L/Rail.2', 'P01/Foot.4'], 'skin': [2.2, 'Frame/Shell.1', 'Keys/Route.24'], 'routes': [2.0, 'Pad-L/Head.1', 'Keys/Route.9'], 'ports': [3.2573, 'M/Normal.1', 'Frame/Shell.1'], 'carrier': [0.0, 'E01/Body.1', 'M/Crossrail.1'], 'switch': [2.0, 'Switch/Reserve.1', 'Frame/Shell.1']} []
+P {'volume_cm3': 1520.064, 'face_mm2': 29232, 'active_pct': 15.909, 'projected_pitch': 26.163, 'reach': 67.5, 'wood_area_eq_mm2': 91646.38, 'wood_count': 64, 'wood_cg': [115.42, 62.51, 27.44], 'mass_cases': [{'g': 270.15, 'xyz': [86.66, 56.75, 25.45], 'delta': [-29.34, -6.25, -0.55]}, {'g': 351.65, 'xyz': [93.31, 58.07, 23.71], 'delta': [-22.69, -4.93, -2.29]}, {'g': 433.14, 'xyz': [97.46, 58.9, 22.62], 'delta': [-18.54, -4.1, -3.38]}], 'no_ballast': {'g': 251.65, 'xyz': [115.29, 62.87, 18.36], 'delta': [-0.71, -0.13, -7.64]}, 'measured_mass': None, 'measured_cg': None} 496 STEP OK
++ echo 'build.py P exit=0'
+build.py P exit=0
++ [[ 0 -ne 0 ]]
++ [[ 0 -ne 0 ]]
++ /tmp/hajivili-codex-r1-venv/bin/python views.py
++ /tmp/hajivili-codex-r1-venv/bin/python review.py
+{
+ "U": {
+  "size": [
+   220,
+   118,
+   40
+  ],
+  "volume": 1038.4,
+  "aa": 17.914,
+  "radius": 17.5,
+  "pitch": 24.749,
+  "reach": 61.4,
+  "mass": 233.93,
+  "wood": 73930.33,
+  "min_external": 2.0,
+  "modules": 2.4,
+  "antenna": 2.43,
+  "in_place_hits": 21,
+  "booleans": 656,
+  "clashes": 0,
+  "rear_lifts": 8,
+  "feasible": true,
+  "dominated_by": []
+ },
+ "V": {
+  "size": [
+   224,
+   120,
+   42
+  ],
+  "volume": 1128.96,
+  "aa": 17.301,
+  "radius": 18,
+  "pitch": 25.456,
+  "reach": 63.5,
+  "mass": 237.35,
+  "wood": 77346.51,
+  "min_external": 2.1,
+  "modules": 2.9,
+  "antenna": 3.43,
+  "in_place_hits": 17,
+  "booleans": 652,
+  "clashes": 0,
+  "rear_lifts": 8,
+  "feasible": true,
+  "dominated_by": []
+ },
+ "W": {
+  "size": [
+   230,
+   124,
+   44
+  ],
+  "volume": 1254.88,
+  "aa": 16.306,
+  "radius": 18.5,
+  "pitch": 26.163,
+  "reach": 67.0,
+  "mass": 242.96,
+  "wood": 82956.69,
+  "min_external": 2.2,
+  "modules": 3.1,
+  "antenna": 3.93,
+  "in_place_hits": 16,
+  "booleans": 651,
+  "clashes": 0,
+  "rear_lifts": 8,
+  "feasible": true,
+  "dominated_by": []
+ },
+ "P": {
+  "size": [
+   232,
+   126,
+   52
+  ],
+  "volume": 1520.064,
+  "aa": 15.909,
+  "radius": 18.5,
+  "pitch": 26.163,
+  "reach": 67.5,
+  "mass": 351.65,
+  "wood": 91646.38,
+  "min_external": 2.0,
+  "modules": 2.6,
+  "antenna": 2.6,
+  "in_place_hits": 13,
+  "booleans": 687,
+  "clashes": 0,
+  "rear_lifts": 9,
+  "feasible": true,
+  "dominated_by": [
+   "U",
+   "V",
+   "W"
+  ]
+ }
+}
++ /tmp/hajivili-codex-r1-venv/bin/python verify.py
+NOT FOR FABRICATION
+U 479 STEP solids, 656 Common, 7 views, SVG, topology OK
+V 477 STEP solids, 652 Common, 7 views, SVG, topology OK
+W 475 STEP solids, 651 Common, 7 views, SVG, topology OK
+P 496 STEP solids, 687 Common, 7 views, SVG, topology OK
+T37 archive OK
++ date -u
+Sat Dec 12 02:41:30 UTC 2026
++ rm -rf /tmp/tmp.3ZtBnbHRPv
+rebuild.sh exit=0
++ date -u
+Sat Dec 12 02:42:41 UTC 2026
++ python views.py
++ python review.py
+{
+ "U": {
+  "size": [
+   220,
+   118,
+   40
+  ],
+  "volume": 1038.4,
+  "aa": 17.914,
+  "radius": 17.5,
+  "pitch": 24.749,
+  "reach": 61.4,
+  "mass": 233.93,
+  "wood": 73930.33,
+  "min_external": 2.0,
+  "modules": 2.4,
+  "antenna": 2.43,
+  "in_place_hits": 21,
+  "booleans": 656,
+  "clashes": 0,
+  "rear_lifts": 8,
+  "feasible": true,
+  "dominated_by": []
+ },
+ "V": {
+  "size": [
+   224,
+   120,
+   42
+  ],
+  "volume": 1128.96,
+  "aa": 17.301,
+  "radius": 18,
+  "pitch": 25.456,
+  "reach": 63.5,
+  "mass": 237.35,
+  "wood": 77346.51,
+  "min_external": 2.1,
+  "modules": 2.9,
+  "antenna": 3.43,
+  "in_place_hits": 17,
+  "booleans": 652,
+  "clashes": 0,
+  "rear_lifts": 8,
+  "feasible": true,
+  "dominated_by": []
+ },
+ "W": {
+  "size": [
+   230,
+   124,
+   44
+  ],
+  "volume": 1254.88,
+  "aa": 16.306,
+  "radius": 18.5,
+  "pitch": 26.163,
+  "reach": 67.0,
+  "mass": 242.96,
+  "wood": 82956.69,
+  "min_external": 2.2,
+  "modules": 3.1,
+  "antenna": 3.93,
+  "in_place_hits": 16,
+  "booleans": 651,
+  "clashes": 0,
+  "rear_lifts": 8,
+  "feasible": true,
+  "dominated_by": []
+ },
+ "P": {
+  "size": [
+   232,
+   126,
+   52
+  ],
+  "volume": 1520.064,
+  "aa": 15.909,
+  "radius": 18.5,
+  "pitch": 26.163,
+  "reach": 67.5,
+  "mass": 351.65,
+  "wood": 91646.38,
+  "min_external": 2.0,
+  "modules": 2.6,
+  "antenna": 2.6,
+  "in_place_hits": 13,
+  "booleans": 687,
+  "clashes": 0,
+  "rear_lifts": 9,
+  "feasible": true,
+  "dominated_by": [
+   "U",
+   "V",
+   "W"
+  ]
+ }
+}
++ python verify.py
+NOT FOR FABRICATION
+U 479 STEP solids, 656 Common, 7 views, SVG, topology OK
+V 477 STEP solids, 652 Common, 7 views, SVG, topology OK
+W 475 STEP solids, 651 Common, 7 views, SVG, topology OK
+P 496 STEP solids, 687 Common, 7 views, SVG, topology OK
+T37 archive OK
++ date -u
+Sat Dec 12 02:43:57 UTC 2026
+views and archive exit=0
+NOT FOR FABRICATION 2026-12-12 02:44:29.688548+00:00
+U 479 4845c7b55e44f4c8a02bb52562382f35e416d65c62953a9b8fae8e4a81ef62ad STEP readback OK
+NOT FOR FABRICATION 2026-12-12 02:44:29.783184+00:00
+V 477 cf8248e99c031a52f747154c87f5189224122a43dfbacdc238fcacb656fac10a STEP readback OK
+NOT FOR FABRICATION 2026-12-12 02:44:29.997126+00:00
+W 475 15ec662257eec8f1dad461843af0b38d8ab54eaee63b173cf938c98abaf480b5 STEP readback OK
+NOT FOR FABRICATION 2026-12-12 02:44:29.719244+00:00
+P 496 223a1377d3c244fa222b281a3102ae44b1bd4f62136cb27ee0c71c0c32d86b9f STEP readback OK

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哈基维利 · T37 / R2 评审 · NOT FOR FABRICATION</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#223a46;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:26px 4vw}header,nav,section,.links,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{justify-content:space-between;border-bottom:1px solid #c5cdc8;padding:10px 0}
+strong{color:#a4411c;font-size:14px}h1{margin:0;font-size:23px}nav{margin:22px 0}
+button,a{color:inherit;font:inherit;cursor:pointer}button{background:transparent;border:1px solid #bbc8c4;padding:7px 17px;border-radius:5px}
+button[aria-pressed=true]{color:#fff;background:#244754;border-color:#244754}
+button:hover{box-shadow:inset 0 -3px #edaa4d}a{color:#16696b}
+section{align-items:start;gap:3%}article{flex:1;min-width:0}aside{width:28%;padding:17px 0}
+img{display:block;width:100%}h2{font-size:22px;margin:0 0 12px}p{margin:10px 0}
+dl{margin:22px 0}dl div{display:flex;justify-content:space-between;border-bottom:1px solid #cdd2ca;padding:8px 0}
+dt,small,footer{color:#516772}dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+#views{justify-content:center;gap:5px}#views button{font-size:14px;padding:5px 12px}
+.links{margin:18px 0}footer{font-size:14px;border-top:1px solid #c5cdc8;border-bottom:0}
+@media(max-width:850px){article,aside{width:100%;flex:auto}nav{gap:5px}button{font-size:14px;padding:6px}main{padding:12px}}
+</style>
+<main>
+<header><h1>哈基维利　/　整机评审　R2</h1><strong>G2 待测　·　NOT FOR FABRICATION</strong></header>
+<nav id="models" aria-label="候选"></nav>
+<section>
+<article><a id="full" title="查看原图"><img id="photo" alt="装配视图"></a><nav id="views" aria-label="视图"></nav></article>
+<aside><h2 id="heading"></h2><p id="reason"></p><dl id="values"></dl>
+<div class="links" id="files"></div>
+<small>间隙取非配合外部组的最小值。屏窗、接口配合与安装接触单列在复算记录。质量沿用 R1 低可信度情景，P 含 100 g 惰性配重。</small>
+</aside>
+</section>
+<footer>点图片查看原图。切换候选可保留当前视角。<a href="comparison.json">四案数据</a><a href="search.json">搜索与失败记录</a></footer>
+<p><small>名义模型不代表实测。外廓、孔位和结构均未冻结。电源由老师审核，P 仅用于机械占位。</small></p>
+</main>
+<script>
+const data=/*DATA*/{};
+const modelNames={U:'U　极限',V:'V　推荐复核',W:'W　余量',P:'P　带盒占位'};
+const viewNames={hero:'总览',front:'正面',back:'背面',side:'侧面',inside:'内部',open:'线束',explode:'爆炸'};
+const notes={U:'达到挑战外廓。内折插线需整组退出，主控线束与背板之间没有额外公差预算。',V:'主控与 PCF 共用可拆支架。优先核对 AA 偏置、线束外伸和同侧最远键的可达性。',W:'PCF 换到另一侧，主控向左偏移。较宽的屏侧带允许更多安装误差。',P:'主控前移并抬高，左手后方增加独立仓盖。比较厚度和偏重，供电方案未批准。'};
+let c='V',v='hero';
+const el=id=>document.getElementById(id);
+function select(id,names,pick){
+  for(const [k,label] of Object.entries(names)){
+    const b=document.createElement('button'); b.textContent=label;b.value=k;
+    b.onclick=()=>{pick(k);show()};el(id).appendChild(b);
+  }
+}
+select('models',modelNames,k=>c=k);select('views',viewNames,k=>v=k);
+function show(){
+  for(const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed',String(b.value===c||b.value===v));
+  const s=data[c],src='preview/'+c+'-'+v+'.png';
+  el('photo').src=el('full').href=src;el('photo').alt=modelNames[c]+' '+viewNames[v];
+  el('heading').textContent=s.size.join(' × ')+' mm';el('reason').textContent=notes[c];
+  const rows=[['壳体外廓体积',s.volume.toFixed(1)+' cm³'],['标称屏占比',s.aa.toFixed(2)+'%'],['相邻键心距',s.pitch.toFixed(2)+' mm'],['摇杆至最远键',s.reach+' mm'],['外部最小间隙',s.min_external+' mm'],['天线禁区余隙',s.antenna+' mm'],['质量情景',Math.round(s.mass)+' g'],['未解释相交',s.clashes+' / '+s.booleans+' 次布尔']];
+  el('values').innerHTML=rows.map(([k,x])=>'<div><dt>'+k+'</dt><dd>'+x+'</dd></div>').join('');
+  el('files').innerHTML=[['.step','STEP'],['-art.svg','雕刻图层'],['-audit.json','复算记录']].map(([suffix,label])=>'<a href="'+c+suffix+'">'+label+'</a>').join('');
+}
+show();
+</script>
+</html>

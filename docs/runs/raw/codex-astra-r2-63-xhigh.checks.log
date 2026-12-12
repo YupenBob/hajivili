@@ -1,0 +1,46 @@
++ echo 'NOT FOR FABRICATION'
+NOT FOR FABRICATION
++ date -u
+Sat Dec 12 02:45:51 UTC 2026
++ git branch --show-current
+astra/r2
++ git rev-parse HEAD
+539c92055c9243c4d864b8631f23c6118814d801
++ git diff --exit-code 575e213 -- hardware/models hardware/assembly/round1 docs/astra-round1.md hardware/bom.json hardware/components.json hardware/constraints.json hardware/gpio-map.json hardware/photo-index.json
++ python3 tools/check_repo.py
+== 哈基维利仓库数据检查 ==
+  info  必需文件 30 项
+  info  元件 9 类；未知尺寸字段 18 个
+  info  BOM 装机 16 件，候选 1 件，备用 1 件
+  info  PCF8574 地址仍为未定（等待到货拨码扫描）
+  info  GPIO 优先 19 路，已分配 17 路
+  info  照片索引 59 张
+  info  检查相对链接 145 个（全部 Markdown）
+结果: 0 错误 / 0 警告
++ python3 -m unittest discover -s tests
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 1.272s
+
+OK
++ cd hardware/assembly/round2
++ python3 verify.py
+NOT FOR FABRICATION
+U 479 STEP solids, 656 Common, 7 views, SVG, topology OK
+V 477 STEP solids, 652 Common, 7 views, SVG, topology OK
+W 475 STEP solids, 651 Common, 7 views, SVG, topology OK
+P 496 STEP solids, 687 Common, 7 views, SVG, topology OK
+T37 archive OK
++ /tmp/astra-format/bin/ruff check .
+All checks passed!
++ /tmp/hajivili-codex-r1-venv/bin/python -
+NOT FOR FABRICATION | Chromium offline review OK: 4 candidates × 7 views, filenames, sizes, STEP links
++ sha256sum results/P.step results/U.step results/V.step results/W.step
+223a1377d3c244fa222b281a3102ae44b1bd4f62136cb27ee0c71c0c32d86b9f  results/P.step
+4845c7b55e44f4c8a02bb52562382f35e416d65c62953a9b8fae8e4a81ef62ad  results/U.step
+cf8248e99c031a52f747154c87f5189224122a43dfbacdc238fcacb656fac10a  results/V.step
+15ec662257eec8f1dad461843af0b38d8ab54eaee63b173cf938c98abaf480b5  results/W.step
++ date -u
+Sat Dec 12 02:45:52 UTC 2026
++ echo exit=0
+exit=0
