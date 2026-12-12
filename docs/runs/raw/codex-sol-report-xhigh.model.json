@@ -1,0 +1,25 @@
+{
+  "role": "Sol report",
+  "session_meta": {
+    "id": "01a267d5-97e5-7643-969b-3d9a98a78a80",
+    "timestamp": "2026-12-12T01:19:41.038Z",
+    "cwd": "/home/ubuntu/hajivili-sol-report",
+    "originator": "codex_exec",
+    "cli_version": "0.169.0",
+    "source": "exec",
+    "model_provider": "openai"
+  },
+  "turn_context": {
+    "turn_id": "01a267d5-9eec-7b62-8ee3-14c117b2c8d5",
+    "model": "gpt-6.2-sol",
+    "effort": "xhigh",
+    "cwd": "/home/ubuntu/hajivili-sol-report",
+    "approval_policy": "never",
+    "sandbox_policy": {
+      "type": "danger-full-access"
+    }
+  },
+  "turn_context_timestamp": "2026-12-12T01:19:44.033Z",
+  "source_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T01-19-41-01a267d5-97e5-7643-969b-3d9a98a78a80.jsonl",
+  "raw_cli_log": "/home/ubuntu/hajivili-runs/raw/codex-sol-report-xhigh.jsonl"
+}
