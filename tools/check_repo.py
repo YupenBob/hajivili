@@ -67,6 +67,7 @@ def check_required_files() -> None:
         "docs/astra-r3-brief.md",
         "docs/handoffs/astra-r3.md",
         "docs/license.md",
+        "docs/workspace-map.md",
         "docs/r3-layer-spec.md",
         "docs/r3-layer-spec.md",
         "docs/brand/star-core-h.svg",
