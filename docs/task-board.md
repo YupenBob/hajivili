@@ -74,7 +74,7 @@
 | T46 | R2.1 方案选定 | York/ZTY + lead | BLOCKED | T45；R2.2 重开 | 由 R2.2 终审后统一选案；C14 保留回退 |
 | T47 | HajiVILI-H1 R2.2：品牌/边框/Logo/字标/像素艺术/圆角/四侧/背面 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | C14 基线，D48，旧 6.3 会话 | [R2.2 报告](astra-round2.2.md) · [转台与图册](../hardware/assembly/round2.2/results/index.html) · [运行证据](runs/2026-12-12-codex-astra-r2.2-63.md)。推荐复核 B、28 mm 角区、n=3.5，保留 C14 |
 | T48 | R2.2 总控验收 | lead | READY | T47 | 检查品牌文字、C14 机械保留、真实 CAD/雕刻一致、全局协调、圆角碰撞；不通过退回 |
-| T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T48；G2 回填后复核 | 在 C14/R2.2 终案间选案；冻结外廓/布局；G3 关闭 |
+| T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | READY | T48；G2 回填后复核 | 在 C14/R2.2 终案间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
 ### E. 固件与游戏（Codex）
