@@ -7,7 +7,7 @@
 ## 1. 当前快照
 
 - **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**R2 已有名义装配级碰撞复算，实测复核、电气验证及加工放行仍待完成**。
-- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D49、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；**[R2.2 品牌与整机精修](astra-round2.2.md)交 T48 复核**（HajiVILI-H1 / HajiVILI_official / LYP & ZTY）。
+- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D50、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；**[R2.2 品牌与整机精修](astra-round2.2.md)交 T48 复核**（HajiVILI-H1 / HajiVILI_official / LYP & ZTY）。
 - **尚不存在**：实测参数、冻结的整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
 - **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、老师对电源与加工的审核。
 - **智能体通道**：R2 依 D44 单独升级至 Codex `gpt-6.3-astra` / xhigh。历史轮次见下。**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行；Codex Astra 已用 `gpt-6.2-astra` / xhigh 完成 R1，均留日志。每次运行按 `docs/runs/` 核验模型与档位。
@@ -74,7 +74,10 @@
 | T46 | R2.1 方案选定 | York/ZTY + lead | BLOCKED | T45；R2.2 重开 | 由 R2.2 终审后统一选案；C14 保留回退 |
 | T47 | HajiVILI-H1 R2.2：品牌/边框/Logo/字标/像素艺术/圆角/四侧/背面 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | C14 基线，D48，旧 6.3 会话 | [R2.2 报告](astra-round2.2.md) · [转台与图册](../hardware/assembly/round2.2/results/index.html) · [运行证据](runs/2026-12-12-codex-astra-r2.2-63.md)。推荐复核 B、28 mm 角区、n=3.5，保留 C14 |
 | T48 | R2.2 总控验收 | lead | READY | T47 | 检查品牌文字、C14 机械保留、真实 CAD/雕刻一致、全局协调、圆角碰撞；不通过退回 |
-| T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | READY | T48；G2 回填后复核 | 在 C14/R2.2 终案间选案；冻结外廓/布局；G3 关闭 |
+| T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T48；R2.2.1 重开 | 由 R2.2.1 终审后统一选案；C14/R2.2 保留回退 |
+| T54 | HajiVILI-H1 R2.2.1：C 方案定稿 + 品牌减重/Logo/字标/背面克制 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2.2 基线；D50；原 R2.2 会话 | C 正式方案；Logo 60–70% 轮廓化；字标 70–80%；背面 60–70%/留白；同尺度/轻量化/360/图层复核 |
+| T55 | R2.2.1 总控验收 | lead | BLOCKED | T54 | 检查 C 保留、品牌减重比例、轮廓非实心、准确文字、机械不变、真实 CAD/层一致；不通过退回 |
+| T56 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T55；G2 回填后复核 | 在 C14/R2.2/R2.2.1 间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
 ### E. 固件与游戏（Codex）
