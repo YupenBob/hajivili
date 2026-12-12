@@ -56,6 +56,7 @@ def check_required_files() -> None:
         "docs/handoffs/codex-astra-r1.md",
         "docs/handoffs/astra-r2.md",
         "docs/astra-r2-brief.md",
+        "docs/astra-round2.md",
         "docs/requirements-r2.md",
         "docs/sol-r1-acceptance.md",
         "hardware/components.json",
