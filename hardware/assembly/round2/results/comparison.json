@@ -1,0 +1,106 @@
+{
+  "disclaimer": "NOT FOR FABRICATION",
+  "units": "mm, cm³, g",
+  "axes": [
+    "min volume",
+    "max min_external"
+  ],
+  "metrics": {
+    "U": {
+      "size": [
+        220,
+        118,
+        40
+      ],
+      "volume": 1038.4,
+      "aa": 17.914,
+      "radius": 17.5,
+      "pitch": 24.749,
+      "reach": 61.4,
+      "mass": 233.93,
+      "wood": 73930.33,
+      "min_external": 2.0,
+      "modules": 2.4,
+      "antenna": 2.43,
+      "in_place_hits": 21,
+      "booleans": 656,
+      "clashes": 0,
+      "rear_lifts": 8,
+      "feasible": true,
+      "dominated_by": []
+    },
+    "V": {
+      "size": [
+        224,
+        120,
+        42
+      ],
+      "volume": 1128.96,
+      "aa": 17.301,
+      "radius": 18,
+      "pitch": 25.456,
+      "reach": 63.5,
+      "mass": 237.35,
+      "wood": 77346.51,
+      "min_external": 2.1,
+      "modules": 2.9,
+      "antenna": 3.43,
+      "in_place_hits": 17,
+      "booleans": 652,
+      "clashes": 0,
+      "rear_lifts": 8,
+      "feasible": true,
+      "dominated_by": []
+    },
+    "W": {
+      "size": [
+        230,
+        124,
+        44
+      ],
+      "volume": 1254.88,
+      "aa": 16.306,
+      "radius": 18.5,
+      "pitch": 26.163,
+      "reach": 67.0,
+      "mass": 242.96,
+      "wood": 82956.69,
+      "min_external": 2.2,
+      "modules": 3.1,
+      "antenna": 3.93,
+      "in_place_hits": 16,
+      "booleans": 651,
+      "clashes": 0,
+      "rear_lifts": 8,
+      "feasible": true,
+      "dominated_by": []
+    },
+    "P": {
+      "size": [
+        232,
+        126,
+        52
+      ],
+      "volume": 1520.064,
+      "aa": 15.909,
+      "radius": 18.5,
+      "pitch": 26.163,
+      "reach": 67.5,
+      "mass": 351.65,
+      "wood": 91646.38,
+      "min_external": 2.0,
+      "modules": 2.6,
+      "antenna": 2.6,
+      "in_place_hits": 13,
+      "booleans": 687,
+      "clashes": 0,
+      "rear_lifts": 9,
+      "feasible": true,
+      "dominated_by": [
+        "U",
+        "V",
+        "W"
+      ]
+    }
+  }
+}
