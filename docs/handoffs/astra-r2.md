@@ -4,8 +4,8 @@
 
 - 角色：Astra（Codex GPT-6.2-Astra）
 - 渠道：Codex CLI（`codex exec`）
-- 模型：`gpt-6.2-astra`
-- 推理档位：`xhigh`
+- 模型：`gpt-6.3-astra`（D44；R2 专用，原 6.2 会话保留不混用）
+- 推理档位：`xhigh`（用户说明 6.3 可用额度约为 6.2 的 2–3 倍）
 - 权限：full access
 - 工作方式：独立 worktree/branch，由 lead 指定；不 push main
 - 任务书：`docs/astra-r2-brief.md`（完整需求，优先）
