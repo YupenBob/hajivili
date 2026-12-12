@@ -83,8 +83,8 @@
 | T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | READY | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
 | T60 | R2.2.2 宣传效果图（真实 CAD 多角度） | lead（本机真实渲染管线） | DONE | T57；最终 R2.2.2 几何 | 8 张：front/back/hero/desk/square/mark/plaque/block；[manifest](../hardware/assembly/round2.2.2/press/manifest.json)；真实 CAD/雕刻层，无虚构细节 |
 | T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T62 | R3 完成；`astra/r3` `bed1e8e` 已推；ZIP 通过完整性检查 | 136 件；MASTER 423×422 mm，净 0.0845 m²，占料 0.1785 m²，余料 52.69%；222 STEP/149 对 DXF/176 页 PDF；D59/D60/D61 落实；未放行 |
-| T70 | HOS R1 软件工程（中文系统/仿真/NES/原生游戏） | Codex `gpt-6.3-astra` / xhigh（新会话） | BLOCKED | 15:43 UTC 额度中断；session `01a26aeb-9661-7c12-bb89-88962ff23b99` | 无实现 WIP；19:30 UTC 后恢复；R3 优先 |
-| T71 | HOS R1 独立验收 | lead + 独立审计 | BLOCKED | T70 | 游戏可玩/全屏/中文/许可证/内存/性能/仿真/目标编译状态；不接受空壳 |
+| T70 | HOS R1 软件工程（中文系统/仿真/NES/原生游戏） | Codex `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T71 | HOS 完成；`hos/r1` `490b5fd` 已推 | SDL2 主机 10/10、ESP-IDF 5.4.2 真实编译、hos.bin 378K、四游戏三关、全屏像素、MIT agnes；未真机/商业 ROM |
+| T71 | HOS R1 独立验收 | lead + 独立审计 | READY | T70 `490b5fd` | 复核四游戏/全屏/中文/许可证/内存/性能/仿真/目标编译；真机与商业 ROM 单列未验证；通过后才可合并 |
 | T72 | HOS R2 真机适配与实测 | Codex + 创作者 | BLOCKED | T71；硬件到货 | 真机 SPI/帧率/输入延迟/存档/ROM/电源；HOS R1 不伪造 | 混合木壳、角件承力、PVA/连接、内部工程化、公差参数、DXF/SVG/STEP/PDF、板件清单/排版、装配文档、完整验证；**切雕分层按 `docs/r3-layer-spec.md`；定位标记仅内部且必须有；原始图保留标注/件号/说明** |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | READY | T61 `bed1e8e` | MASTER 双面/切雕层/REF 过滤、136 件、施工方案、ZIP 复现；通过后才合并 main；不放行加工 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
