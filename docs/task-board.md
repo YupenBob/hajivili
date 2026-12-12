@@ -82,8 +82,8 @@
 | T58 | R2.2.2 总控验收 | lead | BLOCKED | T57 | 检查 11.5/20–22 mm、路径/evenodd/镂空、正背统一、C/机械不变、品牌资源同源、历史保留；不通过退回 |
 | T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
 | T60 | R2.2.2 宣传效果图（真实 CAD 多角度） | Codex Astra `gpt-6.3-astra` / xhigh | READY | T57；最终 R2.2.2 几何 | ≥6 张：16:9 hero、正/背、细节、场景、1:1；真实光照/材质；不得添加不存在细节 |
-| T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（建议新会话） | BLOCKED | 最终 R2.2.2（T58）；用户 R3 任务书 | 混合木壳、角件承力、PVA/连接、内部工程化、公差参数、DXF/SVG/STEP/PDF、板件清单/排版、装配文档、完整验证 |
-| T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | BLOCKED | T61 | 图纸数量/尺寸/图层/编号/装配/文档一致性；区分名义/实测/放行 |
+| T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（建议新会话） | BLOCKED | 最终 R2.2.2（T58）；用户 R3 任务书 | 混合木壳、角件承力、PVA/连接、内部工程化、公差参数、DXF/SVG/STEP/PDF、板件清单/排版、装配文档、完整验证；**切雕分层按 `docs/r3-layer-spec.md`** |
+| T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | BLOCKED | T61 | 图纸数量/尺寸/图层/编号/装配/文档一致性；**切雕层零混层**；区分名义/实测/放行 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
