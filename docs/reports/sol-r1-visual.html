@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Sol R1 元件模型库 · 哈基维利</title>
+<style>
+  :root {
+    --ink: #18262e; --muted: #4a606c; --navy: #142a38; --paper: #fff;
+    --canvas: #e9edf0; --line: #d5e0e5; --fog: #f1f5f7;
+    --blue: #236583; --teal: #287265; --orange: #a84b21;
+    --lime: #d8ed9b; --warm: #fff1e4;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    color: var(--ink); font-family: system-ui, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.62;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); }
+  a { color: var(--blue); text-underline-offset: .2em; }
+  a:hover { color: var(--orange); }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+  p, figure, dl, table { margin: 0; }
+  ol, ul { margin-block: 0; }
+  h1, h2, h3 { margin: 0; line-height: 1.22; }
+  img { max-width: 100%; vertical-align: middle; }
+  code, .mono, .folio, .section-id, .tag { font-family: var(--mono); }
+  .report { max-width: 1200px; margin: 28px auto; padding-inline: 24px; }
+  .sheet { margin-block: 16px; background: var(--paper); padding: clamp(23px, 4vw, 56px); }
+  .topbar, .folio, .section-head, .masthead, .hero-visual figcaption {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .topbar { padding: 8px 3px; font-size: .83rem; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 750; }
+  .brand svg { width: 25px; height: 25px; }
+  .topbar nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .topbar nav a { text-decoration: none; font-weight: 650; }
+  .masthead { margin-bottom: 12px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+  .masthead .mono { letter-spacing: .08em; }
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch;
+    color: #f5faff; background: var(--navy); border: 1px solid var(--navy);
+    border-radius: 13px; overflow: hidden;
+  }
+  .hero-copy { padding: clamp(23px, 3.6vw, 44px); align-self: center; }
+  .hero h1 { font-size: clamp(2.5rem, 5.2vw, 4.9rem); letter-spacing: -.055em; }
+  .hero h1 span { display: block; }
+  .hero h1 span:first-child { color: var(--lime); font-family: var(--mono); font-size: .64em; letter-spacing: -.04em; margin-bottom: 6px; }
+  .hero-copy p { color: #d1e3eb; margin-top: 15px; max-width: 29em; }
+  .hero-visual {
+    display: grid; align-content: center; min-width: 0; padding: 16px 20px;
+    background-color: #e3edf2;
+    background-image: linear-gradient(#20475913 1px, transparent 1px), linear-gradient(90deg, #20475913 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .hero-visual img { width: 100%; height: auto; aspect-ratio: 821 / 470; object-fit: cover; mix-blend-mode: multiply; }
+  .hero-visual figcaption { color: #274455; font-size: .72rem; font-weight: 650; }
+  .identity { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .identity > div { background: var(--fog); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .identity > div:first-child { border-left: 4px solid var(--teal); }
+  .identity dt { font-weight: 740; font-size: .85rem; }
+  .identity dd { margin: 4px 0 0; font-size: .9rem; }
+  .identity dd .mono { font-weight: 700; }
+  .identity dd:last-child { color: var(--muted); font-size: .76rem; }
+  .tag { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: .75rem; font-weight: 750; }
+  .tag.accepted { color: #1e4e39; background: #dceec9; }
+  .tag.pending { color: #813619; background: var(--warm); }
+  .section-head { margin-bottom: 13px; }
+  .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.3rem); letter-spacing: -.035em; }
+  .section-id { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+  .block { margin-top: 25px; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .metric { border: 1px solid var(--line); background: var(--fog); border-radius: 8px; padding: 12px 13px; }
+  .metric strong { display: block; font: 750 clamp(1.8rem, 4vw, 3rem)/1.05 var(--mono); }
+  .metric b { display: block; font-size: .85rem; margin-top: 4px; }
+  .metric small, .note { display: block; color: var(--muted); font-size: .79rem; }
+  .metric small { overflow-wrap: anywhere; }
+  .note { margin-top: 9px; }
+  .split { display: grid; grid-template-columns: minmax(0, 24fr) minmax(0, 55fr); min-height: 55px; border: 1px solid #286052; border-radius: 8px; overflow: hidden; font-size: .83rem; font-weight: 710; }
+  .split > div { display: flex; align-items: center; gap: .6em; padding: 7px 13px; }
+  .split b { font: 750 1.55rem/1 var(--mono); }
+  .split .kept { background: #e2f1d1; color: #274734; }
+  .split .revised { background: #286052; color: #fff; }
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; margin-top: 10px; font-size: .84rem; }
+  .examples strong { color: var(--blue); }
+  .folio { margin-top: 26px; padding-top: 9px; border-top: 1px solid var(--line); font-size: .73rem; color: var(--muted); }
+  .folio strong { color: #873d21; letter-spacing: .055em; }
+  .section-intro { margin-bottom: 13px; color: var(--muted); max-width: 82ch; font-size: .91rem; }
+  .table-wrap { overflow-x: auto; }
+  .bbox { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .85rem; }
+  .bbox thead { background: var(--navy); color: #fff; }
+  .bbox th, .bbox td { text-align: left; vertical-align: middle; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  .bbox th:first-child { width: 27%; }
+  .bbox th:nth-child(2), .bbox th:nth-child(3) { width: 20%; }
+  .bbox tbody tr:nth-child(even) { background: var(--fog); }
+  .bbox tbody th a { font: 750 .93rem var(--mono); }
+  .bbox tbody th small { display: block; color: var(--muted); font-weight: 500; font-size: .74rem; }
+  .bbox td.mono { white-space: nowrap; font-size: .81rem; }
+  .axis { position: relative; height: 1.2em; margin-top: 2px; font: 500 .63rem var(--mono); }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .axis span:first-child { left: 0; transform: none; }
+  .axis span:nth-child(2) { left: 25%; }
+  .axis span:nth-child(3) { left: 50%; }
+  .axis span:nth-child(4) { left: 75%; }
+  .axis span:last-child { right: 0; transform: none; }
+  .bars { display: block; width: 100%; height: 20px; }
+  .bar-guides { stroke: #b9cbd4; stroke-width: 1; }
+  .bar-x { fill: var(--blue); }
+  .bar-y { fill: var(--teal); }
+  .bar-z { fill: var(--orange); }
+  .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 14px; font-size: .8rem; }
+  .swatch { display: inline-block; width: .75em; height: .75em; vertical-align: -.01em; border-radius: 2px; margin-right: .4em; border: 1px solid #0003; }
+  .swatch.x { background: var(--blue); } .swatch.y { background: var(--teal); } .swatch.z { background: var(--orange); }
+  .swatch.body { background: #5785a1; } .swatch.connector { background: #bc8545; }
+  .reading { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 14px; }
+  .reading > div { padding: 10px 13px; border-left: 3px solid var(--blue); background: var(--fog); font-size: .83rem; }
+  .reading b { display: block; color: var(--blue); }
+  .envelopes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 14px; margin-top: 9px; }
+  .envelopes > div { border-top: 1px solid var(--line); padding: 4px 0; }
+  .envelopes dt { display: inline; font: 740 .8rem var(--mono); }
+  .envelopes dd { display: inline; margin: 0; font-size: .78rem; color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+  .tile { min-width: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+  .tile a { display: block; }
+  .tile img { display: block; width: 100%; height: auto; aspect-ratio: 821 / 565; object-fit: cover; }
+  .tile figcaption { border-top: 1px solid var(--line); padding: 7px 8px; font-size: .76rem; line-height: 1.4; min-height: 57px; }
+  .tile figcaption b { display: block; font: 750 .88rem/1.3 var(--mono); color: var(--blue); }
+  .tile figcaption span { color: var(--muted); }
+  .contact { margin-top: 13px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 11px; }
+  .contact summary { color: var(--blue); font-weight: 700; cursor: pointer; font-size: .84rem; }
+  .contact img { display: block; width: 100%; height: auto; margin-top: 8px; border-top: 1px solid var(--line); }
+  .assumptions { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 10px 15px; background: var(--fog); border-radius: 8px; border: 1px solid var(--line); }
+  .assumptions svg { width: 84px; height: 84px; }
+  .assumptions svg text { font: 750 24px var(--mono); fill: var(--ink); }
+  .assumptions b { font-size: .91rem; }
+  .assumptions p { font-size: .79rem; color: var(--muted); margin-top: 3px; }
+  .swatch.low { background: var(--orange); } .swatch.medium { background: var(--blue); } .swatch.high { background: var(--teal); }
+  .risks { padding: 0; list-style: none; margin-top: 10px; }
+  .risks li { display: grid; grid-template-columns: minmax(104px, 22%) 1fr; gap: 8px 12px; border-top: 1px solid var(--line); padding: 7px 0; font-size: .83rem; }
+  .risks strong { display: block; line-height: 1.4; }
+  .risks small { color: var(--muted); font: .74rem var(--mono); }
+  .limits { background: var(--warm); border-left: 4px solid var(--orange); padding: 10px 13px; margin-top: 12px; }
+  .limits h3 { color: #84391d; font-size: 1rem; }
+  .limits p { font-size: .82rem; margin-top: 4px; }
+  .sources { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 13px; font-size: .81rem; }
+  .sources li { padding-top: 3px; border-top: 1px solid var(--line); }
+  .sources a { font-weight: 650; }
+  @media (max-width: 780px) {
+    .report { margin-block: 8px; padding-inline: 12px; }
+    .bbox { min-width: 650px; }
+    .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 540px) {
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .topbar nav { gap: 6px 12px; }
+    .hero, .identity, .examples, .reading, .sources { grid-template-columns: 1fr; }
+    .hero-visual { padding: 9px 14px; }
+    .metrics, .envelopes, .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .split > div { flex-wrap: wrap; align-content: center; gap: 3px 7px; padding-inline: 8px; }
+    .risks li { grid-template-columns: 1fr; gap: 2px; }
+    .folio { align-items: flex-start; }
+  }
+  @page { size: A4 portrait; margin: 13mm; }
+  @media print {
+    :root { font-size: 13px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    body { background: white; }
+    .topbar { display: none; }
+    .report { margin: 0; padding: 0; max-width: none; }
+    .sheet { padding: 0; margin: 0; background: transparent; }
+    .sheet + .sheet { break-before: page; }
+    .masthead { margin-bottom: 9px; }
+    .hero { grid-template-columns: 1.15fr 1fr; }
+    .hero h1 { font-size: 3.65rem; }
+    .hero-copy { padding: 20px; }
+    .hero-visual { padding: 8px 13px; }
+    .identity, .examples, .reading, .sources { grid-template-columns: 1fr 1fr; }
+    .identity > div, .metric { padding: 8px 10px; }
+    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .metric strong { font-size: 2.4rem; }
+    .section-head h2 { font-size: 2rem; }
+    .block { margin-top: 19px; }
+    .section-head { margin-bottom: 9px; }
+    .bbox { min-width: 0; }
+    .table-wrap { overflow: visible; }
+    .bbox th, .bbox td { padding: 5px 7px; }
+    .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .envelopes { grid-template-columns: repeat(3, 1fr); }
+    .risks li { grid-template-columns: minmax(104px, 22%) 1fr; }
+    .contact { padding: 7px 10px; }
+    .contact summary { display: none; }
+    .folio { margin-top: 18px; }
+    .metric, .identity, .split, .limits, .tile, .contact, tr, .risks li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="report">
+  <header class="topbar">
+    <span class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+      </svg>
+      哈基维利 · 工程档案
+    </span>
+    <nav aria-label="报告目录">
+      <a href="#overview">验收</a><a href="#dimensions">外廓</a><a href="#gallery">图册</a><a href="#g2">来料风险</a><a href="#evidence">证据</a>
+    </nav>
+  </header>
+
+  <section class="sheet" id="overview" aria-labelledby="title">
+    <div class="masthead"><span>哈基维利 · V1</span><time class="mono" datetime="2026-12-12">2026-12-12 UTC</time></div>
+    <div class="hero">
+      <div class="hero-copy">
+        <h1 id="title"><span>Codex Sol R1</span><span>元件模型库</span></h1>
+        <p>9 类元件与 1 个组合条目。模型库已通过 G1，可供 Astra 开展可逆布局研究。G2 关键尺寸待来料复核。</p>
+      </div>
+      <figure class="hero-visual">
+        <img src="../preview/codex-sol/M01_M02.png" width="821" height="860" alt="M01 开发板与 M02 扩展底板的组合 STEP 预览">
+        <figcaption><span class="mono">M01_M02</span><span>开发板与底板组合 · STEP 预览</span></figcaption>
+      </figure>
+    </div>
+
+    <dl class="identity" aria-label="模型库与本报告的运行身份">
+      <div>
+        <dt>来源模型库 <span class="tag accepted">G1 已验收</span></dt>
+        <dd><span class="mono">gpt-6.2-sol / high</span></dd>
+        <dd>模型交付 <code>25d59b0</code> · <a href="../sol-r1-acceptance.md">lead 验收 · 2026-12-11</a> · <a href="../runs/2026-12-11-codex-sol.md">运行清单</a></dd>
+      </div>
+      <div>
+        <dt>本次可视化报告</dt>
+        <dd><span class="mono">gpt-6.2-sol / xhigh</span></dd>
+        <dd>仅整理既有证据 · <a href="../runs/2026-12-12-codex-sol-report.md">报告运行清单</a> · <code>sol/report-xhigh</code></dd>
+      </div>
+    </dl>
+
+    <div class="block">
+      <div class="section-head"><h2>G1 复验结果</h2></div>
+      <div class="metrics">
+        <div class="metric"><strong>449</strong><b>模型级检查通过</b><small>STEP 回读及规则 · 0 失败</small></div>
+        <div class="metric"><strong>79</strong><b>STEP 文件逐实体复现</b><small>临时目录重建与回读 · 0 失败</small></div>
+        <div class="metric"><strong>7</strong><b>仓库单元测试通过</b><small>Python 单元测试</small></div>
+        <div class="metric"><strong>0 / 0</strong><b>仓库数据错误 / 警告</b><small><code>tools/check_repo.py</code></small></div>
+      </div>
+      <p class="note">统计来自原轮次与 lead 验收。独立执行的 <code>pip check</code> 有 1 项声明区间差异，详见<a href="#limits">报告边界</a>。<a href="../../hardware/models/validation.md#复现环境和结果">模型验证记录</a> · <a href="../sol-r1-acceptance.md#3-独立复验结果">独立复验记录</a></p>
+    </div>
+
+    <div class="block">
+      <div class="section-head"><h2>STEP 保留与修订</h2><span class="section-id">79 文件</span></div>
+      <div class="split" aria-label="79 个 STEP 文件中，24 个保留几何，55 个按审查修订">
+        <div class="kept"><b>24</b> 保留几何</div><div class="revised"><b>55</b> 修订</div>
+      </div>
+      <div class="examples">
+        <p><strong>保留示例</strong> · P01 延用原几何，J 延用静止主体。保留文件的原 STEP <code>DATA</code> 区继续使用，文件头补制造状态标记。</p>
+        <p><strong>修订示例</strong> · M02 重建三排 I/O 及两侧线束，J 补连续运动包络，D01 背面连接器贴合 PCB 底面，E01 补侧向 I²C 线束占位。</p>
+      </div>
+      <p class="note">基准为 DSH preliminary。几何比较采用逐实体边界、质心、体积和拓扑计数。<a href="../../hardware/models/validation.md#逐类审查与变更">逐类审查及变更</a></p>
+    </div>
+    <footer class="folio"><strong>NOT FOR FABRICATION</strong><span>Sol R1 · 验收</span></footer>
+  </section>
+
+  <section class="sheet" id="dimensions" aria-labelledby="dimensions-title">
+    <div class="masthead"><span>哈基维利 · Sol R1</span><span class="mono">25d59b0</span></div>
+    <div class="section-head"><h2 id="dimensions-title">元件包围盒</h2><span class="section-id">10 条 · mm</span></div>
+    <p class="section-intro">按各条目的局部 CAD 轴读取 X × Y × Z。PCB 底面为 Z=0，+Z 朝元件面。无 PCB 件以底面为基准。尺寸取自模型包围盒，可信度随各条目的输入和占位假设而异。</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="可横向滚动的外廓表">
+      <table class="bbox" aria-label="10 个 Sol R1 条目的名义 Body 和材料包围盒，单位 mm">
+        <thead>
+          <tr><th scope="col">元件 / 材料 STEP</th><th scope="col">Body (mm)</th><th scope="col">材料 (mm)</th><th scope="col">材料各轴 · 同尺比较<div class="axis" aria-hidden="true"><span>0</span><span>30</span><span>60</span><span>90</span><span>120</span></div></th></tr>
+        </thead>
+        <tbody>
+          <tr data-component="M01">
+            <th scope="row"><a href="../../hardware/models/step/M01_esp32_devboard.step">M01</a><small>ESP32 30P 开发板</small></th>
+            <td class="mono">51.1 × 28.3 × 4.7</td><td class="mono">51.1 × 28.3 × 7.7</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="51.1" height="4"/>
+                <rect class="bar-y" y="8" width="28.3" height="4"/>
+                <rect class="bar-z" y="15" width="7.7" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="M02">
+            <th scope="row"><a href="../../hardware/models/step/M02_esp32s_expansion_board.step">M02</a><small>ESP32S 30P 扩展底板</small></th>
+            <td class="mono">65.8 × 51.3 × 8.6</td><td class="mono">65.8 × 51.3 × 12.6</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="65.8" height="4"/>
+                <rect class="bar-y" y="8" width="51.3" height="4"/>
+                <rect class="bar-z" y="15" width="12.6" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="M01_M02">
+            <th scope="row"><a href="../../hardware/models/step/M01_M02_assembly.step">M01_M02</a><small>开发板与底板组合</small></th>
+            <td class="mono">65.8 × 51.3 × 18.3</td><td class="mono">65.8 × 51.3 × 18.3</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="65.8" height="4"/>
+                <rect class="bar-y" y="8" width="51.3" height="4"/>
+                <rect class="bar-z" y="15" width="18.3" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="J">
+            <th scope="row"><a href="../../hardware/models/step/J_ps2_joystick.step">J</a><small>PS2 双轴摇杆</small></th>
+            <td class="mono">33.4 × 26.8 × 29.5</td><td class="mono">38.4 × 26.8 × 29.5</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="38.4" height="4"/>
+                <rect class="bar-y" y="8" width="26.8" height="4"/>
+                <rect class="bar-z" y="15" width="29.5" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="K">
+            <th scope="row"><a href="../../hardware/models/step/K_tactile_button_module.step">K</a><small>三针实体按钮</small></th>
+            <td class="mono">19.9 × 13.3 × 15</td><td class="mono">24.9 × 13.3 × 15</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="24.9" height="4"/>
+                <rect class="bar-y" y="8" width="13.3" height="4"/>
+                <rect class="bar-z" y="15" width="15" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="L01">
+            <th scope="row"><a href="../../hardware/models/step/L01_traffic_light_module.step">L01</a><small>异形三色灯板</small></th>
+            <td class="mono">55.7 × 21.4 × 12.8</td><td class="mono">60.7 × 21.4 × 12.8</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="60.7" height="4"/>
+                <rect class="bar-y" y="8" width="21.4" height="4"/>
+                <rect class="bar-z" y="15" width="12.8" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="A01">
+            <th scope="row"><a href="../../hardware/models/step/A01_active_buzzer.step">A01</a><small>有源蜂鸣器</small></th>
+            <td class="mono">18.5 × 15.6 × 10.1</td><td class="mono">22.5 × 15.6 × 10.1</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="22.5" height="4"/>
+                <rect class="bar-y" y="8" width="15.6" height="4"/>
+                <rect class="bar-z" y="15" width="10.1" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="D01">
+            <th scope="row"><a href="../../hardware/models/step/D01_tft_40_st7796s.step">D01</a><small>4.0 英寸 IPS SPI 屏</small></th>
+            <td class="mono">108.04 × 61.74 × 4.6</td><td class="mono">108.04 × 61.74 × 10.1</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="108.04" height="4"/>
+                <rect class="bar-y" y="8" width="61.74" height="4"/>
+                <rect class="bar-z" y="15" width="10.1" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="E01">
+            <th scope="row"><a href="../../hardware/models/step/E01_pcf8574t_red_board.step">E01</a><small>PCF8574T 红板</small></th>
+            <td class="mono">37 × 16 × 4.1</td><td class="mono">42 × 16 × 11</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="42" height="4"/>
+                <rect class="bar-y" y="8" width="16" height="4"/>
+                <rect class="bar-z" y="15" width="11" height="4"/>
+              </svg>
+            </td>
+          </tr>
+          <tr data-component="P01">
+            <th scope="row"><a href="../../hardware/models/step/P01_dual_18650_holder.step">P01</a><small>双 18650 盒 · 候选</small></th>
+            <td class="mono">76.2 × 41 × 20.3</td><td class="mono">99.7 × 41 × 20.3</td>
+            <td>
+              <svg class="bars" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true">
+                <path class="bar-guides" d="M.25 0v20M30 0v20M60 0v20M90 0v20M119.75 0v20" vector-effect="non-scaling-stroke"/>
+                <rect class="bar-x" y="1" width="99.7" height="4"/>
+                <rect class="bar-y" y="8" width="41" height="4"/>
+                <rect class="bar-z" y="15" width="20.3" height="4"/>
+              </svg>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note legend"><span><i class="swatch x"></i>X 长度</span><span><i class="swatch y"></i>Y 宽度</span><span><i class="swatch z"></i>Z 高度</span><span>每组依次绘制 X / Y / Z。<a href="../../hardware/models/manifest.json">原始尺寸与局部坐标</a></span></p>
+    <div class="reading">
+      <div><b>D01 · 最大平面外廓</b>材料 X × Y 为 108.04 × 61.74 mm，Z 由 Body 的 4.6 mm 增至 10.1 mm。G2 核对屏幕背部插针与出线。</div>
+      <div><b>J · 最大静态 Z</b>材料 Z 为 29.5 mm，基准为 PCB 底面。运动与背面焊点仍需实测。</div>
+    </div>
+    <div class="block">
+      <div class="section-head"><h2>包络使用口径</h2></div>
+      <dl class="envelopes">
+        <div><dt>Body</dt><dd> 主体实体</dd></div>
+        <div><dt>Connector</dt><dd> 连接器、针脚等实体</dd></div>
+        <div><dt>Cable</dt><dd> 线束及转弯占位</dd></div>
+        <div><dt>Motion</dt><dd> 活动件运动扫掠</dd></div>
+        <div><dt>Service</dt><dd> 运行、维修工况分别处理</dd></div>
+        <div><dt>Mount</dt><dd> 安装接触面、胶区及孔位基准</dd></div>
+      </dl>
+      <p class="note">表中材料只计 Body + Connector。采用 M01_M02 组合时避免重复计入两块独立板。P01 仅为候选几何占位，装机数量为 0。<a href="../../hardware/models/README.md">模型交付契约</a></p>
+    </div>
+    <footer class="folio"><strong>NOT FOR FABRICATION</strong><span>Sol R1 · 外廓</span></footer>
+  </section>
+
+  <section class="sheet" id="gallery" aria-labelledby="gallery-title">
+    <div class="masthead"><span>哈基维利 · Sol R1</span><span class="mono">25d59b0</span></div>
+    <div class="section-head"><h2 id="gallery-title">STEP 预览图册</h2><span class="section-id">10 条</span></div>
+    <p class="section-intro">lead 从模型交付 <code>25d59b0</code> 渲染。打开任一缩略图可查看仓库原图。各图比例独立，M01 等板面的深色三角为共面着色伪影。<a href="../preview/codex-sol/README.md">预览来源与说明</a></p>
+    <p class="legend"><span><i class="swatch body"></i>蓝色 · Body</span><span><i class="swatch connector"></i>橙色 · Connector</span><span class="tag pending">仅供观察体块关系</span></p>
+    <div class="gallery">
+      <figure class="tile">
+        <a href="../preview/codex-sol/M01.png" aria-label="打开 M01 预览原图"><img src="../preview/codex-sol/M01.png" width="821" height="860" alt="ESP32 30P 开发板 STEP 预览"></a>
+        <figcaption><b>M01</b><span>ESP32 30P 开发板</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/M02.png" aria-label="打开 M02 预览原图"><img src="../preview/codex-sol/M02.png" width="821" height="860" alt="ESP32S 30P 扩展底板 STEP 预览"></a>
+        <figcaption><b>M02</b><span>ESP32S 30P 扩展底板</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/M01_M02.png" aria-label="打开 M01_M02 预览原图"><img src="../preview/codex-sol/M01_M02.png" width="821" height="860" alt="开发板与底板组合 STEP 预览"></a>
+        <figcaption><b>M01_M02</b><span>开发板与底板组合</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/J.png" aria-label="打开 J 预览原图"><img src="../preview/codex-sol/J.png" width="821" height="860" alt="PS2 双轴摇杆 STEP 预览"></a>
+        <figcaption><b>J</b><span>PS2 双轴摇杆</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/K.png" aria-label="打开 K 预览原图"><img src="../preview/codex-sol/K.png" width="821" height="860" alt="三针实体按钮 STEP 预览"></a>
+        <figcaption><b>K</b><span>三针实体按钮</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/L01.png" aria-label="打开 L01 预览原图"><img src="../preview/codex-sol/L01.png" width="821" height="860" alt="异形三色灯板 STEP 预览"></a>
+        <figcaption><b>L01</b><span>异形三色灯板</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/A01.png" aria-label="打开 A01 预览原图"><img src="../preview/codex-sol/A01.png" width="821" height="860" alt="有源蜂鸣器 STEP 预览"></a>
+        <figcaption><b>A01</b><span>有源蜂鸣器</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/D01.png" aria-label="打开 D01 预览原图"><img src="../preview/codex-sol/D01.png" width="821" height="860" alt="4.0 英寸 IPS SPI 屏 STEP 预览"></a>
+        <figcaption><b>D01</b><span>4.0 英寸 IPS SPI 屏</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/E01.png" aria-label="打开 E01 预览原图"><img src="../preview/codex-sol/E01.png" width="821" height="860" alt="PCF8574T 红板 STEP 预览"></a>
+        <figcaption><b>E01</b><span>PCF8574T 红板</span></figcaption>
+      </figure>
+      <figure class="tile">
+        <a href="../preview/codex-sol/P01.png" aria-label="打开 P01 预览原图"><img src="../preview/codex-sol/P01.png" width="821" height="860" alt="双 18650 盒 · 候选 STEP 预览"></a>
+        <figcaption><b>P01</b><span>双 18650 盒 · 候选</span></figcaption>
+      </figure>
+    </div>
+    <details class="contact" open>
+      <summary>交付总图</summary>
+      <a href="../preview/codex-sol/contact-sheet.png"><img src="../preview/codex-sol/contact-sheet.png" width="2100" height="1000" alt="原始预览总图，按顺序展示九类元件和 M01_M02 组合的 STEP 体块"></a>
+    </details>
+    <footer class="folio"><strong>NOT FOR FABRICATION</strong><span>Sol R1 · 图册</span></footer>
+  </section>
+
+  <section class="sheet" id="g2" aria-labelledby="g2-title">
+    <div class="masthead"><span>哈基维利 · Sol R1</span><span class="mono">G2 / T21</span></div>
+    <div class="section-head"><h2 id="g2-title">来料复核重点</h2><span class="tag pending">G2 待实测</span></div>
+    <div class="assumptions">
+      <svg viewBox="0 0 84 84" role="img" aria-labelledby="assumptions-title">
+        <title id="assumptions-title">72 条假设，低可信 60 条，中可信 11 条，高可信 1 条</title>
+        <g fill="none" stroke-width="7" transform="rotate(-90 42 42)">
+          <circle cx="42" cy="42" r="34" pathLength="72" stroke="var(--orange)" stroke-dasharray="60 12"/>
+          <circle cx="42" cy="42" r="34" pathLength="72" stroke="var(--blue)" stroke-dasharray="11 61" stroke-dashoffset="-60"/>
+          <circle cx="42" cy="42" r="34" pathLength="72" stroke="var(--teal)" stroke-dasharray="1 71" stroke-dashoffset="-71"/>
+        </g>
+        <text x="42" y="43" text-anchor="middle" dominant-baseline="central">72</text>
+      </svg>
+      <div>
+        <b>72 条假设均由 manifest 引用</b>
+        <p class="legend"><span><i class="swatch low"></i>低 60</span><span><i class="swatch medium"></i>中 11</span><span><i class="swatch high"></i>高 1</span></p>
+        <p>按登记的 <code>confidence</code> 计数。清单保留来源、依据、影响及回填方法。权威未知值以 <code>null</code> 记录。<a href="../../hardware/models/assumptions.json">假设登记</a></p>
+      </div>
+    </div>
+    <ol class="risks" aria-label="按面板与厚度影响列出的来料复核顺序">
+      <li><div><strong>D01 · 显示开孔</strong><small>O01</small></div><p>核对 SKU、AA 中心偏移、孔位、叠层和后部插头。AA 偏移试算仅按 PCB 外廓，Y 向余量 ±3.03 mm，尚需计入玻璃边距。材料叠层试算 7.9–13.8 mm。</p></li>
+      <li><div><strong>J / K · 操控行程</strong><small>O04 / O14</small></div><p>核对 J 的起量面、帽径、裙边、孔位与全行程，以及 K 的下压与焊点。试算采用 J 倾角 20–35°、K 下压 0.6–1.5 mm。</p></li>
+      <li><div><strong>M01 / M02 · 堆叠与线束</strong><small>O03 / O06</small></div><p>实测板厚、针座与孔位、天线位置、插头外廓及拆装空间。固定 M01 叠层，组合材料高度试算 14.8–19.2 mm，端点需复算插接与碰撞。</p></li>
+      <li><div><strong>L01 / A01 / E01 · 局部接口</strong><small>O02 / O05</small></div><p>核对 L01 灯中心与总高，A01 发声体与侧视尺寸起止面，E01 板厚、针高与针序，影响灯孔、发声孔和红板安装。</p></li>
+      <li><div><strong>P01 · 候选占位</strong><small>O07</small></div><p>如保留候选，测量插头、线束、取出空间和固定面。供电方案由老师审核。</p></li>
+    </ol>
+    <p class="note">上述范围为验证记录中的名义试算，可信度受输入假设限制。G2 同步核对来料板厚及幅面，试切参数归 G2b。<a href="../../hardware/models/validation.md#假设敏感性与来料优先级">敏感性依据</a> · <a href="../open-issues.md">未决事项</a> · <a href="../measurement-plan.md">测量计划</a></p>
+    <aside id="limits" class="limits" aria-labelledby="limits-title">
+      <h3 id="limits-title">模型级通过 · NOT FOR FABRICATION</h3>
+      <p>模型处于 <code>provisional</code> 状态。G1 覆盖生成、回读与名义几何检查。实物尺寸、整机碰撞、重心、维修与天线净空需后续验证。冻结开孔、外廓及加工放行须按任务台账完成实物和工艺复核，并经教师审核。</p>
+      <p>源库复验环境为 CadQuery 2.7.0 + OCP 7.9.3.1.1。该组合已运行回读与复现，<code>pip check</code> 记录 1 项声明区间差异（CadQuery 要求 OCP &lt;7.9）。</p>
+    </aside>
+    <div class="block" id="evidence">
+      <div class="section-head"><h2>仓库证据</h2></div>
+      <ul class="sources">
+        <li><a href="../sol-r1-acceptance.md">G1 验收记录</a> · lead 独立复验</li>
+        <li><a href="../runs/2026-12-11-codex-sol.md">原库运行清单</a> · <a href="../runs/raw/codex-sol-r1.model.json">身份摘录</a> · <a href="../runs/raw/codex-sol-r1.jsonl">原始事件</a></li>
+        <li><a href="../../hardware/models/validation.md">验证记录</a> · <a href="../../hardware/models/manifest.json">模型清单</a> · <a href="../../hardware/models/assumptions.json">假设</a></li>
+        <li><a href="../runs/2026-12-12-codex-sol-report.md">本报告运行清单</a></li>
+        <li><a href="../../hardware/models/src/build_all.py">参数化生成入口</a> · <a href="../../hardware/models/tests/check_models.py">回读</a> · <a href="../../hardware/models/tests/check_repro.py">复现</a></li>
+        <li><a href="../task-board.md">任务台账与放行门槛</a> · <a href="../../hardware/components.json">元件权威数据</a></li>
+      </ul>
+    </div>
+    <footer class="folio"><strong>NOT FOR FABRICATION</strong><span>Sol R1 · 来料与证据</span></footer>
+  </section>
+</main>
+</body>
+</html>
