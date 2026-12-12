@@ -60,6 +60,13 @@
       "rear_gap"
     ]
   },
+  "discarded": {
+    "plain_diagonal_overlap": 5.737209663248792,
+    "trimmed_gap": 2.1124708890191957,
+    "old_end_bus_gap": 0.5199999999999996,
+    "rear_full_section": 259.69284928570704,
+    "release_cable_gap": 1.4358264854667213
+  },
   "examples": [
     {
       "limit": 20,

@@ -1,0 +1,16 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "marks": 231,
+  "targets": 6944,
+  "pairs": 8020320,
+  "visible": {},
+  "assumption": "贴合垫为不透光整面，待教师确认；PVA 层按空隙。",
+  "opposite_count": 3239,
+  "excluded": [
+    "Cable",
+    "Route",
+    "J movable cap/shaft/skirt"
+  ]
+}

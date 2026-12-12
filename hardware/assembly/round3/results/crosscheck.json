@@ -1,0 +1,30 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "step_solids": 617,
+  "subassemblies": 222,
+  "original": 481,
+  "electronics_matches": 363,
+  "dxf_pairs": 147,
+  "entity_count": {
+    "CUT_OUTER": 136,
+    "MARK_POSITION": 462,
+    "CUT_INNER": 68,
+    "ENGRAVE_ART": 157,
+    "ENGRAVE_LOGO": 209
+  },
+  "internal_marks": 231,
+  "wood": 136,
+  "pages": {
+    "atlas": 14,
+    "parts": 142,
+    "nest": 5
+  },
+  "svg_edges": {
+    "F01": 2524,
+    "F02": 1594,
+    "S01": 64,
+    "S02": 210,
+    "S03": 8,
+    "S04": 8
+  }
+}

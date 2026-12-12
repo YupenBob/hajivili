@@ -1,0 +1,30 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "triangles": 206828,
+  "solids": 617,
+  "groups": [
+    0,
+    14328,
+    98860,
+    28212,
+    58220,
+    6236,
+    972
+  ],
+  "wood_parts": 136,
+  "views": [
+    "back.jpg",
+    "bottom.jpg",
+    "exploded.jpg",
+    "front-group.jpg",
+    "front.jpg",
+    "hero.jpg",
+    "left.jpg",
+    "open.jpg",
+    "right.jpg",
+    "top.jpg"
+  ],
+  "assembly": "f6887cefa572459988a8630873a672bf832e91cd5129affb1da97c7bcd844637"
+}

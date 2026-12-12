@@ -27,7 +27,8 @@
     "samples": 44,
     "ramp": 14.72,
     "slope": 0.265,
-    "rear_relief": 0.7
+    "rear_relief": 0.7,
+    "clip_y": 12.3
   },
   "fix": {
     "clear_d": 2.6,
@@ -68,7 +69,8 @@
     "harness_extra": 0,
     "bus_end": 109.2,
     "mask_pad": 0.1,
-    "mask_width": 22.8
+    "mask_width": 22.8,
+    "mask_relief": 11.8
   },
   "scenario": {
     "ply": [
