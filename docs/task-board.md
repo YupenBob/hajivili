@@ -21,7 +21,7 @@
 | G1 | 元件模型库验收 | **Codex GPT-6.2-Sol** 交付 9 类模型、脚本可复现、manifest/校验报告完整，lead 抽查通过 | **已通过 2026-12-11（Codex `gpt-6.2-sol` / high；模型级；见 `docs/sol-r1-acceptance.md`）** |
 | G2 | 来料关键尺寸实测 | 屏幕、PCF、摇杆、按键、灯、蜂鸣器、M01/M02 及来料板厚/幅面完成实测并回填；P01 仅在保留候选时测，老师否决则记录并移出 G2；**不含切缝** | 等待到货 |
 | G2b | 试切工艺参数 | T50 试切测得切缝/公差/螺丝配合，T50b 回填并修订 DXF，激光文件规则确认；在 T50b 后关闭 | 未开始 |
-| G3 | 布局方案选定 | R1 A/B 不作为最终；R2 至少三套符合标准操控的紧凑候选 + 风险比较，York/ZTY 确认 | **R2 进行中；R1 A/B 已否决为最终方案；G3 未关闭** |
+| G3 | 布局方案选定 | R1 A/B 不作为最终；R2 至少三套符合标准操控的紧凑候选 + 风险比较，York/ZTY 确认 | **R2 暂停（用户 2026-12-12）；R1 A/B 已否决；G3 未关闭** |
 | G4 | 电气安全放行 | 老师确认供电、电平、上拉、电流、电池方案 | 未开始 |
 | G5 | 纸板/无电样机 | 装配顺序、握持、维修、开孔全行程通过 | 未开始 |
 | G6 | 加工放行 | G2b 完成，T50b 修订版 DXF 单位/图层/公差审核完成，教师签字 | 未开始 |
@@ -66,7 +66,7 @@
 | T31 | R1 方案选定与冻结 | York/ZTY + lead | BLOCKED | T30；R1 A/B 否决 | R1 不选案；由 R2（T37）重新求解后再进入选案 |
 | T32 | 详细结构、侧壁、支架、预补偿 DXF、装配图 | Astra | BLOCKED | T31/R2 选案 | 参数化源、STEP、预切缝补偿 DXF 分层 1:1、爆炸图、装配说明；最终版由 T50b 修订；全程 NOT FOR FABRICATION |
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
-| T37 | Astra R2：紧凑化 + 标准操控 + ID 重构 | Codex Astra `gpt-6.2-astra` / xhigh | IN_PROGRESS | 用户 R2 任务书；G1；G2 未完成 | 至少 3 套标准十字/菱形候选；完整参数化 3D、STEP、视图、爆炸、碰撞、雕刻分层、有/无电池比较、R1 对比；`docs/astra-r2-brief.md` |
+| T37 | Astra R2：紧凑化 + 标准操控 + ID 重构 | Codex Astra `gpt-6.2-astra` / xhigh | PAUSED | 用户 R2 任务书；G1；G2 未完成 | 用户 2026-12-12 02:00 UTC 暂停；session/日志保留在 `astra/r2`（`7928813`），无设计产物 |
 | T38 | R2 总控验收 | lead | BLOCKED | T37 | 检查硬约束、真实 STEP 碰撞、三候选/Pareto、无电池比较、文件边界；不通过退回 |
 | T39 | R2 方案选定 | York/ZTY + lead | BLOCKED | T38；G2 回填后复核 | 选案并冻结 R2 外廓/布局参数；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
@@ -136,7 +136,7 @@ graph TD
 | 2 | Codex | T40/T42 固件骨架与主机仿真 | 待用户批准额度后转交 | `docs/handoffs/codex-r1.md` |
 | 3 | York/ZTY | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
 | 4 | STEM 老师 | T23 电源/电平/加工审核 | 等到货 | `docs/measurement-plan.md` 附录 |
-| 5 | Codex Astra `gpt-6.2-astra` | T37 R2 紧凑化重构 | **启动：xhigh；R1 A/B 已否决为最终** | `docs/handoffs/astra-r2.md` |
+| 5 | Codex Astra `gpt-6.2-astra` | T37 R2 紧凑化重构 | **暂停（用户 2026-12-12）；session 可恢复** | `docs/handoffs/astra-r2.md` |
 
 **Astra R1 已完成**：Codex `gpt-6.2-astra` / xhigh，9 维 4 案、2 finalist、10 类 Plan A/B/C；B 首选、A 后备。G2 实测后复核，G3 选案权在 York/ZTY + lead。
 
