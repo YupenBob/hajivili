@@ -13,5 +13,16 @@
   "approval_policy": "never",
   "command": "codex exec resume 01a26861-a637-7242-907d-83f1296454a2 -m gpt-6.3-astra -c model_reasoning_effort=xhigh (expanded scope)",
   "raw_event_log": "/home/ubuntu/hajivili-runs/raw/codex-astra-r2.2.2-63-xhigh-resume.jsonl",
-  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T03-52-39-01a26861-a637-7242-907d-83f1296454a2.jsonl"
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T03-52-39-01a26861-a637-7242-907d-83f1296454a2.jsonl",
+  "inputs": {
+    "docs/astra-r2.2.2-brief.md": "c2126ad6429f51feaed4b35d3162c4760622ffc4d66bafb55a856c63f52ca4d5",
+    "docs/handoffs/astra-r2.2.2.md": "3b6f66bb498b7ea616e488abac6ca30b5d5148674737c891f0a7c7e73bf06767",
+    "docs/requirements-r2.2.2.md": "48cd05e0206fe941fca44822996d283cbd9390dbb373c29f540d857553920527",
+    "docs/design-decisions.md": "25600e0cde404bfc533edf85bfeef87162ea8400d63f595fd364e0b40e387d96",
+    "docs/brand/star-core-h.svg": "f3678519dc378f3dc94f8253513c2a1372e3a1baee3f29f2460b0ae3d8540765",
+    "docs/references/r2/E-emblem-ref.webp": "da7d1a3d4bc92d3f85e19bbe008c3353ea87b4f15a8168669b3707349622bdb3",
+    "hardware/constraints.json": "67475f24497fb73e6471ae372fad495894708a06ac3089a6254c2ea41567ff27",
+    "hardware/assembly/round2.2.1/results/archive.json": "d94c6be33043a5e564848e5d149f95762222911d06e86d0b47b700422c1d971f",
+    "hardware/assembly/round2.2.1/results/structure.json": "9d9ebccdaa5cfd742e05c77bf55d7713a847b6ed7bffb73a90094c18bb88780e"
+  }
 }
