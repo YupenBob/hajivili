@@ -140,7 +140,7 @@
       },
       "basis": "S03 01-01 显示天线在 -X 端且覆盖本板一部分。由板端向外、向内和上下预留均为低可信度占位。",
       "impact": "天线端 15 mm 内不得布置木板/金属；影响 Astra 布局与握持区",
-      "backfill": "按模组数据手册与实测天线位置修订；净空要求由老师/数据手册确认",
+      "backfill": "按模组数据手册与实测天线位置修订；净空要求由审核方/数据手册确认",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
@@ -1103,7 +1103,7 @@
       },
       "basis": "S01/S03 表明有软引线，退出位置与直段均为示意，远端插头可独立变换；14 mm 不是实际线长。",
       "impact": "Cable 包络；不构成电气方案",
-      "backfill": "到货实测线长与插头外形；供电由老师审核（O07）",
+      "backfill": "到货实测线长与插头外形；供电由审核（O07）",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
@@ -1120,7 +1120,7 @@
       },
       "basis": "“圆头线”按常见 5.5 mm 桶形插头占位；仅几何，不代表电气兼容",
       "impact": "Cable/Connector 包络与 M02 DC 座可达性",
-      "backfill": "实测插头外径/内径/长度；电气兼容由老师确认",
+      "backfill": "实测插头外径/内径/长度；电气兼容由审核确认",
       "confidence": "low",
       "status": "provisional",
       "source_paths": [
@@ -1134,7 +1134,7 @@
       "value": null,
       "basis": "电池盒固定方式未知（无孔/耳信息）；Mount 仅底面接触面，孔不建模",
       "impact": "Mount 包络",
-      "backfill": "实物确认固定耳/孔；供电方案由老师决定",
+      "backfill": "实物确认固定耳/孔；供电方案由审核方决定",
       "confidence": "low",
       "status": "unresolved_role",
       "source_paths": [
@@ -1338,7 +1338,7 @@
       "basis": "S03 04-04 可见数处焊点；所列 XY 为分布示意。R06 定义胶粘安装；维修占位及实例间距为工程假设。",
       "impact": "背面支承、胶面避让及线束维修空间。",
       "confidence": "low",
-      "backfill": "测焊点坐标和凸出，老师确认可用粘接面及取出工况。",
+      "backfill": "测焊点坐标和凸出，审核确认可用粘接面及取出工况。",
       "status": "provisional",
       "source_paths": [
         "04_蓝色按键模块/04-04_按键模块-背面.jpg",

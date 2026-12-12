@@ -14,7 +14,7 @@
     "button_group_same_connector_direction": false,
     "button_precision_slots": false,
     "screen_center_active_area": true,
-    "teacher_approval_before_fabrication": true
+    "reviewer_approval_before_fabrication": true
   },
   "initial_search": {
     "width": [

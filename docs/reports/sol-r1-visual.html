@@ -490,12 +490,12 @@
       <li><div><strong>J / K · 操控行程</strong><small>O04 / O14</small></div><p>核对 J 的起量面、帽径、裙边、孔位与全行程，以及 K 的下压与焊点。试算采用 J 倾角 20–35°、K 下压 0.6–1.5 mm。</p></li>
       <li><div><strong>M01 / M02 · 堆叠与线束</strong><small>O03 / O06</small></div><p>实测板厚、针座与孔位、天线位置、插头外廓及拆装空间。固定 M01 叠层，组合材料高度试算 14.8–19.2 mm，端点需复算插接与碰撞。</p></li>
       <li><div><strong>L01 / A01 / E01 · 局部接口</strong><small>O02 / O05</small></div><p>核对 L01 灯中心与总高，A01 发声体与侧视尺寸起止面，E01 板厚、针高与针序，影响灯孔、发声孔和红板安装。</p></li>
-      <li><div><strong>P01 · 候选占位</strong><small>O07</small></div><p>如保留候选，测量插头、线束、取出空间和固定面。供电方案由老师审核。</p></li>
+      <li><div><strong>P01 · 候选占位</strong><small>O07</small></div><p>如保留候选，测量插头、线束、取出空间和固定面。供电方案由审核。</p></li>
     </ol>
     <p class="note">上述范围为验证记录中的名义试算，可信度受输入假设限制。G2 同步核对来料板厚及幅面，试切参数归 G2b。<a href="../../hardware/models/validation.md#假设敏感性与来料优先级">敏感性依据</a> · <a href="../open-issues.md">未决事项</a> · <a href="../measurement-plan.md">测量计划</a></p>
     <aside id="limits" class="limits" aria-labelledby="limits-title">
       <h3 id="limits-title">模型级通过 · NOT FOR FABRICATION</h3>
-      <p>模型处于 <code>provisional</code> 状态。G1 覆盖生成、回读与名义几何检查。实物尺寸、整机碰撞、重心、维修与天线净空需后续验证。冻结开孔、外廓及加工放行须按任务台账完成实物和工艺复核，并经教师审核。</p>
+      <p>模型处于 <code>provisional</code> 状态。G1 覆盖生成、回读与名义几何检查。实物尺寸、整机碰撞、重心、维修与天线净空需后续验证。冻结开孔、外廓及加工放行须按任务台账完成实物和工艺复核，并经审核。</p>
       <p>源库复验环境为 CadQuery 2.7.0 + OCP 7.9.3.1.1。该组合已运行回读与复现，<code>pip check</code> 记录 1 项声明区间差异（CadQuery 要求 OCP &lt;7.9）。</p>
     </aside>
     <div class="block" id="evidence">
