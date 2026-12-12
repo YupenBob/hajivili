@@ -1,0 +1,138 @@
+Sat Dec 12 04:07:36 UTC 2026
+T44 • NOT FOR FABRICATION
+/tmp/hajivili-codex-r1-venv/bin/python 3.10.12 (main, Dec  2 2026, 15:13:05) [GCC 11.4.0] 2.7.0 7.9.3.1 1.15.3 2.2.6 12.3.0
+[C12] start
+[C14] start
+[C15] start
+[S14] start
+C12 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 747, 'false_positive': 639, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+C12 {'module': [0.9334, 'D01/Body.1', 'Up/Cable.1'], 'material': [0.9373, 'X/Body.1', 'Y/Body.1'], 'motion': [4.5192, 'X/Body.1', 'Y/Motion.2'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [0.9424, 'Left/Cable.1', 'Frame/Shell.1'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+C12 {'volume_cm3': 1041.822, 'face_mm2': 25724, 'active_pct': 18.078, 'projected_pitch': 16.971, 'reach': 54.896499888426405, 'wood_area_eq_mm2': 73537.69, 'wood_count': 55, 'wood_cg': [109.05, 59.0, 21.73], 'mass_cases': [{'g': 157.48, 'xyz': [109.48, 61.48, 13.95], 'delta': [0.48, 2.48, -6.3]}, {'g': 233.54, 'xyz': [109.32, 61.18, 13.82], 'delta': [0.32, 2.18, -6.43]}, {'g': 309.6, 'xyz': [109.24, 61.02, 13.76], 'delta': [0.24, 2.02, -6.49]}], 'no_ballast': {'g': 233.54, 'xyz': [109.32, 61.18, 13.82], 'delta': [0.32, 2.18, -6.43]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 5.670562748477142, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+[C12] exit=0
+C14 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+C14 {'module': [2.0585, 'X/Body.1', 'A/Body.1'], 'material': [2.0585, 'X/Body.1', 'A/Body.1'], 'motion': [4.133, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [2.0547, 'Up/Cable.1', 'Frame/Shell.1'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+C14 {'volume_cm3': 1051.38, 'face_mm2': 25960, 'active_pct': 17.914, 'projected_pitch': 19.799, 'reach': 57.44977371582938, 'wood_area_eq_mm2': 74233.45, 'wood_count': 55, 'wood_cg': [110.05, 59.0, 21.71], 'mass_cases': [{'g': 157.96, 'xyz': [110.48, 61.47, 13.96], 'delta': [0.48, 2.47, -6.29]}, {'g': 234.23, 'xyz': [110.32, 61.17, 13.84], 'delta': [0.32, 2.17, -6.41]}, {'g': 310.5, 'xyz': [110.24, 61.02, 13.78], 'delta': [0.24, 2.02, -6.47]}], 'no_ballast': {'g': 234.23, 'xyz': [110.32, 61.17, 13.84], 'delta': [0.32, 2.17, -6.41]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+[C14] exit=0
+C15 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 713, 'false_positive': 605, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+C15 {'module': [2.1666, 'J-R/Motion.1', 'B/Body.1'], 'material': [2.2517, 'B/Body.1', 'Y/Body.1'], 'motion': [2.1666, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [2.1, 'M/Body.1', 'Frame/Shell.1'], 'mounts': [2.141, 'Up/Cable.2', 'J-L/Rail.2'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+C15 {'volume_cm3': 1041.822, 'face_mm2': 25724, 'active_pct': 18.078, 'projected_pitch': 21.213, 'reach': 58.956350802945735, 'wood_area_eq_mm2': 73659.39, 'wood_count': 55, 'wood_cg': [109.05, 59.0, 21.72], 'mass_cases': [{'g': 157.56, 'xyz': [109.48, 61.48, 13.95], 'delta': [0.48, 2.48, -6.3]}, {'g': 233.66, 'xyz': [109.32, 61.17, 13.82], 'delta': [0.32, 2.17, -6.43]}, {'g': 309.76, 'xyz': [109.24, 61.02, 13.76], 'delta': [0.24, 2.02, -6.49]}], 'no_ballast': {'g': 233.66, 'xyz': [109.32, 61.17, 13.82], 'delta': [0.32, 2.17, -6.43]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 9.913203435596426, 'overall_z': 52.7, 'measured_trim_mass': None} 481 STEP OK
+[C15] exit=0
+S14 NOT FOR FABRICATION
+! ['J-L/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-L/Motion.1', 'Face/Shade.1', 430.49244, None]
+! ['J-L/Motion.3', 'Face/Shell.1', 54.84363, None]
+! ['J-R/Motion.1', 'Face/Shell.1', 521.85568, None]
+! ['J-R/Motion.1', 'Face/Shade.2', 430.49244, None]
+! ['J-R/Motion.3', 'Face/Shell.1', 54.84363, None]
+{'pairs': 126800, 'common': 732, 'false_positive': 623, '本束端接': 21, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 50}
+S14 {'module': [0.93, 'D01/Cable.1', 'L01/Body.1'], 'material': [1.1191, 'Up/Body.1', 'Right/Body.1'], 'motion': [1.1238, 'J-L/Motion.1', 'Up/Body.1'], 'antenna': [0.93, 'D01/Cable.1', 'M/Normal.4'], 'skin': [1.1189, 'A/Cable.1', 'Frame/Shell.1'], 'mounts': [0.9814, 'B/Cable.2', 'J-R/Rail.1'], 'routes': [1.1, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1'], 'coarse_face': [0.0, 'J-L/Motion.1', 'Face/Shell.1']} (0.4, 'Face/Shell.1', 'D01/Body.2')
+S14 {'volume_cm3': 963.01, 'face_mm2': 24380, 'active_pct': 19.075, 'projected_pitch': 19.799, 'reach': 56.11880700798976, 'wood_area_eq_mm2': 69561.81, 'wood_count': 55, 'wood_cg': [106.04, 57.48, 21.28], 'mass_cases': [{'g': 154.69, 'xyz': [106.49, 59.81, 13.55], 'delta': [0.49, 2.31, -6.2]}, {'g': 229.56, 'xyz': [106.33, 59.52, 13.43], 'delta': [0.33, 2.02, -6.32]}, {'g': 304.43, 'xyz': [106.25, 59.37, 13.38], 'delta': [0.25, 1.87, -6.37]}], 'no_ballast': {'g': 229.56, 'xyz': [106.33, 59.52, 13.43], 'delta': [0.33, 2.02, -6.32]}, 'measured_mass': None, 'measured_cg': None, 'cap_gap': 8.49898987322333, 'overall_z': 51.7, 'measured_trim_mass': None} 481 STEP OK
+[S14] exit=0
+[J] start
+[keys] start
+[views] start
+J [{'zone': 'panel', 'Z': [0, 2], 'bore_R': 14.25, 'sweep_R': [12.693305322097945, 7.723527487900686, 13.09493567845109], 'clearance': 1.1550643215489096}, {'zone': 'throat', 'Z': [1.0, 2], 'bore_R': 13.4, 'sweep_R': [12.693305322097945, 7.0233199496909755, None], 'clearance': 0.7066946779020551}, {'zone': 'flange', 'Z': [2, 3.3], 'bore_R': 13.6, 'sweep_R': [12.861181905252721, None, None], 'clearance': 0.7388180947472787}] [{'zone': 'panel', 'Z': [0, 2], 'bore_R': 14.25, 'sweep_R': [12.773801313626262, 8.07363125700554, 13.445039447555947], 'clearance': 0.8049605524440526}, {'zone': 'throat', 'Z': [1.0, 2], 'bore_R': 13.4, 'sweep_R': [12.773801313626262, 7.37342371879583, None], 'clearance': 0.6261986863737388}, {'zone': 'flange', 'Z': [2, 3.3], 'bore_R': 13.6, 'sweep_R': [12.890306435457616, 6.673216180586121, None], 'clearance': 0.7096935645423841}] [{'deg': 0, 'skirt_minor_R': 12.9, 'V': 5.1, 'panel': 1.3499999999999996, 'lip': 0.5}, {'deg': 20, 'skirt_minor_R': 12.122034808138219, 'V': 5.877965191861781, 'panel': 2.1279651918617812, 'lip': 1.2779651918617816}, {'deg': 25, 'skirt_minor_R': 11.691370452772784, 'V': 6.308629547227216, 'panel': 2.5586295472272162, 'lip': 1.7086295472272166}, {'deg': 35, 'skirt_minor_R': 10.567061371327995, 'V': 7.432938628672005, 'panel': 3.682938628672005, 'lip': 2.8329386286720055}]
+[J] exit=0
+PCB only {'C12': {'contact': np.float64(11.298671442115438), 'pcb_gap2': np.float64(12.795184215905564), 'below_contact_001': {'pair': ['Up/Body.1', 'Right/Body.1'], 'volume_mm3': 0.2581748634233748, 'aabb_overlap': [11.590021872957724, 8.89157728607573, 1.5000000000000018], 'gap': 0}, 'at_gap2': {'pair': ['Up/Body.1', 'Right/Body.1'], 'volume_mm3': 0, 'aabb_overlap': [10.0835090991676, 7.385064512285609, 1.5000000000000018], 'gap': 2.0000000000000018}}, 'C14': {'contact': np.float64(12.320417160514644), 'pcb_gap2': np.float64(13.95226049303314), 'below_contact_001': {'pair': ['Up/Body.1', 'Right/Body.1'], 'volume_mm3': 0.1730615990191922, 'aabb_overlap': [6.196261390171344, 9.093088085280925, 1.5000000000000018], 'gap': 0}, 'at_gap2': {'pair': ['Up/Body.1', 'Right/Body.1'], 'volume_mm3': 0, 'aabb_overlap': [4.554418057652846, 7.451244752762435, 1.5000000000000018], 'gap': 1.9999999999999956}}}
+V_rot_12_0 16 28.365000000000066
+V_rot_12_1 20 9.455000000000032
+V_rot_12_2 16 0
+C14_rot_12_0 8 5.674214162023184
+C14_rot_12_1 8 1.8914047206743885
+C14_rot_12_2 0 0
+C12_0 0 0
+C12_1 0 0
+C12_2 0 0
+C14_0 0 0
+C14_1 0 0
+C14_2 0 0
+SAT 218 118 12 {'seed': 2, 'gap': 0.9375514442969877, 'angles_xyj': [-25.91277400477029, 64.08722125888684, 154.08723271362865, -115.91276893200816, 29.486202998359673, 39.65743098356007, 35.5], 'generations': 324}
+SAT 218 118 13 {'seed': 4, 'gap': 1.4099524915643045, 'angles_xyj': [-161.1005402535184, -71.10057700247137, 18.899747076200573, 108.89951781636665, 28.721994047490337, 41.753045142236886, 35.5], 'generations': 327}
+SAT 218 118 14 {'seed': 4, 'gap': 1.8144249119260856, 'angles_xyj': [-166.3159344014365, -76.31661108743997, 13.734727224413735, 103.689088342925, 29.4433492201062, 39.1552653759981, 35.5], 'generations': 356}
+SAT 218 118 14.5 {'seed': 1, 'gap': 2.0477521864347406, 'angles_xyj': [-154.18216456736994, -76.09205105829409, 12.141415644647381, 101.76027466664561, 28.616713986419366, 38.43851296325079, 35.5], 'generations': 400}
+SAT 218 118 15 {'seed': 1, 'gap': 2.2524414328636144, 'angles_xyj': [-156.136946163265, -79.30509645159951, 14.064524167443892, 99.74715363425314, 29.068191695687016, 38.58114399031701, 35.5], 'generations': 301}
+SAT 220 118 12 {'seed': 1, 'gap': 1.067109315290045, 'angles_xyj': [-27.29897858540376, 62.701022548183666, 152.70102255395892, -117.29897785186357, 30.12500028322748, 39.520203827117506, 35.5], 'generations': 197}
+SAT 220 118 13 {'seed': 2, 'gap': 1.6452037855929262, 'angles_xyj': [-20.618834633761104, 69.38110366516534, 159.38093050310093, -110.61879967426486, 29.1733368811253, 38.9319544964371, 35.5], 'generations': 326}
+SAT 220 118 14 {'seed': 1, 'gap': 2.0589238853156395, 'angles_xyj': [-164.9274318512898, -74.92757593804426, 15.074634956602129, 105.07333713216688, 29.62413506505203, 39.113943686118546, 35.5], 'generations': 337}
+SAT 220 118 14.5 {'seed': 4, 'gap': 2.275794527049012, 'angles_xyj': [-155.30829033977912, -75.12949030150298, 13.192963441457785, 102.94284556089299, 28.990438869202663, 38.64643691566841, 35.5], 'generations': 400}
+SAT 220 118 15 {'seed': 0, 'gap': 2.5124797943483124, 'angles_xyj': [-157.2086767440876, -78.00444305005472, 12.964088198004976, 101.09311150255999, 29.451294311340366, 38.81821289849601, 35.5], 'generations': 342}
+SAT 216 118 12 {'seed': 3, 'gap': 0.7122417117076703, 'angles_xyj': [-23.708532134173314, 66.29146995858667, 156.2914717998255, -113.70852941515552, 28.433728103561336, 38.25446553127107, 35.5], 'generations': 310}
+SAT 216 118 13 {'seed': 4, 'gap': 1.1747011348097587, 'angles_xyj': [-162.72049501338284, -72.72051814897978, 17.279558724576532, 107.27955898878447, 28.607766230139333, 40.24600598852794, 35.5], 'generations': 350}
+SAT 216 118 14 {'seed': 2, 'gap': 1.575343158037314, 'angles_xyj': [-158.9789683647317, -76.35477320676648, 18.019784967845347, 106.25517587274291, 28.698302998033544, 40.191459099284685, 35.5], 'generations': 206}
+SAT 216 118 14.5 {'seed': 1, 'gap': 1.8248409406376878, 'angles_xyj': [-153.03185045359967, -77.04160779646004, 11.40339357610435, 100.62603696763698, 28.235192743441488, 38.23759026555507, 35.5], 'generations': 400}
+SAT 216 118 15 {'seed': 2, 'gap': 1.960702385710957, 'angles_xyj': [-154.94864232489795, -80.83162801498086, 15.103402074272099, 98.19159387894464, 28.629855466645335, 38.31467953775859, 35.5], 'generations': 350}
+SAT 212 115 12 {'seed': 2, 'gap': 0.2616221575235542, 'angles_xyj': [-160.15080403553705, -70.1508074280558, 19.84919824179196, 109.84919894100996, 27.493295735085734, 37.90708017462343, 35.3], 'generations': 375}
+SAT 212 115 13 {'seed': 3, 'gap': 0.7041982170604868, 'angles_xyj': [-165.72435245346946, -75.72436546520957, 14.27572397362836, 104.27567512455141, 28.307815146600642, 40.260795209702096, 35.3], 'generations': 381}
+SAT 212 115 14 {'seed': 2, 'gap': 1.1189104748701917, 'angles_xyj': [-155.32421859074094, -77.98229421664664, 32.64529746851461, 106.09531038096597, 27.83554704852765, 37.627597035188224, 35.3], 'generations': 361}
+SAT 212 115 14.5 {'seed': 0, 'gap': 1.2164000427325732, 'angles_xyj': [-24.129566762169194, 69.31576802580601, 40.98986072108858, -98.46692342548475, 25.97980193230315, 37.28559285174103, 35.3], 'generations': 400}
+SAT 212 115 15 {'seed': 0, 'gap': 1.2446574370812096, 'angles_xyj': [-22.04018671055294, 70.97081500814468, 40.75485525912165, -94.20053240936682, 25.715477652811295, 37.745140426532444, 35.3], 'generations': 364}
+[keys] exit=0
+art A {'led': 0.522, 'sound': 2.43, 'controls': 0.57, 'sticks': 0.835, 'display': 0.59}
+hero
+front
+inside
+open
+side
+back
+explode
+boards
+carrier
+art B {'led': 0.522, 'sound': 1.691, 'controls': 0.57, 'sticks': 0.5, 'display': 0.59}
+art C {'led': 0.522, 'sound': 1.331, 'controls': 0.57, 'sticks': 0.7, 'display': 0.59}
+[views] exit=0
+review NOT FOR FABRICATION
+STEP V 477 cf8248e99c031a52f747154c87f5189224122a43dfbacdc238fcacb656fac10a
+STEP C14 481 c707d8fcd4dde8cef1a83553b443cac158d51da10545a7d75e30c516f5376003
+STEP C15 481 e1c37a38ebf528134d8f76766746f7aa45421fe29afd07eed6747915cdd0ad61
+STEP C12 481 4e17cf58e11cde598c2043d814b867db73f6f40d58de40113844963b4ad38a3c
+STEP S14 481 98a41692d5ad7551cbb7f1ce8fe514bcdb6581b960454f1a5e63a0a06fd4475d
+NOT FOR FABRICATION 5 STEP / 4 candidates / 3 SVG / 20 PNG / 150000 J points OK
+Sat Dec 12 04:11:07 UTC 2026
+rebuild exit=0
+{'pairs': 126800, 'common': 717, 'false_positive': 609, '本束端接': 19, '安装参考': 30, '声光窗木桥': 2, 'clash': 6, '同束合流': 51}
+C14 / fixed angles, radius 13.95226049303314 nearest {'module': [2.0, 'A/Body.1', 'B/Body.1'], 'material': [2.0, 'A/Body.1', 'B/Body.1'], 'motion': [4.1791, 'J-R/Motion.1', 'B/Body.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'skin': [2.0547, 'Up/Cable.1', 'Frame/Shell.1'], 'mounts': [2.25, 'D01/Mount.1', 'M/Rail.1'], 'face': [0.0, 'J-L/Motion.1', 'Face/Shell.1'], 'routes': [2.6, 'M/Normal.4', 'Signals/Route.14'], 'carrier': [0.0, 'M/Crossrail.1', 'E01/Seat.1'], 'ports': [1.0, 'M/Normal.1', 'Frame/Shell.1']} drift [(-0.5, 1.5585099145433072), (-0.25, 1.8085099145433077), (-0.1, 1.9585099145433043), (0, 2.0585099145433046), (0.1, 2.158509914543304), (0.25, 2.308509914543305), (0.5, 2.5585099145433015)]
+boundary exit=0
+STEP V 477 cf8248e99c031a52f747154c87f5189224122a43dfbacdc238fcacb656fac10a
+STEP C14 481 c707d8fcd4dde8cef1a83553b443cac158d51da10545a7d75e30c516f5376003
+STEP C15 481 e1c37a38ebf528134d8f76766746f7aa45421fe29afd07eed6747915cdd0ad61
+STEP C12 481 4e17cf58e11cde598c2043d814b867db73f6f40d58de40113844963b4ad38a3c
+STEP S14 481 98a41692d5ad7551cbb7f1ce8fe514bcdb6581b960454f1a5e63a0a06fd4475d
+NOT FOR FABRICATION 5 STEP / 4 candidates / 3 SVG / 20 PNG / 150000 J points OK
+verify exit=0
+front preview/compare-front.png
+hero preview/compare-hero.png
+inside preview/compare-inside.png
+side preview/compare-side.png
+open preview/compare-open.png
+back preview/compare-back.png
+explode preview/compare-explode.png
+boards preview/compare-boards.png
+carrier preview/compare-carrier.png
+section section.svg
+art preview/C14-front-A.png
+toggle OK A
+toggle OK B
+toggle OK C
+mobile OK []
+browser_check exit=0

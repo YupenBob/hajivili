@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T44 · R2.1 评审 | NOT FOR FABRICATION</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1380px;padding:26px 4%;background:#f6f5f0;color:#243c45;font:16px/1.6 system-ui,sans-serif}
+header,nav,#pick,#layers{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #c3c7bb;padding-bottom:12px}
+h1{font-size:24px;margin:0}strong,a{color:#a53f21}strong{font-size:14px;letter-spacing:1.5px}
+nav{margin:18px 0 0}button{font:inherit;border:1px solid #bbc2b8;border-radius:6px;background:transparent;padding:5px 13px;cursor:pointer;color:inherit}
+button[aria-pressed=true]{background:#233e48;color:white;border-color:#233e48}
+button:hover{border-color:#b34e28}#pick{margin-top:14px}label{padding:2px 6px;cursor:pointer}#layers{font-size:14px}
+img,svg{display:block;margin:12px auto;width:100%;height:auto;max-height:78vh;object-fit:contain}
+[hidden]{display:none!important}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}
+td,th{padding:9px 12px;border-bottom:1px solid #ccc}tr:nth-child(2) td{background:#e3ebe6;font-weight:bold}
+td:first-child,th:first-child{text-align:left}section{overflow-x:auto}p{color:#526870;font-size:15px}
+</style>
+<header><h1>哈基维利　/　R2.1 评审</h1><strong>NOT FOR FABRICATION</strong></header>
+<nav id="tabs" aria-label="视角"></nav>
+<div id="pick" hidden><button data-art="A">A　林间寻星</button><button data-art="B">B　夜航观测</button><button data-art="C">C　海岸日出</button>
+<label><input type="checkbox" id="only"> 独立矢量层</label><a id="file" href="C14-A.svg">打开 SVG</a></div>
+<img id="image" alt="V 与 C14 对比" src="preview/compare-front.png">
+<div id="vector" hidden></div><div id="layers" hidden></div>
+<section><table><thead><tr><th>STEP</th><th>外壳 mm</th><th>cm³</th><th>屏占比</th><th>半径</th><th>帽间距</th><th>外部余量 ↗</th></tr></thead><tbody>@@TABLE@@</tbody></table></section>
+<p>点击编号打开装配，点击余量查看布尔记录。C14 先复核，V 保留回退。C12 与 S14 未达 2 mm 名义筛选线。G2 待实测，选案及制作均未放行。</p>
+<p><a href="../../../../docs/astra-round2.1.md">报告</a>　<a href="sections.json">连续截面</a>　<a href="search.json">搜索与错层</a>　<a href="comparison.json">比较数据</a></p>
+<script>
+const art=@@ART@@;
+const get=id=>document.getElementById(id);
+const pages={front:'正面对比',art:'雕刻切换',section:'摇杆截面',boards:'按键板',carrier:'键托',hero:'装配',inside:'内部',open:'线束',side:'侧面',back:'背面',explode:'爆炸'};
+let mode='front',style='A';
+function update(){
+ const isArt=mode==='art',vec=isArt&&get('only').checked;
+ get('pick').hidden=!isArt;get('image').hidden=vec;
+ get('vector').hidden=get('layers').hidden=!vec;
+ get('file').href='C14-'+style+'.svg';
+ get('image').alt=pages[mode];get('image').src=mode==='section'?'section.svg':isArt?'preview/C14-front-'+style+'.png':'preview/compare-'+mode+'.png';
+ for(const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed',b.dataset.art?b.dataset.art===style:b.dataset.page===mode);
+ if(!vec)return;
+ get('vector').innerHTML=art[style];get('layers').replaceChildren();
+ for(const group of document.querySelectorAll('#vector svg > g')){
+   if(group.id==='review')continue;
+   const label=document.createElement('label'),input=document.createElement('input');
+   input.type='checkbox';input.checked=group.style.display!=='none';
+   input.onchange=()=>group.style.display=input.checked?'':'none';
+   label.append(input,group.getAttribute('inkscape:label'));get('layers').append(label);
+ }
+}
+for(const [key,label] of Object.entries(pages)){
+ const b=document.createElement('button');b.textContent=label;b.dataset.page=key;b.onclick=()=>{mode=key;update()};get('tabs').append(b);
+}
+for(const b of document.querySelectorAll('[data-art]'))b.onclick=()=>{style=b.dataset.art;update()};
+get('only').onchange=update;update();
+</script></html>

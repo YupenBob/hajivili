@@ -1,0 +1,590 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="-4 -4 228 135" width="2280" height="1350">
+<title>NOT FOR FABRICATION · T44 / B · 夜航观测</title><desc>正面装饰示意。无物理比例。产品名和标志留空。定位参考层按正面看，未经翻转。</desc>
+<g id="strip" inkscape:groupmode="layer" inkscape:label="01 · 灯组和声窗" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<path d="M63.433 16.170 A5.2 5.2 0 0 1 53.300 16.170" fill="none" stroke="#804323" stroke-width="0.32"/>
+<path d="M53.300 13.830 A5.2 5.2 0 0 1 63.433 13.830" fill="none" stroke="#804323" stroke-width="0.32"/>
+<path d="M75.267 16.170 A5.2 5.2 0 0 1 65.133 16.170" fill="none" stroke="#804323" stroke-width="0.32"/>
+<path d="M65.133 13.830 A5.2 5.2 0 0 1 75.267 13.830" fill="none" stroke="#804323" stroke-width="0.32"/>
+<path d="M87.100 16.170 A5.2 5.2 0 0 1 76.967 16.170" fill="none" stroke="#804323" stroke-width="0.32"/>
+<path d="M76.967 13.830 A5.2 5.2 0 0 1 87.100 13.830" fill="none" stroke="#804323" stroke-width="0.32"/>
+<g transform="translate(152.5 15) rotate(180)">
+<path d="M5.945 -5.353 A8 8 0 0 1 5.945 5.353" fill="none" stroke="#804323" stroke-width="0.56"/>
+<path d="M8.716 -3.521 A9.4 9.4 0 0 1 8.716 3.521" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(152.5 15) rotate(0)">
+<path d="M5.945 -5.353 A8 8 0 0 1 5.945 5.353" fill="none" stroke="#804323" stroke-width="0.56"/>
+<path d="M8.716 -3.521 A9.4 9.4 0 0 1 8.716 3.521" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+</g>
+<g id="signal" inkscape:groupmode="layer" inkscape:label="02 · 中央像素图与节奏线" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<path transform="translate(110.0 15) scale(0.82) translate(-6.5 -5.5)" d="M6 0h1v1H6ZM5 1h3v1H5ZM5 2h1v1H5ZM7 2h1v1H7ZM4 3h2v1H4ZM7 3h2v1H7ZM4 4h5v1H4ZM2 5h3v1H2ZM6 5h1v1H6ZM8 5h3v1H8ZM1 6h4v1H1ZM8 6h4v1H8ZM0 7h3v1H0ZM4 7h5v1H4ZM10 7h3v1H10ZM0 8h1v1H0ZM3 8h2v1H3ZM8 8h2v1H8ZM12 8h1v1H12ZM4 9h1v1H4ZM6 9h1v1H6ZM8 9h1v1H8ZM6 10h1v1H6Z"/>
+<g transform="translate(110.0 15) rotate(180)">
+<path d="M8 0h3l2 -1.7H20.26666666666701 M12 1.7H16.26666666666701" fill="none" stroke="#804323" stroke-width="0.5"/>
+<circle cx="19.26666666666701" cy="1.7" r="0.72"/>
+</g>
+<g transform="translate(110.0 15) rotate(0)">
+<path d="M8 0h3l2 -1.7H20.26666666666701 M12 1.7H16.26666666666701" fill="none" stroke="#804323" stroke-width="0.5"/>
+<circle cx="19.26666666666701" cy="1.7" r="0.72"/>
+</g>
+</g>
+<g id="bezel" inkscape:groupmode="layer" inkscape:label="03 · 显示框和护角" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<rect x="66.2" y="29.1" width="87.6" height="59.8" rx="2" fill="none" stroke="#804323" stroke-width="0.85"/>
+<g transform="translate(110.0 59.0) scale(-1 -1)">
+<path d="M8 31.4H42.4L45.6 28.2V6" fill="none" stroke="#804323" stroke-width="0.48"/>
+<path d="M35 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M37 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M39 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+</g>
+<g transform="translate(110.0 59.0) scale(-1 1)">
+<path d="M8 31.4H42.4L45.6 28.2V6" fill="none" stroke="#804323" stroke-width="0.48"/>
+<path d="M35 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M37 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M39 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+</g>
+<g transform="translate(110.0 59.0) scale(1 -1)">
+<path d="M8 31.4H42.4L45.6 28.2V6" fill="none" stroke="#804323" stroke-width="0.48"/>
+<path d="M35 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M37 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M39 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+</g>
+<g transform="translate(110.0 59.0) scale(1 1)">
+<path d="M8 31.4H42.4L45.6 28.2V6" fill="none" stroke="#804323" stroke-width="0.48"/>
+<path d="M35 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M37 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+<path d="M39 33.2l.65 -.8" fill="none" stroke="#804323" stroke-width="0.55"/>
+</g>
+</g>
+<g id="dial" inkscape:groupmode="layer" inkscape:label="04 · 摇杆四向与校准弧" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(27 35.5) rotate(0)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(27 35.5) rotate(90)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(27 35.5) rotate(180)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(27 35.5) rotate(270)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(193 82.5) rotate(0)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(193 82.5) rotate(90)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(193 82.5) rotate(180)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+<g transform="translate(193 82.5) rotate(270)">
+<path d="M15.266 1.605 A15.35 15.35 0 0 1 1.605 15.266" fill="none" stroke="#804323" stroke-width="0.39"/>
+<g transform="translate(0 0) rotate(0)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(10)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(20)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(30)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(40)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(50)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(60)">
+<path d="M16.1 0h2.2" fill="none" stroke="#804323" stroke-width="0.52"/>
+</g>
+<g transform="translate(0 0) rotate(70)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<g transform="translate(0 0) rotate(80)">
+<path d="M16.1 0h.8" fill="none" stroke="#804323" stroke-width="0.3"/>
+</g>
+<circle cx="15.32" cy="0" r="0.58"/>
+</g>
+</g>
+<g id="controls" inkscape:groupmode="layer" inkscape:label="05 · 十字导向和菱形连线" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(29.62 64.89) rotate(0)">
+<path d="M-6.880 -2.780 A7.42 7.42 0 0 1 6.880 -2.780" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(29.62 78.89) rotate(0)">
+<path d="M7.46 -14V-9.3Q7.46 -7.46 9.3 -7.46H14" fill="none" stroke="#804323" stroke-width="0.51"/>
+</g>
+<g transform="translate(43.620000000000005 78.89) rotate(90)">
+<path d="M-6.880 -2.780 A7.42 7.42 0 0 1 6.880 -2.780" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(29.62 78.89) rotate(90)">
+<path d="M7.46 -14V-9.3Q7.46 -7.46 9.3 -7.46H14" fill="none" stroke="#804323" stroke-width="0.51"/>
+</g>
+<g transform="translate(29.62 92.89) rotate(180)">
+<path d="M-6.880 -2.780 A7.42 7.42 0 0 1 6.880 -2.780" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(29.62 78.89) rotate(180)">
+<path d="M7.46 -14V-9.3Q7.46 -7.46 9.3 -7.46H14" fill="none" stroke="#804323" stroke-width="0.51"/>
+</g>
+<g transform="translate(15.620000000000001 78.89) rotate(270)">
+<path d="M-6.880 -2.780 A7.42 7.42 0 0 1 6.880 -2.780" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(29.62 78.89) rotate(270)">
+<path d="M7.46 -14V-9.3Q7.46 -7.46 9.3 -7.46H14" fill="none" stroke="#804323" stroke-width="0.51"/>
+</g>
+<g transform="translate(29.62 78.89) rotate(0)">
+<path d="M-2.15 0H2.15M0 -2.15V2.15" fill="none" stroke="#804323" stroke-width="0.85"/>
+</g>
+<g transform="translate(190.38 25.11) rotate(0)">
+<path d="M-5.247 -5.247 A7.42 7.42 0 0 1 5.247 -5.247" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(190.38 39.11) rotate(0)">
+<path d="M5.246732316404183 -19.246732316404184l14 14" fill="none" stroke="#804323" stroke-width="0.46"/>
+</g>
+<g transform="translate(204.38 39.11) rotate(90)">
+<path d="M-5.247 -5.247 A7.42 7.42 0 0 1 5.247 -5.247" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(190.38 39.11) rotate(90)">
+<path d="M5.246732316404183 -19.246732316404184l14 14" fill="none" stroke="#804323" stroke-width="0.46"/>
+</g>
+<g transform="translate(190.38 53.11) rotate(180)">
+<path d="M-5.247 -5.247 A7.42 7.42 0 0 1 5.247 -5.247" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(190.38 39.11) rotate(180)">
+<path d="M5.246732316404183 -19.246732316404184l14 14" fill="none" stroke="#804323" stroke-width="0.46"/>
+</g>
+<g transform="translate(176.38 39.11) rotate(270)">
+<path d="M-5.247 -5.247 A7.42 7.42 0 0 1 5.247 -5.247" fill="none" stroke="#804323" stroke-width="0.46"/>
+<g transform="translate(0 0) rotate(243)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(270)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+<g transform="translate(0 0) rotate(297)">
+<path d="M8.1 0h.86" fill="none" stroke="#804323" stroke-width="0.38"/>
+</g>
+</g>
+<g transform="translate(190.38 39.11) rotate(270)">
+<path d="M5.246732316404183 -19.246732316404184l14 14" fill="none" stroke="#804323" stroke-width="0.46"/>
+</g>
+<g transform="translate(190.38 39.11) rotate(0)">
+<path d="M0 -2.4L2.4 0 0 2.4 -2.4 0Z" fill="none" stroke="#804323" stroke-width="0.41"/>
+</g>
+</g>
+<g id="flanks" inkscape:groupmode="layer" inkscape:label="06 · 两翼呼应" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(56.0 51.0) rotate(180)">
+<path transform="translate(0 0) scale(0.6) translate(-4.5 -3.5)" d="M3 0h4v1H3ZM2 1h3v1H2ZM1 2h3v1H1ZM1 3h3v1H1ZM1 4h3v1H1ZM8 4h1v1H8ZM2 5h7v1H2ZM3 6h5v1H3Z"/>
+<circle cx="3" cy="-4.6" r="0.52"/>
+<circle cx="-3.6" cy="3" r="0.52"/>
+<circle cx="2.5" cy="5" r="0.52"/>
+</g>
+<g transform="translate(164.0 67.0) rotate(0)">
+<path transform="translate(0 0) scale(0.6) translate(-4.5 -3.5)" d="M3 0h4v1H3ZM2 1h3v1H2ZM1 2h3v1H1ZM1 3h3v1H1ZM1 4h3v1H1ZM8 4h1v1H8ZM2 5h7v1H2ZM3 6h5v1H3Z"/>
+<circle cx="3" cy="-4.6" r="0.52"/>
+<circle cx="-3.6" cy="3" r="0.52"/>
+<circle cx="2.5" cy="5" r="0.52"/>
+</g>
+</g>
+<g id="ground" inkscape:groupmode="layer" inkscape:label="07 · 连续底景" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(110.0 109) scale(-1 1)">
+<path d="M0 2H26l4 -2H43l3 2H76" fill="none" stroke="#804323" stroke-width="0.53"/>
+<rect x="54" y="-3" width="2.65" height="5" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="54.7" y="-2.0" width="1.24" height="0.55" rx="0" />
+<rect x="57" y="-6" width="2.65" height="8" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="57.7" y="-5.0" width="1.24" height="0.55" rx="0" />
+<rect x="57.7" y="-3.3" width="1.24" height="0.55" rx="0" />
+<rect x="57.7" y="-1.6" width="1.24" height="0.55" rx="0" />
+<rect x="60" y="-4" width="2.65" height="6" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="60.7" y="-3.0" width="1.24" height="0.55" rx="0" />
+<rect x="60.7" y="-1.3" width="1.24" height="0.55" rx="0" />
+<rect x="63" y="-7" width="2.65" height="9" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="63.7" y="-6.0" width="1.24" height="0.55" rx="0" />
+<rect x="63.7" y="-4.3" width="1.24" height="0.55" rx="0" />
+<rect x="63.7" y="-2.6" width="1.24" height="0.55" rx="0" />
+<rect x="66" y="-2" width="2.65" height="4" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="66.7" y="-1.0" width="1.24" height="0.55" rx="0" />
+<rect x="69" y="-4" width="2.65" height="6" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="69.7" y="-3.0" width="1.24" height="0.55" rx="0" />
+<rect x="69.7" y="-1.3" width="1.24" height="0.55" rx="0" />
+<rect x="72" y="-1" width="2.65" height="3" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<path transform="translate(28 -8) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+<path transform="translate(38 -12) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+<path transform="translate(50 -5) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+<path transform="translate(48 -11) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+</g>
+<g transform="translate(110.0 109) scale(1 1)">
+<path d="M0 2H26l4 -2H43l3 2H76" fill="none" stroke="#804323" stroke-width="0.53"/>
+<rect x="54" y="-3" width="2.65" height="5" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="54.7" y="-2.0" width="1.24" height="0.55" rx="0" />
+<rect x="57" y="-6" width="2.65" height="8" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="57.7" y="-5.0" width="1.24" height="0.55" rx="0" />
+<rect x="57.7" y="-3.3" width="1.24" height="0.55" rx="0" />
+<rect x="57.7" y="-1.6" width="1.24" height="0.55" rx="0" />
+<rect x="60" y="-4" width="2.65" height="6" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="60.7" y="-3.0" width="1.24" height="0.55" rx="0" />
+<rect x="60.7" y="-1.3" width="1.24" height="0.55" rx="0" />
+<rect x="63" y="-7" width="2.65" height="9" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="63.7" y="-6.0" width="1.24" height="0.55" rx="0" />
+<rect x="63.7" y="-4.3" width="1.24" height="0.55" rx="0" />
+<rect x="63.7" y="-2.6" width="1.24" height="0.55" rx="0" />
+<rect x="66" y="-2" width="2.65" height="4" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="66.7" y="-1.0" width="1.24" height="0.55" rx="0" />
+<rect x="69" y="-4" width="2.65" height="6" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<rect x="69.7" y="-3.0" width="1.24" height="0.55" rx="0" />
+<rect x="69.7" y="-1.3" width="1.24" height="0.55" rx="0" />
+<rect x="72" y="-1" width="2.65" height="3" rx="0" fill="none" stroke="#804323" stroke-width="0.37"/>
+<path transform="translate(28 -8) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+<path transform="translate(38 -12) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+<path transform="translate(50 -5) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+<path transform="translate(48 -11) scale(0.25) translate(-3.5 -3.5)" d="M3 0h1v1H3ZM2 1h3v1H2ZM2 2h3v1H2ZM0 3h7v1H0ZM2 4h3v1H2ZM2 5h3v1H2ZM3 6h1v1H3Z"/>
+</g>
+</g>
+<g id="sprites" inkscape:groupmode="layer" inkscape:label="08 · 前景点阵" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(72.0 103) rotate(-21)">
+<path d="M4.600 0.000 A4.6 4.6 0 1 1 4.600 -0.001" fill="none" stroke="#804323" stroke-width="0.61"/>
+<path d="M-4.3 -1.6C-13 -1.1 -8 2 0 2S13 -.55 4.3 -1.6" fill="none" stroke="#804323" stroke-width="0.65"/>
+<circle cx="2" cy="-1.9" r="0.83"/>
+</g>
+<path transform="translate(147.0 103) scale(0.88) translate(-6.5 -5.5)" d="M6 0h1v1H6ZM5 1h3v1H5ZM5 2h1v1H5ZM7 2h1v1H7ZM4 3h2v1H4ZM7 3h2v1H7ZM4 4h5v1H4ZM2 5h3v1H2ZM6 5h1v1H6ZM8 5h3v1H8ZM1 6h4v1H1ZM8 6h4v1H8ZM0 7h3v1H0ZM4 7h5v1H4ZM10 7h3v1H10ZM0 8h1v1H0ZM3 8h2v1H3ZM8 8h2v1H8ZM12 8h1v1H12ZM4 9h1v1H4ZM6 9h1v1H6ZM8 9h1v1H8ZM6 10h1v1H6Z"/>
+</g>
+<g id="corners" inkscape:groupmode="layer" inkscape:label="09 · 四角收边" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(0 118) scale(1 -1)">
+<path d="M5 17V10L10 5H29" fill="none" stroke="#804323" stroke-width="0.59"/>
+<path d="M9.0 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M11.2 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M13.4 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+</g>
+<g transform="translate(0 0) scale(1 1)">
+<path d="M5 17V10L10 5H22" fill="none" stroke="#804323" stroke-width="0.59"/>
+<path d="M9.0 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M11.2 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M13.4 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+</g>
+<g transform="translate(220 118) scale(-1 -1)">
+<path d="M5 17V10L10 5H29" fill="none" stroke="#804323" stroke-width="0.59"/>
+<path d="M9.0 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M11.2 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M13.4 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+</g>
+<g transform="translate(220 0) scale(-1 1)">
+<path d="M5 17V10L10 5H22" fill="none" stroke="#804323" stroke-width="0.59"/>
+<path d="M9.0 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M11.2 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+<path d="M13.4 9l2 -2" fill="none" stroke="#804323" stroke-width="0.5"/>
+</g>
+</g>
+<g id="blank" inkscape:groupmode="layer" inkscape:label="10 · 名称及标志预留" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<path d="M86.0 106v-6h5m38 0h5v6" fill="none" stroke="#804323" stroke-width="0.43"/>
+</g>
+<g id="registration" inkscape:groupmode="layer" inkscape:label="11 · 内面参考方向及走线分区，未翻转" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round" style="display:none">
+<g transform="translate(110.0 59.0) rotate(180)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">D01</text></g>
+<g transform="translate(80.3 15) rotate(180)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">L01</text></g>
+<g transform="translate(152.5 15) rotate(180)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">A01</text></g>
+<g transform="translate(27 35.5) rotate(0)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">J-L</text></g>
+<g transform="translate(193 82.5) rotate(180)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">J-R</text></g>
+<g transform="translate(119.0 81) rotate(90)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">M</text></g>
+<g transform="translate(73.0 74) rotate(90)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">E01</text></g>
+<g transform="translate(28.171586652445214 64.50000157099657) rotate(195.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">Up</text></g>
+<g transform="translate(44.00999842900343 77.44158665244521) rotate(285.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">Right</text></g>
+<g transform="translate(31.068413347554788 93.27999842900343) rotate(15.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">Down</text></g>
+<g transform="translate(15.230001570996576 80.33841334755479) rotate(105.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">Left</text></g>
+<g transform="translate(188.93158665244522 24.720001570996573) rotate(195.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">X</text></g>
+<g transform="translate(204.7699984290034 37.661586652445216) rotate(285.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">A</text></g>
+<g transform="translate(191.82841334755477 53.499998429003426) rotate(15.069999999999993)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">B</text></g>
+<g transform="translate(175.99000157099658 40.55841334755478) rotate(105.07)">
+<path d="M-1 0H1m-1 -1V1M2 0H7l-1 -1M7 0l-1 1" fill="none" stroke="#804323" stroke-width="0.3"/>
+<text y="-2" font-size="2.3">Y</text></g>
+<path d="M29.62 110.8H190.38M50.0 110.8V74" fill="none" stroke="#804323" stroke-width="0.32"/>
+</g>
+<g id="review" inkscape:groupmode="layer" inkscape:label="12 · 评审说明" stroke="none" fill="#7b4223" stroke-linejoin="round" stroke-linecap="round">
+<text x="110.0" y="126" text-anchor="middle" font-size="3.3">NOT FOR FABRICATION  ·  T44  /  C14  /  B</text>
+</g></svg>

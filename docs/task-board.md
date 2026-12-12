@@ -69,8 +69,8 @@
 | T37 | Astra R2：紧凑化 + 标准操控 + ID 重构 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | 用户 D44；R2 任务书；G1；G2 未完成 | [T37 四案报告](astra-round2.md) · [6.3 新会话证据](runs/2026-12-12-codex-astra-r2-63.md)。R1 及旧会话原样保留，NOT FOR FABRICATION |
 | T38 | R2 总控验收 | lead | READY | T37 | 检查硬约束、真实 STEP 碰撞、三候选/Pareto、无电池比较、文件边界；不通过退回 |
 | T39 | R2 方案选定 | York/ZTY + lead | BLOCKED | T38；R2.1 重开 | R2.1 精修后再统一选案；V 保留回退 |
-| T44 | Astra R2.1：雕刻精修 + 摇杆遮蔽 + 八键紧凑 + 整机同步优化 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2 V 基线；D46；G2 未完成 | ≥3 套雕刻、摇杆开孔/遮蔽截面、八键半径 12–15/最小可行/冲突代价、机身压缩、前后对比、STEP/视图/碰撞 |
-| T45 | R2.1 总控验收 | lead | BLOCKED | T44 | 检查 V 保留、标准操控、真实 STEP 布尔、雕刻分层、摇杆行程、八键极限、前后对比；不通过退回 |
+| T44 | Astra R2.1：雕刻精修 + 摇杆遮蔽 + 八键紧凑 + 整机同步优化 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | R2 V 基线；D46；G2 未完成 | [四案报告](astra-round2.1.md) · [装配图册](../hardware/assembly/round2.1/results/index.html) · [运行记录](runs/2026-12-12-codex-astra-r2.1-63.md)。V 原样保留，NOT FOR FABRICATION |
+| T45 | R2.1 总控验收 | lead | READY | T44 | 检查 V 保留、标准操控、真实 STEP 布尔、雕刻分层、摇杆行程、八键极限、前后对比；不通过退回 |
 | T46 | R2.1 方案选定 | York/ZTY + lead | BLOCKED | T45；G2 回填后复核 | 在 R2 V/R2.1 间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
@@ -203,3 +203,4 @@ graph TD
 | 2026-12-11 | Sol R1（DSH 代跑）合并：9 类 + M01_M02；161 项测试、复现 0 差异；**技术自检通过，但执行模型不符，G1 未关闭** | commit `2878fe2` / merge `391afba` |
 | 2026-12-11 | **工具链更正**：DSH 子代理 `sol`/`astra` 不是 Codex GPT-6.2；DSH Sol 仅 preliminary，DSH Astra 已停；G1 重开 | 用户指出；`docs/audit-log.md` R3 |
 | 2026-12-12 | T37 四案交 T38 复核，未定案，G2/G3/G6 状态不变 | D41–D45、[R2 报告](astra-round2.md) |
+| 2026-12-12 | T44 交 T45 复核。保留 V，C14 先核，G2/G3/G6 不变 | D46、D47、[R2.1 报告](astra-round2.1.md) |

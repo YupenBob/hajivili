@@ -1,0 +1,37 @@
+{
+  "disclaimer": "NOT FOR FABRICATION",
+  "units": "mm",
+  "sample_pitch": 0.1,
+  "styles": {
+    "A": {
+      "ink_pct": 5.034,
+      "sampling_gap": {
+        "led": 0.522,
+        "sound": 2.43,
+        "controls": 0.57,
+        "sticks": 0.835,
+        "display": 0.59
+      }
+    },
+    "B": {
+      "ink_pct": 4.318,
+      "sampling_gap": {
+        "led": 0.522,
+        "sound": 1.691,
+        "controls": 0.57,
+        "sticks": 0.5,
+        "display": 0.59
+      }
+    },
+    "C": {
+      "ink_pct": 4.428,
+      "sampling_gap": {
+        "led": 0.522,
+        "sound": 1.331,
+        "controls": 0.57,
+        "sticks": 0.7,
+        "display": 0.59
+      }
+    }
+  }
+}
