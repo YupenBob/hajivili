@@ -165,6 +165,7 @@ def entities(doc, dx=0, dy=0):
 
 def drawings(parts=None):
     names = set(wood) | {k + "-I" for k in ext} | set(nest["sheets"]) | {"N01-I"}
+    names.update(["MASTER", "MASTER-I"])
     for src in ["design", "machine"]:
         assert {q.stem for q in (OUT / src).glob("*.dxf")} == names
     rolled = {}
@@ -209,6 +210,14 @@ def drawings(parts=None):
         ), ("duplicate", k)
         if k.endswith("-I"):
             assert set(tab) == {"MARK_POSITION"}
+        elif k == "MASTER":
+            assert tab == Counter(
+                CUT_OUTER=136,
+                CUT_INNER=68,
+                ENGRAVE_ART=157,
+                ENGRAVE_LOGO=209,
+                MARK_POSITION=376,
+            )
         elif k in ext + ["N01"]:
             assert tab["CUT_OUTER"] and tab["ENGRAVE_ART"] and not tab["MARK_POSITION"]
         else:
@@ -258,6 +267,94 @@ def drawings(parts=None):
                 x = nest["stock"][0] - x - w
             seq.update(entities(rolled[id], x, nest["stock"][1] - y - h))
         assert seq == entities(rolled[sheet]), sheet
+    master = read("master.json")
+    W, H = master["size"]
+    items = master["items"]
+    assert Counter(a["id"] for a in items) == Counter(wood.keys())
+    assert (
+        len(items) == 136
+        and abs(sum(b["area"] for b in wood.values()) - master["net"]) < 1e-6
+    )
+    assert W * H == master["area"] and master["area"] < master["baseline"]
+    with (OUT / "master.csv").open(encoding="utf-8-sig") as stream:
+        table = list(csv.reader(stream))[1:]
+    assert len(items) == len(table)
+    from shapely import affinity as aff
+    from shapely.geometry import Point, box
+    from itertools import combinations
+
+    shapes = []
+    for row, a in zip(table, items):
+        k = a["id"]
+        assert row[:3] == [k, wood[k]["group"], "1"] and row[-1] == MARK
+        assert np.allclose(
+            list(map(float, row[3:7])), [a["x"], a["y"], *wood[k]["size"][:2]]
+        )
+        assert row[7] == a["flip"] == wood[k]["flip"] and (row[8] == "MASTER-I") == (
+            k in ext
+        )
+        h = wood[k]["size"][1]
+        outer = None
+        for e in rolled[k].modelspace():
+            if not e.dxf.layer.startswith("CUT_"):
+                continue
+            poly = (
+                Point(e.dxf.center.x, e.dxf.center.y).buffer(e.dxf.radius, quad_segs=96)
+                if e.dxftype() == "CIRCLE"
+                else Polygon(e.get_points("xy"))
+            )
+            if e.dxf.layer == "CUT_OUTER":
+                outer = poly
+        assert outer is not None
+        poly = outer
+        for e in rolled[k].modelspace():
+            if e.dxf.layer == "CUT_INNER":
+                hole = (
+                    Point(e.dxf.center.x, e.dxf.center.y).buffer(
+                        e.dxf.radius, quad_segs=96
+                    )
+                    if e.dxftype() == "CIRCLE"
+                    else Polygon(e.get_points("xy"))
+                )
+                assert poly.contains(hole)
+                poly = poly.difference(hole)
+        sheet_shape = aff.translate(poly, a["x"], H - a["y"] - h)
+        margin = master["margin"] - 1e-6
+        assert box(margin, margin, W - margin, H - margin).covers(sheet_shape)
+        shapes.append((k, sheet_shape))
+    closest = min((u.distance(v), i, j) for (i, u), (j, v) in combinations(shapes, 2))
+    assert (
+        closest[0] >= master["gap"] - 1e-6
+        and abs(closest[0] - master["minimum"][0]) < 1e-6
+    )
+    for suffix in ["", "-I"]:
+        seq = Counter()
+        ids = set()
+        for row, a in zip(table, items):
+            k = a["id"]
+            if suffix and k not in ext:
+                continue
+            name = k + suffix
+            ids.add(name)
+            x = a["x"]
+            w, h, _ = wood[k]["size"]
+            if suffix:
+                x = W - x - w
+                assert abs(a["inside_x"] - x) < 1e-6 and np.allclose(
+                    [float(row[9]), float(row[10])], [x, a["y"]]
+                )
+            seq.update(entities(rolled[name], x, H - a["y"] - h))
+        assert seq == entities(rolled["MASTER" + suffix])
+        original = ezdxf.readfile(OUT / "design" / ("MASTER" + suffix + ".dxf"))
+        labels = Counter(
+            e.dxf.text
+            for e in original.modelspace().query("TEXT")
+            if e.dxf.layer == "REF_PART_NO" and e.dxf.text in ids
+        )
+        assert labels == Counter(ids)
+    print(
+        "MASTER", W, H, "gap", closest, "local mirror + 136 placements OK", flush=True
+    )
     rows = list(csv.reader((OUT / "parts.csv").open(encoding="utf-8-sig")))[1:]
     assert Counter(r[0] for r in rows) == Counter(wood.keys())
     for r in rows:
@@ -283,11 +380,45 @@ def extras(stats):
     inputs = read("inputs.json")
     for filename, digest in inputs["source_sha256"].items():
         assert sha(HERE.parents[2] / filename) == digest
+    construction = read("construction.json")
+    assert construction["plan_sha256"] == sha(
+        HERE.parents[2] / "docs/r3-construction-plan.md"
+    )
+    assert construction["bom_sha256"] == sha(HERE.parents[2] / "hardware/bom.json")
+    assert (
+        sum(construction["installed"].values()) == 16
+        and construction["installed"]["P01"] == 0
+    )
+    assert (
+        construction["fasteners"] == info["fasteners"] and len(info["fasteners"]) == 14
+    )
+    assert (
+        len(info["pads"]) == construction["pads"] == 41
+        and len(info["paths"]) == construction["paths"] == 21
+    )
+    assert all(q["target"] != "F02" for q in info["pads"])
+    assert construction["approval"] is None and inputs["parameters"]["release"] is None
+    assert set(construction["groups"]) == set(info["poses"]["poses"])
+    assert Counter(k[0] for k in wood) == construction["wood_families"]
+    probes = read("interfaces.json")["pads"]
+    assert {q["id"] for q in probes} == {q["id"] for q in info["pads"]}
+    assert all(q["front"] and q["back"] and q["ratio"] >= 0.975 - 1e-6 for q in probes)
+    for filename in ("section61.png", "frame61.png"):
+        with Image.open(OUT / "preview" / filename) as img:
+            assert img.info["Status"] == MARK
+            img.verify()
+    print(
+        "BOM, construction plan, 14 service joints and 41 double-sided pad contacts OK",
+        flush=True,
+    )
     result = {}
     for name, (pages, w, h) in {
         "atlas": (14, 420, 297),
         "parts": (len(wood) + 6, 297, 210),
         "nest": (5, 460, 350),
+        "MASTER": (2, 841, 594),
+        "frame61": (1, 420, 240),
+        "r3-construction-plan": (12, 210, 297),
     }.items():
         pdf = PdfReader(OUT / (name + ".pdf"))
         assert len(pdf.pages) == pages
@@ -300,9 +431,20 @@ def extras(stats):
             )
             content = page.extract_text()
             assert MARK in content
+            assert not any(old in content for old in ("教师", "老师"))
             labels.append(content.split()[0])
+            if name == "MASTER":
+                assert set(
+                    wood if len(labels) == 1 else [i + "-I" for i in ext]
+                ) <= set(content.split())
+            if name == "r3-construction-plan":
+                assert "创作者" in content
         if name == "parts":
             assert set(labels) == set(wood) | {k + "-I" for k in ext}
+    for stem in ["MASTER", "MASTER-I"]:
+        with Image.open(OUT / "preview" / (stem + ".png")) as im:
+            assert im.width > 5000 and im.height > 3500 and im.info["Status"] == MARK
+            im.verify()
     print("PDF:", result, flush=True)
     metrics = {}
     for k in ext:

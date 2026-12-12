@@ -1,0 +1,25 @@
+HajiVILI-H1 / R3 / NOT FOR FABRICATION
+Sat Dec 12 19:37:14 UTC 2026
+astra/r3
+9023b39f8f00876a50298af7aade82c81bc80fcd
+Python 3.10.12
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+python3 -u run.py
+T61 BASE 0.0 s NOT FOR FABRICATION
+Traceback (most recent call last):
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round3/run.py", line 58, in <module>
+    run()
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round3/run.py", line 17, in run
+    m = Project()
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round3/assembly61.py", line 52, in __init__
+    self.ps = list(components())
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round3/core.py", line 227, in components
+    for part in c.components(p):
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round2.1/concept.py", line 106, in components
+    for role, solids in source(pose.model).items():
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round2/assembly.py", line 76, in source
+    BOXES()  # R1 校验来源指纹和 STEP 统计
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round1/check.py", line 25, in load_sol
+    assert digest == manifest["data_fingerprint"][key + "_json_sha256"]
+AssertionError
+run.py exit 1

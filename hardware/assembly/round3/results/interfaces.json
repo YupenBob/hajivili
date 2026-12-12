@@ -1,0 +1,528 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "probe": 0.01,
+  "pads": [
+    {
+      "id": "K1G1",
+      "target": "Up",
+      "area": 32.000000000000014,
+      "front": {
+        "Up/Body.1": 32.0
+      },
+      "back": {
+        "K1T1/Ply.1": 32.0
+      },
+      "ratio": 0.9999999999999996
+    },
+    {
+      "id": "K1G2",
+      "target": "Right",
+      "area": 32.000000000000014,
+      "front": {
+        "Right/Body.1": 32.0
+      },
+      "back": {
+        "K1T2/Ply.1": 32.0
+      },
+      "ratio": 0.9999999999999996
+    },
+    {
+      "id": "K1G3",
+      "target": "Down",
+      "area": 32.00000000000005,
+      "front": {
+        "Down/Body.1": 32.0
+      },
+      "back": {
+        "K1T3/Ply.1": 32.0
+      },
+      "ratio": 0.9999999999999984
+    },
+    {
+      "id": "K1G4",
+      "target": "Left",
+      "area": 32.000000000000014,
+      "front": {
+        "Left/Body.1": 32.0
+      },
+      "back": {
+        "K1T4/Ply.1": 32.0
+      },
+      "ratio": 0.9999999999999996
+    },
+    {
+      "id": "K2G1",
+      "target": "X",
+      "area": 31.99999999999991,
+      "front": {
+        "X/Body.1": 32.0
+      },
+      "back": {
+        "K2T1/Ply.1": 32.0
+      },
+      "ratio": 1.0000000000000029
+    },
+    {
+      "id": "K2G2",
+      "target": "A",
+      "area": 31.999999999999968,
+      "front": {
+        "A/Body.1": 32.0
+      },
+      "back": {
+        "K2T2/Ply.1": 32.0
+      },
+      "ratio": 1.000000000000001
+    },
+    {
+      "id": "K2G3",
+      "target": "B",
+      "area": 31.999999999999858,
+      "front": {
+        "B/Body.1": 32.0
+      },
+      "back": {
+        "K2T3/Ply.1": 32.0
+      },
+      "ratio": 1.0000000000000044
+    },
+    {
+      "id": "K2G4",
+      "target": "Y",
+      "area": 32.00000000000005,
+      "front": {
+        "Y/Body.1": 32.0
+      },
+      "back": {
+        "K2T4/Ply.1": 32.0
+      },
+      "ratio": 0.9999999999999984
+    },
+    {
+      "id": "JLBG1",
+      "target": "J-L",
+      "area": 38.0,
+      "front": {
+        "JLB1/Ply.1": 38.0
+      },
+      "back": {
+        "J-L/Body.1": 37.05
+      },
+      "ratio": 0.975
+    },
+    {
+      "id": "JLBG2",
+      "target": "J-L",
+      "area": 38.0,
+      "front": {
+        "JLB2/Ply.1": 38.0
+      },
+      "back": {
+        "J-L/Body.1": 37.05
+      },
+      "ratio": 0.975
+    },
+    {
+      "id": "JLF1G",
+      "target": "F01",
+      "area": 10.400000000000006,
+      "front": {
+        "F01/Ply.1": 10.4
+      },
+      "back": {
+        "JLF1/Ply.1": 10.4
+      },
+      "ratio": 0.9999999999999994
+    },
+    {
+      "id": "JLF2G",
+      "target": "F01",
+      "area": 7.200000000000003,
+      "front": {
+        "F01/Ply.1": 7.2
+      },
+      "back": {
+        "JLF2/Ply.1": 7.2
+      },
+      "ratio": 0.9999999999999997
+    },
+    {
+      "id": "JLF3G",
+      "target": "F01",
+      "area": 10.400000000000006,
+      "front": {
+        "F01/Ply.1": 10.4
+      },
+      "back": {
+        "JLF3/Ply.1": 10.4
+      },
+      "ratio": 0.9999999999999994
+    },
+    {
+      "id": "JLF4G",
+      "target": "F01",
+      "area": 7.199999999999989,
+      "front": {
+        "F01/Ply.1": 7.2
+      },
+      "back": {
+        "JLF4/Ply.1": 7.2
+      },
+      "ratio": 1.0000000000000016
+    },
+    {
+      "id": "JRBG1",
+      "target": "J-R",
+      "area": 38.0,
+      "front": {
+        "JRB1/Ply.1": 38.0
+      },
+      "back": {
+        "J-R/Body.1": 37.05
+      },
+      "ratio": 0.975
+    },
+    {
+      "id": "JRBG2",
+      "target": "J-R",
+      "area": 38.0,
+      "front": {
+        "JRB2/Ply.1": 38.0
+      },
+      "back": {
+        "J-R/Body.1": 37.05
+      },
+      "ratio": 0.975
+    },
+    {
+      "id": "JRF1G",
+      "target": "F01",
+      "area": 7.199999999999989,
+      "front": {
+        "F01/Ply.1": 7.2
+      },
+      "back": {
+        "JRF1/Ply.1": 7.2
+      },
+      "ratio": 1.0000000000000016
+    },
+    {
+      "id": "JRF2G",
+      "target": "F01",
+      "area": 10.399999999999977,
+      "front": {
+        "F01/Ply.1": 10.4
+      },
+      "back": {
+        "JRF2/Ply.1": 10.4
+      },
+      "ratio": 1.0000000000000022
+    },
+    {
+      "id": "JRF3G",
+      "target": "F01",
+      "area": 7.199999999999989,
+      "front": {
+        "F01/Ply.1": 7.2
+      },
+      "back": {
+        "JRF3/Ply.1": 7.2
+      },
+      "ratio": 1.0000000000000016
+    },
+    {
+      "id": "JRF4G",
+      "target": "F01",
+      "area": 10.399999999999977,
+      "front": {
+        "F01/Ply.1": 10.4
+      },
+      "back": {
+        "JRF4/Ply.1": 10.4
+      },
+      "ratio": 1.0000000000000022
+    },
+    {
+      "id": "DR1G",
+      "target": "D01",
+      "area": 100.0,
+      "front": {
+        "DR1/Ply.1": 100.0
+      },
+      "back": {
+        "D01/Body.1": 100.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "DR2G",
+      "target": "D01",
+      "area": 100.0,
+      "front": {
+        "DR2/Ply.1": 100.0
+      },
+      "back": {
+        "D01/Body.1": 100.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "LR1G",
+      "target": "L01",
+      "area": 16.0,
+      "front": {
+        "LR1/Ply.1": 16.0
+      },
+      "back": {
+        "L01/Body.1": 16.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "LR2G",
+      "target": "L01",
+      "area": 16.0,
+      "front": {
+        "LR2/Ply.1": 16.0
+      },
+      "back": {
+        "L01/Body.1": 16.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "LR3G",
+      "target": "L01",
+      "area": 16.0,
+      "front": {
+        "LR3/Ply.1": 16.0
+      },
+      "back": {
+        "L01/Body.1": 16.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "AR11G",
+      "target": "A01",
+      "area": 8.0,
+      "front": {
+        "AR11/Ply.1": 8.0
+      },
+      "back": {
+        "A01/Body.1": 8.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "AR12G",
+      "target": "A01",
+      "area": 8.0,
+      "front": {
+        "AR12/Ply.1": 8.0
+      },
+      "back": {
+        "A01/Body.1": 8.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "AR21G",
+      "target": "A01",
+      "area": 8.0,
+      "front": {
+        "AR21/Ply.1": 8.0
+      },
+      "back": {
+        "A01/Body.1": 8.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "AR22G",
+      "target": "A01",
+      "area": 8.0,
+      "front": {
+        "AR22/Ply.1": 8.0
+      },
+      "back": {
+        "A01/Body.1": 8.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "EG1",
+      "target": "E01",
+      "area": 18.0,
+      "front": {
+        "ER1/Ply.1": 18.0
+      },
+      "back": {
+        "E01/Body.1": 18.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "EG2",
+      "target": "E01",
+      "area": 18.0,
+      "front": {
+        "ER2/Ply.1": 18.0
+      },
+      "back": {
+        "E01/Body.1": 18.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MG1",
+      "target": "MF1",
+      "area": 32.0,
+      "front": {
+        "MF1/Ply.1": 32.0
+      },
+      "back": {
+        "MR/Ply.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MP11",
+      "target": "M",
+      "area": 32.0,
+      "front": {
+        "MR/Ply.1": 32.0
+      },
+      "back": {
+        "M/Body.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MP12",
+      "target": "M",
+      "area": 32.0,
+      "front": {
+        "MR/Ply.1": 32.0
+      },
+      "back": {
+        "M/Body.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MP13",
+      "target": "M",
+      "area": 32.0,
+      "front": {
+        "MR/Ply.1": 32.0
+      },
+      "back": {
+        "M/Body.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MG2",
+      "target": "MF2",
+      "area": 32.0,
+      "front": {
+        "MF2/Ply.1": 32.0
+      },
+      "back": {
+        "MR/Ply.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MP21",
+      "target": "M",
+      "area": 32.0,
+      "front": {
+        "MR/Ply.1": 32.0
+      },
+      "back": {
+        "M/Body.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MP22",
+      "target": "M",
+      "area": 32.0,
+      "front": {
+        "MR/Ply.1": 32.0
+      },
+      "back": {
+        "M/Body.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MP23",
+      "target": "M",
+      "area": 32.0,
+      "front": {
+        "MR/Ply.1": 32.0
+      },
+      "back": {
+        "M/Body.1": 32.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MG3",
+      "target": "MF3",
+      "area": 20.0,
+      "front": {
+        "MF3/Ply.1": 20.0
+      },
+      "back": {
+        "MR/Ply.1": 20.0
+      },
+      "ratio": 1.0
+    },
+    {
+      "id": "MG4",
+      "target": "MF4",
+      "area": 20.0,
+      "front": {
+        "MF4/Ply.1": 20.0
+      },
+      "back": {
+        "MR/Ply.1": 20.0
+      },
+      "ratio": 1.0
+    }
+  ],
+  "nut_diagonal": 4.618802153517006,
+  "trap_limit": 0.2188021535170055,
+  "rotation": [
+    {
+      "kerf": 0,
+      "pocket_af": 4.4,
+      "free_rotation": false
+    },
+    {
+      "kerf": 0.08,
+      "pocket_af": 4.48,
+      "free_rotation": false
+    },
+    {
+      "kerf": 0.16,
+      "pocket_af": 4.5600000000000005,
+      "free_rotation": false
+    },
+    {
+      "kerf": 0.24,
+      "pocket_af": 4.640000000000001,
+      "free_rotation": true
+    }
+  ],
+  "torque": null,
+  "cycle_count": null,
+  "shear": null,
+  "pad_material": null
+}

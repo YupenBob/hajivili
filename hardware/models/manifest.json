@@ -4,8 +4,8 @@
   "generator_version": "1.1.0",
   "source_commit": "3d64f7886559b4474cf1f9320c1a69f2a63ed63b",
   "data_fingerprint": {
-    "components_json_sha256": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
-    "assumptions_json_sha256": "9d175b710ab325650124dae56e04eb8fbd11d3f957c1f669ec1bae2c7b0df916"
+    "components_json_sha256": "262ea061aee7f78acdf65491a6ba4a8e48d31c264e610ef85b4393ba43cfcb48",
+    "assumptions_json_sha256": "5d2358b32595ae024b89162b2d97d17e8b911c49e58185d73cc334ce6bce146b"
   },
   "frame_convention": {
     "machine_frame": "整机正面观察：X 向右、Y 向下、Z 向内（由正面外侧指向内部）；原点由 Astra 定义，本库不锁定",

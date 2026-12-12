@@ -1,0 +1,5 @@
+# 二进制文档不应用文本换行或空格转换，其他归档图纸保持生成器字节。
+results/** -text
+results/*.pdf binary
+results/preview/*.jpg binary
+results/preview/*.png binary

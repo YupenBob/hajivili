@@ -4,7 +4,7 @@
   "subassemblies": 222,
   "original": 481,
   "electronics_matches": 363,
-  "dxf_pairs": 147,
+  "dxf_pairs": 149,
   "entity_count": {
     "CUT_OUTER": 136,
     "MARK_POSITION": 462,
@@ -17,7 +17,10 @@
   "pages": {
     "atlas": 14,
     "parts": 142,
-    "nest": 5
+    "nest": 5,
+    "MASTER": 2,
+    "frame61": 1,
+    "r3-construction-plan": 12
   },
   "svg_edges": {
     "F01": 2524,

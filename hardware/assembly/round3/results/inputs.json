@@ -73,7 +73,8 @@
       "harness_extra": 0,
       "bus_end": 109.2,
       "mask_pad": 0.1,
-      "mask_width": 22.8
+      "mask_width": 22.8,
+      "mask_relief": 11.8
     },
     "scenario": {
       "ply": [
@@ -144,9 +145,10 @@
   },
   "source_sha256": {
     "docs/brand/star-core-h.svg": "f3678519dc378f3dc94f8253513c2a1372e3a1baee3f29f2460b0ae3d8540765",
-    "hardware/models/manifest.json": "1b5c1ebc011ddeabfa0aa6427271e3ebb3a7800b094bcbb00caa154b6f6a53dc",
-    "hardware/components.json": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
-    "hardware/constraints.json": "67475f24497fb73e6471ae372fad495894708a06ac3089a6254c2ea41567ff27",
+    "hardware/models/manifest.json": "4e6eef36f2faf813c9cbb59ae692cd4b36fb5a942c58df7deb93de706135d641",
+    "hardware/components.json": "262ea061aee7f78acdf65491a6ba4a8e48d31c264e610ef85b4393ba43cfcb48",
+    "hardware/bom.json": "18286ea82dc82f98c392b789368c82452cb5d7324eddf9eb72188e0fe7be641e",
+    "hardware/constraints.json": "63af19a1ef72430d0bc9c369537a1297e83d75ab468f851ea412e695c3f10f60",
     "hardware/assembly/round2.2/results/HajiVILI-H1.step": "7a2c8f8be19d63013c3e91f123bf679b6f61e2dddd44da1eeade86eabf9f5fd8",
     "hardware/assembly/round2.2.2/results/engraving.step": "ccaf788fd7a0d50ebfc4333f2b1abf47b274aba6cb1715919f0f4050965839fe",
     "hardware/assembly/round2.2.2/results/layers.json": "b9a387fce342d6db76e4b8b5e7cfd0cb7b8b192d06d5f3826604b3ddc7dc72d0",

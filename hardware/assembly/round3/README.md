@@ -4,7 +4,19 @@
 
 [装配与剖面图册](results/atlas.pdf)　[单件原大图](results/parts.pdf)　[板件排版](results/nest.pdf)　[完整 STEP](results/HajiVILI-H1-R3.step)　[工程报告](../../../docs/astra-round3.md)　[运行记录](../../../docs/runs/2026-12-12-codex-astra-r3-63.md)
 
+[MASTER 总图 PDF](results/MASTER.pdf)　[施工方案](../../../docs/r3-construction-plan.md)　[施工打印版](results/r3-construction-plan.pdf)　[合框与背钉](results/frame61.pdf)
+
 ![混合木壳](results/preview/hero.jpg)
+
+## 大板优先，四张 A3 备用
+
+[MASTER 原图](results/design/MASTER.dxf) · [候选](results/machine/MASTER.dxf) · [带件号 PNG](results/preview/MASTER.png) · [坐标和翻面](results/master.csv) · [排版搜索](results/master.json)
+
+[MASTER-I 内面原图](results/design/MASTER-I.dxf) · [仅内标候选](results/machine/MASTER-I.dxf) · [翻面 PNG](results/preview/MASTER-I.png)
+
+一台共 136 件，各一件，MASTER 与 A3 方案二选一。大板可超过 3 × 2 m。MASTER 只占局部 423 × 422，按实际轮廓留件距 5、留边 8。35 对角片交错，CB07 和 CD07 在 F01 屏窗余料内。两者同样是独立件。原件翻轴与正读面保持，整体相对单件只平移。内件十字 188 个。六块外板内侧另外 43 个十字只在 MASTER-I，点 U′ = 423 − U，V 不变。母板整体翻面还需按实幅重定局部框左缘。两面不得叠成同面，翻面图不增件数。
+
+木件净面积约 0.0845 m²。四张 A3 约 0.499 m²，差约 0.414 m²（83.07%）。MASTER 占 0.178506 m²，区内未成件 0.094047 m²，框外保留整材。切缝、木纹、试样及用料由创作者确认。[接触与止转](results/interfaces.json) · [施工与 BOM 核对](results/construction.json)
 
 ## 从图号找文件
 
@@ -53,7 +65,7 @@ cd hardware/assembly/round3
 python verify.py
 ```
 
-快速复查候选与分层用 `python verify.py --draw`。完整复核还会用 XCAF 读取 222 个一级子件，比较独立文件与总装、按安装平面逐边比对切口、检查六张 SVG 和所有 PDF 的页幅、件号及状态，最后核对归档摘要。该命令不改交付。未用学校端 AutoCAD 实机验开，导入与图层映射待 T62 和创作者确认。
+快速复查候选与分层用 `python verify.py --draw`。完整复核还会用 XCAF 读取 222 个一级子件，比较独立文件与总装、按安装平面逐边比对切口、检查 149 对 DXF、六张 SVG、两张 MASTER 大图和所有 PDF 的页幅、件号及状态，最后核对归档摘要。该命令不改交付。未用学校端 AutoCAD 实机验开，导入与图层映射待 T62 和创作者确认。
 
 在独立空目录重新生成并登记新的摘要，保留仓内结果作对照。
 
@@ -71,5 +83,7 @@ python verify.py
 1. [parameters.json](parameters.json) 分开记录名义值、试探范围和实测空值。另存参数副本后用 H1_PARAMS 指向绝对路径。调整板厚、胶层、搭舌、角片截形、孔配、假设轴孔、屏偏、按钮开口、端口留量或线道增量后重建全部结果。板厚与胶层直接改变叠高，脚本不会缩放薄板来维持外廓。偏离 40.5 时应重审侧饰和视图基准。
 2. 切缝字段只用于配合扫描，候选轮廓补偿为零。按钮高度、外径、焊点、摇杆运动参数用于净空试算，不会改写 Sol 原始 STEP。来料几何变化先按 S09 修订模型库及其证据，再复核重建。改变 C14 位姿、名义总高、层数或幅面时同步审查排版、图册标注及分组，基线断言不应被跳过。
 3. [core.py](core.py)、[assembly61.py](assembly61.py) 给出全部板件与三维安装关系。[corner_search.py](corner_search.py)、[audit61.py](audit61.py)、[fit.py](fit.py)、[harness.py](harness.py) 复核几何和边界。[art61.py](art61.py)、[drawings.py](drawings.py)、[step61.py](step61.py)、[sheets61.py](sheets61.py) 导出图纸。[views61.py](views61.py) 和 [sight.cpp](sight.cpp) 复用真实 CAD 网格。校验入口为 [verify.py](verify.py)。
+
+4. [master61.py](master61.py) 和 [poster61.py](poster61.py)生成总图与双面大图。[construction61.py](construction61.py)读取施工 Markdown、BOM 与木件定义，[interfaces61.py](interfaces61.py)计算每个贴合垫两侧的支承面积。施工方案中的数字与当前配置绑定。更换参数或排版后必须核对工序卡与对应批注，过期的方案会触发校验。
 
 所有图纸为创作者和项目组审查候选。实测、材料、胶、接口、电气与安全审核仍开放。**NOT FOR FABRICATION**。

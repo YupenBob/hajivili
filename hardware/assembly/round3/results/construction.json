@@ -1,0 +1,283 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3",
+  "unit": "mm",
+  "plan_sha256": "1b7719600f9a89e32eb2017072e3caf7c26b12eca70405c427563d5fd93cc2a0",
+  "bom_sha256": "18286ea82dc82f98c392b789368c82452cb5d7324eddf9eb72188e0fe7be641e",
+  "installed": {
+    "M01": 1,
+    "M02": 1,
+    "J": 2,
+    "K": 8,
+    "L01": 1,
+    "A01": 1,
+    "D01": 1,
+    "E01": 1,
+    "P01": 0
+  },
+  "spare": {
+    "E01": 1
+  },
+  "wood_families": {
+    "F": 2,
+    "C": 72,
+    "S": 4,
+    "K": 22,
+    "J": 20,
+    "D": 2,
+    "L": 3,
+    "A": 4,
+    "E": 2,
+    "M": 5
+  },
+  "fasteners": [
+    {
+      "id": "HBA",
+      "group": "Back",
+      "nut": "HBAN",
+      "nut_group": "Base",
+      "xy": [
+        10,
+        8.75
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HBB",
+      "group": "Back",
+      "nut": "HBBN",
+      "nut_group": "Base",
+      "xy": [
+        210,
+        8.75
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HBC",
+      "group": "Back",
+      "nut": "HBCN",
+      "nut_group": "Base",
+      "xy": [
+        210,
+        109.25
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HBD",
+      "group": "Back",
+      "nut": "HBDN",
+      "nut_group": "Base",
+      "xy": [
+        10,
+        109.25
+      ],
+      "seat": 40.5,
+      "length": 9,
+      "head_d": 3.6,
+      "nut_z": 32.84444444444444,
+      "tip": 31.5,
+      "engagement": 1.6
+    },
+    {
+      "id": "HK1",
+      "group": "K1",
+      "nut": "HK1N",
+      "nut_group": "Base",
+      "xy": [
+        29.62,
+        78.89
+      ],
+      "seat": 16.166666666666668,
+      "length": 7,
+      "head_d": 4,
+      "nut_z": 10.53888888888889,
+      "tip": 9.166666666666668,
+      "engagement": 1.6
+    },
+    {
+      "id": "HK2",
+      "group": "K2",
+      "nut": "HK2N",
+      "nut_group": "Base",
+      "xy": [
+        190.38,
+        39.11
+      ],
+      "seat": 16.166666666666668,
+      "length": 7,
+      "head_d": 4,
+      "nut_z": 10.53888888888889,
+      "tip": 9.166666666666668,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL1",
+      "group": "J-L",
+      "nut": "HJL1N",
+      "nut_group": "J-L",
+      "xy": [
+        13,
+        24.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL2",
+      "group": "J-L",
+      "nut": "HJL2N",
+      "nut_group": "J-L",
+      "xy": [
+        13,
+        46.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL3",
+      "group": "J-L",
+      "nut": "HJL3N",
+      "nut_group": "J-L",
+      "xy": [
+        41,
+        24.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJL4",
+      "group": "J-L",
+      "nut": "HJL4N",
+      "nut_group": "J-L",
+      "xy": [
+        41,
+        46.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR1",
+      "group": "J-R",
+      "nut": "HJR1N",
+      "nut_group": "J-R",
+      "xy": [
+        179,
+        71.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR2",
+      "group": "J-R",
+      "nut": "HJR2N",
+      "nut_group": "J-R",
+      "xy": [
+        179,
+        93.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR3",
+      "group": "J-R",
+      "nut": "HJR3N",
+      "nut_group": "J-R",
+      "xy": [
+        207,
+        71.9
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    },
+    {
+      "id": "HJR4",
+      "group": "J-R",
+      "nut": "HJR4N",
+      "nut_group": "J-R",
+      "xy": [
+        207,
+        93.1
+      ],
+      "seat": 19.3,
+      "length": 5,
+      "head_d": 4,
+      "nut_z": 14.800000000000002,
+      "tip": 14.3,
+      "engagement": 1.6
+    }
+  ],
+  "groups": [
+    "D01",
+    "L01",
+    "A01",
+    "J-L",
+    "J-R",
+    "M",
+    "E01",
+    "Up",
+    "Right",
+    "Down",
+    "Left",
+    "X",
+    "A",
+    "B",
+    "Y"
+  ],
+  "pads": 41,
+  "paths": 21,
+  "approval": null,
+  "approved_torque": null,
+  "adhesive_open_time": null,
+  "cure_time": null,
+  "actual_stock": null
+}

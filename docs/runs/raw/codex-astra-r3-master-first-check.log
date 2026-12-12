@@ -1,0 +1,16 @@
+python3 -u sheets61.py
+PDF 14 review pages, 136 parts, 56 round holes
+sheets61.py exit 0
+python3 -u master61.py
+MASTER 423 422 178506 0.47314 (4.999999999999943, 'S01', 'K1P1') 264
+master61.py exit 0
+python3 -u poster61.py
+A1 MASTER + MASTER-I 423 422
+poster61.py exit 0
+Traceback (most recent call last):
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round3/verify.py", line 532, in <module>
+    drawings()
+  File "/home/ubuntu/hajivili-astra-r3/hardware/assembly/round3/verify.py", line 214, in drawings
+    assert tab["CUT_OUTER"] and tab["ENGRAVE_ART"] and not tab["MARK_POSITION"]
+AssertionError
+verify.py --draw exit 1

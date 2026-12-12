@@ -1,0 +1,15 @@
+Sat Dec 12 19:48:30 UTC 2026
+python3 -u verify.py --record
+XCAF 222 manifest 222
+STEP validated 222 617
+baseline: 363 matched, two J provisional hole patterns
+MASTER 423 422 gap (4.999999999999943, 'JLC', 'JRC') local mirror + 136 placements OK
+DXF 149 pairs, {'CUT_OUTER': 136, 'MARK_POSITION': 462, 'CUT_INNER': 68, 'ENGRAVE_ART': 157, 'ENGRAVE_LOGO': 209} marks 231
+BOM, construction plan, 14 service joints and 41 double-sided pad contacts OK
+PDF: {'atlas': 14, 'parts': 142, 'nest': 5, 'MASTER': 2, 'frame61': 1, 'r3-construction-plan': 12}
+F01 equivalent opacity difference mm2 1.678313725490196
+F02 equivalent opacity difference mm2 1.058
+SVG {'F01': 2524, 'F02': 1594, 'S01': 64, 'S02': 210, 'S03': 8, 'S04': 8} interfaces / visibility / assembly / layers OK
+Archive 567 verified NOT FOR FABRICATION
+verify.py --record exit 0
+Sat Dec 12 19:49:49 UTC 2026

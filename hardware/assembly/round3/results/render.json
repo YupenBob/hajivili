@@ -2,13 +2,13 @@
   "status": "NOT FOR FABRICATION",
   "revision": "R3",
   "unit": "mm",
-  "triangles": 206828,
+  "triangles": 207404,
   "solids": 617,
   "groups": [
     0,
     14328,
-    98860,
-    28212,
+    99148,
+    28500,
     58220,
     6236,
     972
@@ -26,5 +26,5 @@
     "right.jpg",
     "top.jpg"
   ],
-  "assembly": "f6887cefa572459988a8630873a672bf832e91cd5129affb1da97c7bcd844637"
+  "assembly": "e7cc7308aa5efaed67364e9712bc7b6774e95f85b284809432c7296e2088a4f9"
 }

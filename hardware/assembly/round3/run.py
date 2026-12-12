@@ -24,6 +24,7 @@ def run():
                 ROOT / "docs/brand/star-core-h.svg",
                 ROOT / "hardware/models/manifest.json",
                 ROOT / "hardware/components.json",
+                ROOT / "hardware/bom.json",
                 ROOT / "hardware/constraints.json",
                 R22 / "results/HajiVILI-H1.step",
                 T57 / "engraving.step",

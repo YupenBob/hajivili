@@ -4,13 +4,15 @@
 
 [图册与索引](../hardware/assembly/round3/results/atlas.pdf)　[总装 STEP](../hardware/assembly/round3/results/HajiVILI-H1-R3.step)　[逐件图](../hardware/assembly/round3/results/parts.pdf)　[排版图](../hardware/assembly/round3/results/nest.pdf)　[工程包与重建](../hardware/assembly/round3/README.md)　[运行记录](runs/2026-12-12-codex-astra-r3-63.md)
 
+[大板 MASTER](../hardware/assembly/round3/results/MASTER.pdf)　[施工方案](r3-construction-plan.md)　[打印版](../hardware/assembly/round3/results/r3-construction-plan.pdf)　[合框与背钉顺序](../hardware/assembly/round3/results/frame61.pdf)
+
 本轮交审方案将四个螺母座并入角片，用四片直板闭合侧框。正面固定，背面四钉可拆。电子件分组从背侧取出。**名义装配复算中没有未解释的外部实体相交。** 摇杆背暗片局部让位后，轴向扩展 0.20 时的净空从 0.128 提高至 0.521。另须优先复核屏幕偏移、螺母槽剩余木料、层高与可释放贴合垫。未取得实测数据、学校端导入确认或创作者签字确认。
 
 ![总装视图](../hardware/assembly/round3/results/preview/hero.jpg)
 
 ## 01　复核基准与交付范围
 
-按[任务书](astra-r3-brief.md)、[执行单](handoffs/astra-r3.md)、[图层规范](r3-layer-spec.md)及 [D54–D58](design-decisions.md)执行。完整保留 [T57 终稿](astra-round2.2.2.md)、其引用的 [R2.2 机械总装](../hardware/assembly/round2.2/results/HajiVILI-H1.step)、[雕刻 STEP](../hardware/assembly/round2.2.2/results/engraving.step)和 [E 型星核 H 源](brand/star-core-h.svg)。[输入摘要](../hardware/assembly/round3/results/inputs.json)用于复核来历。
+按[任务书](astra-r3-brief.md)、[执行单](handoffs/astra-r3.md)、[图层规范](r3-layer-spec.md)及 [D54–D57、D59–D64](design-decisions.md)执行。完整保留 [T57 终稿](astra-round2.2.2.md)、其引用的 [R2.2 机械总装](../hardware/assembly/round2.2/results/HajiVILI-H1.step)、[雕刻 STEP](../hardware/assembly/round2.2.2/results/engraving.step)和 [E 型星核 H 源](brand/star-core-h.svg)。[输入摘要](../hardware/assembly/round3/results/inputs.json)用于复核来历。
 
 下文单位为 mm，面积和体积另注。从正面左上起，X 向右、Y 向下、Z 向背，前外表面 Z=0。凡来自 T57 的数值为已确认设计基准，来自 [parameters.json](../hardware/assembly/round3/parameters.json) 的尺寸为本轮设计值或低置信试探，其余定量结果为该组输入的几何计算。数值精度用于复算。实测及放行栏均为 null。
 
@@ -18,8 +20,26 @@
 |---|---|
 | 编号和位置 | [木件清单](../hardware/assembly/round3/results/parts.csv)共 136 件，每件唯一号。6 外板、72 角片、58 内件。图册末 6 页含分类索引及 56 个圆孔的正读坐标 |
 | 立体件 | [装配映射](../hardware/assembly/round3/results/assembly.json)与 [222 个独立 STEP](../hardware/assembly/round3/results/step)。除木件外含 15 个模块实例、2 组空间预留、14 枚螺钉、14 枚螺母、41 个贴合垫。M01/M02 合算一组 |
-| 设计与候选 | [原图](../hardware/assembly/round3/results/design)和[机器候选](../hardware/assembly/round3/results/machine)各 147 幅。[雕刻 SVG](../hardware/assembly/round3/results/svg) 6 面。[排版坐标](../hardware/assembly/round3/results/nest.json)按 420 × 297 假定幅面分四张，另附 N01-I 内面 |
+| 设计与候选 | [原图](../hardware/assembly/round3/results/design)和[机器候选](../hardware/assembly/round3/results/machine)各 149 幅。[雕刻 SVG](../hardware/assembly/round3/results/svg) 6 面。[排版坐标](../hardware/assembly/round3/results/nest.json)按 420 × 297 假定幅面分四张，另附 N01-I 内面 |
 | 图册 | A3 总览、六面、编号爆炸、剖面、内部、走线、维护、分层和索引共 14 页。原大单件 142 页含 6 张翻面，排版 5 页。装配插图按图示比例审阅，量取以 1:1 的 DXF 为准 |
+| D59–D61 新增 | A1 MASTER 两面、合框与背钉批注一页、A4 施工方案 12 页。六份 PDF 合计 176 页 |
+
+### 总排版与材料利用
+
+[MASTER 原图](../hardware/assembly/round3/results/design/MASTER.dxf)与[翻面原图](../hardware/assembly/round3/results/design/MASTER-I.dxf)对应[件号与局部坐标](../hardware/assembly/round3/results/master.csv)。以 136 件扣孔净面积 84,458.58 mm²（约 0.0845 m²）计算。用户说明工作台及板材可超过 3 × 2 m，实际幅面未知。以下只比较一台设备所占矩形。
+
+| 方案 | 占料 m² | 区内未成件 m² | 区内未成件比例 |
+|---|---:|---:|---:|
+| 4 × A3 | 0.498960 | 0.414501 | 83.07% |
+| MASTER，423 × 422 | 0.178506 | 0.094047 | 52.69% |
+
+[搜索记录](../hardware/assembly/round3/results/master.json)比较 864 组顺序、轴向、空白矩形评分和宽度，264 组符合本版横向图幅筛选。以占料面积最小的有效解交审，未证明全局最优。35 对角片按原正读面交错 9.1，另将 CB07 与 CD07 放在 F01 屏窗内。外边留 8，全部 9,180 对展开轮廓最小间隔 5。较四张 A3 少占 0.320454 m²，降 64.22%。余料和切缝损耗待分类实测，框外连续板材不计废料。T50b 必须重新检查补偿后的间隔和屏窗套排。
+
+### 接合与审批
+
+[双侧接触复算](../hardware/assembly/round3/results/interfaces.json)将每个贴合垫沿两面各虚移 0.01，用交体积除以位移估计支承面积。四个轴组 BG 垫在板侧为 37.05 / 38 mm²，其余垫两侧均达到名义面积。几何接触不证明粘接牢度。对边 4 的理想正六角跨角 4.619，捕获槽净增约 0.219 后可能失去止转。0.24 未补偿情景须退回。背钉、键托中钉、轴板螺钉各自的维修理由和替代条件见施工方案第 9 页。
+
+创作者 HajiVILI / HajiVILI_official / LYP & ZTY 负责确认、偏差接受及签字。加工负责人负责工艺、现场安全与电源兼容性核实。木质结构优先乳胶 / PVA，木靠模、垫板、配重、胶带和橡皮筋代替金属夹具。热熔胶只考虑临时或非承力用途，F02 禁胶。
 
 ## 02　R2.2.2 → R3 差异
 
@@ -66,12 +86,12 @@ S02 的三处插接预留按正面 X 和深度 Z 定位。DC 为 X94–108、Z10
 
 ![装配分组爆炸](../hardware/assembly/round3/results/preview/exploded.jpg)
 
-编号对照图册 02、04–06。下列顺序用于指导的无电审查，首件须先核实贴合面和可拆路径。
+编号对照图册 02、04–06。下列顺序用于无电审查，首件须先核实贴合面和可拆路径。
 
 1. **基架**　从 F01 内面和各角的 01 端建立基准，核对 14–18 片序、捕获螺母和钉尾。复核四角齐平、八处搭舌、S02 方向与背板对孔。固定暗圈、键托柱、屏承轨及固定承脚归 Base。封闭前检查锁母止转与防窜。
 2. **前组**　依序 A01、L01、K2、K1、D01，先核插头方向和焊点区，再看声孔、灯轴、八键回弹和显示边界。屏轨与活动区不得相压。
 3. **轴组**　右轴后左轴，回中状态从背侧入位，暗片随组。检查临时孔阵列、下压和四斜向回中。
-4. **后组**　M/E 共架带局部插头落在四脚，检查下侧端口、天线和背侧余量。两组线束预留归位，确认不会被背板夹压。F02 最后由四枚 HB 钉保持，背面无永久胶接。
+4. **后组**　M/E 共架带局部插头落在四脚，检查下侧端口、天线和背侧余量。两组线束预留归位，确认不会被背板夹压。F02 最后由四枚 HB 钉保持，背板全面禁胶。
 5. **维修**　背钉和 F02 → 释放公共线道 → ME → J-L → J-R → D01 → K1 → K2 → L01 → A01。沿 +Z 整组后抽，键托中钉先退出，局部插头随组，移出再处理受阻连接。可释放垫按可更换件管理。
 
 [逐组后抽](../hardware/assembly/round3/results/service.json)对已释放界面的实体做 132,236 次投影与深度比较，未见后抽阻挡，背钉及键托中心钉的 Ø5 工具柱无相交。**原位维修存在 50 处包络相交**，两轴各 6、K1 为 17、K2 为 20、L01 为 1。分组拆卸为前提。公共线束的解开、手指施力、胶垫剥离及余线随动不能由刚体投影验证。
@@ -127,11 +147,11 @@ S02 的三处插接预留按正面 X 和深度 Z 定位。DC 为 X94–108、Z10
 | ENGRAVE_LOGO | 209 | 正背同源标志和品牌文字路径 |
 | MARK_POSITION | 462 | 内面 231 对短线十字。外表正读图和 N01 正读图上均为零 |
 
-外板用 F01-I、F02-I、S01-I 至 S04-I 以及 N01-I 明确左右翻面，正读图与背向内标不能同面合并。角片与水平托件的安装面由清单翻轴决定。113 片承载定位十字，23 片立板通过相邻承板定位，不在外露棱边加号。首轮[外露试探](runs/raw/codex-astra-r3-visibility-rejected.json)有 68 个标记位置可见，已将立片基准移到承板、角片基准移入接触区，按遮挡选择正反面。
+总图正读面只落 188 个内件十字，MASTER-I 只落 43 个外板内面十字。外板用 F01-I、F02-I、S01-I 至 S04-I 以及 N01-I 明确左右翻面，正读图与背向内标不能同面合并。角片与水平托件的安装面由清单翻轴决定。113 片承载定位十字，23 片立板通过相邻承板定位，不在外露棱边加号。首轮[外露试探](runs/raw/codex-astra-r3-visibility-rejected.json)有 68 个标记位置可见，已将立片基准移到承板、角片基准移入接触区，按遮挡选择正反面。
 
 [接合面核对](../hardware/assembly/round3/results/registration.json)逐标检查中心与 0.8 方区四角，全部有同一相邻实体覆盖。[斜视抽查](../hardware/assembly/round3/results/sight.json)对每个十字中心和四端、6,944 个开孔采样点建立 8,020,320 对候选方向，按外法线筛选后做三角网格遮挡检查，名义合盖状态未发现可见标记。反向对照存在通视路径，翻面不可省略。计算不借用可动摇杆、线缆或通道作遮挡，PVA 间距按空隙处理，界面垫假设整面不透光。抽样不能覆盖全部视角、板缝和透光情况，实物需复核六面和斜视。
 
-[落盘复核](../hardware/assembly/round3/verify.py)使用 XCAF 读取总装与各独立文件，按件号、体积、质心、壳闭合、实体有效性及板件二维边逐项比较。回读 147 对 DXF 检查层、尺寸、图框、件号、闭合、自交、重边、镜向和排版复制，校验 SVG 路径、PDF 页数和页幅、图像、基线摘要以及 [552 个文件摘要](../hardware/assembly/round3/results/sha256.json)。学校版 AutoCAD 与实际接收软件的导入未验。生成者回读与 T62 独立验收分别记录。
+[落盘复核](../hardware/assembly/round3/verify.py)使用 XCAF 读取总装与各独立文件，按件号、体积、质心、壳闭合、实体有效性及板件二维边逐项比较。回读 149 对 DXF 检查层、尺寸、图框、件号、闭合、自交、重边、镜向和排版复制，校验 SVG 路径、PDF 页数和页幅、图像、基线摘要以及 [567 个文件摘要](../hardware/assembly/round3/results/sha256.json)。学校版 AutoCAD 与实际接收软件的导入未验。生成者回读与 T62 独立验收分别记录。
 
 ## 09　放行前复核单
 
@@ -141,7 +161,7 @@ S02 的三处插接预留按正面 X 和深度 Z 定位。DC 为 X94–108、Z10
 - [ ] **G2 屏与操控**　D01 的 AA 对板偏移、玻璃厚度、四孔、针座、禁压区。两摇杆分别核板孔、枢轴、帽裙、倾角、下压行程和回中。八键核帽径、总高、受力面、背面焊点和行程。
 - [ ] **G2 其余接口**　核 M01/M02 叠高、端口相对基准、E01 拨码与针脚朝向、L01 灯距、A01 声口、插头肩部、整束外径、最小弯径和服务余线。保持无电池。
 - [ ] **T50 / G2b**　由创作者确认同材试样、胶种、界面垫、雕刻深度与扩散、切缝、孔配、翻面定位、木桥、锁母止转和反复拆装保持力。T50b 按实测生成新版本和偏差表，重新运行完整核验。
-- [ ] **G3–G5**　York/ZTY 与 lead 确认方案。审核电气兼容、供电、材料、焊接和加工安全。无电样机复核握持、重心、屏面受力、键托抗转、全行程、端口、线束、天线空间、内标不可见及分组拆装。
+- [ ] **G3–G5**　创作者确认方案。加工负责人核实电源安全与兼容性，负责工艺、焊接与现场安全。无电样机复核握持、重心、屏面受力、键托抗转、全行程、端口、线束、天线空间、内标不可见及分组拆装。
 - [ ] **T62 / T63 / G6**　lead 独立复核总装、图号、数量、图纸和日志后再归档。仅对 T50b 修订版审查学校端单位、图层、补偿方向、可读性和工艺映射。记录审核人、版本、日期、结论与创作者书面签字。
 
 **以上项目均未签收。T61 的全部交付均为 NOT FOR FABRICATION。**
