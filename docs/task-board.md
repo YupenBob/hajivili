@@ -82,7 +82,7 @@
 | T58 | R2.2.2 总控验收 | lead | DONE | T57 | 独立 verify 496,308 顶点/7 遮罩/5 图/20 文件；正 11.5/背 20 mm、evenodd/菱形、C/机械不变、品牌资源同源 |
 | T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | READY | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
 | T60 | R2.2.2 宣传效果图（真实 CAD 多角度） | lead（本机真实渲染管线） | DONE | T57；最终 R2.2.2 几何 | 8 张：front/back/hero/desk/square/mark/plaque/block；[manifest](../hardware/assembly/round2.2.2/press/manifest.json)；真实 CAD/雕刻层，无虚构细节 |
-| T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | BLOCKED | R2.2.2 已验收；15:43 UTC 额度中断；WIP `0114c58` | 136 木件/147 DXF/222 STEP/PDF/验证已落盘；19:30 UTC 后续跑 finalize；追加 D59 大板总图 + D60 完整施工方案 + D61 少金属/乳胶热熔偏好 |
+| T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T62 | R3 完成；`astra/r3` `bed1e8e` 已推；ZIP 通过完整性检查 | 136 件；MASTER 423×422 mm，净 0.0845 m²，占料 0.1785 m²，余料 52.69%；222 STEP/149 对 DXF/176 页 PDF；D59/D60/D61 落实；未放行 |
 | T70 | HOS R1 软件工程（中文系统/仿真/NES/原生游戏） | Codex `gpt-6.3-astra` / xhigh（新会话） | BLOCKED | 15:43 UTC 额度中断；session `01a26aeb-9661-7c12-bb89-88962ff23b99` | 无实现 WIP；19:30 UTC 后恢复；R3 优先 |
 | T71 | HOS R1 独立验收 | lead + 独立审计 | BLOCKED | T70 | 游戏可玩/全屏/中文/许可证/内存/性能/仿真/目标编译状态；不接受空壳 |
 | T72 | HOS R2 真机适配与实测 | Codex + 创作者 | BLOCKED | T71；硬件到货 | 真机 SPI/帧率/输入延迟/存档/ROM/电源；HOS R1 不伪造 | 混合木壳、角件承力、PVA/连接、内部工程化、公差参数、DXF/SVG/STEP/PDF、板件清单/排版、装配文档、完整验证；**切雕分层按 `docs/r3-layer-spec.md`；定位标记仅内部且必须有；原始图保留标注/件号/说明** |
