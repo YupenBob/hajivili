@@ -1,0 +1,1451 @@
+{
+  "disclaimer": "NOT FOR FABRICATION",
+  "units": "mm",
+  "family": "C14",
+  "constraint_mm": 2,
+  "assembly": {
+    "plan": {
+      "code": "C14",
+      "w": 220,
+      "h": 118,
+      "t": 40.5,
+      "axis": 29.62,
+      "inset": 39.11,
+      "joy": 35.5,
+      "radius": 13.95226049303314,
+      "rot": [
+        -164.93,
+        -74.93,
+        15.07,
+        105.07
+      ],
+      "mx": 9,
+      "tail": 37,
+      "mz": 11.35,
+      "ex": -37,
+      "ey": 74,
+      "ez": 14.5,
+      "battery": false,
+      "corner": 16,
+      "n": 3.5,
+      "dz": 7,
+      "kz": 11.5,
+      "jz": 17.3,
+      "strip": 15,
+      "band_shift": 1.5,
+      "levels": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "hole": 14.25,
+      "lip": 13.4,
+      "flange": 13.6,
+      "lip_z": 1.0,
+      "back_z": 3.3,
+      "stick_x": 27
+    },
+    "poses": {
+      "D01": {
+        "model": "D01",
+        "x": 110.0,
+        "y": 59.0,
+        "z": 7,
+        "angle": 180,
+        "front": true
+      },
+      "L01": {
+        "model": "L01",
+        "x": 80.3,
+        "y": 15,
+        "z": 15.3,
+        "angle": 180,
+        "front": true
+      },
+      "A01": {
+        "model": "A01",
+        "x": 152.5,
+        "y": 15,
+        "z": 13,
+        "angle": 180,
+        "front": true
+      },
+      "J-L": {
+        "model": "J",
+        "x": 27,
+        "y": 35.5,
+        "z": 17.3,
+        "angle": 0,
+        "front": true
+      },
+      "J-R": {
+        "model": "J",
+        "x": 193,
+        "y": 82.5,
+        "z": 17.3,
+        "angle": 180,
+        "front": true
+      },
+      "M": {
+        "model": "M01_M02",
+        "x": 119.0,
+        "y": 81,
+        "z": 11.35,
+        "angle": 90,
+        "front": false
+      },
+      "E01": {
+        "model": "E01",
+        "x": 73.0,
+        "y": 74,
+        "z": 14.5,
+        "angle": 90,
+        "front": false
+      },
+      "Up": {
+        "model": "K",
+        "x": 28.171586652445214,
+        "y": 64.54774107796344,
+        "z": 11.5,
+        "angle": 195.07,
+        "front": true
+      },
+      "Right": {
+        "model": "K",
+        "x": 43.96225892203657,
+        "y": 77.44158665244521,
+        "z": 11.5,
+        "angle": 285.07,
+        "front": true
+      },
+      "Down": {
+        "model": "K",
+        "x": 31.068413347554788,
+        "y": 93.23225892203656,
+        "z": 11.5,
+        "angle": 15.07,
+        "front": true
+      },
+      "Left": {
+        "model": "K",
+        "x": 15.277741077963436,
+        "y": 80.33841334755479,
+        "z": 11.5,
+        "angle": 105.07,
+        "front": true
+      },
+      "X": {
+        "model": "K",
+        "x": 188.93158665244522,
+        "y": 24.767741077963432,
+        "z": 11.5,
+        "angle": 195.07,
+        "front": true
+      },
+      "A": {
+        "model": "K",
+        "x": 204.72225892203656,
+        "y": 37.661586652445216,
+        "z": 11.5,
+        "angle": 285.07,
+        "front": true
+      },
+      "B": {
+        "model": "K",
+        "x": 191.82841334755477,
+        "y": 53.45225892203656,
+        "z": 11.5,
+        "angle": 15.069999999999993,
+        "front": true
+      },
+      "Y": {
+        "model": "K",
+        "x": 176.03774107796343,
+        "y": 40.55841334755478,
+        "z": 11.5,
+        "angle": 105.07,
+        "front": true
+      }
+    },
+    "targets": {
+      "Up": [
+        29.62,
+        64.93773950696686
+      ],
+      "Right": [
+        43.57226049303314,
+        78.89
+      ],
+      "Down": [
+        29.62,
+        92.84226049303314
+      ],
+      "Left": [
+        15.66773950696686,
+        78.89
+      ],
+      "X": [
+        190.38,
+        25.15773950696686
+      ],
+      "A": [
+        204.33226049303315,
+        39.11
+      ],
+      "B": [
+        190.38,
+        53.062260493033136
+      ],
+      "Y": [
+        176.42773950696684,
+        39.11
+      ]
+    },
+    "colors": {
+      "Up": "#252839",
+      "Right": "#252839",
+      "Down": "#252839",
+      "Left": "#252839",
+      "X": "#ffbe19",
+      "A": "#ea4335",
+      "B": "#2473df",
+      "Y": "#22ac68"
+    }
+  },
+  "raw": {
+    "counts": {
+      "pairs": 126800,
+      "common": 717,
+      "false_positive": 609,
+      "本束端接": 19,
+      "安装参考": 30,
+      "声光窗木桥": 2,
+      "clash": 6,
+      "同束合流": 51
+    },
+    "intersections": [
+      [
+        "D01/Cable.1",
+        "Signals/Route.14",
+        18.96,
+        "本束端接"
+      ],
+      [
+        "D01/Mount.1",
+        "D01/Seat.1",
+        3.0,
+        "安装参考"
+      ],
+      [
+        "D01/Mount.1",
+        "D01/Seat.2",
+        3.0,
+        "安装参考"
+      ],
+      [
+        "D01/Mount.1",
+        "D01/Seat.3",
+        3.0,
+        "安装参考"
+      ],
+      [
+        "D01/Mount.1",
+        "D01/Seat.4",
+        3.0,
+        "安装参考"
+      ],
+      [
+        "L01/Cable.2",
+        "Signals/Route.10",
+        32.0,
+        "本束端接"
+      ],
+      [
+        "L01/Normal.1",
+        "Face/Shell.1",
+        535.53167,
+        "声光窗木桥"
+      ],
+      [
+        "A01/Cable.1",
+        "Signals/Route.12",
+        32.0,
+        "本束端接"
+      ],
+      [
+        "A01/Normal.1",
+        "Face/Shell.1",
+        241.5463,
+        "声光窗木桥"
+      ],
+      [
+        "J-L/Cable.2",
+        "Signals/Route.1",
+        32.0,
+        "本束端接"
+      ],
+      [
+        "J-L/Motion.1",
+        "Face/Shell.1",
+        521.85568,
+        null
+      ],
+      [
+        "J-L/Motion.1",
+        "Face/Shade.1",
+        430.49244,
+        null
+      ],
+      [
+        "J-L/Motion.3",
+        "Face/Shell.1",
+        54.84363,
+        null
+      ],
+      [
+        "J-L/Mount.1",
+        "J-L/Rail.1",
+        13.36,
+        "安装参考"
+      ],
+      [
+        "J-L/Mount.1",
+        "J-L/Rail.2",
+        13.36,
+        "安装参考"
+      ],
+      [
+        "J-R/Cable.2",
+        "Signals/Route.4",
+        32.0,
+        "本束端接"
+      ],
+      [
+        "J-R/Motion.1",
+        "Face/Shell.1",
+        521.85568,
+        null
+      ],
+      [
+        "J-R/Motion.1",
+        "Face/Shade.2",
+        430.49244,
+        null
+      ],
+      [
+        "J-R/Motion.3",
+        "Face/Shell.1",
+        54.84363,
+        null
+      ],
+      [
+        "J-R/Mount.1",
+        "J-R/Rail.1",
+        13.36,
+        "安装参考"
+      ],
+      [
+        "J-R/Mount.1",
+        "J-R/Rail.2",
+        13.36,
+        "安装参考"
+      ],
+      [
+        "M/Cable.2",
+        "Signals/Route.6",
+        76.0,
+        "本束端接"
+      ],
+      [
+        "M/Cable.2",
+        "Signals/Route.17",
+        134.4,
+        "本束端接"
+      ],
+      [
+        "M/Cable.6",
+        "Signals/Route.3",
+        76.0,
+        "本束端接"
+      ],
+      [
+        "M/Cable.6",
+        "Signals/Route.9",
+        76.0,
+        "本束端接"
+      ],
+      [
+        "M/Mount.1",
+        "M/Rail.1",
+        24.8,
+        "安装参考"
+      ],
+      [
+        "M/Mount.1",
+        "M/Rail.2",
+        24.8,
+        "安装参考"
+      ],
+      [
+        "M/Mount.1",
+        "M/Crossrail.1",
+        0.66,
+        "安装参考"
+      ],
+      [
+        "M/Mount.1",
+        "M/Crossrail.2",
+        0.66,
+        "安装参考"
+      ],
+      [
+        "E01/Cable.1",
+        "Keys/Route.26",
+        144.0,
+        "本束端接"
+      ],
+      [
+        "E01/Cable.2",
+        "Signals/Route.7",
+        32.0,
+        "本束端接"
+      ],
+      [
+        "E01/Mount.1",
+        "E01/Seat.1",
+        1.6,
+        "安装参考"
+      ],
+      [
+        "E01/Mount.1",
+        "E01/Seat.2",
+        1.6,
+        "安装参考"
+      ],
+      [
+        "Up/Cable.2",
+        "Keys/Route.1",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "Up/Mount.1",
+        "Up/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Up/Mount.2",
+        "Up/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Right/Cable.2",
+        "Keys/Route.3",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "Right/Mount.1",
+        "Right/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Right/Mount.2",
+        "Right/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Down/Cable.2",
+        "Keys/Route.5",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "Down/Mount.1",
+        "Down/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Down/Mount.2",
+        "Down/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Left/Cable.2",
+        "Keys/Route.7",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "Left/Mount.1",
+        "Left/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Left/Mount.2",
+        "Left/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "X/Cable.2",
+        "Keys/Route.12",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "X/Mount.1",
+        "X/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "X/Mount.2",
+        "X/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "A/Cable.2",
+        "Keys/Route.14",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "A/Mount.1",
+        "A/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "A/Mount.2",
+        "A/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "B/Cable.2",
+        "Keys/Route.16",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "B/Mount.1",
+        "B/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "B/Mount.2",
+        "B/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Y/Cable.2",
+        "Keys/Route.18",
+        30.37809,
+        "本束端接"
+      ],
+      [
+        "Y/Mount.1",
+        "Y/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Y/Mount.2",
+        "Y/Seat.1",
+        3.2,
+        "安装参考"
+      ],
+      [
+        "Keys/Route.1",
+        "Keys/Route.2",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.2",
+        "Keys/Route.4",
+        22.49132,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.2",
+        "Keys/Route.9",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.3",
+        "Keys/Route.4",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.4",
+        "Keys/Route.9",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.5",
+        "Keys/Route.6",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.6",
+        "Keys/Route.8",
+        22.49132,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.6",
+        "Keys/Route.9",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.6",
+        "Keys/Route.10",
+        40.11415,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.7",
+        "Keys/Route.8",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.8",
+        "Keys/Route.9",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.8",
+        "Keys/Route.10",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.9",
+        "Keys/Route.10",
+        110.4,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.10",
+        "Keys/Route.11",
+        156.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.11",
+        "Keys/Route.23",
+        143.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.12",
+        "Keys/Route.13",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.13",
+        "Keys/Route.15",
+        22.49132,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.13",
+        "Keys/Route.20",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.14",
+        "Keys/Route.15",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.15",
+        "Keys/Route.20",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.16",
+        "Keys/Route.17",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.17",
+        "Keys/Route.19",
+        22.49132,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.17",
+        "Keys/Route.20",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.17",
+        "Keys/Route.21",
+        40.11415,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.18",
+        "Keys/Route.19",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.19",
+        "Keys/Route.20",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.19",
+        "Keys/Route.21",
+        80.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.20",
+        "Keys/Route.21",
+        110.4,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.21",
+        "Keys/Route.22",
+        156.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.22",
+        "Keys/Route.23",
+        143.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.23",
+        "Keys/Route.24",
+        208.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.24",
+        "Keys/Route.25",
+        288.0,
+        "同束合流"
+      ],
+      [
+        "Keys/Route.25",
+        "Keys/Route.26",
+        288.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.1",
+        "Signals/Route.2",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.2",
+        "Signals/Route.3",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.3",
+        "Signals/Route.8",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.3",
+        "Signals/Route.9",
+        320.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.4",
+        "Signals/Route.5",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.4",
+        "Signals/Route.6",
+        56.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.5",
+        "Signals/Route.6",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.7",
+        "Signals/Route.8",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.8",
+        "Signals/Route.9",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.10",
+        "Signals/Route.11",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.11",
+        "Signals/Route.12",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.11",
+        "Signals/Route.13",
+        140.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.11",
+        "Signals/Route.16",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.12",
+        "Signals/Route.13",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.13",
+        "Signals/Route.16",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.14",
+        "Signals/Route.15",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.15",
+        "Signals/Route.17",
+        64.0,
+        "同束合流"
+      ],
+      [
+        "Signals/Route.16",
+        "Signals/Route.17",
+        64.0,
+        "同束合流"
+      ]
+    ]
+  },
+  "proof": [
+    {
+      "owner": "J-L",
+      "Z": [
+        0,
+        1.0
+      ],
+      "radii": [
+        12.592458060283544,
+        8.07363125700554,
+        13.445039447555947
+      ],
+      "volume_mm3": {
+        "Face/Shell.1": 0,
+        "Face/Shade.1": 0,
+        "Face/Shade.2": 0
+      }
+    },
+    {
+      "owner": "J-L",
+      "Z": [
+        1.0,
+        2
+      ],
+      "radii": [
+        12.773801313626262,
+        7.37342371879583,
+        null
+      ],
+      "volume_mm3": {
+        "Face/Shell.1": 0,
+        "Face/Shade.1": 0,
+        "Face/Shade.2": 0
+      }
+    },
+    {
+      "owner": "J-L",
+      "Z": [
+        2,
+        3.3
+      ],
+      "radii": [
+        12.890306435457616,
+        6.673216180586121,
+        null
+      ],
+      "volume_mm3": {
+        "Face/Shell.1": 0,
+        "Face/Shade.1": 0,
+        "Face/Shade.2": 0
+      }
+    },
+    {
+      "owner": "J-R",
+      "Z": [
+        0,
+        1.0
+      ],
+      "radii": [
+        12.592458060283544,
+        8.07363125700554,
+        13.445039447555947
+      ],
+      "volume_mm3": {
+        "Face/Shell.1": 0,
+        "Face/Shade.1": 0,
+        "Face/Shade.2": 0
+      }
+    },
+    {
+      "owner": "J-R",
+      "Z": [
+        1.0,
+        2
+      ],
+      "radii": [
+        12.773801313626262,
+        7.37342371879583,
+        null
+      ],
+      "volume_mm3": {
+        "Face/Shell.1": 0,
+        "Face/Shade.1": 0,
+        "Face/Shade.2": 0
+      }
+    },
+    {
+      "owner": "J-R",
+      "Z": [
+        2,
+        3.3
+      ],
+      "radii": [
+        12.890306435457616,
+        6.673216180586121,
+        null
+      ],
+      "volume_mm3": {
+        "Face/Shell.1": 0,
+        "Face/Shade.1": 0,
+        "Face/Shade.2": 0
+      }
+    }
+  ],
+  "reachability": {
+    "Up/Cable.2": "E01/Cable.1",
+    "Right/Cable.2": "E01/Cable.1",
+    "Down/Cable.2": "E01/Cable.1",
+    "Left/Cable.2": "E01/Cable.1",
+    "X/Cable.2": "E01/Cable.1",
+    "A/Cable.2": "E01/Cable.1",
+    "B/Cable.2": "E01/Cable.1",
+    "Y/Cable.2": "E01/Cable.1",
+    "J-L/Cable.2": [
+      "M/Cable.6"
+    ],
+    "J-R/Cable.2": [
+      "M/Cable.2"
+    ],
+    "D01/Cable.1": [
+      "M/Cable.2"
+    ],
+    "A01/Cable.1": [
+      "M/Cable.2"
+    ],
+    "L01/Cable.2": [
+      "M/Cable.2"
+    ],
+    "E01/Cable.2": [
+      "M/Cable.6"
+    ]
+  },
+  "minimum_mm": {
+    "module": [
+      2.0,
+      "A/Body.1",
+      "B/Body.1"
+    ],
+    "material": [
+      2.0,
+      "A/Body.1",
+      "B/Body.1"
+    ],
+    "motion": [
+      4.1791,
+      "J-R/Motion.1",
+      "B/Body.1"
+    ],
+    "antenna": [
+      2.43,
+      "D01/Cable.1",
+      "M/Normal.4"
+    ],
+    "skin": [
+      2.0547,
+      "Up/Cable.1",
+      "Frame/Shell.1"
+    ],
+    "mounts": [
+      2.25,
+      "D01/Mount.1",
+      "M/Rail.1"
+    ],
+    "face": [
+      0.0,
+      "J-L/Motion.1",
+      "Face/Shell.1"
+    ],
+    "routes": [
+      2.6,
+      "M/Normal.4",
+      "Signals/Route.14"
+    ],
+    "carrier": [
+      0.0,
+      "M/Crossrail.1",
+      "E01/Seat.1"
+    ],
+    "ports": [
+      1.0,
+      "M/Normal.1",
+      "Frame/Shell.1"
+    ]
+  },
+  "external_below_2": [],
+  "maintenance": [
+    {
+      "group": [
+        "Back",
+        "Hatch"
+      ],
+      "withdrawal": {
+        "pairs": 2150,
+        "booleans": 8,
+        "hits": []
+      },
+      "in_place": {}
+    },
+    {
+      "group": [
+        "M",
+        "E01"
+      ],
+      "withdrawal": {
+        "pairs": 45201,
+        "booleans": 183,
+        "hits": []
+      },
+      "in_place": {
+        "M": {
+          "pairs": 3510,
+          "booleans": 10,
+          "hits": []
+        },
+        "E01": {
+          "pairs": 1239,
+          "booleans": 4,
+          "hits": []
+        }
+      }
+    },
+    {
+      "group": [
+        "J-L"
+      ],
+      "withdrawal": {
+        "pairs": 5352,
+        "booleans": 24,
+        "hits": []
+      },
+      "in_place": {
+        "J-L": {
+          "pairs": 452,
+          "booleans": 2,
+          "hits": []
+        }
+      }
+    },
+    {
+      "group": [
+        "J-R"
+      ],
+      "withdrawal": {
+        "pairs": 4776,
+        "booleans": 24,
+        "hits": []
+      },
+      "in_place": {
+        "J-R": {
+          "pairs": 404,
+          "booleans": 2,
+          "hits": []
+        }
+      }
+    },
+    {
+      "group": [
+        "D01"
+      ],
+      "withdrawal": {
+        "pairs": 4644,
+        "booleans": 27,
+        "hits": []
+      },
+      "in_place": {
+        "D01": {
+          "pairs": 350,
+          "booleans": 2,
+          "hits": []
+        }
+      }
+    },
+    {
+      "group": [
+        "Up",
+        "Right",
+        "Down",
+        "Left",
+        "Pad-L"
+      ],
+      "withdrawal": {
+        "pairs": 7035,
+        "booleans": 67,
+        "hits": []
+      },
+      "in_place": {
+        "Up": {
+          "pairs": 318,
+          "booleans": 5,
+          "hits": [
+            [
+              "Up/Service.1",
+              "Frame/Shell.1",
+              134.63008
+            ],
+            [
+              "Up/Service.2",
+              "Pad-L/Rail.1",
+              107.69202
+            ]
+          ]
+        },
+        "Right": {
+          "pairs": 318,
+          "booleans": 5,
+          "hits": [
+            [
+              "Right/Service.2",
+              "Pad-L/Rail.1",
+              107.69202
+            ]
+          ]
+        },
+        "Down": {
+          "pairs": 318,
+          "booleans": 5,
+          "hits": [
+            [
+              "Down/Service.2",
+              "Pad-L/Rail.1",
+              107.69202
+            ]
+          ]
+        },
+        "Left": {
+          "pairs": 318,
+          "booleans": 6,
+          "hits": [
+            [
+              "Left/Service.1",
+              "Frame/Shell.1",
+              16.7053
+            ],
+            [
+              "Left/Service.1",
+              "Frame/Boss.2",
+              233.12139
+            ],
+            [
+              "Left/Service.2",
+              "Pad-L/Rail.1",
+              107.69202
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "group": [
+        "X",
+        "A",
+        "B",
+        "Y",
+        "Pad-R"
+      ],
+      "withdrawal": {
+        "pairs": 2546,
+        "booleans": 67,
+        "hits": []
+      },
+      "in_place": {
+        "X": {
+          "pairs": 184,
+          "booleans": 7,
+          "hits": [
+            [
+              "X/Service.1",
+              "A01/Body.2",
+              94.3087
+            ],
+            [
+              "X/Service.1",
+              "A01/Foot.1",
+              25.25668
+            ],
+            [
+              "X/Service.2",
+              "Pad-R/Rail.1",
+              107.69202
+            ]
+          ]
+        },
+        "A": {
+          "pairs": 184,
+          "booleans": 6,
+          "hits": [
+            [
+              "A/Service.1",
+              "Frame/Shell.1",
+              16.7053
+            ],
+            [
+              "A/Service.1",
+              "Frame/Boss.3",
+              233.12139
+            ],
+            [
+              "A/Service.2",
+              "Pad-R/Rail.1",
+              107.69202
+            ]
+          ]
+        },
+        "B": {
+          "pairs": 184,
+          "booleans": 5,
+          "hits": [
+            [
+              "B/Service.1",
+              "Frame/Shell.1",
+              134.63008
+            ],
+            [
+              "B/Service.2",
+              "Pad-R/Rail.1",
+              107.69202
+            ]
+          ]
+        },
+        "Y": {
+          "pairs": 184,
+          "booleans": 5,
+          "hits": [
+            [
+              "Y/Service.2",
+              "Pad-R/Rail.1",
+              107.69202
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "group": [
+        "L01",
+        "A01"
+      ],
+      "withdrawal": {
+        "pairs": 165,
+        "booleans": 33,
+        "hits": []
+      },
+      "in_place": {
+        "L01": {
+          "pairs": 40,
+          "booleans": 3,
+          "hits": [
+            [
+              "L01/Service.1",
+              "A01/Cable.1",
+              58.8
+            ]
+          ]
+        },
+        "A01": {
+          "pairs": 58,
+          "booleans": 4,
+          "hits": [
+            [
+              "A01/Service.1",
+              "L01/Cable.1",
+              17.8
+            ],
+            [
+              "A01/Service.1",
+              "L01/Cable.2",
+              8.0
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "nominal_C14_one_board_drift": [
+    {
+      "local_dx": -0.5,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.9894829998709085,
+        7.533504722130047,
+        1.5000000000000018
+      ],
+      "gap": 1.5585099145433072
+    },
+    {
+      "local_dx": -0.25,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.748080775278446,
+        7.468504983962802,
+        1.5000000000000018
+      ],
+      "gap": 1.8085099145433077
+    },
+    {
+      "local_dx": -0.1,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.6032394405229695,
+        7.429505141062464,
+        1.5000000000000018
+      ],
+      "gap": 1.9585099145433043
+    },
+    {
+      "local_dx": 0,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.506678550685983,
+        7.4035052457955715,
+        1.5000000000000018
+      ],
+      "gap": 2.0585099145433046
+    },
+    {
+      "local_dx": 0.1,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.4101176608489965,
+        7.377505350528679,
+        1.5000000000000018
+      ],
+      "gap": 2.158509914543304
+    },
+    {
+      "local_dx": 0.25,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.26527632609352,
+        7.338505507628341,
+        1.5000000000000018
+      ],
+      "gap": 2.308509914543305
+    },
+    {
+      "local_dx": 0.5,
+      "pair": [
+        "Up/Body.1",
+        "Right/Body.1"
+      ],
+      "volume_mm3": 0,
+      "aabb_overlap": [
+        4.0238741015010575,
+        7.273505769461096,
+        1.5000000000000018
+      ],
+      "gap": 2.5585099145433015
+    }
+  ]
+}

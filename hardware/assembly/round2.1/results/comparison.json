@@ -1,0 +1,116 @@
+{
+  "disclaimer": "NOT FOR FABRICATION",
+  "units": "mm",
+  "candidates": [
+    {
+      "code": "V",
+      "size": [
+        224,
+        120,
+        42
+      ],
+      "volume_cm3": 1128.96,
+      "active_pct": 17.301,
+      "radius": 18,
+      "pitch": 25.455844122715714,
+      "edge_gap": 14.155844122715713,
+      "neutral_gap": 5.1,
+      "gap": 2.1,
+      "meets_nominal_screen": true,
+      "withdrawal_booleans": 431,
+      "in_place_hits": 17,
+      "sha256": "cf8248e99c031a52f747154c87f5189224122a43dfbacdc238fcacb656fac10a",
+      "volume_reduction_pct": 0.0,
+      "gain_pp": 0.0,
+      "pareto_3": false
+    },
+    {
+      "code": "C14",
+      "size": [
+        220,
+        118,
+        40.5
+      ],
+      "volume_cm3": 1051.38,
+      "active_pct": 17.914,
+      "radius": 14,
+      "pitch": 19.79898987322333,
+      "edge_gap": 8.49898987322333,
+      "neutral_gap": 0.5,
+      "gap": 2.0547,
+      "meets_nominal_screen": true,
+      "withdrawal_booleans": 433,
+      "in_place_hits": 19,
+      "sha256": "c707d8fcd4dde8cef1a83553b443cac158d51da10545a7d75e30c516f5376003",
+      "volume_reduction_pct": 6.871811224489788,
+      "gain_pp": 0.6130000000000031,
+      "pareto_3": true
+    },
+    {
+      "code": "C15",
+      "size": [
+        218,
+        118,
+        40.5
+      ],
+      "volume_cm3": 1041.822,
+      "active_pct": 18.078,
+      "radius": 15,
+      "pitch": 21.213203435596427,
+      "edge_gap": 9.913203435596426,
+      "neutral_gap": 0.5,
+      "gap": 2.1,
+      "meets_nominal_screen": true,
+      "withdrawal_booleans": 433,
+      "in_place_hits": 19,
+      "sha256": "e1c37a38ebf528134d8f76766746f7aa45421fe29afd07eed6747915cdd0ad61",
+      "volume_reduction_pct": 7.718431122448988,
+      "gain_pp": 0.777000000000001,
+      "pareto_3": true
+    },
+    {
+      "code": "C12",
+      "size": [
+        218,
+        118,
+        40.5
+      ],
+      "volume_cm3": 1041.822,
+      "active_pct": 18.078,
+      "radius": 12,
+      "pitch": 16.970562748477143,
+      "edge_gap": 5.670562748477142,
+      "neutral_gap": 0.5,
+      "gap": 0.9334,
+      "meets_nominal_screen": false,
+      "withdrawal_booleans": 435,
+      "in_place_hits": 17,
+      "sha256": "4e17cf58e11cde598c2043d814b867db73f6f40d58de40113844963b4ad38a3c",
+      "volume_reduction_pct": 7.718431122448988,
+      "gain_pp": 0.777000000000001,
+      "pareto_3": true
+    },
+    {
+      "code": "S14",
+      "size": [
+        212,
+        115,
+        39.5
+      ],
+      "volume_cm3": 963.01,
+      "active_pct": 19.075,
+      "radius": 14,
+      "pitch": 19.79898987322333,
+      "edge_gap": 8.49898987322333,
+      "neutral_gap": 0.5,
+      "gap": 0.93,
+      "meets_nominal_screen": false,
+      "withdrawal_booleans": 433,
+      "in_place_hits": 20,
+      "sha256": "98a41692d5ad7551cbb7f1ce8fe514bcdb6581b960454f1a5e63a0a06fd4475d",
+      "volume_reduction_pct": 14.699369331065759,
+      "gain_pp": 1.774000000000001,
+      "pareto_3": true
+    }
+  ]
+}

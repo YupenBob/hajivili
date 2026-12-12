@@ -106,6 +106,76 @@ def profile(p, t=Travel(), guard=0):
     return out
 
 
+def refinements(p):
+    """开口预算、正视漏光上界与 Sol 实体倾转的独立抽查。"""
+    from math import asin, ceil, pi
+    from concept import assembly, Part, transform
+    import audit
+
+    t = Travel()
+    vals = profile(p, t, guard=0.5)
+    # 单边另留 0.60，按 0.05 向上圆整。台阶宽和套合另验。
+    lip_min = max(v or 0 for v in vals[1]["sweep_R"]) + 0.6
+    assert abs(ceil(lip_min * 20) / 20 - p.lip) < 1e-6
+
+    # 暗片内边 11.2、实体方体 11；圈口半径 < 排针让位边 13.7。
+    # 两个正方形之差在孔内是四条不相交的窄带，减去裙底保证覆盖的圆盘。
+    def strips(r):
+        def area(x):
+            x = min(r, x)
+            return 0.5 * (x * sqrt(max(0, r * r - x * x)) + r * r * asin(x / r))
+
+        return 8 * (area(11.2) - area(11))
+
+    sight = []
+    for angle in (0, 20, 25, 35):
+        minor = t.skirt / 2 * cos(radians(angle))
+        sight.append(
+            dict(
+                deg=angle,
+                uncovered_before_mask_upper_mm2=pi * (p.lip**2 - minor**2),
+                pcb_after_mask_upper_mm2=strips(p.lip) - strips(minor),
+            )
+        )
+    # 不缩短任何行程。原始芯体是实心占位，保留内部重叠以说明实物待核。
+    ps = assembly(p)
+    j = p.poses()["J-L"]
+    obs = [
+        q
+        for q in ps
+        if q.tag in ("Face/Shell.1", "Face/Shade.1", "J-L/Mask.1", "J-L/Body.2")
+    ]
+    checks = []
+    for tilt, az, press in [
+        (0, 0, 0),
+        (0, 0, 1.5),
+        (25, 0, 1.5),
+        (35, 0, 0),
+        (35, 45, 1.5),
+        (35, 90, 1.5),
+    ]:
+        for index, body in enumerate(source("J")["Body"][2:5], 3):
+            s = body.rotate((0, 0, t.pivot), (0, 1, t.pivot), tilt).rotate(
+                (0, 0, 0), (0, 0, 1), az
+            )
+            part = Part(
+                "J-L", "Pose", index, transform(j, s.translate((0, 0, -press))), ""
+            )
+            volume = {q.tag: audit.common(part, q) for q in obs}
+            assert all(v < audit.EPS for k, v in volume.items() if k != "J-L/Body.2")
+            checks.append(
+                dict(deg=tilt, azimuth=az, press=press, body=index, common_mm3=volume)
+            )
+    return dict(
+        min_R_at_pose=lip_min,
+        rounded_R=p.lip,
+        axial_guard=0.5,
+        radial_budget=0.6,
+        mask_sight=sight,
+        spot_tests=checks,
+    )
+
+
 def report(p):
     nominal = Travel()
     orig = source("J")["Body"][2:5]
@@ -180,6 +250,7 @@ def report(p):
         radial_view=view,
         sensitivity=trials,
         sections=grid,
+        refinement=refinements(p),
     )
     print("J", profile(p), profile(p, guard=0.5), view, flush=True)
 

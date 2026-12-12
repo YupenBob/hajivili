@@ -9,14 +9,14 @@ from concept import (
     OUT,
     d,
     a,
-    old,
-    audit,
     assembly,
     paths,
     write,
     Part,
     disk,
 )
+import audit
+import build as old
 from sections import profile, radii
 from solve import sensitivity
 import numpy as np

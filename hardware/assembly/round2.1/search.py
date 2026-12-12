@@ -6,7 +6,8 @@ from dataclasses import replace
 from math import cos, sin, radians, sqrt
 import numpy as np
 from scipy.optimize import differential_evolution
-from concept import HERE, PLANS, Part, d, components, pads, disk, write, audit
+from concept import HERE, PLANS, Part, d, components, pads, disk, write
+import audit
 
 
 def optimize(f, r, w, h, j, seed, scope=2):
