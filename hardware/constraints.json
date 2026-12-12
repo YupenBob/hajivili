@@ -2,7 +2,7 @@
   "units": "mm",
   "coordinate": "front view upper-left origin, X right Y down Z inward from front outside",
   "team": "哈基维利",
-  "product_name": null,
+  "product_name": "HajiVILI-H1",
   "hard": {
     "wood_nominal_thickness": 2,
     "landscape": true,
@@ -11,7 +11,7 @@
     "buttons": 8,
     "removable_back": true,
     "engrave_assembly_guides": true,
-    "button_group_same_connector_direction": true,
+    "button_group_same_connector_direction": false,
     "button_precision_slots": false,
     "screen_center_active_area": true,
     "teacher_approval_before_fabrication": true
@@ -24,8 +24,8 @@
     "height": 124,
     "thickness": 42,
     "corner_radius_range": [
-      12,
-      18
+      20,
+      32
     ],
     "superellipse_exponent": 3.5,
     "joystick_exposure": 11.5,
@@ -39,7 +39,17 @@
       2,
       6
     ],
-    "status": "design_assumptions_not_measurements_not_bounds"
+    "status": "design_assumptions_not_measurements_not_bounds",
+    "corner_radius_candidates_mm": [
+      20,
+      24,
+      28,
+      32
+    ],
+    "superellipse_exponent_range": [
+      3.0,
+      4.0
+    ]
   },
   "envelopes": [
     "Body",
@@ -66,5 +76,12 @@
     "PCF height",
     "battery approval",
     "actual movement ranges"
-  ]
+  ],
+  "team_identifier": "HajiVILI_official",
+  "designers": [
+    "LYP",
+    "ZTY"
+  ],
+  "repo": "https://github.com/YupenBob/hajivili",
+  "brand_logo": "docs/references/r2/clover-logo.svg"
 }

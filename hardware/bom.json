@@ -1,7 +1,7 @@
 {
   "team": "哈基维利",
-  "product_name": null,
-  "product_model": null,
+  "product_name": "HajiVILI-H1",
+  "product_model": "HajiVILI-H1",
   "version": "1.0",
   "installed_component_count": 16,
   "candidate_component_count": 1,
@@ -99,5 +99,6 @@
     "MP3",
     "树莓派",
     "第二ESP32"
-  ]
+  ],
+  "team_identifier": "HajiVILI_official"
 }

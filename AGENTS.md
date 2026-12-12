@@ -1,6 +1,6 @@
 # 工程智能体说明
 
-先按任务读取 docs/sol-modeling.md（元件建模）或 docs/astra-handoff.md（整机设计），并读 docs/task-board.md（当前状态、任务编号与放行门槛）、docs/requirements.md、docs/open-issues.md 和 hardware/*.json；原始 README 仅为历史档案。团队为哈基维利，产品名未定，禁止擅自命名或雕刻最终名称。输出中文工程说明，CAD 单位 mm。以版本可追踪、可编辑的参数化文件为主。
+先按任务读取 docs/sol-modeling.md（元件建模）或 docs/astra-handoff.md（整机设计），并读 docs/task-board.md（当前状态、任务编号与放行门槛）、docs/requirements.md、docs/open-issues.md 和 hardware/*.json；原始 README 仅为历史档案。团队为哈基维利，正式产品名 HajiVILI-H1、团队标识 HajiVILI_official；严格保留大小写/连字符/下划线，禁止擅自改名或替换 Logo。输出中文工程说明，CAD 单位 mm。以版本可追踪、可编辑的参数化文件为主。
 
 - 不重新选型或扩展 V1 功能，除非出现已证实的工程冲突。所有变更写入决策记录并注明依据。
 - 数值必须带来源、基准、可信度；未知为 null，不把照片推算或商家标称冒充实测。不能从无比例照片导出精确孔位。
@@ -18,7 +18,7 @@ Codex 负责平台无关固件核心、主机仿真、工程脚本、自动化�
 
 ## 跨模型委派核验（强制）
 
-- 项目中的 **Sol / Astra 特指 Codex 环境中的 GPT-6.2 对应模型**（`gpt-6.2-sol` / `gpt-6.2-astra`），不是 DSH 内部子代理的角色名称；禁止通过重命名 DeepSeek 子代理来模拟其他模型。
+- 项目中的 Sol 固定为 Codex `gpt-6.2-sol`；Astra R1 为 `gpt-6.2-astra`，R2/R2.1/R2.2 按 D44/D48 使用 `gpt-6.3-astra`。它们都不是 DSH 子代理角色名称；禁止用 DeepSeek 子代理模拟。
 - 每次跨模型委派前必须核验并记录：实际调用渠道、模型 ID、推理档位、认证状态、工作目录、分支、HEAD、工作区状态。模型 ID 与任务指定不一致时立即停止。
 - 每次运行必须保留日志与运行清单，放在 `docs/runs/`；至少包含命令、模型 ID、推理档位、session/thread id、HEAD、退出码和原始日志路径。日志是交付证据，不是可选附件。
 - 交付必须来自该次运行的分支 commit；lead 复核日志与产物后才可合并。详见 `docs/runs/README.md`。

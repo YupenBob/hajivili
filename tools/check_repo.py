@@ -58,6 +58,9 @@ def check_required_files() -> None:
         "docs/astra-r2-brief.md",
         "docs/astra-round2.md",
         "docs/astra-round2.1.md",
+        "docs/astra-r2.2-brief.md",
+        "docs/handoffs/astra-r2.2.md",
+        "docs/requirements-r2.2.md",
         "docs/astra-r2.1-brief.md",
         "docs/handoffs/astra-r2.1.md",
         "docs/requirements-r2.1.md",
@@ -270,8 +273,8 @@ def check_bom(components: dict) -> None:
     ):
         errors.append("E01: components.spare 与 BOM E01.spare 不一致")
 
-    if bom.get("product_name") is not None:
-        warnings.append("bom.json product_name 已填写；产品名应仍为未定状态")
+    if bom.get("product_name") not in (None, "HajiVILI-H1"):
+        warnings.append("bom.json product_name 不是正式名称 HajiVILI-H1")
     info.append(f"BOM 装机 {installed} 件，候选 {candidates} 件，备用 {spares} 件")
 
 
@@ -402,8 +405,10 @@ def check_constraints(components: dict) -> None:
         errors.append("constraints.json: initial_search 必须是对象")
     elif "assumption" not in str(search.get("status", "")):
         warnings.append("constraints.initial_search.status 缺少假设标记")
-    if constraints.get("product_name") is not None:
-        warnings.append("constraints.product_name 已填写；产品名应仍为未定状态")
+    if constraints.get("product_name") not in (None, "HajiVILI-H1"):
+        warnings.append("constraints.product_name 不是正式名称 HajiVILI-H1")
+    if constraints.get("team_identifier") not in (None, "HajiVILI_official"):
+        warnings.append("constraints.team_identifier 不是 HajiVILI_official")
 
 
 def check_markdown_links() -> None:
