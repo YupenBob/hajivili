@@ -6,3 +6,12 @@ venv/
 
 # 本机构建产物（源码、STEP 与预览仍应入库）
 build/
+
+# HOS 本地数据与 SDK 生成物
+*.nes
+*.NES
+*.sav
+hos/target/sdkconfig
+hos/target/sdkconfig.old
+hos/target/managed_components/
+hos/target/dependencies.lock

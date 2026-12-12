@@ -1,0 +1,31 @@
+{
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T15-42-34-01a26aeb-9661-7c12-bb89-88962ff23b99.jsonl",
+  "events": [
+    {
+      "type": "session_meta",
+      "time": "2026-12-12T15:42:34.962Z",
+      "id": "01a26aeb-9661-7c12-bb89-88962ff23b99",
+      "source": "exec",
+      "cwd": "/home/ubuntu/hajivili-hos-r1",
+      "model_provider": "openai",
+      "cli_version": "0.177.3"
+    },
+    {
+      "type": "turn_context",
+      "time": "2026-12-12T15:42:36.392Z",
+      "cwd": "/home/ubuntu/hajivili-hos-r1",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh"
+    },
+    {
+      "type": "turn_context",
+      "time": "2026-12-12T19:36:53.423Z",
+      "cwd": "/home/ubuntu/hajivili-hos-r1",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh"
+    }
+  ],
+  "resumed_HEAD": "bbbc3a27cc43cf1e0f0387bef419e21212f4c55b",
+  "branch": "hos/r1",
+  "auth": "codex login status: Logged in using ChatGPT"
+}
