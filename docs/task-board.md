@@ -7,7 +7,7 @@
 ## 1. 当前快照
 
 - **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**R2 已有名义装配级碰撞复算，实测复核、电气验证及加工放行仍待完成**。
-- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D48、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；**R2.2 品牌正式化与美学精修启动**（HajiVILI-H1 / HajiVILI_official / LYP & ZTY）。
+- **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D49、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；**[R2.2 品牌与整机精修](astra-round2.2.md)交 T48 复核**（HajiVILI-H1 / HajiVILI_official / LYP & ZTY）。
 - **尚不存在**：实测参数、冻结的整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
 - **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、老师对电源与加工的审核。
 - **智能体通道**：R2 依 D44 单独升级至 Codex `gpt-6.3-astra` / xhigh。历史轮次见下。**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行；Codex Astra 已用 `gpt-6.2-astra` / xhigh 完成 R1，均留日志。每次运行按 `docs/runs/` 核验模型与档位。
@@ -21,7 +21,7 @@
 | G1 | 元件模型库验收 | **Codex GPT-6.2-Sol** 交付 9 类模型、脚本可复现、manifest/校验报告完整，lead 抽查通过 | **已通过 2026-12-11（Codex `gpt-6.2-sol` / high；模型级；见 `docs/sol-r1-acceptance.md`）** |
 | G2 | 来料关键尺寸实测 | 屏幕、PCF、摇杆、按键、灯、蜂鸣器、M01/M02 及来料板厚/幅面完成实测并回填；P01 仅在保留候选时测，老师否决则记录并移出 G2；**不含切缝** | 等待到货 |
 | G2b | 试切工艺参数 | T50 试切测得切缝/公差/螺丝配合，T50b 回填并修订 DXF，激光文件规则确认；在 T50b 后关闭 | 未开始 |
-| G3 | 布局方案选定 | R1 A/B 不作为最终；R2.2 在 C14 上完成品牌/美学终审，York/ZTY 确认 | **R2.2 进行中；C14 保留回退；待 G2 后选案，G3 未关闭** |
+| G3 | 布局方案选定 | R1 A/B 不作为最终；R2.2 在 C14 上完成品牌/美学终审，York/ZTY 确认 | **T47 交审，C14 保留回退，待 G2 后选案，G3 未关闭** |
 | G4 | 电气安全放行 | 老师确认供电、电平、上拉、电流、电池方案 | 未开始 |
 | G5 | 纸板/无电样机 | 装配顺序、握持、维修、开孔全行程通过 | 未开始 |
 | G6 | 加工放行 | G2b 完成，T50b 修订版 DXF 单位/图层/公差审核完成，教师签字 | 未开始 |
@@ -72,8 +72,8 @@
 | T44 | Astra R2.1：雕刻精修 + 摇杆遮蔽 + 八键紧凑 + 整机同步优化 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | R2 V 基线；D46；G2 未完成 | [R2.1 报告](astra-round2.1.md) · [C14 STEP](../hardware/assembly/round2.1/results/C14.step)。C14 220×118×40.5，r14，V 保留 |
 | T45 | R2.1 总控验收 | lead | DONE | T44 | 独立 verify 5 STEP/20 视图/3 SVG/150000 J；标准操控、V 保留、真实布尔、C12/C14 下界通过；摇杆内部互叠待实物 |
 | T46 | R2.1 方案选定 | York/ZTY + lead | BLOCKED | T45；R2.2 重开 | 由 R2.2 终审后统一选案；C14 保留回退 |
-| T47 | HajiVILI-H1 R2.2：品牌/边框/Logo/字标/像素艺术/圆角/四侧/背面 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | C14 基线；D48；旧 6.3 会话 | 至少 3 套操控区装饰取舍、圆角 20/24/28/32 对照、正/背/四侧/360/爆炸/光照图、SVG/CAD 层、碰撞复核 |
-| T48 | R2.2 总控验收 | lead | BLOCKED | T47 | 检查品牌文字、C14 机械保留、真实 CAD/雕刻一致、全局协调、圆角碰撞；不通过退回 |
+| T47 | HajiVILI-H1 R2.2：品牌/边框/Logo/字标/像素艺术/圆角/四侧/背面 | Codex Astra `gpt-6.3-astra` / xhigh | REVIEW | C14 基线，D48，旧 6.3 会话 | [R2.2 报告](astra-round2.2.md) · [转台与图册](../hardware/assembly/round2.2/results/index.html) · [运行证据](runs/2026-12-12-codex-astra-r2.2-63.md)。推荐复核 B、28 mm 角区、n=3.5，保留 C14 |
+| T48 | R2.2 总控验收 | lead | READY | T47 | 检查品牌文字、C14 机械保留、真实 CAD/雕刻一致、全局协调、圆角碰撞；不通过退回 |
 | T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T48；G2 回填后复核 | 在 C14/R2.2 终案间选案；冻结外廓/布局；G3 关闭 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
@@ -207,3 +207,4 @@ graph TD
 | 2026-12-11 | **工具链更正**：DSH 子代理 `sol`/`astra` 不是 Codex GPT-6.2；DSH Sol 仅 preliminary，DSH Astra 已停；G1 重开 | 用户指出；`docs/audit-log.md` R3 |
 | 2026-12-12 | T37 四案交 T38 复核，未定案，G2/G3/G6 状态不变 | D41–D45、[R2 报告](astra-round2.md) |
 | 2026-12-12 | T44 交 T45 复核。保留 V，C14 先核，G2/G3/G6 不变 | D46、D47、[R2.1 报告](astra-round2.1.md) |
+| 2026-12-12 | T47 整机设计交 T48，总控未验收。C14 保留回退，G2、G2b、G3、G6 未关闭 | D48、D49、[R2.2 评审](astra-round2.2.md) |

@@ -1,0 +1,110 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "nominal": [
+    {
+      "post": "Frame/Boss.1",
+      "shaft": "Back/Fastener.1",
+      "x": 10.0,
+      "y": 8.75,
+      "nearest": [
+        10.350000000000001,
+        "J-L/Body.1"
+      ],
+      "rim": 0.536522884276518,
+      "radial": 0.14999999999999905
+    },
+    {
+      "post": "Frame/Boss.2",
+      "shaft": "Back/Fastener.2",
+      "x": 10.0,
+      "y": 109.25,
+      "nearest": [
+        2.066255039662252,
+        "Left/Cable.1"
+      ],
+      "rim": 0.5365228808006128,
+      "radial": 0.1499999999999892
+    },
+    {
+      "post": "Frame/Boss.3",
+      "shaft": "Back/Fastener.3",
+      "x": 210.0,
+      "y": 8.75,
+      "nearest": [
+        2.0662550396622663,
+        "A/Cable.1"
+      ],
+      "rim": 0.5365228808006285,
+      "radial": 0.14999999999998212
+    },
+    {
+      "post": "Frame/Boss.4",
+      "shaft": "Back/Fastener.4",
+      "x": 210.0,
+      "y": 109.25,
+      "nearest": [
+        10.349999999999994,
+        "J-R/Body.1"
+      ],
+      "rim": 0.5365228842765332,
+      "radial": 0.1499999999999754
+    }
+  ],
+  "offsets": [
+    {
+      "error": 0,
+      "rim_gap": 0.5365228808006128,
+      "wire_gap": 2.066255039662252,
+      "screw_radial_budget": 0.15,
+      "wall_thickness_if_bore_shifts": 1.5
+    },
+    {
+      "error": 0.05,
+      "rim_gap": 0.48726208992907283,
+      "wire_gap": 2.0179745947437517,
+      "screw_radial_budget": 0.09999999999999999,
+      "wall_thickness_if_bore_shifts": 1.45
+    },
+    {
+      "error": 0.1,
+      "rim_gap": 0.43799528370116064,
+      "wire_gap": 1.9696941498252656,
+      "screw_radial_budget": 0.04999999999999999,
+      "wall_thickness_if_bore_shifts": 1.4
+    },
+    {
+      "error": 0.2,
+      "rim_gap": 0.33944390023198034,
+      "wire_gap": 1.8731332599882788,
+      "screw_radial_budget": -0.05000000000000002,
+      "wall_thickness_if_bore_shifts": 1.3
+    },
+    {
+      "error": 0.3,
+      "rim_gap": 0.24086927034477432,
+      "wire_gap": 1.7765723701512928,
+      "screw_radial_budget": -0.15,
+      "wall_thickness_if_bore_shifts": 1.2
+    },
+    {
+      "error": 0.5,
+      "rim_gap": 0.043652355286251325,
+      "wire_gap": 1.58345059047732,
+      "screw_radial_budget": -0.35,
+      "wall_thickness_if_bore_shifts": 1.0
+    }
+  ],
+  "square": {
+    "net_area_mm2": 28.931416529422965,
+    "Ix_Iy_mm4": 104.02392179780041,
+    "ligament_mm": 1.5
+  },
+  "clipped": {
+    "net_area_mm2": 23.811416529422964,
+    "Ix_Iy_mm4": 72.14338846446707,
+    "ligament_mm": 1.5
+  },
+  "strength_MPa": null,
+  "fastener_retention_N": null
+}

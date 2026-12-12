@@ -1,0 +1,168 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "selected": "B",
+  "logo_sha256": "13f4b661527b886b055c6bd3e89ed9b4f0a890a97bb0fe46ca8fb79037395102",
+  "drawings": {
+    "front-B": {
+      "size": [
+        220,
+        118
+      ],
+      "layers": [
+        "perimeter",
+        "inlay",
+        "screen",
+        "screen-keyline",
+        "clover",
+        "header",
+        "sound",
+        "wordmark",
+        "nameplate",
+        "ground",
+        "vegetation",
+        "sprites",
+        "starlight",
+        "flank"
+      ],
+      "sha256": "33365d9b2349ff324ea7f621cfb7e721b5b41cadb8fe853c64e88d7f0ed63078"
+    },
+    "back": {
+      "size": [
+        220,
+        118
+      ],
+      "layers": [
+        "perimeter",
+        "inlay",
+        "clover",
+        "wordmark",
+        "team",
+        "credit",
+        "repository",
+        "star",
+        "rules"
+      ],
+      "sha256": "44be4f8d6a3a2d7de851e674a849436340ae5a22f8b8a78ea155755bb308d31e"
+    },
+    "top": {
+      "size": [
+        220,
+        40.5
+      ],
+      "layers": [
+        "edge",
+        "rules",
+        "signal"
+      ],
+      "sha256": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626"
+    },
+    "bottom": {
+      "size": [
+        220,
+        40.5
+      ],
+      "layers": [
+        "edge",
+        "ports"
+      ],
+      "sha256": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197"
+    },
+    "left": {
+      "size": [
+        118,
+        40.5
+      ],
+      "layers": [
+        "edge"
+      ],
+      "sha256": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991"
+    },
+    "right": {
+      "size": [
+        118,
+        40.5
+      ],
+      "layers": [
+        "edge"
+      ],
+      "sha256": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a"
+    },
+    "caps": {
+      "size": [
+        220,
+        118
+      ],
+      "layers": [
+        "icons"
+      ],
+      "sha256": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+    },
+    "front-A": {
+      "size": [
+        220,
+        118
+      ],
+      "layers": [
+        "perimeter",
+        "inlay",
+        "screen",
+        "screen-keyline",
+        "clover",
+        "header",
+        "sound",
+        "wordmark",
+        "nameplate",
+        "ground",
+        "vegetation",
+        "sprites",
+        "starlight"
+      ],
+      "sha256": "49e309bf9d8057d463eb4d8dee0377e054a9aa12c41caab08d2d861106563999"
+    },
+    "front-C": {
+      "size": [
+        220,
+        118
+      ],
+      "layers": [
+        "perimeter",
+        "inlay",
+        "screen",
+        "screen-keyline",
+        "clover",
+        "header",
+        "sound",
+        "wordmark",
+        "nameplate",
+        "ground",
+        "vegetation",
+        "sprites",
+        "starlight",
+        "flank",
+        "controls"
+      ],
+      "sha256": "64d1b1f3f6eec662066f7cba75b8caa7800ba57f19877c40f95b054b18b8a2be"
+    },
+    "monochrome": {
+      "size": [
+        40,
+        40
+      ],
+      "layers": [
+        "clover"
+      ],
+      "sha256": "8ef143ca4a79fc42df63a5b5a232fdfccc5d59a866e94f917910f2a67c410e8f"
+    },
+    "wordmark": {
+      "size": [
+        76,
+        16
+      ],
+      "layers": [
+        "wordmark"
+      ],
+      "sha256": "785bf3d782448ef89b451f40f5d0ed48be0e34057eb5a1608ffde9a19eeb6b0d"
+    }
+  }
+}

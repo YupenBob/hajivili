@@ -1,0 +1,2803 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "candidates": [
+    {
+      "code": "C14",
+      "corner": 16,
+      "n": 3.5,
+      "b": 8,
+      "old_common": 0,
+      "new_common": 0,
+      "rim_gap": 0.6854622201382352,
+      "hole_edge": 5.748361679577825,
+      "post_wood": 1.5,
+      "skin_min_diagonal": 2.3202587723203254,
+      "curve_radius": 7.424828071425042
+    },
+    {
+      "code": "R20-N300",
+      "corner": 20,
+      "n": 3.0,
+      "b": 9.0,
+      "old_common": 38.493087691752976,
+      "new_common": 0,
+      "rim_gap": 0.40532699634536845,
+      "hole_edge": 5.392891780083411,
+      "post_wood": 1.5,
+      "skin_min_diagonal": 2.244924096618746,
+      "curve_radius": 11.22462048309373
+    },
+    {
+      "code": "R24-N325",
+      "corner": 24,
+      "n": 3.25,
+      "b": 9.5,
+      "old_common": 116.0853146748937,
+      "new_common": 0,
+      "rim_gap": 0.388240632991702,
+      "hole_edge": 5.416061135976535,
+      "post_wood": 1.5,
+      "skin_min_diagonal": 2.2851798158655345,
+      "curve_radius": 12.187625684616185
+    },
+    {
+      "code": "R28-N350",
+      "corner": 28,
+      "n": 3.5,
+      "b": 10.0,
+      "old_common": 219.59277003849618,
+      "new_common": 0,
+      "rim_gap": 0.46487923032923817,
+      "hole_edge": 5.527778689768851,
+      "post_wood": 1.5,
+      "skin_min_diagonal": 2.3202587723203254,
+      "curve_radius": 12.993449124993822
+    },
+    {
+      "code": "R32-N375",
+      "corner": 32,
+      "n": 3.75,
+      "b": 10.25,
+      "old_common": 327.5486154236836,
+      "new_common": 0,
+      "rim_gap": 0.2646515197741579,
+      "hole_edge": 5.358388019460659,
+      "post_wood": 1.5,
+      "skin_min_diagonal": 2.3510958125672174,
+      "curve_radius": 13.679102909481992
+    }
+  ],
+  "local": [
+    {
+      "r": 20,
+      "n": 3.0,
+      "b": 9.0,
+      "original_post_gap": -1.0088865660277098,
+      "adjusted_post_gap": 0.4053269963453853,
+      "hole_to_skin": 5.392891780083415,
+      "curve_radius": 11.22462048309373,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 20,
+      "n": 3.05,
+      "b": 9.0,
+      "original_post_gap": -0.9322137722364083,
+      "adjusted_post_gap": 0.48199979013668676,
+      "hole_to_skin": 5.478083773184863,
+      "curve_radius": 10.992406321604347,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 20,
+      "n": 3.1,
+      "b": 9.0,
+      "original_post_gap": -0.8577372697285414,
+      "adjusted_post_gap": 0.5564762926445538,
+      "hole_to_skin": 5.560835442638047,
+      "curve_radius": 10.770087918448617,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 20,
+      "n": 3.15,
+      "b": 8.75,
+      "original_post_gap": -0.7853645014996633,
+      "adjusted_post_gap": 0.27529567028015806,
+      "hole_to_skin": 5.287696238965749,
+      "curve_radius": 10.557022704959568,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 20,
+      "n": 3.2,
+      "b": 8.75,
+      "original_post_gap": -0.7150080099759764,
+      "adjusted_post_gap": 0.345652161803845,
+      "hole_to_skin": 5.365870118436514,
+      "curve_radius": 10.352623952333559,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 20,
+      "n": 3.25,
+      "b": 8.75,
+      "original_post_gap": -0.6465850928066158,
+      "adjusted_post_gap": 0.41407507897320556,
+      "hole_to_skin": 5.441895581958025,
+      "curve_radius": 10.156354737180154,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 20,
+      "n": 3.3,
+      "b": 8.75,
+      "original_post_gap": -0.5800174859665084,
+      "adjusted_post_gap": 0.48064268581331293,
+      "hole_to_skin": 5.515859589558145,
+      "curve_radius": 9.967722680980637,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 20,
+      "n": 3.35,
+      "b": 8.75,
+      "original_post_gap": -0.5152310716953797,
+      "adjusted_post_gap": 0.5454291000844417,
+      "hole_to_skin": 5.587844494303844,
+      "curve_radius": 9.786275349362196,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 20,
+      "n": 3.4,
+      "b": 8.5,
+      "original_post_gap": -0.45215560904895186,
+      "adjusted_post_gap": 0.2549511721375957,
+      "hole_to_skin": 5.3043749510954905,
+      "curve_radius": 9.6115962159942,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 20,
+      "n": 3.45,
+      "b": 8.5,
+      "original_post_gap": -0.3907244850610444,
+      "adjusted_post_gap": 0.31638229612550317,
+      "hole_to_skin": 5.372631755526496,
+      "curve_radius": 9.443301111353914,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 20,
+      "n": 3.5,
+      "b": 8.5,
+      "original_post_gap": -0.33087448471349556,
+      "adjusted_post_gap": 0.376232296473052,
+      "hole_to_skin": 5.439131755912665,
+      "curve_radius": 9.281035089281302,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 20,
+      "n": 3.55,
+      "b": 8.5,
+      "original_post_gap": -0.27254557808734686,
+      "adjusted_post_gap": 0.4345612030992007,
+      "hole_to_skin": 5.503941652163938,
+      "curve_radius": 9.124469654688053,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 20,
+      "n": 3.6,
+      "b": 8.5,
+      "original_post_gap": -0.2156807232263298,
+      "adjusted_post_gap": 0.49142605796021777,
+      "hole_to_skin": 5.567124824231735,
+      "curve_radius": 8.973300304431666,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 20,
+      "n": 3.65,
+      "b": 8.5,
+      "original_post_gap": -0.1602256833843589,
+      "adjusted_post_gap": 0.5468810978021886,
+      "hole_to_skin": 5.628741535167257,
+      "curve_radius": 8.827244340550134,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 20,
+      "n": 3.7,
+      "b": 8.25,
+      "original_post_gap": -0.10612885745475742,
+      "adjusted_post_gap": 0.24742453313851637,
+      "hole_to_skin": 5.33529572894021,
+      "curve_radius": 8.686038921045954,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 20,
+      "n": 3.75,
+      "b": 8.25,
+      "original_post_gap": -0.05334112249146826,
+      "adjusted_post_gap": 0.3002122681018055,
+      "hole_to_skin": 5.393948767788309,
+      "curve_radius": 8.549439318426245,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 20,
+      "n": 3.8,
+      "b": 8.25,
+      "original_post_gap": -0.0018156873337355085,
+      "adjusted_post_gap": 0.3517377032595383,
+      "hole_to_skin": 5.4511992512969,
+      "curve_radius": 8.417217360421704,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 20,
+      "n": 3.85,
+      "b": 8.25,
+      "original_post_gap": 0.04849204356359824,
+      "adjusted_post_gap": 0.40204543415687205,
+      "hole_to_skin": 5.507096730071714,
+      "curve_radius": 8.289160030861607,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 20,
+      "n": 3.9,
+      "b": 8.25,
+      "original_post_gap": 0.09762459691051094,
+      "adjusted_post_gap": 0.45117798750378474,
+      "hole_to_skin": 5.561688456012729,
+      "curve_radius": 8.165068211688482,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 20,
+      "n": 3.95,
+      "b": 8.25,
+      "original_post_gap": 0.14562254871595204,
+      "adjusted_post_gap": 0.4991759393092258,
+      "hole_to_skin": 5.615019513574331,
+      "curve_radius": 8.044755549646846,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 20,
+      "n": 4.0,
+      "b": 8.25,
+      "original_post_gap": 0.19252463445255338,
+      "adjusted_post_gap": 0.5460780250458271,
+      "hole_to_skin": 5.667132942170554,
+      "curve_radius": 7.928047433351473,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 21,
+      "n": 3.0,
+      "b": 9.25,
+      "original_post_gap": -1.300638080091434,
+      "adjusted_post_gap": 0.4671288728749351,
+      "hole_to_skin": 5.454693656612967,
+      "curve_radius": 11.785851507248417,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 21,
+      "n": 3.05,
+      "b": 9.25,
+      "original_post_gap": -1.2197056866450584,
+      "adjusted_post_gap": 0.5480612663213106,
+      "hole_to_skin": 5.544145249369486,
+      "curve_radius": 11.542026637684565,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 21,
+      "n": 3.1,
+      "b": 9.0,
+      "original_post_gap": -1.1410916006645326,
+      "adjusted_post_gap": 0.2731219617085625,
+      "hole_to_skin": 5.277481111702058,
+      "curve_radius": 11.308592314371046,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 21,
+      "n": 3.15,
+      "b": 9.0,
+      "original_post_gap": -1.064698123089607,
+      "adjusted_post_gap": 0.3495154392834881,
+      "hole_to_skin": 5.361916007969081,
+      "curve_radius": 11.084873840207546,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 21,
+      "n": 3.2,
+      "b": 9.0,
+      "original_post_gap": -0.9904329375923797,
+      "adjusted_post_gap": 0.4237806247807154,
+      "hole_to_skin": 5.443998581413382,
+      "curve_radius": 10.870255149950237,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 21,
+      "n": 3.25,
+      "b": 9.0,
+      "original_post_gap": -0.9182087472469417,
+      "adjusted_post_gap": 0.49600481512615346,
+      "hole_to_skin": 5.523825318110973,
+      "curve_radius": 10.66417247403916,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 21,
+      "n": 3.3,
+      "b": 8.75,
+      "original_post_gap": -0.8479429400268303,
+      "adjusted_post_gap": 0.21271723175299107,
+      "hole_to_skin": 5.247934135497825,
+      "curve_radius": 10.466108815029669,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 21,
+      "n": 3.35,
+      "b": 8.75,
+      "original_post_gap": -0.7795572805184153,
+      "adjusted_post_gap": 0.281102891261406,
+      "hole_to_skin": 5.323518285480805,
+      "curve_radius": 10.275589116830306,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 21,
+      "n": 3.4,
+      "b": 8.75,
+      "original_post_gap": -0.7129776255027426,
+      "adjusted_post_gap": 0.34768254627707884,
+      "hole_to_skin": 5.397106325234973,
+      "curve_radius": 10.092176026793911,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 21,
+      "n": 3.45,
+      "b": 8.75,
+      "original_post_gap": -0.6481336612932861,
+      "adjusted_post_gap": 0.41252651048653527,
+      "hole_to_skin": 5.468775969887533,
+      "curve_radius": 9.915466166921611,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 21,
+      "n": 3.5,
+      "b": 8.75,
+      "original_post_gap": -0.5849586609264258,
+      "adjusted_post_gap": 0.4757015108533956,
+      "hole_to_skin": 5.538600970293003,
+      "curve_radius": 9.745086843745366,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 21,
+      "n": 3.55,
+      "b": 8.75,
+      "original_post_gap": -0.5233892594877174,
+      "adjusted_post_gap": 0.5372709122921039,
+      "hole_to_skin": 5.606651361356843,
+      "curve_radius": 9.580693137422454,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 21,
+      "n": 3.6,
+      "b": 8.5,
+      "original_post_gap": -0.4633652460233065,
+      "adjusted_post_gap": 0.2437415351632411,
+      "hole_to_skin": 5.319440301434761,
+      "curve_radius": 9.42196531965325,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 21,
+      "n": 3.65,
+      "b": 8.5,
+      "original_post_gap": -0.4048293706345625,
+      "adjusted_post_gap": 0.3022774105519851,
+      "hole_to_skin": 5.384137847917058,
+      "curve_radius": 9.268606557577641,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 21,
+      "n": 3.7,
+      "b": 8.5,
+      "original_post_gap": -0.34772716548664967,
+      "adjusted_post_gap": 0.3593796156998979,
+      "hole_to_skin": 5.447250811501592,
+      "curve_radius": 9.120340867098252,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 21,
+      "n": 3.75,
+      "b": 8.5,
+      "original_post_gap": -0.2920067785809565,
+      "adjusted_post_gap": 0.41510000260559105,
+      "hole_to_skin": 5.508836502292093,
+      "curve_radius": 8.976911284347558,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 21,
+      "n": 3.8,
+      "b": 8.5,
+      "original_post_gap": -0.23761881924779124,
+      "adjusted_post_gap": 0.4694879619387563,
+      "hole_to_skin": 5.568949509976118,
+      "curve_radius": 8.83807822844279,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 21,
+      "n": 3.85,
+      "b": 8.5,
+      "original_post_gap": -0.1845162144117198,
+      "adjusted_post_gap": 0.5225905667748277,
+      "hole_to_skin": 5.627641862689675,
+      "curve_radius": 8.703618032404687,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 21,
+      "n": 3.9,
+      "b": 8.25,
+      "original_post_gap": -0.13265407476775237,
+      "adjusted_post_gap": 0.22089931582552141,
+      "hole_to_skin": 5.331409784334466,
+      "curve_radius": 8.573321622272907,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 21,
+      "n": 3.95,
+      "b": 8.25,
+      "original_post_gap": -0.08198957008423344,
+      "adjusted_post_gap": 0.2715638205090403,
+      "hole_to_skin": 5.387407394774145,
+      "curve_radius": 8.446993327129189,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 21,
+      "n": 4.0,
+      "b": 8.25,
+      "original_post_gap": -0.03248181291782272,
+      "adjusted_post_gap": 0.3210715776754511,
+      "hole_to_skin": 5.442126494800182,
+      "curve_radius": 8.324449805019048,
+      "cable_to_post": 2.5880593317475222
+    },
+    {
+      "r": 22,
+      "n": 3.0,
+      "b": 9.5,
+      "original_post_gap": -1.5923895941551554,
+      "adjusted_post_gap": 0.5289307494044874,
+      "hole_to_skin": 5.51649553314252,
+      "curve_radius": 12.347082531403103,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 22,
+      "n": 3.05,
+      "b": 9.25,
+      "original_post_gap": -1.5071976010537083,
+      "adjusted_post_gap": 0.2605693519126607,
+      "hole_to_skin": 5.256653334960837,
+      "curve_radius": 12.091646953764783,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 22,
+      "n": 3.1,
+      "b": 9.25,
+      "original_post_gap": -1.4244459316005238,
+      "adjusted_post_gap": 0.3433210213658451,
+      "hole_to_skin": 5.347680171359339,
+      "curve_radius": 11.847096710293476,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 22,
+      "n": 3.15,
+      "b": 9.25,
+      "original_post_gap": -1.3440317446795482,
+      "adjusted_post_gap": 0.4237352082868207,
+      "hole_to_skin": 5.436135776972414,
+      "curve_radius": 11.612724975455526,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 22,
+      "n": 3.2,
+      "b": 9.25,
+      "original_post_gap": -1.2658578652087833,
+      "adjusted_post_gap": 0.5019090877575857,
+      "hole_to_skin": 5.522127044390254,
+      "curve_radius": 11.387886347566914,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 22,
+      "n": 3.25,
+      "b": 9.0,
+      "original_post_gap": -1.1898324016872726,
+      "adjusted_post_gap": 0.22438116068582253,
+      "hole_to_skin": 5.252201663670647,
+      "curve_radius": 11.17199021089817,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 22,
+      "n": 3.3,
+      "b": 9.0,
+      "original_post_gap": -1.115868394087152,
+      "adjusted_post_gap": 0.298345168285943,
+      "hole_to_skin": 5.333562072030775,
+      "curve_radius": 10.9644949490787,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 22,
+      "n": 3.35,
+      "b": 9.0,
+      "original_post_gap": -1.0438834893414537,
+      "adjusted_post_gap": 0.37033007303164156,
+      "hole_to_skin": 5.412745467251046,
+      "curve_radius": 10.764902884298415,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 22,
+      "n": 3.4,
+      "b": 9.0,
+      "original_post_gap": -0.9737996419565332,
+      "adjusted_post_gap": 0.4404139204165619,
+      "hole_to_skin": 5.489837699374457,
+      "curve_radius": 10.572755837593622,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 22,
+      "n": 3.45,
+      "b": 9.0,
+      "original_post_gap": -0.9055428375255278,
+      "adjusted_post_gap": 0.5086707248475674,
+      "hole_to_skin": 5.564920184248565,
+      "curve_radius": 10.387631222489304,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 22,
+      "n": 3.5,
+      "b": 8.75,
+      "original_post_gap": -0.8390428371393585,
+      "adjusted_post_gap": 0.2216173346404629,
+      "hole_to_skin": 5.284516794080073,
+      "curve_radius": 10.209138598209432,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 22,
+      "n": 3.55,
+      "b": 8.75,
+      "original_post_gap": -0.7742329408880855,
+      "adjusted_post_gap": 0.2864272308917359,
+      "hole_to_skin": 5.3558076799564756,
+      "curve_radius": 10.036916620156857,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 22,
+      "n": 3.6,
+      "b": 8.75,
+      "original_post_gap": -0.7110497688202881,
+      "adjusted_post_gap": 0.34961040295953316,
+      "hole_to_skin": 5.425309169231055,
+      "curve_radius": 9.870630334874832,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 22,
+      "n": 3.65,
+      "b": 8.75,
+      "original_post_gap": -0.6494330578847661,
+      "adjusted_post_gap": 0.4112271138950553,
+      "hole_to_skin": 5.493087551260129,
+      "curve_radius": 9.709968774605148,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 22,
+      "n": 3.7,
+      "b": 8.75,
+      "original_post_gap": -0.5893254735185394,
+      "adjusted_post_gap": 0.47133469826128194,
+      "hole_to_skin": 5.559205894062973,
+      "curve_radius": 9.554642813150549,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 22,
+      "n": 3.75,
+      "b": 8.75,
+      "original_post_gap": -0.5306724346704398,
+      "adjusted_post_gap": 0.5299877371093816,
+      "hole_to_skin": 5.623724236795881,
+      "curve_radius": 9.40438325026887,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 22,
+      "n": 3.8,
+      "b": 8.5,
+      "original_post_gap": -0.4734219511618495,
+      "adjusted_post_gap": 0.23368483002469806,
+      "hole_to_skin": 5.333146378062063,
+      "curve_radius": 9.258939096463873,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 22,
+      "n": 3.85,
+      "b": 8.5,
+      "original_post_gap": -0.41752447238703533,
+      "adjusted_post_gap": 0.28958230879951224,
+      "hole_to_skin": 5.394633604714357,
+      "curve_radius": 9.118076033947768,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 22,
+      "n": 3.9,
+      "b": 8.5,
+      "original_post_gap": -0.3629327464460207,
+      "adjusted_post_gap": 0.3441740347405269,
+      "hole_to_skin": 5.454684503249476,
+      "curve_radius": 8.98157503285733,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 22,
+      "n": 3.95,
+      "b": 8.5,
+      "original_post_gap": -0.3096016888844189,
+      "adjusted_post_gap": 0.39750509230212866,
+      "hole_to_skin": 5.513348666567233,
+      "curve_radius": 8.84923110461153,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 22,
+      "n": 4.0,
+      "b": 8.5,
+      "original_post_gap": -0.2574882602881963,
+      "adjusted_post_gap": 0.44961852089835125,
+      "hole_to_skin": 5.57067343802308,
+      "curve_radius": 8.720852176686622,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 23,
+      "n": 3.0,
+      "b": 9.5,
+      "original_post_gap": -1.884141108218877,
+      "adjusted_post_gap": 0.23717923534076576,
+      "hole_to_skin": 5.224744019078798,
+      "curve_radius": 12.90831355555779,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 23,
+      "n": 3.05,
+      "b": 9.5,
+      "original_post_gap": -1.794689515462358,
+      "adjusted_post_gap": 0.32663082809728455,
+      "hole_to_skin": 5.3227148111454605,
+      "curve_radius": 12.641267269845,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 23,
+      "n": 3.1,
+      "b": 9.5,
+      "original_post_gap": -1.7078002625365125,
+      "adjusted_post_gap": 0.41352008102313015,
+      "hole_to_skin": 5.417879231016624,
+      "curve_radius": 12.385601106215908,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 23,
+      "n": 3.15,
+      "b": 9.5,
+      "original_post_gap": -1.6233653662694894,
+      "adjusted_post_gap": 0.4979549772901533,
+      "hole_to_skin": 5.510355545975747,
+      "curve_radius": 12.140576110703504,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 23,
+      "n": 3.2,
+      "b": 9.25,
+      "original_post_gap": -1.541282792825189,
+      "adjusted_post_gap": 0.2264841601411798,
+      "hole_to_skin": 5.246702116773854,
+      "curve_radius": 11.905517545183592,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 23,
+      "n": 3.25,
+      "b": 9.25,
+      "original_post_gap": -1.4614560561275984,
+      "adjusted_post_gap": 0.30631089683877044,
+      "hole_to_skin": 5.3341313998235895,
+      "curve_radius": 11.679807947757176,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 23,
+      "n": 3.3,
+      "b": 9.25,
+      "original_post_gap": -1.3837938481474716,
+      "adjusted_post_gap": 0.3839731048188974,
+      "hole_to_skin": 5.419190008563724,
+      "curve_radius": 11.462881083127732,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 23,
+      "n": 3.35,
+      "b": 9.25,
+      "original_post_gap": -1.3082096981644917,
+      "adjusted_post_gap": 0.45955725480187715,
+      "hole_to_skin": 5.5019726490212815,
+      "curve_radius": 11.254216651766525,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 23,
+      "n": 3.4,
+      "b": 9.25,
+      "original_post_gap": -1.234621658410324,
+      "adjusted_post_gap": 0.533145294556045,
+      "hole_to_skin": 5.582569073513939,
+      "curve_radius": 11.05333564839333,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 23,
+      "n": 3.45,
+      "b": 9.0,
+      "original_post_gap": -1.1629520137577645,
+      "adjusted_post_gap": 0.2512615486153308,
+      "hole_to_skin": 5.3075110080163235,
+      "curve_radius": 10.859796278057,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 23,
+      "n": 3.5,
+      "b": 9.0,
+      "original_post_gap": -1.0931270133522937,
+      "adjusted_post_gap": 0.32108654902080147,
+      "hole_to_skin": 5.3839860084604165,
+      "curve_radius": 10.673190352673497,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 23,
+      "n": 3.55,
+      "b": 9.0,
+      "original_post_gap": -1.0250766222884535,
+      "adjusted_post_gap": 0.3891369400846416,
+      "hole_to_skin": 5.458517389149382,
+      "curve_radius": 10.49314010289126,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 23,
+      "n": 3.6,
+      "b": 9.0,
+      "original_post_gap": -0.9587342916172623,
+      "adjusted_post_gap": 0.45547927075583283,
+      "hole_to_skin": 5.53117803702735,
+      "curve_radius": 10.319295350096414,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 23,
+      "n": 3.65,
+      "b": 9.0,
+      "original_post_gap": -0.8940367451349647,
+      "adjusted_post_gap": 0.5201768172381305,
+      "hole_to_skin": 5.602037254603199,
+      "curve_radius": 10.151330991632653,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 23,
+      "n": 3.7,
+      "b": 8.75,
+      "original_post_gap": -0.8309237815504317,
+      "adjusted_post_gap": 0.22973639022938971,
+      "hole_to_skin": 5.317607586031081,
+      "curve_radius": 9.988944759202846,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 23,
+      "n": 3.75,
+      "b": 8.75,
+      "original_post_gap": -0.7693380907599305,
+      "adjusted_post_gap": 0.2913220810198908,
+      "hole_to_skin": 5.385058580706395,
+      "curve_radius": 9.831855216190181,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 23,
+      "n": 3.8,
+      "b": 8.75,
+      "original_post_gap": -0.7092250830759053,
+      "adjusted_post_gap": 0.3514350887039161,
+      "hole_to_skin": 5.45089663674128,
+      "curve_radius": 9.679799964484959,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 23,
+      "n": 3.85,
+      "b": 8.75,
+      "original_post_gap": -0.6505327303623484,
+      "adjusted_post_gap": 0.410127441417473,
+      "hole_to_skin": 5.515178737332312,
+      "curve_radius": 9.532534035490848,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 23,
+      "n": 3.9,
+      "b": 8.75,
+      "original_post_gap": -0.593211418124284,
+      "adjusted_post_gap": 0.4674487536555374,
+      "hole_to_skin": 5.577959222164481,
+      "curve_radius": 9.389828443441754,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 23,
+      "n": 3.95,
+      "b": 8.75,
+      "original_post_gap": -0.5372138076846044,
+      "adjusted_post_gap": 0.5234463640952169,
+      "hole_to_skin": 5.639289938360322,
+      "curve_radius": 9.251468882093873,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 23,
+      "n": 4.0,
+      "b": 8.5,
+      "original_post_gap": -0.4824947076585674,
+      "adjusted_post_gap": 0.2246120735279802,
+      "hole_to_skin": 5.3456669906527035,
+      "curve_radius": 9.117254548354195,
+      "cable_to_post": 2.281657368987814
+    },
+    {
+      "r": 24,
+      "n": 3.0,
+      "b": 9.75,
+      "original_post_gap": -2.1758926222825985,
+      "adjusted_post_gap": 0.298981111870318,
+      "hole_to_skin": 5.28654589560835,
+      "curve_radius": 13.469544579712476,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 24,
+      "n": 3.05,
+      "b": 9.75,
+      "original_post_gap": -2.082181429871008,
+      "adjusted_post_gap": 0.3926923042819084,
+      "hole_to_skin": 5.3887762873300895,
+      "curve_radius": 13.190887585925218,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 24,
+      "n": 3.1,
+      "b": 9.75,
+      "original_post_gap": -1.9911545934725063,
+      "adjusted_post_gap": 0.4837191406804102,
+      "hole_to_skin": 5.488078290673909,
+      "curve_radius": 12.924105502138339,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 24,
+      "n": 3.15,
+      "b": 9.5,
+      "original_post_gap": -1.9026989878594305,
+      "adjusted_post_gap": 0.21862135570021216,
+      "hole_to_skin": 5.231021924385805,
+      "curve_radius": 12.668427245951483,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 24,
+      "n": 3.2,
+      "b": 9.5,
+      "original_post_gap": -1.81670772044159,
+      "adjusted_post_gap": 0.30461262311805265,
+      "hole_to_skin": 5.324830579750722,
+      "curve_radius": 12.42314874280027,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 24,
+      "n": 3.25,
+      "b": 9.5,
+      "original_post_gap": -1.7330797105679243,
+      "adjusted_post_gap": 0.3882406329917183,
+      "hole_to_skin": 5.416061135976538,
+      "curve_radius": 12.187625684616185,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 24,
+      "n": 3.3,
+      "b": 9.5,
+      "original_post_gap": -1.6517193022077958,
+      "adjusted_post_gap": 0.46960104135184677,
+      "hole_to_skin": 5.504817945096678,
+      "curve_radius": 11.961267217176765,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 24,
+      "n": 3.35,
+      "b": 9.5,
+      "original_post_gap": -1.5725359069875249,
+      "adjusted_post_gap": 0.5487844365721177,
+      "hole_to_skin": 5.591199830791517,
+      "curve_radius": 11.743530419234634,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 24,
+      "n": 3.4,
+      "b": 9.25,
+      "original_post_gap": -1.4954436748641147,
+      "adjusted_post_gap": 0.2723232781022543,
+      "hole_to_skin": 5.3217470570601435,
+      "curve_radius": 11.533915459193041,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 24,
+      "n": 3.45,
+      "b": 9.25,
+      "original_post_gap": -1.4203611899900062,
+      "adjusted_post_gap": 0.3474057629763629,
+      "hole_to_skin": 5.403655222377355,
+      "curve_radius": 11.331961333624697,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 24,
+      "n": 3.5,
+      "b": 9.25,
+      "original_post_gap": -1.347211189565224,
+      "adjusted_post_gap": 0.4205557634011451,
+      "hole_to_skin": 5.483455222840756,
+      "curve_radius": 11.137242107137562,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 24,
+      "n": 3.55,
+      "b": 9.25,
+      "original_post_gap": -1.2759203036888216,
+      "adjusted_post_gap": 0.4918466492775474,
+      "hole_to_skin": 5.561227098342287,
+      "curve_radius": 10.949363585625663,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 24,
+      "n": 3.6,
+      "b": 9.25,
+      "original_post_gap": -1.2064188144142416,
+      "adjusted_post_gap": 0.5613481385521274,
+      "hole_to_skin": 5.637046904823645,
+      "curve_radius": 10.767960365317998,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 24,
+      "n": 3.65,
+      "b": 9.0,
+      "original_post_gap": -1.1386404323851682,
+      "adjusted_post_gap": 0.27557312998792693,
+      "hole_to_skin": 5.357433567352995,
+      "curve_radius": 10.59269320866016,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 24,
+      "n": 3.7,
+      "b": 9.0,
+      "original_post_gap": -1.072522089582324,
+      "adjusted_post_gap": 0.3416914727907713,
+      "hole_to_skin": 5.429562668592462,
+      "curve_radius": 10.423246705255146,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 24,
+      "n": 3.75,
+      "b": 9.0,
+      "original_post_gap": -1.0080037468494163,
+      "adjusted_post_gap": 0.40620981552367885,
+      "hole_to_skin": 5.499946315210183,
+      "curve_radius": 10.259327182111493,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 24,
+      "n": 3.8,
+      "b": 9.0,
+      "original_post_gap": -0.945028214989961,
+      "adjusted_post_gap": 0.46918534738313417,
+      "hole_to_skin": 5.568646895420498,
+      "curve_radius": 10.100660832506044,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 24,
+      "n": 3.85,
+      "b": 9.0,
+      "original_post_gap": -0.8835409883376664,
+      "adjusted_post_gap": 0.5306725740354288,
+      "hole_to_skin": 5.635723869950273,
+      "curve_radius": 9.946992037033928,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 24,
+      "n": 3.9,
+      "b": 8.75,
+      "original_post_gap": -0.8234900898025472,
+      "adjusted_post_gap": 0.23717008197727407,
+      "hole_to_skin": 5.347680550486218,
+      "curve_radius": 9.79808185402618,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 24,
+      "n": 3.95,
+      "b": 8.75,
+      "original_post_gap": -0.7648259264847899,
+      "adjusted_post_gap": 0.2958342452950315,
+      "hole_to_skin": 5.411677819560142,
+      "curve_radius": 9.653706659576216,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 24,
+      "n": 4.0,
+      "b": 8.75,
+      "original_post_gap": -0.7075011550289435,
+      "adjusted_post_gap": 0.3531590167508779,
+      "hole_to_skin": 5.474213933875607,
+      "curve_radius": 9.513656920021768,
+      "cable_to_post": 1.9752554062281196
+    },
+    {
+      "r": 25,
+      "n": 3.0,
+      "b": 10.0,
+      "original_post_gap": -2.46764413634632,
+      "adjusted_post_gap": 0.3607829883998703,
+      "hole_to_skin": 5.348347772137903,
+      "curve_radius": 14.030775603867163,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.05,
+      "b": 10.0,
+      "original_post_gap": -2.3696733442796583,
+      "adjusted_post_gap": 0.45875378046653226,
+      "hole_to_skin": 5.454837763514713,
+      "curve_radius": 13.740507902005433,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.1,
+      "b": 10.0,
+      "original_post_gap": -2.274508924408495,
+      "adjusted_post_gap": 0.5539182003376953,
+      "hole_to_skin": 5.558277350331188,
+      "curve_radius": 13.462609898060768,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.15,
+      "b": 9.75,
+      "original_post_gap": -2.182032609449372,
+      "adjusted_post_gap": 0.2928411247035448,
+      "hole_to_skin": 5.305241693389138,
+      "curve_radius": 13.19627838119946,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.2,
+      "b": 9.75,
+      "original_post_gap": -2.092132648057991,
+      "adjusted_post_gap": 0.3827410860949255,
+      "hole_to_skin": 5.4029590427275895,
+      "curve_radius": 12.940779940416949,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.25,
+      "b": 9.75,
+      "original_post_gap": -2.0047033650082553,
+      "adjusted_post_gap": 0.4701703691446612,
+      "hole_to_skin": 5.497990872129485,
+      "curve_radius": 12.695443421475192,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.3,
+      "b": 9.75,
+      "original_post_gap": -1.9196447562681203,
+      "adjusted_post_gap": 0.5552289778847962,
+      "hole_to_skin": 5.590445881629633,
+      "curve_radius": 12.459653351225796,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 25,
+      "n": 3.35,
+      "b": 9.5,
+      "original_post_gap": -1.8368621158105631,
+      "adjusted_post_gap": 0.28445822774907953,
+      "hole_to_skin": 5.3268736219684785,
+      "curve_radius": 12.232844186702744,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 25,
+      "n": 3.4,
+      "b": 9.5,
+      "original_post_gap": -1.7562656913179053,
+      "adjusted_post_gap": 0.36505465224173744,
+      "hole_to_skin": 5.414478431199627,
+      "curve_radius": 12.014495269992752,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 25,
+      "n": 3.45,
+      "b": 9.5,
+      "original_post_gap": -1.6777703662222476,
+      "adjusted_post_gap": 0.443549977337395,
+      "hole_to_skin": 5.499799436738387,
+      "curve_radius": 11.804126389192392,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 25,
+      "n": 3.5,
+      "b": 9.5,
+      "original_post_gap": -1.6012953657781541,
+      "adjusted_post_gap": 0.5200249777814887,
+      "hole_to_skin": 5.582924437221099,
+      "curve_radius": 11.601293861601627,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 25,
+      "n": 3.55,
+      "b": 9.25,
+      "original_post_gap": -1.5267639850891896,
+      "adjusted_post_gap": 0.24100296787717934,
+      "hole_to_skin": 5.310383416941919,
+      "curve_radius": 11.405587068360067,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 25,
+      "n": 3.6,
+      "b": 9.25,
+      "original_post_gap": -1.4541033372112206,
+      "adjusted_post_gap": 0.31366361575514823,
+      "hole_to_skin": 5.389362382026666,
+      "curve_radius": 11.216625380539583,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 25,
+      "n": 3.65,
+      "b": 9.25,
+      "original_post_gap": -1.3832441196353717,
+      "adjusted_post_gap": 0.3845228333309971,
+      "hole_to_skin": 5.466383270696066,
+      "curve_radius": 11.034055425687669,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 25,
+      "n": 3.7,
+      "b": 9.25,
+      "original_post_gap": -1.3141203976142162,
+      "adjusted_post_gap": 0.4536465553521528,
+      "hole_to_skin": 5.541517751153849,
+      "curve_radius": 10.857548651307443,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 25,
+      "n": 3.75,
+      "b": 9.25,
+      "original_post_gap": -1.246669402938902,
+      "adjusted_post_gap": 0.5210975500274668,
+      "hole_to_skin": 5.614834049713971,
+      "curve_radius": 10.686799148032806,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 25,
+      "n": 3.8,
+      "b": 9.0,
+      "original_post_gap": -1.1808313469040168,
+      "adjusted_post_gap": 0.23338221546907842,
+      "hole_to_skin": 5.332843763506438,
+      "curve_radius": 10.521521700527128,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 25,
+      "n": 3.85,
+      "b": 9.0,
+      "original_post_gap": -1.1165492463129845,
+      "adjusted_post_gap": 0.2976643160601107,
+      "hole_to_skin": 5.402715611974956,
+      "curve_radius": 10.36145003857701,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 25,
+      "n": 3.9,
+      "b": 9.0,
+      "original_post_gap": -1.0537687614808156,
+      "adjusted_post_gap": 0.36044480089227954,
+      "hole_to_skin": 5.4709552694012284,
+      "curve_radius": 10.206335264610603,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 25,
+      "n": 3.95,
+      "b": 9.0,
+      "original_post_gap": -0.9924380452849754,
+      "adjusted_post_gap": 0.42177551708811983,
+      "hole_to_skin": 5.537619091353229,
+      "curve_radius": 10.055944437058557,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 25,
+      "n": 4.0,
+      "b": 9.0,
+      "original_post_gap": -0.9325076023993195,
+      "adjusted_post_gap": 0.4817059599737756,
+      "hole_to_skin": 5.602760877098504,
+      "curve_radius": 9.910059291689342,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 26,
+      "n": 3.0,
+      "b": 10.25,
+      "original_post_gap": -2.7593956504100414,
+      "adjusted_post_gap": 0.42258486492942254,
+      "hole_to_skin": 5.410149648667455,
+      "curve_radius": 14.59200662802185,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 26,
+      "n": 3.05,
+      "b": 10.25,
+      "original_post_gap": -2.657165258688303,
+      "adjusted_post_gap": 0.5248152566511611,
+      "hole_to_skin": 5.520899239699337,
+      "curve_radius": 14.29012821808565,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 26,
+      "n": 3.1,
+      "b": 10.0,
+      "original_post_gap": -2.5578632553444836,
+      "adjusted_post_gap": 0.2705638694017066,
+      "hole_to_skin": 5.2749230193951995,
+      "curve_radius": 14.0011142939832,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.15,
+      "b": 10.0,
+      "original_post_gap": -2.461366231039313,
+      "adjusted_post_gap": 0.3670608937068774,
+      "hole_to_skin": 5.379461462392471,
+      "curve_radius": 13.724129516447439,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.2,
+      "b": 10.0,
+      "original_post_gap": -2.3675575756743967,
+      "adjusted_post_gap": 0.4608695490717934,
+      "hole_to_skin": 5.481087505704462,
+      "curve_radius": 13.458411138033627,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.25,
+      "b": 10.0,
+      "original_post_gap": -2.276327019448581,
+      "adjusted_post_gap": 0.5521001052976091,
+      "hole_to_skin": 5.579920608282428,
+      "curve_radius": 13.203261158334199,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.3,
+      "b": 9.75,
+      "original_post_gap": -2.1875702103284396,
+      "adjusted_post_gap": 0.2873035238244768,
+      "hole_to_skin": 5.322520427569309,
+      "curve_radius": 12.95803948527483,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.35,
+      "b": 9.75,
+      "original_post_gap": -2.1011883246336014,
+      "adjusted_post_gap": 0.3736854095193151,
+      "hole_to_skin": 5.416100803738715,
+      "curve_radius": 12.722157954170854,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.4,
+      "b": 9.75,
+      "original_post_gap": -2.017087707771701,
+      "adjusted_post_gap": 0.4577860263812155,
+      "hole_to_skin": 5.50720980533911,
+      "curve_radius": 12.49507508079246,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.45,
+      "b": 9.75,
+      "original_post_gap": -1.9351795424544893,
+      "adjusted_post_gap": 0.5396941916984271,
+      "hole_to_skin": 5.595943651099424,
+      "curve_radius": 12.276291444760089,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 26,
+      "n": 3.5,
+      "b": 9.5,
+      "original_post_gap": -1.8553795419910892,
+      "adjusted_post_gap": 0.2659408015685535,
+      "hole_to_skin": 5.328840261008164,
+      "curve_radius": 12.065345616065692,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 26,
+      "n": 3.55,
+      "b": 9.5,
+      "original_post_gap": -1.7776076664895577,
+      "adjusted_post_gap": 0.34371267707008507,
+      "hole_to_skin": 5.413093126134824,
+      "curve_radius": 11.86181055109447,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 26,
+      "n": 3.6,
+      "b": 9.5,
+      "original_post_gap": -1.7017878600082,
+      "adjusted_post_gap": 0.41953248355144285,
+      "hole_to_skin": 5.49523124982296,
+      "curve_radius": 11.665290395761165,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 26,
+      "n": 3.65,
+      "b": 9.5,
+      "original_post_gap": -1.6278478068855753,
+      "adjusted_post_gap": 0.4934725366740673,
+      "hole_to_skin": 5.575332974039141,
+      "curve_radius": 11.475417642715174,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 26,
+      "n": 3.7,
+      "b": 9.5,
+      "original_post_gap": -1.5557187056461084,
+      "adjusted_post_gap": 0.5656016379135343,
+      "hole_to_skin": 5.653472833715231,
+      "curve_radius": 11.29185059735974,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 26,
+      "n": 3.75,
+      "b": 9.25,
+      "original_post_gap": -1.4853350590283878,
+      "adjusted_post_gap": 0.28243189393798107,
+      "hole_to_skin": 5.376168393624486,
+      "curve_radius": 11.11427111395412,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 26,
+      "n": 3.8,
+      "b": 9.25,
+      "original_post_gap": -1.4166344788180725,
+      "adjusted_post_gap": 0.35113247414829646,
+      "hole_to_skin": 5.450594022185656,
+      "curve_radius": 10.942382568548213,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 26,
+      "n": 3.85,
+      "b": 9.25,
+      "original_post_gap": -1.3495575042882975,
+      "adjusted_post_gap": 0.41820944867807147,
+      "hole_to_skin": 5.523260744592916,
+      "curve_radius": 10.77590804012009,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 26,
+      "n": 3.9,
+      "b": 9.25,
+      "original_post_gap": -1.284047433159079,
+      "adjusted_post_gap": 0.48371951980729005,
+      "hole_to_skin": 5.5942299883162345,
+      "curve_radius": 10.614588675195026,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 26,
+      "n": 3.95,
+      "b": 9.25,
+      "original_post_gap": -1.2200501640851558,
+      "adjusted_post_gap": 0.5477167888812132,
+      "hole_to_skin": 5.663560363146318,
+      "curve_radius": 10.4581822145409,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 26,
+      "n": 4.0,
+      "b": 9.0,
+      "original_post_gap": -1.1575140497696907,
+      "adjusted_post_gap": 0.2566995126034045,
+      "hole_to_skin": 5.3777544297281334,
+      "curve_radius": 10.306461663356915,
+      "cable_to_post": 1.6688534434684112
+    },
+    {
+      "r": 27,
+      "n": 3.0,
+      "b": 10.5,
+      "original_post_gap": -3.051147164473763,
+      "adjusted_post_gap": 0.48438674145897476,
+      "hole_to_skin": 5.471951525197002,
+      "curve_radius": 15.153237652176536,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 27,
+      "n": 3.05,
+      "b": 10.25,
+      "original_post_gap": -2.944657173096953,
+      "adjusted_post_gap": 0.23732334224251117,
+      "hole_to_skin": 5.233407325290687,
+      "curve_radius": 14.839748534165869,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 27,
+      "n": 3.1,
+      "b": 10.25,
+      "original_post_gap": -2.8412175862804774,
+      "adjusted_post_gap": 0.34076292905898664,
+      "hole_to_skin": 5.345122079052485,
+      "curve_radius": 14.53961868990563,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 27,
+      "n": 3.15,
+      "b": 10.25,
+      "original_post_gap": -2.740699852629254,
+      "adjusted_post_gap": 0.44128066271021,
+      "hole_to_skin": 5.453681231395798,
+      "curve_radius": 14.251980651695417,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 27,
+      "n": 3.2,
+      "b": 10.25,
+      "original_post_gap": -2.6429825032908028,
+      "adjusted_post_gap": 0.5389980120486613,
+      "hole_to_skin": 5.559215968681335,
+      "curve_radius": 13.976042335650304,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 27,
+      "n": 3.25,
+      "b": 10.0,
+      "original_post_gap": -2.547950673888907,
+      "adjusted_post_gap": 0.2804764508572832,
+      "hole_to_skin": 5.3082969538421025,
+      "curve_radius": 13.711078895193207,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.3,
+      "b": 10.0,
+      "original_post_gap": -2.455495664388759,
+      "adjusted_post_gap": 0.37293146035743124,
+      "hole_to_skin": 5.408148364102258,
+      "curve_radius": 13.45642561932386,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.35,
+      "b": 10.0,
+      "original_post_gap": -2.3655145334566394,
+      "adjusted_post_gap": 0.4629125912895507,
+      "hole_to_skin": 5.505327985508955,
+      "curve_radius": 13.211471721638963,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.4,
+      "b": 10.0,
+      "original_post_gap": -2.2779097242254918,
+      "adjusted_post_gap": 0.5505174005206986,
+      "hole_to_skin": 5.599941179478593,
+      "curve_radius": 12.975654891592171,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.45,
+      "b": 9.75,
+      "original_post_gap": -2.192588718686731,
+      "adjusted_post_gap": 0.28228501546618545,
+      "hole_to_skin": 5.338534474867183,
+      "curve_radius": 12.748456500327784,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.5,
+      "b": 9.75,
+      "original_post_gap": -2.1094637182040192,
+      "adjusted_post_gap": 0.3654100159488971,
+      "hole_to_skin": 5.428309475388508,
+      "curve_radius": 12.529397370529757,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.55,
+      "b": 9.75,
+      "original_post_gap": -2.0284513478899258,
+      "adjusted_post_gap": 0.4464223862629908,
+      "hole_to_skin": 5.515802835327725,
+      "curve_radius": 12.318034033828871,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.6,
+      "b": 9.75,
+      "original_post_gap": -1.949472382805179,
+      "adjusted_post_gap": 0.5254013513477375,
+      "hole_to_skin": 5.6011001176192545,
+      "curve_radius": 12.113955410982747,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 27,
+      "n": 3.65,
+      "b": 9.5,
+      "original_post_gap": -1.872451494135779,
+      "adjusted_post_gap": 0.24886884942386375,
+      "hole_to_skin": 5.330729286788937,
+      "curve_radius": 11.91677985974268,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 27,
+      "n": 3.7,
+      "b": 9.5,
+      "original_post_gap": -1.7973170136779957,
+      "adjusted_post_gap": 0.3240033298816471,
+      "hole_to_skin": 5.411874525683339,
+      "curve_radius": 11.726152543412036,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 27,
+      "n": 3.75,
+      "b": 9.5,
+      "original_post_gap": -1.7240007151178736,
+      "adjusted_post_gap": 0.3973196284417691,
+      "hole_to_skin": 5.491056128128274,
+      "curve_radius": 11.541743079875431,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 27,
+      "n": 3.8,
+      "b": 9.5,
+      "original_post_gap": -1.6524376107321332,
+      "adjusted_post_gap": 0.4688827328275095,
+      "hole_to_skin": 5.568344280864873,
+      "curve_radius": 11.363243436569299,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 27,
+      "n": 3.85,
+      "b": 9.5,
+      "original_post_gap": -1.5825657622636156,
+      "adjusted_post_gap": 0.5387545812960272,
+      "hole_to_skin": 5.6438058772108715,
+      "curve_radius": 11.19036604166317,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 27,
+      "n": 3.9,
+      "b": 9.25,
+      "original_post_gap": -1.5143261048373422,
+      "adjusted_post_gap": 0.25344084812902673,
+      "hole_to_skin": 5.363951316637971,
+      "curve_radius": 11.022842085779452,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 27,
+      "n": 3.95,
+      "b": 9.25,
+      "original_post_gap": -1.4476622828853412,
+      "adjusted_post_gap": 0.3201046700810277,
+      "hole_to_skin": 5.435948244346132,
+      "curve_radius": 10.86041999202324,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 27,
+      "n": 4.0,
+      "b": 9.25,
+      "original_post_gap": -1.3825204971400666,
+      "adjusted_post_gap": 0.3852464558263022,
+      "hole_to_skin": 5.506301372951031,
+      "curve_radius": 10.70286403502449,
+      "cable_to_post": 1.362451480708716
+    },
+    {
+      "r": 28,
+      "n": 3.0,
+      "b": 10.75,
+      "original_post_gap": -3.342898678537485,
+      "adjusted_post_gap": 0.546188617988527,
+      "hole_to_skin": 5.533753401726555,
+      "curve_radius": 15.714468676331222,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 28,
+      "n": 3.05,
+      "b": 10.5,
+      "original_post_gap": -3.232149087505603,
+      "adjusted_post_gap": 0.303384818427135,
+      "hole_to_skin": 5.299468801475311,
+      "curve_radius": 15.389368850246086,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.1,
+      "b": 10.5,
+      "original_post_gap": -3.1245719172164663,
+      "adjusted_post_gap": 0.41096198871627176,
+      "hole_to_skin": 5.415321138709765,
+      "curve_radius": 15.07812308582806,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.15,
+      "b": 10.5,
+      "original_post_gap": -3.020033474219195,
+      "adjusted_post_gap": 0.5155004317135425,
+      "hole_to_skin": 5.527901000399131,
+      "curve_radius": 14.779831786943397,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.2,
+      "b": 10.25,
+      "original_post_gap": -2.918407430907204,
+      "adjusted_post_gap": 0.2635730844322603,
+      "hole_to_skin": 5.283791041064929,
+      "curve_radius": 14.493673533266982,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.25,
+      "b": 10.25,
+      "original_post_gap": -2.819574328329238,
+      "adjusted_post_gap": 0.36240618701022603,
+      "hole_to_skin": 5.39022668999505,
+      "curve_radius": 14.218896632052214,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.3,
+      "b": 10.25,
+      "original_post_gap": -2.7234211184490835,
+      "adjusted_post_gap": 0.4585593968903806,
+      "hole_to_skin": 5.493776300635212,
+      "curve_radius": 13.95481175337289,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.35,
+      "b": 10.25,
+      "original_post_gap": -2.629840742279678,
+      "adjusted_post_gap": 0.5521397730597862,
+      "hole_to_skin": 5.59455516727919,
+      "curve_radius": 13.700785489107073,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 28,
+      "n": 3.4,
+      "b": 10.0,
+      "original_post_gap": -2.538731740679282,
+      "adjusted_post_gap": 0.2896953840669079,
+      "hole_to_skin": 5.339119163024803,
+      "curve_radius": 13.456234702391882,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.45,
+      "b": 10.0,
+      "original_post_gap": -2.4499978949189676,
+      "adjusted_post_gap": 0.3784292298272226,
+      "hole_to_skin": 5.434678689228215,
+      "curve_radius": 13.220621555895478,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.5,
+      "b": 10.0,
+      "original_post_gap": -2.363547894416955,
+      "adjusted_post_gap": 0.46487923032923567,
+      "hole_to_skin": 5.5277786897688515,
+      "curve_radius": 12.993449124993822,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.55,
+      "b": 10.0,
+      "original_post_gap": -2.2792950292902936,
+      "adjusted_post_gap": 0.5491320954558966,
+      "hole_to_skin": 5.618512544520631,
+      "curve_radius": 12.774257516563273,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.6,
+      "b": 9.75,
+      "original_post_gap": -2.1971569056021583,
+      "adjusted_post_gap": 0.27771682855075824,
+      "hole_to_skin": 5.35341559482228,
+      "curve_radius": 12.562620426204331,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.65,
+      "b": 9.75,
+      "original_post_gap": -2.1170551813859775,
+      "adjusted_post_gap": 0.35781855276693897,
+      "hole_to_skin": 5.439678990132007,
+      "curve_radius": 12.358142076770188,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.7,
+      "b": 9.75,
+      "original_post_gap": -2.038915321709888,
+      "adjusted_post_gap": 0.43595841244302863,
+      "hole_to_skin": 5.52382960824472,
+      "curve_radius": 12.160454489464334,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.75,
+      "b": 9.75,
+      "original_post_gap": -1.9626663712073593,
+      "adjusted_post_gap": 0.5122073629455571,
+      "hole_to_skin": 5.605943862632056,
+      "curve_radius": 11.969215045796744,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 28,
+      "n": 3.8,
+      "b": 9.5,
+      "original_post_gap": -1.888240742646189,
+      "adjusted_post_gap": 0.23307960091345373,
+      "hole_to_skin": 5.332541148950818,
+      "curve_radius": 11.784104304590384,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 28,
+      "n": 3.85,
+      "b": 9.5,
+      "original_post_gap": -1.8155740202389286,
+      "adjusted_post_gap": 0.30574632332071416,
+      "hole_to_skin": 5.410797619235554,
+      "curve_radius": 11.60482404320625,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 28,
+      "n": 3.9,
+      "b": 9.5,
+      "original_post_gap": -1.7446047765156105,
+      "adjusted_post_gap": 0.3767155670440322,
+      "hole_to_skin": 5.487226035552982,
+      "curve_radius": 11.431095496363875,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 28,
+      "n": 3.95,
+      "b": 9.5,
+      "original_post_gap": -1.6752744016855268,
+      "adjusted_post_gap": 0.446045941874116,
+      "hole_to_skin": 5.561889516139221,
+      "curve_radius": 11.262657769505584,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 28,
+      "n": 4.0,
+      "b": 9.5,
+      "original_post_gap": -1.6075269445104379,
+      "adjusted_post_gap": 0.513793399049205,
+      "hole_to_skin": 5.634848316173929,
+      "curve_radius": 11.099266406692061,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 29,
+      "n": 3.0,
+      "b": 10.75,
+      "original_post_gap": -3.634650192601211,
+      "adjusted_post_gap": 0.25443710392480046,
+      "hole_to_skin": 5.242001887662833,
+      "curve_radius": 16.27569970048591,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 29,
+      "n": 3.05,
+      "b": 10.75,
+      "original_post_gap": -3.5196410019142528,
+      "adjusted_post_gap": 0.3694462946117589,
+      "hole_to_skin": 5.365530277659935,
+      "curve_radius": 15.938989166326305,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 29,
+      "n": 3.1,
+      "b": 10.75,
+      "original_post_gap": -3.407926248152455,
+      "adjusted_post_gap": 0.48116104837355683,
+      "hole_to_skin": 5.48552019836705,
+      "curve_radius": 15.616627481750493,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 29,
+      "n": 3.15,
+      "b": 10.5,
+      "original_post_gap": -3.2993670958091417,
+      "adjusted_post_gap": 0.2361668101235964,
+      "hole_to_skin": 5.24856737880919,
+      "curve_radius": 15.307682922191375,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.2,
+      "b": 10.5,
+      "original_post_gap": -3.1938323585236046,
+      "adjusted_post_gap": 0.34170154740913317,
+      "hole_to_skin": 5.361919504041797,
+      "curve_radius": 15.01130473088366,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.25,
+      "b": 10.5,
+      "original_post_gap": -3.0911979827695637,
+      "adjusted_post_gap": 0.44433592316317394,
+      "hole_to_skin": 5.4721564261479925,
+      "curve_radius": 14.726714368911225,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.3,
+      "b": 10.5,
+      "original_post_gap": -2.991346572509408,
+      "adjusted_post_gap": 0.54418733342333,
+      "hole_to_skin": 5.579404237168167,
+      "curve_radius": 14.453197887421922,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.35,
+      "b": 10.25,
+      "original_post_gap": -2.894166951102711,
+      "adjusted_post_gap": 0.2878135642367531,
+      "hole_to_skin": 5.330228958456153,
+      "curve_radius": 14.190099256575182,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.4,
+      "b": 10.25,
+      "original_post_gap": -2.799553757133073,
+      "adjusted_post_gap": 0.38242675820639105,
+      "hole_to_skin": 5.431850537164285,
+      "curve_radius": 13.936814513191592,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.45,
+      "b": 10.25,
+      "original_post_gap": -2.7074070711512093,
+      "adjusted_post_gap": 0.47457344418825476,
+      "hole_to_skin": 5.5308229035892476,
+      "curve_radius": 13.692786611463175,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.5,
+      "b": 10.25,
+      "original_post_gap": -2.617632070629885,
+      "adjusted_post_gap": 0.5643484447095792,
+      "hole_to_skin": 5.62724790414919,
+      "curve_radius": 13.457500879457887,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 29,
+      "n": 3.55,
+      "b": 10.0,
+      "original_post_gap": -2.5301387106906668,
+      "adjusted_post_gap": 0.2982884140555235,
+      "hole_to_skin": 5.367668863120263,
+      "curve_radius": 13.230480999297678,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.6,
+      "b": 10.0,
+      "original_post_gap": -2.4448414283991373,
+      "adjusted_post_gap": 0.38358569634705286,
+      "hole_to_skin": 5.459284462618575,
+      "curve_radius": 13.011285441425915,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.65,
+      "b": 10.0,
+      "original_post_gap": -2.361658868636181,
+      "adjusted_post_gap": 0.4667682561100092,
+      "hole_to_skin": 5.548628693475078,
+      "curve_radius": 12.799504293797694,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.7,
+      "b": 10.0,
+      "original_post_gap": -2.28051362974178,
+      "adjusted_post_gap": 0.5479134950044102,
+      "hole_to_skin": 5.635784690806101,
+      "curve_radius": 12.594756435516635,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.75,
+      "b": 9.75,
+      "original_post_gap": -2.201332027296845,
+      "adjusted_post_gap": 0.2735417068560714,
+      "hole_to_skin": 5.36727820654257,
+      "curve_radius": 12.396687011718056,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.8,
+      "b": 9.75,
+      "original_post_gap": -2.1240438745602446,
+      "adjusted_post_gap": 0.35082985959267177,
+      "hole_to_skin": 5.450291407630036,
+      "curve_radius": 12.20496517261147,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.85,
+      "b": 9.75,
+      "original_post_gap": -2.0485822782142464,
+      "adjusted_post_gap": 0.4262914559386699,
+      "hole_to_skin": 5.531342751853515,
+      "curve_radius": 12.019282044749332,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.9,
+      "b": 9.75,
+      "original_post_gap": -1.9748834481938737,
+      "adjusted_post_gap": 0.4999902859590427,
+      "hole_to_skin": 5.610500754467987,
+      "curve_radius": 11.8393489069483,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 29,
+      "n": 3.95,
+      "b": 9.5,
+      "original_post_gap": -1.9028865204857122,
+      "adjusted_post_gap": 0.21843382307393056,
+      "hole_to_skin": 5.334277397339036,
+      "curve_radius": 11.664895546987927,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 29,
+      "n": 4.0,
+      "b": 9.5,
+      "original_post_gap": -1.832533391880814,
+      "adjusted_post_gap": 0.28878695167882884,
+      "hole_to_skin": 5.409841868803557,
+      "curve_radius": 11.495668778359637,
+      "cable_to_post": 1.0603924251100976
+    },
+    {
+      "r": 30,
+      "n": 3.0,
+      "b": 11.0,
+      "original_post_gap": -3.9264017066649326,
+      "adjusted_post_gap": 0.31623898045435267,
+      "hole_to_skin": 5.303803764192385,
+      "curve_radius": 16.836930724640595,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 30,
+      "n": 3.05,
+      "b": 11.0,
+      "original_post_gap": -3.8071329163229026,
+      "adjusted_post_gap": 0.4355077707963827,
+      "hole_to_skin": 5.431591753844558,
+      "curve_radius": 16.48860948240652,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 30,
+      "n": 3.1,
+      "b": 11.0,
+      "original_post_gap": -3.6912805790884486,
+      "adjusted_post_gap": 0.5513601080308369,
+      "hole_to_skin": 5.555719258024335,
+      "curve_radius": 16.155131877672925,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 30,
+      "n": 3.15,
+      "b": 10.75,
+      "original_post_gap": -3.578700717399083,
+      "adjusted_post_gap": 0.31038657912692896,
+      "hole_to_skin": 5.322787147812522,
+      "curve_radius": 15.835534057439352,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 30,
+      "n": 3.2,
+      "b": 10.75,
+      "original_post_gap": -3.4692572861400106,
+      "adjusted_post_gap": 0.419830010386001,
+      "hole_to_skin": 5.440047967018669,
+      "curve_radius": 15.528935928500337,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 30,
+      "n": 3.25,
+      "b": 10.75,
+      "original_post_gap": -3.36282163720989,
+      "adjusted_post_gap": 0.5262656593161218,
+      "hole_to_skin": 5.5540861623009405,
+      "curve_radius": 15.234532105770231,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 30,
+      "n": 3.3,
+      "b": 10.5,
+      "original_post_gap": -3.259272026569727,
+      "adjusted_post_gap": 0.27626187936301067,
+      "hole_to_skin": 5.311478783107843,
+      "curve_radius": 14.951584021470955,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.35,
+      "b": 10.5,
+      "original_post_gap": -3.158493159925749,
+      "adjusted_post_gap": 0.37704074600698867,
+      "hole_to_skin": 5.419456140226393,
+      "curve_radius": 14.679413024043294,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.4,
+      "b": 10.5,
+      "original_post_gap": -3.0603757735868635,
+      "adjusted_post_gap": 0.4751581323458742,
+      "hole_to_skin": 5.524581911303769,
+      "curve_radius": 14.4173943239913,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.45,
+      "b": 10.25,
+      "original_post_gap": -2.964816247383451,
+      "adjusted_post_gap": 0.21716426795601307,
+      "hole_to_skin": 5.273413727357011,
+      "curve_radius": 14.16495166703087,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.5,
+      "b": 10.25,
+      "original_post_gap": -2.871716246842815,
+      "adjusted_post_gap": 0.31026426849664906,
+      "hole_to_skin": 5.37316372793626,
+      "curve_radius": 13.921552633921953,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.55,
+      "b": 10.25,
+      "original_post_gap": -2.780982392091035,
+      "adjusted_post_gap": 0.40099812324842926,
+      "hole_to_skin": 5.470378572313169,
+      "curve_radius": 13.686704482032079,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.6,
+      "b": 10.25,
+      "original_post_gap": -2.6925259511961115,
+      "adjusted_post_gap": 0.4894545641433525,
+      "hole_to_skin": 5.56515333041487,
+      "curve_radius": 13.4599504566475,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 30,
+      "n": 3.65,
+      "b": 10.0,
+      "original_post_gap": -2.6062625558863846,
+      "adjusted_post_gap": 0.22216456885980562,
+      "hole_to_skin": 5.3040250062248795,
+      "curve_radius": 13.2408665108252,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 30,
+      "n": 3.7,
+      "b": 10.0,
+      "original_post_gap": -2.5221119377736723,
+      "adjusted_post_gap": 0.3063151869725179,
+      "hole_to_skin": 5.3941863827742145,
+      "curve_radius": 13.029058381568932,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 30,
+      "n": 3.75,
+      "b": 10.0,
+      "original_post_gap": -2.439997683386336,
+      "adjusted_post_gap": 0.3884294413598544,
+      "hole_to_skin": 5.482165941046358,
+      "curve_radius": 12.82415897763937,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 30,
+      "n": 3.8,
+      "b": 10.0,
+      "original_post_gap": -2.3598470064743005,
+      "adjusted_post_gap": 0.46858011827188983,
+      "hole_to_skin": 5.568041666309249,
+      "curve_radius": 12.625826040632555,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 30,
+      "n": 3.85,
+      "b": 10.0,
+      "original_post_gap": -2.2815905361895648,
+      "adjusted_post_gap": 0.5468365885566256,
+      "hole_to_skin": 5.651887884471471,
+      "curve_radius": 12.433740046292412,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 30,
+      "n": 3.9,
+      "b": 9.75,
+      "original_post_gap": -2.205162119872137,
+      "adjusted_post_gap": 0.2697116142807794,
+      "hole_to_skin": 5.380222082789723,
+      "curve_radius": 12.247602317532724,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 30,
+      "n": 3.95,
+      "b": 9.75,
+      "original_post_gap": -2.1304986392858978,
+      "adjusted_post_gap": 0.3443750948670189,
+      "hole_to_skin": 5.460218669132123,
+      "curve_radius": 12.067133324470268,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 30,
+      "n": 4.0,
+      "b": 9.75,
+      "original_post_gap": -2.05753983925119,
+      "adjusted_post_gap": 0.4173338949017265,
+      "hole_to_skin": 5.538388812026455,
+      "curve_radius": 11.892071150027212,
+      "cable_to_post": 0.7946575268184262
+    },
+    {
+      "r": 31,
+      "n": 3.0,
+      "b": 11.25,
+      "original_post_gap": -4.218153220728654,
+      "adjusted_post_gap": 0.37804085698390494,
+      "hole_to_skin": 5.365605640721937,
+      "curve_radius": 17.39816174879528,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.05,
+      "b": 11.25,
+      "original_post_gap": -4.0946248307315525,
+      "adjusted_post_gap": 0.5015692469810066,
+      "hole_to_skin": 5.497653230029182,
+      "curve_radius": 17.03822979848674,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.1,
+      "b": 11.0,
+      "original_post_gap": -3.974634910024437,
+      "adjusted_post_gap": 0.2680057770948482,
+      "hole_to_skin": 5.272364927088342,
+      "curve_radius": 16.693636273595352,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.15,
+      "b": 11.0,
+      "original_post_gap": -3.858034338989024,
+      "adjusted_post_gap": 0.3846063481302616,
+      "hole_to_skin": 5.3970069168158545,
+      "curve_radius": 16.363385192687332,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.2,
+      "b": 11.0,
+      "original_post_gap": -3.7446822137564166,
+      "adjusted_post_gap": 0.49795847336286886,
+      "hole_to_skin": 5.518176429995543,
+      "curve_radius": 16.046567126117015,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.25,
+      "b": 10.75,
+      "original_post_gap": -3.634445291650221,
+      "adjusted_post_gap": 0.2546420048757909,
+      "hole_to_skin": 5.28246250786061,
+      "curve_radius": 15.742349842629238,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.3,
+      "b": 10.75,
+      "original_post_gap": -3.5271974806300466,
+      "adjusted_post_gap": 0.3618898158959651,
+      "hole_to_skin": 5.397106719640792,
+      "curve_radius": 15.449970155519987,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.35,
+      "b": 10.75,
+      "original_post_gap": -3.4228193687487876,
+      "adjusted_post_gap": 0.46626792777722426,
+      "hole_to_skin": 5.508683321996629,
+      "curve_radius": 15.168726791511403,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 31,
+      "n": 3.4,
+      "b": 10.5,
+      "original_post_gap": -3.3211977900406544,
+      "adjusted_post_gap": 0.21433611589208348,
+      "hole_to_skin": 5.2637598948499775,
+      "curve_radius": 14.89797413479101,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.45,
+      "b": 10.5,
+      "original_post_gap": -3.2222254236156926,
+      "adjusted_post_gap": 0.31330848231704517,
+      "hole_to_skin": 5.369557941718043,
+      "curve_radius": 14.637116722598567,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.5,
+      "b": 10.5,
+      "original_post_gap": -3.1258004230557503,
+      "adjusted_post_gap": 0.40973348287698763,
+      "hole_to_skin": 5.472632942316598,
+      "curve_radius": 14.385604388386017,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.55,
+      "b": 10.5,
+      "original_post_gap": -3.031826073491403,
+      "adjusted_post_gap": 0.503707832441335,
+      "hole_to_skin": 5.573088281506075,
+      "curve_radius": 14.142927964766484,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.6,
+      "b": 10.25,
+      "original_post_gap": -2.940210473993091,
+      "adjusted_post_gap": 0.2417700413463733,
+      "hole_to_skin": 5.317468807617891,
+      "curve_radius": 13.90861547186908,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.65,
+      "b": 10.25,
+      "original_post_gap": -2.850866243136588,
+      "adjusted_post_gap": 0.3311142722028758,
+      "hole_to_skin": 5.4129747095679495,
+      "curve_radius": 13.682228727852706,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.7,
+      "b": 10.25,
+      "original_post_gap": -2.7637102458055645,
+      "adjusted_post_gap": 0.4182702695338995,
+      "hole_to_skin": 5.506141465335595,
+      "curve_radius": 13.46336032762123,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.75,
+      "b": 10.25,
+      "original_post_gap": -2.6786633394758215,
+      "adjusted_post_gap": 0.5033171758636424,
+      "hole_to_skin": 5.597053675550146,
+      "curve_radius": 13.251630943560679,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 31,
+      "n": 3.8,
+      "b": 10.0,
+      "original_post_gap": -2.5956501383883563,
+      "adjusted_post_gap": 0.2327769863578341,
+      "hole_to_skin": 5.332238534395193,
+      "curve_radius": 13.04668690865364,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 31,
+      "n": 3.85,
+      "b": 10.0,
+      "original_post_gap": -2.5145987941648777,
+      "adjusted_post_gap": 0.3138283305813126,
+      "hole_to_skin": 5.418879626496158,
+      "curve_radius": 12.848198047835492,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 31,
+      "n": 3.9,
+      "b": 10.0,
+      "original_post_gap": -2.4354407915504055,
+      "adjusted_post_gap": 0.39298633319578485,
+      "hole_to_skin": 5.5034968017047285,
+      "curve_radius": 12.655855728117148,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 31,
+      "n": 3.95,
+      "b": 10.0,
+      "original_post_gap": -2.358110758086083,
+      "adjusted_post_gap": 0.4703163666601072,
+      "hole_to_skin": 5.586159940925212,
+      "curve_radius": 12.46937110195261,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 31,
+      "n": 4.0,
+      "b": 10.0,
+      "original_post_gap": -2.282546286621561,
+      "adjusted_post_gap": 0.5458808381246292,
+      "hole_to_skin": 5.666935755249358,
+      "curve_radius": 12.288473521694783,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 32,
+      "n": 3.0,
+      "b": 11.5,
+      "original_post_gap": -4.509904734792376,
+      "adjusted_post_gap": 0.4398427335134572,
+      "hole_to_skin": 5.42740751725149,
+      "curve_radius": 17.95939277294997,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.05,
+      "b": 11.25,
+      "original_post_gap": -4.382116745140203,
+      "adjusted_post_gap": 0.21407733257235664,
+      "hole_to_skin": 5.210161315620533,
+      "curve_radius": 17.587850114566955,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.1,
+      "b": 11.25,
+      "original_post_gap": -4.257989240960426,
+      "adjusted_post_gap": 0.33820483675213325,
+      "hole_to_skin": 5.342563986745627,
+      "curve_radius": 17.232140669517783,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.15,
+      "b": 11.25,
+      "original_post_gap": -4.137367960578965,
+      "adjusted_post_gap": 0.4588261171335942,
+      "hole_to_skin": 5.471226685819188,
+      "curve_radius": 16.89123632793531,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.2,
+      "b": 11.0,
+      "original_post_gap": -4.020107141372818,
+      "adjusted_post_gap": 0.22253354574646794,
+      "hole_to_skin": 5.242751502379137,
+      "curve_radius": 16.564198323733695,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.25,
+      "b": 11.0,
+      "original_post_gap": -3.9060689460905467,
+      "adjusted_post_gap": 0.3365717410287388,
+      "hole_to_skin": 5.364392244013557,
+      "curve_radius": 16.250167579488245,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.3,
+      "b": 11.0,
+      "original_post_gap": -3.795122934690371,
+      "adjusted_post_gap": 0.44751775242891445,
+      "hole_to_skin": 5.482734656173746,
+      "curve_radius": 15.94835628956902,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.35,
+      "b": 11.0,
+      "original_post_gap": -3.6871455775718207,
+      "adjusted_post_gap": 0.5554951095474648,
+      "hole_to_skin": 5.597910503766864,
+      "curve_radius": 15.658040558979513,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.4,
+      "b": 10.75,
+      "original_post_gap": -3.582019806494445,
+      "adjusted_post_gap": 0.3070674900315666,
+      "hole_to_skin": 5.356491268989461,
+      "curve_radius": 15.37855394559072,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.45,
+      "b": 10.75,
+      "original_post_gap": -3.4796345998479294,
+      "adjusted_post_gap": 0.4094526966780823,
+      "hole_to_skin": 5.465702156079074,
+      "curve_radius": 15.109281778166263,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.5,
+      "b": 10.75,
+      "original_post_gap": -3.3798845992686806,
+      "adjusted_post_gap": 0.5092026972573312,
+      "hole_to_skin": 5.572102156696942,
+      "curve_radius": 14.849656142850083,
+      "cable_to_post": 0.0
+    },
+    {
+      "r": 32,
+      "n": 3.55,
+      "b": 10.5,
+      "original_post_gap": -3.2826697548917707,
+      "adjusted_post_gap": 0.25286415104096693,
+      "hole_to_skin": 5.322244600105707,
+      "curve_radius": 14.599151447500885,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.6,
+      "b": 10.5,
+      "original_post_gap": -3.18789499679007,
+      "adjusted_post_gap": 0.34763890914266793,
+      "hole_to_skin": 5.423337675414185,
+      "curve_radius": 14.357280487090664,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.65,
+      "b": 10.5,
+      "original_post_gap": -3.0954699303867867,
+      "adjusted_post_gap": 0.44006397554595106,
+      "hole_to_skin": 5.521924412911019,
+      "curve_radius": 14.123590944880215,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.7,
+      "b": 10.5,
+      "original_post_gap": -3.0053085538374518,
+      "adjusted_post_gap": 0.5302253520952861,
+      "hole_to_skin": 5.618096547896977,
+      "curve_radius": 13.897662273673527,
+      "cable_to_post": 0.04465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.75,
+      "b": 10.25,
+      "original_post_gap": -2.9173289955653074,
+      "adjusted_post_gap": 0.2646515197741567,
+      "hole_to_skin": 5.358388019460661,
+      "curve_radius": 13.679102909481992,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.8,
+      "b": 10.25,
+      "original_post_gap": -2.831453270302417,
+      "adjusted_post_gap": 0.3505272450370471,
+      "hole_to_skin": 5.449988793074412,
+      "curve_radius": 13.467547776674724,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.85,
+      "b": 10.25,
+      "original_post_gap": -2.7476070521401956,
+      "adjusted_post_gap": 0.43437346319926834,
+      "hole_to_skin": 5.539424759114113,
+      "curve_radius": 13.262656049378572,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.9,
+      "b": 10.25,
+      "original_post_gap": -2.665719463228669,
+      "adjusted_post_gap": 0.5162610521107953,
+      "hole_to_skin": 5.626771520619739,
+      "curve_radius": 13.064109138701571,
+      "cable_to_post": 0.29465752681842616
+    },
+    {
+      "r": 32,
+      "n": 3.95,
+      "b": 10.0,
+      "original_post_gap": -2.5857228768862686,
+      "adjusted_post_gap": 0.24270424785992173,
+      "hole_to_skin": 5.3585478221250264,
+      "curve_radius": 12.871608879434952,
+      "cable_to_post": 0.5446575268184262
+    },
+    {
+      "r": 32,
+      "n": 4.0,
+      "b": 10.0,
+      "original_post_gap": -2.507552733991937,
+      "adjusted_post_gap": 0.3208743907542531,
+      "hole_to_skin": 5.441929307878982,
+      "curve_radius": 12.684875893362358,
+      "cable_to_post": 0.5446575268184262
+    }
+  ]
+}
