@@ -14,7 +14,7 @@
 | R2.2 turn | `01a268b8-d50c-7b31-a812-9bf232be6b58` |
 | 时间 | 原会话开始 03:52:39.749。续跑开始 05:27:53.404，工程交付 05:58:17。最终复核起止见 checks.log |
 | 分支提交 | `62a434efec7b4acd4db7e07649c86406cb7085e9` 为几何与曲线检查点。完整工程交付 `ed6f30bee3776bca488a740e84f0c93c57637721`。清单及日志另在 astra/r2.2 提交。未合并、未推送 |
-| 退出码 | 五个装配子任务、角区与柱形搜索、几何/曲线、渲染、转台、最终回读、离线浏览器和文件核验均为 0。仓库检查见 checks.log。外层 Codex CLI 的结束时间和退出码均为 null，需在本轮返回后由启动端记录 |
+| 退出码 | 五个装配子任务、角区与柱形搜索、几何/曲线、渲染、转台、最终回读、离线浏览器和文件核验均为 0。仓库检查见 checks.log。外层 Codex CLI 退出码 **0**（lead 启动器记录；2026-12-12 05:58 UTC 结束） |
 
 [模型、上下文和完整 argv](raw/codex-astra-r2.2-63-xhigh.model.json) · [原始 JSON 事件节选](raw/codex-astra-r2.2-63-xhigh.jsonl) · [工程命令输出](raw/codex-astra-r2.2-63-xhigh.engineering.log) · [归档检查](raw/codex-astra-r2.2-63-xhigh.checks.log) · [交付报告](../astra-round2.2.md) · [归档校验表](../../hardware/assembly/round2.2/results/archive.json)
 
