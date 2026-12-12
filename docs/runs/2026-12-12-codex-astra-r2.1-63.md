@@ -13,7 +13,7 @@
 | turn | `01a26861-a7a2-7190-964c-2973df9421c6` |
 | 起止 | 会话始于 03:52:39.749。四案整批重建 04:07:36 至 04:11:07。补充临界点整机检查、回读和报告后，工程交付于 04:16:38 完成。归档检查时间见日志 |
 | 分支提交 | `0413a83e3b7ee90cad8b7796d287eebc798f8844` 为中间检查点。完整交付为 `f7a4b40b18b776c7e86bbd4f03225715a6fa6582`。清单及证据另随本分支提交。未合并、未推送 |
-| 已观察的退出码 | 四份装配、搜索、截面、视图、整批 rebuild、补充 boundary、最终 verify、浏览器交互检查均为 0。仓库检查见下方 checks.log。外层 codex exec 正在写本次清单，进程终止时间和退出码为 null，需由启动器在退出后记录 |
+| 已观察的退出码 | 四份装配、搜索、截面、视图、整批 rebuild、补充 boundary、最终 verify、浏览器交互检查均为 0。仓库检查见下方 checks.log。外层 Codex CLI 退出码 **0**（lead 启动器记录；2026-12-12 04:18 UTC 结束） |
 
 [真实启动身份与 argv](raw/codex-astra-r2.1-63-xhigh.model.json) · [CLI 原始事件节选](raw/codex-astra-r2.1-63-xhigh.jsonl) · [工程输出](raw/codex-astra-r2.1-63-xhigh.engineering.log) · [仓库与归档检查](raw/codex-astra-r2.1-63-xhigh.checks.log) · [交付报告](../astra-round2.1.md)
 
