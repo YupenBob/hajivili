@@ -1,12 +1,15 @@
 # 工程智能体说明
 
-先按任务读取 docs/sol-modeling.md（元件建模）或 docs/astra-handoff.md（整机设计），并读 docs/task-board.md（当前状态、任务编号与放行门槛）、docs/requirements.md、docs/open-issues.md 和 hardware/*.json；原始 README 仅为历史档案。团队为哈基维利，正式产品名 HajiVILI-H1、团队标识 HajiVILI_official、正式品牌标识星核 H（E 型，权威源 `docs/brand/star-core-h.svg`）；严格保留大小写/连字符/下划线，禁止擅自改名或替换 Logo。三叶草仅历史档案，不再作为现行品牌。输出中文工程说明，CAD 单位 mm。以版本可追踪、可编辑的参数化文件为主。
+先按任务读取 docs/sol-modeling.md（元件建模）或 docs/astra-handoff.md（整机设计），并读 docs/task-board.md（当前状态、任务编号与放行门槛）、docs/requirements.md、docs/open-issues.md 和 hardware/*.json；原始 README 仅为历史档案。
+项目审批/确认主体为 **创作者**（HajiVILI / HajiVILI_official / LYP & ZTY）。文档中的“审核/确认/签字”均指创作者；加工负责人只负责工艺与现场安全，不替代创作者审批。
+
+团队为哈基维利，正式产品名 HajiVILI-H1、团队标识 HajiVILI_official、正式品牌标识星核 H（E 型，权威源 `docs/brand/star-core-h.svg`）；严格保留大小写/连字符/下划线，禁止擅自改名或替换 Logo。三叶草仅历史档案，不再作为现行品牌。输出中文工程说明，CAD 单位 mm。以版本可追踪、可编辑的参数化文件为主。
 
 - 不重新选型或扩展 V1 功能，除非出现已证实的工程冲突。所有变更写入决策记录并注明依据。
 - 数值必须带来源、基准、可信度；未知为 null，不把照片推算或商家标称冒充实测。不能从无比例照片导出精确孔位。
 - 每个模块分离 Body、Connector、Cable、Motion、Service、Mount；验证全部交叉干涉以及装配顺序、维修、重心、天线净空。
 - 概念图、临时包络和初始外廓不是可加工图。优先参数化和敏感性分析；缺失参数先用范围占位，不阻断可逆设计。
-- 电源仅为占位，加工负责人负责确认电源安全与兼容性；不得自行指导学生改造锂电池、充电或操作激光设备。焊接、热熔胶与加工由加工负责人负责或指导。开发使用审核方认可的成品 USB 供电。
+- 电源仅为占位，加工负责人负责确认电源安全与兼容性；不得自行指导学生改造锂电池、充电或操作激光设备。焊接、热熔胶与加工由加工负责人负责或指导。开发使用创作者认可的成品 USB 供电。
 - 不将购物或聊天截图中的地址、付款、账号等个人信息纳入仓库。保留原始元件照片，新增商家资料以可追溯字段记录。
 - 未通过实物复核和审核前，任何 DXF 标记 NOT FOR FABRICATION。
 

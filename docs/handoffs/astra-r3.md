@@ -9,7 +9,7 @@
 - 切雕分层硬约束：`docs/r3-layer-spec.md`
 - 建议 worktree/branch：`/home/ubuntu/hajivili-astra-r3` / `astra/r3`
 - 输出：`hardware/assembly/round3/`、`docs/astra-round3.md`、`docs/runs/…`
-- 状态：**NOT FOR FABRICATION**；加工放行前签字确认
+- 状态：**NOT FOR FABRICATION**；加工放行前创作者签字确认
 
 ## 核心
 
