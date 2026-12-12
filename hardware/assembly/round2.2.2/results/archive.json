@@ -1,0 +1,27 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.2",
+  "unit": "mm",
+  "sha256": {
+    "E-star-core-H-back.svg": "7707bf93ebd603dc90d5cd49277a767063dea76dc10bc29077e6869579af1c5d",
+    "E-star-core-H.svg": "299735aede03a1008c702c8124eac4a57b109b27ba1bd1750039e75919b96a69",
+    "back.svg": "bfd23c9e379c98ea6921cfb6ba9980e7c32ef57bc44e1be60097f071403083d3",
+    "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+    "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e",
+    "engraving.step": "ccaf788fd7a0d50ebfc4333f2b1abf47b274aba6cb1715919f0f4050965839fe",
+    "front-C.svg": "515010704a5a7178ad1a83ce131954e906ea802e1a823e1e21573555b5b1398d",
+    "index.html": "0324ad3c4b7cdf4736af34b4d60fbf5a828ec899fb855f331bb6a2c9560939ed",
+    "layers.json": "b9a387fce342d6db76e4b8b5e7cfd0cb7b8b192d06d5f3826604b3ddc7dc72d0",
+    "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+    "preview/back.jpg": "0d231e25b3bff0a0e3ad33fa4a624a46a75dfa8fb88bfe856c4eaa326842baa2",
+    "preview/compare.jpg": "0d1014d74667ec0d91bf2d4d9b1d16c56718742a239dfed3fdfec457ee6da440",
+    "preview/front.jpg": "1a4ff96270044353fd804cfedd50f96bc41841cd36ee1f6ac1a3697accef453c",
+    "preview/light-back.jpg": "61d171d6ce72b209066dbe4adbdfae741dcf5447a6f4e0c02b1a80272a98a3d8",
+    "preview/light-front.jpg": "8b2679f4d0ec0be0f79d5f7fc8100049ce06a4d50cbe9ba443b544b1742a0870",
+    "render.json": "2af38e9f1db64c8e730b7a1ff2d5db008fc12463fb90ef790a3ceb0f230ac402",
+    "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+    "structure.json": "ec955510692a2749d6ea9e6debc3e29d57dd44f1e21e242087faa0652d3efc90",
+    "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+    "validation.json": "f3ba70651dd0e5e87e11af64784e70042086f5f35bf0f0389a16db4301f33a03"
+  }
+}

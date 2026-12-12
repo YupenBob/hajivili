@@ -1,0 +1,195 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.2",
+  "unit": "mm",
+  "front": {
+    "center": [
+      110.0,
+      15.0
+    ],
+    "width": 11.5,
+    "height": 9.200000000000003,
+    "ink_area": 71.41499999999999,
+    "diamond_area": 4.702222222222219,
+    "diamond_diagonal": 3.066666666666668,
+    "diamond_flats": 2.1684607956387443,
+    "stem": 2.299999999999997,
+    "bridge": 1.6263455967290603,
+    "notch": 1.5333333333333314,
+    "nearest": "header",
+    "gap": 3.2499999999999996,
+    "required_clearance": 2.875,
+    "unchanged_svg": [
+      "controls",
+      "flank",
+      "ground",
+      "inlay",
+      "nameplate",
+      "perimeter",
+      "screen",
+      "screen-keyline",
+      "sound",
+      "sprites",
+      "starlight",
+      "vegetation",
+      "wordmark"
+    ],
+    "cad_max_abs_delta": {
+      "star-core-H": 6.991740519879386e-12,
+      "header": 1.7763568394002505e-15
+    },
+    "alpha": [
+      {
+        "pixels_per_mm": 4,
+        "clear_pixels_center_row": 10,
+        "center_alpha": 0
+      },
+      {
+        "pixels_per_mm": 8,
+        "clear_pixels_center_row": 22,
+        "center_alpha": 0
+      },
+      {
+        "pixels_per_mm": 16,
+        "clear_pixels_center_row": 46,
+        "center_alpha": 0
+      }
+    ],
+    "sensitivity": [
+      {
+        "offset": 0,
+        "diamond_flats_after_spread": 2.1684607956387443,
+        "bridge_after_erosion": 1.6263455967290603,
+        "fine_rule_after_erosion": 0.29999999999999893,
+        "gap_after_spread": 1.5
+      },
+      {
+        "offset": 0.08,
+        "diamond_flats_after_spread": 2.008460795638744,
+        "bridge_after_erosion": 1.4663455967290604,
+        "fine_rule_after_erosion": 0.13999999999999893,
+        "gap_after_spread": 1.34
+      },
+      {
+        "offset": 0.12,
+        "diamond_flats_after_spread": 1.9284607956387443,
+        "bridge_after_erosion": 1.3863455967290603,
+        "fine_rule_after_erosion": 0.05999999999999894,
+        "gap_after_spread": 1.26
+      },
+      {
+        "offset": 0.16,
+        "diamond_flats_after_spread": 1.8484607956387442,
+        "bridge_after_erosion": 1.3063455967290603,
+        "fine_rule_after_erosion": -0.020000000000001072,
+        "gap_after_spread": 1.18
+      }
+    ],
+    "line_gap": 1.5,
+    "line_widths": [
+      0.4299999999999997,
+      0.29999999999999893
+    ],
+    "line_length": 10.25,
+    "distance_to_led": 4.2935406316768345,
+    "distance_to_sound_marks": 11.759999999999991
+  },
+  "back": {
+    "center": [
+      110.0,
+      35.6
+    ],
+    "width": 20.0,
+    "height": 16.0,
+    "ink_area": 215.99999999999994,
+    "diamond_area": 14.222222222222236,
+    "diamond_diagonal": 5.333333333333329,
+    "diamond_flats": 3.771236166328255,
+    "stem": 4.0,
+    "bridge": 2.828427124746187,
+    "notch": 2.6666666666666714,
+    "nearest": "wordmark",
+    "gap": 8.542500000000004,
+    "required_clearance": 5.0,
+    "unchanged_svg": [
+      "credit",
+      "inlay",
+      "perimeter",
+      "repository",
+      "rules",
+      "star",
+      "team",
+      "wordmark"
+    ],
+    "cad_max_abs_delta": {
+      "star-core-H": 6.991740519879386e-12
+    },
+    "alpha": [
+      {
+        "pixels_per_mm": 4,
+        "clear_pixels_center_row": 20,
+        "center_alpha": 0
+      },
+      {
+        "pixels_per_mm": 8,
+        "clear_pixels_center_row": 40,
+        "center_alpha": 0
+      },
+      {
+        "pixels_per_mm": 16,
+        "clear_pixels_center_row": 84,
+        "center_alpha": 0
+      }
+    ],
+    "sensitivity": [
+      {
+        "offset": 0,
+        "diamond_flats_after_spread": 3.771236166328255,
+        "bridge_after_erosion": 2.828427124746187
+      },
+      {
+        "offset": 0.08,
+        "diamond_flats_after_spread": 3.611236166328255,
+        "bridge_after_erosion": 2.668427124746187
+      },
+      {
+        "offset": 0.12,
+        "diamond_flats_after_spread": 3.531236166328255,
+        "bridge_after_erosion": 2.588427124746187
+      },
+      {
+        "offset": 0.16,
+        "diamond_flats_after_spread": 3.4512361663282554,
+        "bridge_after_erosion": 2.5084271247461873
+      }
+    ],
+    "options": [
+      {
+        "width": 20,
+        "ink_area": 215.99999999999994,
+        "gap_to_word": 8.542500000000004,
+        "required_clearance": 5.0
+      },
+      {
+        "width": 21,
+        "ink_area": 238.13999999999996,
+        "gap_to_word": 8.142500000000005,
+        "required_clearance": 5.25
+      },
+      {
+        "width": 22,
+        "ink_area": 261.35999999999996,
+        "gap_to_word": 7.7425,
+        "required_clearance": 5.5
+      }
+    ]
+  },
+  "unchanged_cad_groups": 26,
+  "unchanged_cad_edges": 4480,
+  "cad": {
+    "edges": 4540,
+    "solids": 0,
+    "length_error": 3.4378899727016687e-10
+  },
+  "measured": null
+}
