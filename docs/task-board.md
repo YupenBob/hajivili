@@ -81,6 +81,7 @@
 | T57 | HajiVILI-H1 R2.2.2：星核 H 正背统一 + 品牌体系 | Codex Astra `gpt-6.3-astra` / xhigh | IN_PROGRESS | R2.2.1 C；D52/D53；原会话；WIP `93d4b7b` | 正面 11.5、背面 20–22 星核 H；三叶草退出；雕刻/渲染/预览；DSH 品牌目录/BRAND.md/GitHub；机械不变 |
 | T58 | R2.2.2 总控验收 | lead | BLOCKED | T57 | 检查 11.5/20–22 mm、路径/evenodd/镂空、正背统一、C/机械不变、品牌资源同源、历史保留；不通过退回 |
 | T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
+| T60 | R2.2.2 宣传效果图（真实 CAD 多角度） | Codex Astra `gpt-6.3-astra` / xhigh | READY | T57；最终 R2.2.2 几何 | ≥6 张：16:9 hero、正/背、细节、场景、1:1；真实光照/材质；不得添加不存在细节 |
 | T34 | 纸板/无电样机验证 | 老师指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
 ### E. 固件与游戏（Codex）
