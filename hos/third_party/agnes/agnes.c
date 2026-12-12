@@ -1189,7 +1189,7 @@ static void emit_pixel(ppu_t *ppu) {
     const int y = ppu->scanline;
 
     if (x < 8 && !ppu->masks.show_leftmost_bg && !ppu->masks.show_leftmost_sprites) {
-        set_pixel_color_ix(ppu, x, y, 63); // 63 is black in my default colour palette
+        set_pixel_color_ix(ppu, x, y, ppu->palette[0]); // HOS: left mask uses the universal backdrop
         return;
     }
 

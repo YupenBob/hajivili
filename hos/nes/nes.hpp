@@ -1,12 +1,12 @@
 #pragma once
 #include "ui/canvas.hpp"
 namespace hos::nes {
-constexpr size_t Screen=256*240;
+constexpr size_t Screen = 256 * 240;
 bool start(Rom);
-bool frame(unsigned input,Hal&,bool sound);
+bool frame(unsigned input, Hal &, bool sound);
 void stop();
 const uint8_t *pixels();
-void draw(Canvas&,const uint8_t*);
-bool save(Hal&,int slot);
-bool load(Hal&,int slot);
-}
+void draw(Canvas &, const uint8_t *);
+bool save(Hal &, int slot);
+bool load(Hal &, int slot);
+} // namespace hos::nes
