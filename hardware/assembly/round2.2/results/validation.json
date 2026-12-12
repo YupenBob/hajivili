@@ -1,0 +1,673 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "art": {
+    "front-A": {
+      "marks_mm2": 2328.2643732216175,
+      "area_pct": 8.968660913796677,
+      "gap_mm": {
+        "outside": 1.799999999999344,
+        "display": 0.30931138312633955,
+        "buttons": 5.52,
+        "sticks": 9.2,
+        "lights": 3.1858275108304057,
+        "sound": 3.080000000000012,
+        "rim_lines": 0.4499999897405822,
+        "text_to_frame": 1.6025000000000065,
+        "screen_lines": 0.7099999838129131,
+        "logo_header": 3.0743385490996498,
+        "name_to_ground": 1.8799999999999957
+      },
+      "logo_bounds": [
+        102.97611584117759,
+        7.791020404607803,
+        117.02566145090034,
+        22.209018456450938
+      ],
+      "outline_mm2": 153.99405449674614,
+      "vein_void_mm2": [
+        10.874215238491054,
+        7.284319846639028,
+        3.789277475681705
+      ]
+    },
+    "front-B": {
+      "marks_mm2": 2341.4355732216177,
+      "area_pct": 9.019397431516246,
+      "gap_mm": {
+        "outside": 1.799999999999344,
+        "display": 0.30931138312633955,
+        "buttons": 5.52,
+        "sticks": 9.2,
+        "lights": 3.1858275108304057,
+        "sound": 3.080000000000012,
+        "rim_lines": 0.4499999897405822,
+        "text_to_frame": 1.6025000000000065,
+        "screen_lines": 0.7099999838129131,
+        "logo_header": 3.0743385490996498,
+        "name_to_ground": 1.8799999999999957
+      },
+      "logo_bounds": [
+        102.97611584117759,
+        7.791020404607803,
+        117.02566145090034,
+        22.209018456450938
+      ],
+      "outline_mm2": 153.99405449674614,
+      "vein_void_mm2": [
+        10.874215238491054,
+        7.284319846639028,
+        3.789277475681705
+      ]
+    },
+    "front-C": {
+      "marks_mm2": 2411.2985815830434,
+      "area_pct": 9.288515337376902,
+      "gap_mm": {
+        "outside": 1.799999999999344,
+        "display": 0.30931138312633955,
+        "buttons": 0.39999999999997726,
+        "sticks": 1.5579213762081607,
+        "lights": 3.1858275108304057,
+        "sound": 3.080000000000012,
+        "rim_lines": 0.4499999897405822,
+        "text_to_frame": 1.6025000000000065,
+        "screen_lines": 0.7099999838129131,
+        "logo_header": 3.0743385490996498,
+        "name_to_ground": 1.8799999999999957
+      },
+      "logo_bounds": [
+        102.97611584117759,
+        7.791020404607803,
+        117.02566145090034,
+        22.209018456450938
+      ],
+      "outline_mm2": 153.99405449674614,
+      "vein_void_mm2": [
+        10.874215238491054,
+        7.284319846639028,
+        3.789277475681705
+      ]
+    },
+    "back": {
+      "marks_mm2": 1829.085558442547,
+      "area_pct": 7.045784123430459,
+      "gap_mm": {
+        "outside": 1.799999999999344,
+        "screw": 0.4589155809528594,
+        "rim_lines": 0.4499999897405822,
+        "text_to_frame": 3.8100000000000027
+      },
+      "logo_bounds": [
+        95.25851472839742,
+        17.97004282448551,
+        124.74521539077847,
+        48.23003873576124
+      ],
+      "outline_mm2": 678.3155273519221,
+      "vein_void_mm2": [
+        47.898920956011374,
+        40.33886731269363,
+        32.82513143439744
+      ]
+    },
+    "top": {
+      "marks_mm2": 268.29439999999994,
+      "area_pct": 3.01116049382716,
+      "gap_mm": {
+        "seam": 2.1799999999999997
+      }
+    },
+    "bottom": {
+      "marks_mm2": 258.91499999999996,
+      "area_pct": 2.9058922558922555,
+      "gap_mm": {
+        "seam": 2.1799999999999997,
+        "ports": 3.1249999999999964
+      }
+    },
+    "left": {
+      "marks_mm2": 127.43999999999991,
+      "area_pct": 2.6666666666666647,
+      "gap_mm": {
+        "seam": 2.1799999999999997
+      }
+    },
+    "right": {
+      "marks_mm2": 127.43999999999991,
+      "area_pct": 2.6666666666666647,
+      "gap_mm": {
+        "seam": 2.1799999999999997
+      }
+    },
+    "caps": {
+      "marks_mm2": 50.048400000000065,
+      "area_pct": 0.19279044684129454,
+      "gap_mm": {
+        "cap_edge": 2.983173169836346
+      }
+    },
+    "scenarios": [
+      {
+        "one_side": 0,
+        "pixel": 0.56,
+        "block_dot_gap": 1.12,
+        "wordmark": 0.815,
+        "repo": 0.412,
+        "edge_secondary": 0.32,
+        "ports": 0.35
+      },
+      {
+        "one_side": 0.08,
+        "pixel": 0.4,
+        "block_dot_gap": 0.9600000000000001,
+        "wordmark": 0.6549999999999999,
+        "repo": 0.252,
+        "edge_secondary": 0.16,
+        "ports": 0.18999999999999997
+      },
+      {
+        "one_side": 0.12,
+        "pixel": 0.32000000000000006,
+        "block_dot_gap": 0.8800000000000001,
+        "wordmark": 0.575,
+        "repo": 0.172,
+        "edge_secondary": 0.08000000000000002,
+        "ports": 0.10999999999999999
+      },
+      {
+        "one_side": 0.16,
+        "pixel": 0.24000000000000005,
+        "block_dot_gap": 0.8,
+        "wordmark": 0.49499999999999994,
+        "repo": 0.09199999999999997,
+        "edge_secondary": 0.0,
+        "ports": 0.02999999999999997
+      }
+    ]
+  },
+  "mechanical": [
+    {
+      "name": "C14",
+      "changed_count": 0,
+      "outer_min": 2.0547,
+      "skin": [
+        2.0547,
+        "Up/Cable.1",
+        "Frame/Shell.1"
+      ],
+      "passes_nominal_2": true,
+      "maintenance": [
+        {
+          "group": [
+            "Back",
+            "Hatch"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "M",
+            "E01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "D01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "Up",
+            "Right",
+            "Down",
+            "Left",
+            "Pad-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 7
+        },
+        {
+          "group": [
+            "X",
+            "A",
+            "B",
+            "Y",
+            "Pad-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 9
+        },
+        {
+          "group": [
+            "L01",
+            "A01"
+          ],
+          "withdrawal": 0,
+          "in_place": 3
+        }
+      ]
+    },
+    {
+      "name": "R20-N300",
+      "changed_count": 11,
+      "outer_min": 1.6689,
+      "skin": [
+        1.6689,
+        "Left/Cable.1",
+        "Frame/Boss.2"
+      ],
+      "passes_nominal_2": false,
+      "maintenance": [
+        {
+          "group": [
+            "Back",
+            "Hatch"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "M",
+            "E01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "D01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "Up",
+            "Right",
+            "Down",
+            "Left",
+            "Pad-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 7
+        },
+        {
+          "group": [
+            "X",
+            "A",
+            "B",
+            "Y",
+            "Pad-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 9
+        },
+        {
+          "group": [
+            "L01",
+            "A01"
+          ],
+          "withdrawal": 0,
+          "in_place": 3
+        }
+      ]
+    },
+    {
+      "name": "R24-N325",
+      "changed_count": 11,
+      "outer_min": 1.0604,
+      "skin": [
+        1.0604,
+        "Left/Cable.1",
+        "Frame/Boss.2"
+      ],
+      "passes_nominal_2": false,
+      "maintenance": [
+        {
+          "group": [
+            "Back",
+            "Hatch"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "M",
+            "E01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "D01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "Up",
+            "Right",
+            "Down",
+            "Left",
+            "Pad-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 7
+        },
+        {
+          "group": [
+            "X",
+            "A",
+            "B",
+            "Y",
+            "Pad-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 9
+        },
+        {
+          "group": [
+            "L01",
+            "A01"
+          ],
+          "withdrawal": 0,
+          "in_place": 3
+        }
+      ]
+    },
+    {
+      "name": "R28-N350",
+      "changed_count": 11,
+      "outer_min": 0.5447,
+      "skin": [
+        0.5447,
+        "Left/Cable.1",
+        "Frame/Boss.2"
+      ],
+      "passes_nominal_2": false,
+      "maintenance": [
+        {
+          "group": [
+            "Back",
+            "Hatch"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "M",
+            "E01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "D01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "Up",
+            "Right",
+            "Down",
+            "Left",
+            "Pad-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 7
+        },
+        {
+          "group": [
+            "X",
+            "A",
+            "B",
+            "Y",
+            "Pad-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 9
+        },
+        {
+          "group": [
+            "L01",
+            "A01"
+          ],
+          "withdrawal": 0,
+          "in_place": 3
+        }
+      ]
+    },
+    {
+      "name": "R32-N375",
+      "changed_count": 11,
+      "outer_min": 0.2947,
+      "skin": [
+        0.2947,
+        "Left/Cable.1",
+        "Frame/Boss.2"
+      ],
+      "passes_nominal_2": false,
+      "maintenance": [
+        {
+          "group": [
+            "Back",
+            "Hatch"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "M",
+            "E01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "D01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "Up",
+            "Right",
+            "Down",
+            "Left",
+            "Pad-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 7
+        },
+        {
+          "group": [
+            "X",
+            "A",
+            "B",
+            "Y",
+            "Pad-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 9
+        },
+        {
+          "group": [
+            "L01",
+            "A01"
+          ],
+          "withdrawal": 0,
+          "in_place": 3
+        }
+      ]
+    },
+    {
+      "name": "HajiVILI-H1",
+      "changed_count": 11,
+      "outer_min": 2.0547,
+      "skin": [
+        2.0547,
+        "Up/Cable.1",
+        "Frame/Shell.1"
+      ],
+      "passes_nominal_2": true,
+      "maintenance": [
+        {
+          "group": [
+            "Back",
+            "Hatch"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "M",
+            "E01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "J-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "D01"
+          ],
+          "withdrawal": 0,
+          "in_place": 0
+        },
+        {
+          "group": [
+            "Up",
+            "Right",
+            "Down",
+            "Left",
+            "Pad-L"
+          ],
+          "withdrawal": 0,
+          "in_place": 7
+        },
+        {
+          "group": [
+            "X",
+            "A",
+            "B",
+            "Y",
+            "Pad-R"
+          ],
+          "withdrawal": 0,
+          "in_place": 9
+        },
+        {
+          "group": [
+            "L01",
+            "A01"
+          ],
+          "withdrawal": 0,
+          "in_place": 3
+        }
+      ]
+    }
+  ],
+  "measured_strength": null,
+  "measured_engraving": null
+}

@@ -21,7 +21,7 @@ def point(name, u, v):
 
 
 def loop(name, ps):
-    start = at = point(name, *ps[0])
+    at = point(name, *ps[0])
     edges = []
     for pair in ps[1:] + [ps[0]]:
         pts = [point(name, u, v) for u, v in zip(pair[0::2], pair[1::2])]
