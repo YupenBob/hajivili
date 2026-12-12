@@ -12,6 +12,12 @@
 
 [查看大图](docs/preview/hajivili_codex_sol_r1.svg) · [STEP 模型库](hardware/models/step/) · [G1 验收记录](docs/sol-r1-acceptance.md)
 
+### 可视化报告
+
+[离线 HTML](docs/reports/sol-r1-visual.html) · [4 页 A4 PDF](docs/reports/sol-r1-visual.pdf) · [运行证据](docs/runs/2026-12-12-codex-sol-report.md)
+
+报告由 **Codex `gpt-6.2-sol` / xhigh** 生成；源模型库是 **`gpt-6.2-sol` / high**、已通过 G1 的交付，两者在报告中分开标注。G1 仅覆盖模型级验证，G2 实测、整机装配、电气与加工放行仍未完成。
+
 ## 当前状态（2026-12-11）
 - 需求及硬件选型已冻结；用户表示硬件已下单。4 英寸屏和 PCF8574T 红板按最后讨论记录，具体订单 SKU 和商家补充资料待核验。
 - **尚未完成电气验证、三维碰撞检测或加工放行**；Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与修订，并通过 G1 模型级验收（见 [记录](docs/sol-r1-acceptance.md)）。
