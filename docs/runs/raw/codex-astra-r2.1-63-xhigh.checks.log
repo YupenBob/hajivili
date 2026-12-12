@@ -1,0 +1,92 @@
+T44 / NOT FOR FABRICATION
+Sat Dec 12 04:18:00 UTC 2026
+/home/ubuntu/hajivili-astra-r2.1
+astra/r2.1
+f7a4b40b18b776c7e86bbd4f03225715a6fa6582 2026-12-12T04:16:38+00:00 T44 交付 C14 与 V 对照、三套矢量层、整机临界半径复算和评审报告（NOT FOR FABRICATION）
+0413a83e3b7ee90cad8b7796d287eebc798f8844 2026-12-12T04:05:27+00:00 T44 复用 Sol STEP，提交连续旋转搜索、摇杆逐带复核与四案可逆装配（NOT FOR FABRICATION）
+## astra/r2.1
+?? docs/runs/2026-12-12-codex-astra-r2.1-63.md
+?? docs/runs/raw/codex-astra-r2.1-63-xhigh.checks.log
+?? docs/runs/raw/codex-astra-r2.1-63-xhigh.engineering.log
+?? docs/runs/raw/codex-astra-r2.1-63-xhigh.jsonl
+main unchanged, R1 R2 models and hardware JSON diff exit=0
+git diff --check exit=0
+omitted mixed session event SHA-256 f050ad51ce068807c4e56c0f1aa2f44e2636ec48e6803e0b9293a34e529edee8
+identity/CLI raw event subset OK 177 gpt-6.3-astra xhigh 01a26861-a637-7242-907d-83f1296454a2
+== 哈基维利仓库数据检查 ==
+  info  必需文件 34 项
+  info  元件 9 类；未知尺寸字段 18 个
+  info  BOM 装机 16 件，候选 1 件，备用 1 件
+  info  PCF8574 地址仍为未定（等待到货拨码扫描）
+  info  GPIO 优先 19 路，已分配 17 路
+  info  照片索引 59 张
+  info  检查相对链接 242 个（全部 Markdown）
+结果: 0 错误 / 0 警告
+check_repo exit=0
+test_baseline_passes (test_check_repo.CheckRepoTests) ... ok
+test_broken_relative_link_fails (test_check_repo.CheckRepoTests) ... ok
+test_duplicate_component_id_fails (test_check_repo.CheckRepoTests) ... ok
+test_empty_photo_index_fails (test_check_repo.CheckRepoTests) ... ok
+test_measured_must_use_s09 (test_check_repo.CheckRepoTests) ... ok
+test_measured_with_s09_passes (test_check_repo.CheckRepoTests) ... ok
+test_reserved_gpio_fails (test_check_repo.CheckRepoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.571s
+
+OK
+unittest exit=0
+All checks passed!
+hardware/assembly/round2.1/README.md
+hardware/assembly/round2.1/art.py
+hardware/assembly/round2.1/boundary.py
+hardware/assembly/round2.1/browser_check.py
+hardware/assembly/round2.1/concept.py
+hardware/assembly/round2.1/deliver.py
+hardware/assembly/round2.1/gallery.py
+hardware/assembly/round2.1/illustrate.py
+hardware/assembly/round2.1/index.template.html
+hardware/assembly/round2.1/packing.cpp
+hardware/assembly/round2.1/rebuild.sh
+hardware/assembly/round2.1/results/C12-audit.json
+hardware/assembly/round2.1/results/C12.step
+hardware/assembly/round2.1/results/C14-A.svg
+hardware/assembly/round2.1/results/C14-B.svg
+hardware/assembly/round2.1/results/C14-C.svg
+hardware/assembly/round2.1/results/C14-audit.json
+hardware/assembly/round2.1/results/C14.step
+hardware/assembly/round2.1/results/C15-audit.json
+hardware/assembly/round2.1/results/C15.step
+hardware/assembly/round2.1/results/S14-audit.json
+hardware/assembly/round2.1/results/S14.step
+hardware/assembly/round2.1/results/art-check.json
+hardware/assembly/round2.1/results/boundary.json
+hardware/assembly/round2.1/results/comparison.json
+hardware/assembly/round2.1/results/index.html
+hardware/assembly/round2.1/results/preview/C14-back.png
+hardware/assembly/round2.1/results/preview/C14-boards.png
+hardware/assembly/round2.1/results/preview/C14-carrier.png
+hardware/assembly/round2.1/results/preview/C14-explode.png
+hardware/assembly/round2.1/results/preview/C14-front-A.png
+hardware/assembly/round2.1/results/preview/C14-front-B.png
+hardware/assembly/round2.1/results/preview/C14-front-C.png
+hardware/assembly/round2.1/results/preview/C14-hero.png
+hardware/assembly/round2.1/results/preview/C14-inside.png
+hardware/assembly/round2.1/results/preview/C14-open.png
+hardware/assembly/round2.1/results/preview/C14-side.png
+hardware/assembly/round2.1/results/preview/compare-back.png
+hardware/assembly/round2.1/results/preview/compare-boards.png
+hardware/assembly/round2.1/results/preview/compare-carrier.png
+hardware/assembly/round2.1/results/preview/compare-explode.png
+hardware/assembly/round2.1/results/preview/compare-front.png
+hardware/assembly/round2.1/results/preview/compare-hero.png
+hardware/assembly/round2.1/results/preview/compare-inside.png
+hardware/assembly/round2.1/results/preview/compare-open.png
+hardware/assembly/round2.1/results/preview/compare-side.png
+hardware/assembly/round2.1/results/search.json
+hardware/assembly/round2.1/results/section.svg
+hardware/assembly/round2.1/results/sections.json
+hardware/assembly/round2.1/search.py
+hardware/assembly/round2.1/sections.py
+hardware/assembly/round2.1/verify.py
+Sat Dec 12 04:18:02 UTC 2026
