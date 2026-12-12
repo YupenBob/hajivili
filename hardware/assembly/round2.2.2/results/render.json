@@ -1,0 +1,38 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.2",
+  "unit": "mm",
+  "vertex_stream_sha256": "689c36f9a5be5f54d561af46f8a1aa7f31c8bf30e2591d632d5e09d6c2b85b83",
+  "alpha_scale": 16,
+  "alpha_change_bounds": [
+    90.75,
+    10.1875,
+    129.25,
+    19.8125
+  ],
+  "alpha_change_pixels": 24424,
+  "sources": {
+    "T54": {
+      "front-C": "99df78277c56cfbb70d1fd5d19fd4c017692750ac791de71440a9b2f75a2a515",
+      "back": "172487a23f6f664994c484b58790ff0047d205034337b73c13915a181eea94b4",
+      "top": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+      "bottom": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+      "left": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+      "right": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+      "caps": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+    },
+    "T57": {
+      "front-C": "515010704a5a7178ad1a83ce131954e906ea802e1a823e1e21573555b5b1398d",
+      "back": "172487a23f6f664994c484b58790ff0047d205034337b73c13915a181eea94b4",
+      "top": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+      "bottom": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+      "left": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+      "right": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+      "caps": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+    }
+  },
+  "texture_sha256": {
+    "T54": "310c31e3a6bb683c03f12e4600ff8acd8a288a242305e78297f0e9b059b15f0b",
+    "T57": "054714b4f8a54fff3d40ba97135c54bc705b7c937ba5dadbc9e2a06f668f9bfa"
+  }
+}
