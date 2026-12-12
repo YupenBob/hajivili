@@ -1,67 +1,17 @@
 {
-  "status": "NOT FOR FABRICATION",
-  "role": "Astra R2.2.2 / T57 resume",
+  "role": "Astra R2.2.2 resume (expanded brand scope)",
   "channel": "Codex CLI 0.177.3",
   "model": "gpt-6.3-astra",
   "reasoning_effort": "xhigh",
+  "provider": "openai",
   "session_id": "01a26861-a637-7242-907d-83f1296454a2",
-  "session_meta": {
-    "id": "01a26861-a637-7242-907d-83f1296454a2",
-    "cwd": "/home/ubuntu/hajivili-astra-r2.1",
-    "originator": "codex_exec",
-    "cli_version": "0.177.3",
-    "model_provider": "openai"
-  },
-  "turn_context": {
-    "event_at": "2026-12-12T12:43:54.785Z",
-    "turn_id": "01a26a48-01a3-7e93-8908-e5e79b0ff3ae",
-    "model": "gpt-6.3-astra",
-    "effort": "xhigh",
-    "cwd": "/home/ubuntu/hajivili-astra-r2.1",
-    "approval_policy": "never"
-  },
   "cwd": "/home/ubuntu/hajivili-astra-r2.1",
-  "auth": "Logged in using ChatGPT",
-  "git_start": "## astra/r2.2.2",
-  "head": "306d11a117587e4fcf11535dc2087ccae8011cd8",
-  "main": "8f25f9d7e042cc03119dac5865c3434db224ca72",
-  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T03-52-39-01a26861-a637-7242-907d-83f1296454a2.jsonl",
+  "started_at": "2026-12-12T03:52:39.749Z",
+  "sandbox": {
+    "type": "danger-full-access"
+  },
+  "approval_policy": "never",
+  "command": "codex exec resume 01a26861-a637-7242-907d-83f1296454a2 -m gpt-6.3-astra -c model_reasoning_effort=xhigh (expanded scope)",
   "raw_event_log": "/home/ubuntu/hajivili-runs/raw/codex-astra-r2.2.2-63-xhigh-resume.jsonl",
-  "cli_argv": [
-    "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
-    "exec",
-    "resume",
-    "01a26861-a637-7242-907d-83f1296454a2",
-    "-m",
-    "gpt-6.3-astra",
-    "-c",
-    "model_reasoning_effort=xhigh",
-    "--dangerously-bypass-approvals-and-sandbox",
-    "--dangerously-bypass-hook-trust",
-    "--json",
-    "-o",
-    "/home/ubuntu/hajivili-runs/codex-astra-r2.2.2-63-final-resume.txt",
-    "The previous R2.2.2 run was stopped because the user expanded the scope. Continue this same 6.3 conversation; do not restart from zero and do not start a new thread. Read the expanded docs/astra-r2.2.2-brief.md, docs/handoffs/astra-r2.2.2.md and D53. Clover is now fully retired as the current brand: use the E-type star-core H on both front and back, no clover in new deliverables/pages/favicon/social preview (history only). Front already has a WIP star-core H at 11.5 mm; keep it and verify. Replace the back clover with star-core H at 20-22 mm, centered/coordinated with the existing back plaque, using the authoritative docs/brand/star-core-h.svg path, evenodd, dark-brown engraving, central diamond left as bare wood. Keep C short-arc/direction-mark controls, all other R2.2.1 aesthetics, body/28mm/internals/hardware and mechanical STEP unchanged; only the emblem, necessary top/bottom line balance, engraving layers, renders and interactive preview may change. Update actual SVG/CAD engraving layers, front/back renders, index/360 and minimum-detail check; compare R2.2.1 C to R2.2.2. DSH has created docs/brand and repo brand assets; do not redraw the logo. All renders reflect real geometry/layers; preserve R2.2.1 fallback; no unrelated changes; no freeze; all NOT FOR FABRICATION. Commit only on astra/r2.2.2; no main push; write run manifest/evidence. If usage limit is hit, preserve WIP and stop."
-  ],
-  "wip_front": "515010704a5a7178ad1a83ce131954e906ea802e1a823e1e21573555b5b1398d",
-  "inputs": {
-    "docs/brand/star-core-h.svg": "f3678519dc378f3dc94f8253513c2a1372e3a1baee3f29f2460b0ae3d8540765",
-    "docs/brand/favicon.svg": "0d26d300cfc1d0ca5b5a245827678406a966c84a5662515d3230ad2b46df5de3",
-    "docs/brand/social-preview.png": "dc521a08728f2506745675852cfa0e02ac53b0d326675081abd289a45d08f6f5",
-    "docs/brand/social-preview.svg": "bbc433bdf089aac53ffc07cfba54657f61956399902a3103212f2889e142293a",
-    "docs/brand/BRAND.md": "302795c26398b5106184e8eaadc8bde49435467a86aeaee1b2bb78d17ce518d5",
-    "hardware/assembly/round2.2/results/HajiVILI-H1.step": "7a2c8f8be19d63013c3e91f123bf679b6f61e2dddd44da1eeade86eabf9f5fd8",
-    "hardware/assembly/round2.2/results/archive.json": "df4767eb6c799bc13a15309318e8718c82909dd3a689108dab94bd65b6777715",
-    "hardware/bom.json": "813529dd22699d54cebfa36e8e3166ca73f077b371f602ec869a63620cc00e0f",
-    "hardware/components.json": "3f3b2a46bb537be43bef24f4948f938985476ca16bb644938208cd06afa68456",
-    "hardware/constraints.json": "67475f24497fb73e6471ae372fad495894708a06ac3089a6254c2ea41567ff27",
-    "hardware/gpio-map.json": "748699708b5d1df9220f3d6866d4a25902154efe551463713be837782eb85d57",
-    "hardware/photo-index.json": "4cfeebd076f74aa377a809153d06281486284abd878eabb30285494b3600d1b9",
-    "hardware/assembly/round2.2.1/results/archive.json": "d94c6be33043a5e564848e5d149f95762222911d06e86d0b47b700422c1d971f",
-    "hardware/assembly/round2.2.1/results/front-C.svg": "99df78277c56cfbb70d1fd5d19fd4c017692750ac791de71440a9b2f75a2a515",
-    "hardware/assembly/round2.2.1/results/back.svg": "172487a23f6f664994c484b58790ff0047d205034337b73c13915a181eea94b4",
-    "hardware/assembly/round2.2.1/results/engraving.step": "2b4e9fc8ab47eb2819c483e526cf5d42133c04bcac1ae323c8bda9f5d9433ba9",
-    "hardware/assembly/round2.2.1/results/structure.json": "9d9ebccdaa5cfd742e05c77bf55d7713a847b6ed7bffb73a90094c18bb88780e",
-    "hardware/assembly/round2.2.1/results/index.html": "b02cdb65528709bf04064852de4080fc91f0ffd29f55ec94435b341aad7387af"
-  }
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/12/rollout-2026-12-12T03-52-39-01a26861-a637-7242-907d-83f1296454a2.jsonl"
 }
