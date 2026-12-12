@@ -1,0 +1,187 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R2.2.1",
+  "unit": "mm",
+  "scheme": "C",
+  "logo": "13f4b661527b886b055c6bd3e89ed9b4f0a890a97bb0fe46ca8fb79037395102",
+  "front_scale": 0.66,
+  "back_scale": 0.64,
+  "drawings": {
+    "front-C": {
+      "layers": [
+        "perimeter",
+        "inlay",
+        "screen",
+        "screen-keyline",
+        "sound",
+        "ground",
+        "vegetation",
+        "sprites",
+        "starlight",
+        "flank",
+        "controls",
+        "clover-outline",
+        "clover-veins",
+        "header",
+        "wordmark",
+        "nameplate"
+      ],
+      "sha256": "99df78277c56cfbb70d1fd5d19fd4c017692750ac791de71440a9b2f75a2a515",
+      "size_mm": [
+        220,
+        118
+      ]
+    },
+    "back": {
+      "layers": [
+        "perimeter",
+        "inlay",
+        "clover-outline",
+        "clover-veins",
+        "wordmark",
+        "team",
+        "credit",
+        "repository",
+        "rules",
+        "star"
+      ],
+      "sha256": "172487a23f6f664994c484b58790ff0047d205034337b73c13915a181eea94b4",
+      "size_mm": [
+        220,
+        118
+      ]
+    },
+    "top": {
+      "layers": [
+        "edge",
+        "rules",
+        "signal"
+      ],
+      "sha256": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+      "size_mm": [
+        220,
+        40.5
+      ]
+    },
+    "bottom": {
+      "layers": [
+        "edge",
+        "ports"
+      ],
+      "sha256": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+      "size_mm": [
+        220,
+        40.5
+      ]
+    },
+    "left": {
+      "layers": [
+        "edge"
+      ],
+      "sha256": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+      "size_mm": [
+        118,
+        40.5
+      ]
+    },
+    "right": {
+      "layers": [
+        "edge"
+      ],
+      "sha256": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+      "size_mm": [
+        118,
+        40.5
+      ]
+    },
+    "caps": {
+      "layers": [
+        "icons"
+      ],
+      "sha256": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e",
+      "size_mm": [
+        220,
+        118
+      ]
+    },
+    "proof-dark-stem": {
+      "layers": [
+        "perimeter",
+        "inlay",
+        "screen",
+        "screen-keyline",
+        "sound",
+        "ground",
+        "vegetation",
+        "sprites",
+        "starlight",
+        "flank",
+        "controls",
+        "clover-outline",
+        "header",
+        "wordmark",
+        "nameplate"
+      ],
+      "sha256": "12441809134b0c2837b00168c885a46598673234ec40743e14dca9448b95154e",
+      "size_mm": [
+        220,
+        118
+      ]
+    },
+    "proof-no-logo": {
+      "layers": [
+        "perimeter",
+        "inlay",
+        "screen",
+        "screen-keyline",
+        "sound",
+        "ground",
+        "vegetation",
+        "sprites",
+        "starlight",
+        "flank",
+        "controls",
+        "header",
+        "wordmark",
+        "nameplate"
+      ],
+      "sha256": "130a3fbe8d63d9006c9f745d4b78af4495c20c764524cd0de8488067391e10a6",
+      "size_mm": [
+        220,
+        118
+      ]
+    },
+    "clover-front": {
+      "layers": [
+        "clover-outline",
+        "clover-veins"
+      ],
+      "sha256": "885fceeff492de5281941c69fb115c8cf39f7843dae6f3951cf01e5bbb9da295",
+      "size_mm": [
+        10.692,
+        10.692
+      ]
+    },
+    "clover-back": {
+      "layers": [
+        "clover-outline",
+        "clover-veins"
+      ],
+      "sha256": "d3b40bfe4d02cdbae142372eb1f049b2594fbfbe87a93ccca710bb4dca48e783",
+      "size_mm": [
+        21.76,
+        21.76
+      ]
+    },
+    "wordmark": {
+      "layers": [
+        "wordmark"
+      ],
+      "sha256": "f1c58f7d2a2278314685692311847a0f90c22dad10c669b5c5e19e9832b9d1a1",
+      "size_mm": [
+        47,
+        9
+      ]
+    }
+  }
+}
