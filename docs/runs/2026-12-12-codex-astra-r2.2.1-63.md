@@ -17,7 +17,7 @@
 | WIP | 06:51:44 保存 `8b404b72705610c0aeb6b0c5e04e52357e3c738a`，含 lineage.py、emblem.py、structure.json 与首段日志。[首段模型记录](raw/codex-astra-r2.2.1-63-xhigh.model.json) · [首段原始事件含 turn.failed](raw/codex-astra-r2.2.1-63-xhigh.jsonl) |
 | 恢复 | 09:23:07.939 从以上 WIP 继续，turn `01a26990-33e3-74d0-942d-06d8fb94eda4`。沿用已保存的三组原始曲线和结构比对。再次回读机械 STEP，结构记录一致 |
 | 分支提交 | 09:28:01 图层检查点 `09f3974aa7b32145357468ddddca42964fa5cac5`。09:41:03 完整工程 `60e7c6c03833f7f70faa75a1557ef70ad38340fa`。清单与日志另提交同一分支 |
-| 复核与退出码 | 09:41:06 工程复核结束。完整重建、落盘 SVG 与 CAD 回读、两次离线浏览器回归、归档及仓库检查均为 0。恢复段外层 Codex CLI 退出码和结束时间为 `null`，需启动器在会话返回后记录 |
+| 复核与退出码 | 09:41:06 工程复核结束。完整重建、落盘 SVG 与 CAD 回读、两次离线浏览器回归、归档及仓库检查均为 0。恢复段外层 Codex CLI 退出码 **0**（lead 启动器记录；2026-12-12 09:41 UTC 结束） |
 | 范围 | 仅提交 astra/r2.2.1。未合并，未推送。main 的 `5c9d9b4` 也更新了 T54 恢复行。只读 merge-tree 预检显示 docs/task-board.md 的 T54 行冲突，本分支已保留 09:23 续跑事实并更新到 REVIEW。未改 main |
 
 ## 命令与证据
