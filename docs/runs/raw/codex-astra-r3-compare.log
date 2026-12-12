@@ -1,0 +1,10 @@
+Sat Dec 12 19:57:17 UTC 2026
+python3 docs/runs/compare_r3.py hardware/assembly/round3/results /tmp/h1r3/ship-fresh
+087c9c857d6c1ea10c0be6ae9084d4ff2b7e66e29d5f698c7976e7d9cb73d714  docs/runs/compare_r3.py
+PDF streams and 144 dpi pixels match atlas.pdf 14
+PDF streams and 144 dpi pixels match r3-construction-plan.pdf 12
+Identical bytes {'.pdf': 4, '.json': 16, '.csv': 3, '.png': 4, '.jpg': 10, '.svg': 6}
+Normalized checks {'.step': 223, '.pdf': 2, '.dxf': 298, '.json': 1}
+T61 BOTH MANIFESTS AND ALL OUTPUTS CHECKED / NOT FOR FABRICATION
+compare_r3.py exit 0
+Sat Dec 12 19:57:20 UTC 2026

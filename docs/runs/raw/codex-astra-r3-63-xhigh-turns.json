@@ -1,0 +1,20 @@
+{
+  "session_id": "01a26aa9-c93b-7223-8d0f-ddcebd0f6f00",
+  "source": "CLI rollout / turn_context",
+  "channel": "Codex CLI 0.177.3",
+  "contexts": [
+    {
+      "timestamp": "2026-12-12T14:30:43.388Z",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "cwd": "/home/ubuntu/hajivili-astra-r3"
+    },
+    {
+      "timestamp": "2026-12-12T19:36:11.664Z",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "cwd": "/home/ubuntu/hajivili-astra-r3"
+    }
+  ],
+  "initial_events_sha256": "2e7cc972530d980d3491a7affbd2698393795c043f028b4b372f750ffaef9791"
+}

@@ -1,0 +1,35 @@
+Sat Dec 12 19:50:38 UTC 2026
+HajiVILI-H1 / T61 / NOT FOR FABRICATION
+## astra/r3
+72aeebe65c61ca3b69d020e2d6b9b526d5266c01
+git archive --format=zip -o /home/ubuntu/hajivili-runs/HajiVILI-H1-R3-72aeebe-NOT-FOR-FABRICATION.zip HEAD
+1d9c0eab1b4285d887228e297174c38baf01bd5af75ba1d903866118ad231ab8  /home/ubuntu/hajivili-runs/HajiVILI-H1-R3-72aeebe-NOT-FOR-FABRICATION.zip
+No errors detected in compressed data of /home/ubuntu/hajivili-runs/HajiVILI-H1-R3-72aeebe-NOT-FOR-FABRICATION.zip.
+unzip -tq exit 0
+unzip -q /home/ubuntu/hajivili-runs/HajiVILI-H1-R3-72aeebe-NOT-FOR-FABRICATION.zip -d /tmp/h1r3/ship-src
+python3 tools/check_repo.py
+== 哈基维利仓库数据检查 ==
+  info  必需文件 54 项
+  info  元件 9 类；未知尺寸字段 18 个
+  info  BOM 装机 16 件，候选 1 件，备用 1 件
+  info  PCF8574 地址仍为未定（等待到货拨码扫描）
+  info  GPIO 优先 19 路，已分配 17 路
+  info  照片索引 59 张
+  info  检查相对链接 663 个（全部 Markdown）
+结果: 0 错误 / 0 警告
+check_repo.py exit 0
+cd hardware/assembly/round3
+python3 verify.py
+XCAF 222 manifest 222
+STEP validated 222 617
+baseline: 363 matched, two J provisional hole patterns
+MASTER 423 422 gap (4.999999999999943, 'JLC', 'JRC') local mirror + 136 placements OK
+DXF 149 pairs, {'CUT_OUTER': 136, 'MARK_POSITION': 462, 'CUT_INNER': 68, 'ENGRAVE_ART': 157, 'ENGRAVE_LOGO': 209} marks 231
+BOM, construction plan, 14 service joints and 41 double-sided pad contacts OK
+PDF: {'atlas': 14, 'parts': 142, 'nest': 5, 'MASTER': 2, 'frame61': 1, 'r3-construction-plan': 12}
+F01 equivalent opacity difference mm2 1.678313725490196
+F02 equivalent opacity difference mm2 1.058
+SVG {'F01': 2524, 'F02': 1594, 'S01': 64, 'S02': 210, 'S03': 8, 'S04': 8} interfaces / visibility / assembly / layers OK
+Archive 567 verified NOT FOR FABRICATION
+verify.py exit 0
+Sat Dec 12 19:51:53 UTC 2026

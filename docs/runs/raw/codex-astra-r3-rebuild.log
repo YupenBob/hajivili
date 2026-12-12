@@ -1,0 +1,108 @@
+Sat Dec 12 19:50:38 UTC 2026
+HajiVILI-H1 / R3 / NOT FOR FABRICATION
+72aeebe65c61ca3b69d020e2d6b9b526d5266c01
+From ZIP / hardware/assembly/round3
+H1_OUT=/tmp/h1r3/ship-fresh H1_CACHE=/tmp/h1r3/ship-cache bash rebuild.sh
+Python 3.10.12
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+T61 BASE 0.0 s NOT FOR FABRICATION
+T61 SEARCH 7.9 s NOT FOR FABRICATION
+grid 11169 [[29.0, 2.3499999999999988, 5.0, 271.2661538955663, 2.112470889019196, 2.1664713332268484, 2.1200000000000028], [29.0, 2.3499999999999988, 5.0, 271.2661538955663, 2.112470889019196, 2.1664713332268484, 2.1200000000000028], [29.0, 2.3499999999999988, 5.0, 271.2661538955663, 2.112470889019196, 2.1664713332268484, 2.1200000000000028]] ligament 1.433910787755177
+[{'limit': 20, 'area': 195.74931856917226, 'gap': [2.14171281778097, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1200000000000028, 'Keys/Route.11'), (2.1200000000000028, 'Keys/Route.22'), (2.1200000000000028, 'Keys/Route.23')]}, {'limit': 21, 'area': 205.46140175494486, 'gap': [2.14171281778097, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1200000000000028, 'Keys/Route.11'), (2.1200000000000028, 'Keys/Route.22'), (2.1200000000000028, 'Keys/Route.23')]}, {'limit': 22, 'area': 215.19416132052723, 'gap': [2.1216504015967037, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1200000000000028, 'Keys/Route.11'), (2.1200000000000028, 'Keys/Route.22'), (2.1200000000000028, 'Keys/Route.23')]}, {'limit': 24, 'area': 233.79849263529903, 'gap': [2.1124708890191957, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1124708890191957, 'Left/Cable.1'), (2.1124708890191957, 'Left/Cable.2'), (2.1124708890192125, 'A/Cable.1')]}, {'limit': 23, 'area': 224.65672201023742, 'gap': [2.1160550347927067, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.116055034792707, 'Left/Cable.1'), (2.116055034792707, 'Left/Cable.2'), (2.116055034792725, 'A/Cable.1')]}, {'limit': 24, 'area': 233.79849263529903, 'gap': [2.1124708890191957, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1124708890191957, 'Left/Cable.1'), (2.1124708890191957, 'Left/Cable.2'), (2.1124708890192125, 'A/Cable.1')]}, {'limit': 25, 'area': 242.6065764518987, 'gap': [2.112470889019196, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.112470889019196, 'Left/Cable.1'), (2.112470889019196, 'Left/Cable.2'), (2.1124708890192134, 'A/Cable.1')]}, {'limit': 26, 'area': 251.07131144644063, 'gap': [2.1124708890191966, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1124708890191966, 'Left/Cable.1'), (2.1124708890191966, 'Left/Cable.2'), (2.112470889019214, 'A/Cable.1')]}, {'limit': 27, 'area': 258.9790083173349, 'gap': [2.1124708890191974, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1124708890191974, 'Left/Cable.1'), (2.1124708890191974, 'Left/Cable.2'), (2.1124708890192143, 'A/Cable.1')]}, {'limit': 26, 'area': 251.07131144644063, 'gap': [2.1124708890191966, 2.1664713332268484, 2.1200000000000028], 'closest': [(2.1124708890191966, 'Left/Cable.1'), (2.1124708890191966, 'Left/Cable.2'), (2.112470889019214, 'A/Cable.1')]}, {'limit': 30, 'area': 276.57731035815124, 'gap': [2.112470889019196, 2.1664713332268484, 1.994041122946066], 'closest': [(1.994041122946066, 'Keys/Route.11'), (1.9940411229460684, 'Keys/Route.22'), (2.112470889019196, 'Left/Cable.1')]}]
+T61 STEP 18.9 s NOT FOR FABRICATION
+STEP 617 222 wood 136
+T61 DXF 25.7 s NOT FOR FABRICATION
+F01 {'layers': {'ENGRAVE_ART': 94, 'ENGRAVE_LOGO': 16}, 'edge': 0.30931094744385673, 'ink_mm2': 2228.713502429603}
+F02 {'layers': {'ENGRAVE_ART': 8, 'ENGRAVE_LOGO': 193}, 'edge': 0.6589143763293671, 'ink_mm2': 1334.2871474927708}
+S01 {'layers': {'ENGRAVE_ART': 8}, 'edge': 0.65, 'ink_mm2': 206.2376}
+S02 {'layers': {'ENGRAVE_ART': 43}, 'edge': 0.65, 'ink_mm2': 196.85819999999995}
+S03 {'layers': {'ENGRAVE_ART': 2}, 'edge': 0.6499999999999986, 'ink_mm2': 65.38319999999996}
+S04 {'layers': {'ENGRAVE_ART': 2}, 'edge': 0.6499999999999986, 'ink_mm2': 65.38319999999996}
+DXF 147 pairs
+T61 ASSEMBLY 31.5 s NOT FOR FABRICATION
+sweep {'F01': {'radius': 13.09493567845109, 'gap': 1.1550643215489096, 'z': [0, 2.0]}, 'JLC': {'radius': 12.897127395731516, 'gap': 0.7028726042684834, 'z': [2.0277777777777777, 4.027777777777778]}, 'JLM': {'radius': 11.15886820005384, 'gap': 0.6348139321672708, 'z': [12.272222222222222, 14.272222222222222]}} {'F01': {'radius': 13.234977186093035, 'gap': 1.015022813906965, 'z': [0, 2.0]}, 'JLC': {'radius': 12.899797825959029, 'gap': 0.700202174040971, 'z': [2.0277777777777777, 4.027777777777778]}, 'JLM': {'radius': 11.27249876447373, 'gap': 0.5211833677473816, 'z': [12.272222222222222, 14.272222222222222]}}
+withdraw Back 3060 [] blocked plugs/maintenance envelopes 0 tool []
+withdraw Wires 0 [] blocked plugs/maintenance envelopes 0 tool []
+withdraw ME 70876 [] blocked plugs/maintenance envelopes 0 tool []
+withdraw J-L 12276 [] blocked plugs/maintenance envelopes 6 tool []
+withdraw J-R 10980 [] blocked plugs/maintenance envelopes 6 tool []
+withdraw D01 5964 [] blocked plugs/maintenance envelopes 0 tool []
+withdraw K1 14980 [] blocked plugs/maintenance envelopes 17 tool []
+withdraw K2 10080 [] blocked plugs/maintenance envelopes 20 tool []
+withdraw L01 2480 [] blocked plugs/maintenance envelopes 1 tool []
+withdraw A01 1540 [] blocked plugs/maintenance envelopes 0 tool []
+Counter({'pairs': 208468, 'booleans': 679, '同束合流': 57, '安装参考': 36, '本束端接': 19, '声光窗之间的木桥，见名义光路复核': 8, '摇杆分带复检': 8})
+min {'rigid': [2.05851, 'X/Body.1', 'A/Body.1'], 'modules': [2.06406, 'D01/Body.1', 'Right/Cable.1'], 'motion': [4.13301, 'J-R/Motion.1', 'B/Body.1'], 'face': [0.4, 'D01/Body.2', 'F01/Ply.1'], 'antenna': [2.43, 'D01/Cable.1', 'M/Normal.4'], 'cable_mount': [2.16795, 'J-R/Cable.1', 'JRR1/Ply.1'], 'shell': [2.05466, 'B/Cable.1', 'S04/Ply.1'], 'loom': [2.01979, 'CD14/Ply.1', 'Keys/Route.7'], 'ports': [1.0, 'M/Normal.1', 'S02/Ply.1']}
+T61 cross-assembly OK
+T61 FIT 61.8 s NOT FOR FABRICATION
+bridges [(0.9599999999999991, 'F01'), (1.2999999999999972, 'JRR1'), (1.2999999999999972, 'JRR2'), (1.3000000000000007, 'JLR1')] []
+backed 231
+T61 MESH 65.9 s NOT FOR FABRICATION
+visible {} other []
+T61 PROJECTIONS 89.1 s NOT FOR FABRICATION
+HajiVILI-H1 R3 closed 1980 1080 (0, 0, 1) s 9.31
+HajiVILI-H1 R3 closed 1980 1080 (0, 0, -1) s 2.22
+HajiVILI-H1 R3 closed 1760 480 (0, 1, 0) s 1.55
+HajiVILI-H1 R3 closed 1760 480 (0, -1, 0) s 1.65
+HajiVILI-H1 R3 closed 1180 540 (1, 0, 0) s 1.42
+HajiVILI-H1 R3 closed 1180 540 (-1, 0, 0) s 1.39
+HajiVILI-H1 R3 inside 1980 1080 (0, 0, -1) s 21.1
+HajiVILI-H1 R3 boards 1980 1080 (0, 0, -1) s 20.3
+HajiVILI-H1 R3 closed 2100 1380 (-0.34, -0.54, 1) s 8.7
+HajiVILI-H1 R3 explode 2720 1250 (-1.52, -0.52, 1) s 2.76
+T61 GEOMETRY OK 159.9 s NOT FOR FABRICATION
+route probe 1.1093203435596455 1.879999999999996 1.1093203435596455
+PDF 14 review pages, 136 parts, 56 round holes
+MASTER 423 422 178506 0.47314 (4.999999999999943, 'S01', 'K1P1') 264
+A1 MASTER + MASTER-I 423 422
+pad checks 41 min 0.975
+{'id': 'JLBG1', 'target': 'J-L', 'area': 38.0, 'front': {'JLB1/Ply.1': 38.0}, 'back': {'J-L/Body.1': 37.05}, 'ratio': 0.975}
+{'id': 'JLBG2', 'target': 'J-L', 'area': 38.0, 'front': {'JLB2/Ply.1': 38.0}, 'back': {'J-L/Body.1': 37.05}, 'ratio': 0.975}
+{'id': 'JRBG1', 'target': 'J-R', 'area': 38.0, 'front': {'JRB1/Ply.1': 38.0}, 'back': {'J-R/Body.1': 37.05}, 'ratio': 0.975}
+{'id': 'JRBG2', 'target': 'J-R', 'area': 38.0, 'front': {'JRB2/Ply.1': 38.0}, 'back': {'J-R/Body.1': 37.05}, 'ratio': 0.975}
+page 1 1.07 238.3
+page 2 1.07 211.77
+page 3 1.07 218.55
+page 4 1.07 212.27
+page 5 1.07 251.98
+page 6 1.07 225.41
+page 7 1.07 257.36
+page 8 1.07 241.08
+page 9 1.07 218.56
+page 10 1.07 216.31
+page 11 1.07 218.42
+page 12 1.07 262.12
+XCAF 222 manifest 222
+STEP validated 222 617
+baseline: 363 matched, two J provisional hole patterns
+MASTER 423 422 gap (4.999999999999943, 'JLC', 'JRC') local mirror + 136 placements OK
+DXF 149 pairs, {'CUT_OUTER': 136, 'MARK_POSITION': 462, 'CUT_INNER': 68, 'ENGRAVE_ART': 157, 'ENGRAVE_LOGO': 209} marks 231
+BOM, construction plan, 14 service joints and 41 double-sided pad contacts OK
+PDF: {'atlas': 14, 'parts': 142, 'nest': 5, 'MASTER': 2, 'frame61': 1, 'r3-construction-plan': 12}
+F01 equivalent opacity difference mm2 1.678313725490196
+F02 equivalent opacity difference mm2 1.058
+SVG {'F01': 2524, 'F02': 1594, 'S01': 64, 'S02': 210, 'S03': 8, 'S04': 8} interfaces / visibility / assembly / layers OK
+Archive 567 verified NOT FOR FABRICATION
+rebuild.sh exit 0
+Sat Dec 12 19:55:30 UTC 2026
+Same archive names: 568
+MATCH assembly.json
+MATCH construction.json
+MATCH crosscheck.json
+MATCH engraving.json
+MATCH fit.json
+MATCH harness.json
+MATCH inputs.json
+MATCH interfaces.json
+MATCH master.json
+MATCH motion.json
+MATCH nest.json
+MATCH registration.json
+MATCH render.json
+MATCH search.json
+MATCH service.json
+MATCH sight.json
+MATCH validation.json
+SVG, CSV exact, JSON data and assembly metrics verified. Separate timestamped STEP, DXF and PDF hashes.
+comparison exit 0
+Sat Dec 12 19:55:30 UTC 2026
