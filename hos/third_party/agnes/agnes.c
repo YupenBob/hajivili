@@ -1164,7 +1164,7 @@ static void eval_sprites(ppu_t *ppu) {
     for (int i = 0; i < 64; i++) {
         const sprite_t* sprite = &sprites[i];
 
-        if (sprite->y_pos > 0xef || sprite->x_pos > 0xff) {
+        if (sprite->y_pos > 0xef) {
             continue;
         }
 

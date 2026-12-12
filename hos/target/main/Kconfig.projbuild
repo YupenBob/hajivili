@@ -1,0 +1,39 @@
+menu "HOS candidate board"
+config HOS_LCD_MHZ
+    int "SPI clock candidate (MHz)"
+    range 1 40
+    default 40
+config HOS_MADCTL
+    hex "ST7796S landscape MADCTL"
+    range 0x00 0xff
+    default 0x28
+config HOS_INVERT
+    bool "ST7796S inversion on"
+    default y
+config HOS_PCF
+    int "PCF8574T 7-bit address (0 = unknown, disable)"
+    range 0 119
+    default 0
+config HOS_PCF_LOW
+    bool "Candidate active low PCF keys"
+    default y
+config HOS_SWITCH_LOW
+    bool "Candidate active low stick switches"
+    default y
+config HOS_AXIS_FLIP
+    hex "Axis inversion bits LX LY RX RY"
+    range 0x0 0xf
+    default 0x0
+config HOS_LIGHT_LOW
+    bool "Candidate active low LEDs"
+    default n
+config HOS_BEEP_LOW
+    bool "Candidate active low buzzer"
+    default n
+config HOS_SAVE
+    string "NVS partition label"
+    default "saves"
+config HOS_ROM
+    string "ROM partition label prefix (suffix 1..4)"
+    default "rom"
+endmenu

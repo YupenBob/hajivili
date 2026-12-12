@@ -1,0 +1,10 @@
+# HOS R1 4 MiB candidate only / NOT FOR FABRICATION
+# Name, Type, SubType, Offset, Size
+nvs,      data, nvs,     0x9000,   0x6000
+phy_init, data, phy,     0xf000,   0x1000
+factory,  app,  factory, 0x10000,  0x180000
+saves,    data, nvs,     0x190000, 0x70000
+rom1,     data, 0x40,    0x200000, 0x80000
+rom2,     data, 0x40,    0x280000, 0x80000
+rom3,     data, 0x40,    0x300000, 0x80000
+rom4,     data, 0x40,    0x380000, 0x80000
