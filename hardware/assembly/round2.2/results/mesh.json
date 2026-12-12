@@ -1,0 +1,91 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "models": {
+    "HajiVILI-H1": {
+      "solids": 481,
+      "faces": 165436,
+      "step": "7a2c8f8be19d63013c3e91f123bf679b6f61e2dddd44da1eeade86eabf9f5fd8",
+      "projection": {
+        "front-B.svg": "33365d9b2349ff324ea7f621cfb7e721b5b41cadb8fe853c64e88d7f0ed63078",
+        "back.svg": "44be4f8d6a3a2d7de851e674a849436340ae5a22f8b8a78ea155755bb308d31e",
+        "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+        "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+        "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+        "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+        "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+      }
+    },
+    "C14": {
+      "solids": 481,
+      "faces": 167900,
+      "step": "c707d8fcd4dde8cef1a83553b443cac158d51da10545a7d75e30c516f5376003",
+      "projection": {
+        "C14-front-B.svg": "017657f5f76ebd701f58339b0360d225e3dfa52f801dcdca9ff49304e023c098",
+        "C14-back.svg": "38ea7a4dd99bf0325ba26e527d7b27421afde4b23f4dc2c22a29a085fdc1d7e0",
+        "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+        "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+        "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+        "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+        "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+      }
+    },
+    "R20-N300": {
+      "solids": 481,
+      "faces": 166946,
+      "step": "4b88740057261f0dca6ad463faec4a5f9cea578c21fe551f0e11712204a0aa26",
+      "projection": {
+        "R20-N300-front-B.svg": "9f4dca4e5ed146dd7132150c2db2e06d9818acc22b2104919f4bf47dc71f0b95",
+        "R20-N300-back.svg": "24e0ca5c303e0c346828a432f196357b4a8ddf5ad5e22474c41e73f61c96e073",
+        "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+        "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+        "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+        "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+        "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+      }
+    },
+    "R24-N325": {
+      "solids": 481,
+      "faces": 167488,
+      "step": "0df52efb0416803fbd229e1dfd22978ae356271db39dc23511735bffc47639b4",
+      "projection": {
+        "R24-N325-front-B.svg": "e6f119146f86429fe1512236486c05c53087d521d51894e6ce3454ddf357d906",
+        "R24-N325-back.svg": "d418a7304a66e4f96d68b83b318265900f0a23217e45a546338a317e473914f5",
+        "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+        "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+        "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+        "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+        "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+      }
+    },
+    "R28-N350": {
+      "solids": 481,
+      "faces": 165372,
+      "step": "80950e520ef20cb2c475b0d8eca4c9ec333fdf14baf1c9dad0fd1d5fc5beabc4",
+      "projection": {
+        "R28-N350-front-B.svg": "33365d9b2349ff324ea7f621cfb7e721b5b41cadb8fe853c64e88d7f0ed63078",
+        "R28-N350-back.svg": "44be4f8d6a3a2d7de851e674a849436340ae5a22f8b8a78ea155755bb308d31e",
+        "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+        "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+        "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+        "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+        "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+      }
+    },
+    "R32-N375": {
+      "solids": 481,
+      "faces": 165370,
+      "step": "fdad21d36ad3a9bc242fba996d2f5a7b1644574c69a96fcf946b32b5c2e56c0f",
+      "projection": {
+        "R32-N375-front-B.svg": "c43198594ce2a3a1ae9943b569dff529632c373f8189e39a64aba44c7a86ba1a",
+        "R32-N375-back.svg": "91d507ef0704719306d341a92243ccb31559412c47ba18f2646f93db2063460f",
+        "top.svg": "fc4853e494a3856a2ce9237bd6f47287064aaa9b0094acc563abbabeff9cf626",
+        "bottom.svg": "8242772e5a35307f7ff5197fbf84c79b07e965c1d3125460f43b3bfcca7d4197",
+        "left.svg": "21101f4782f8955a765232482c2290e3a048dfc04bfcd83f1ebd2845f6605991",
+        "right.svg": "972f54bd16804f2efc732679936098926b3b15ced441ec7c9a4ed8215832dc8a",
+        "caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e"
+      }
+    }
+  },
+  "texture_px_per_mm": 16
+}
