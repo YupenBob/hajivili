@@ -67,6 +67,9 @@ typedef struct {
 typedef struct agnes agnes_t;
 typedef struct agnes_state agnes_state_t;
 
+const uint8_t *agnes_indices(const agnes_t *);
+agnes_color_t agnes_palette(unsigned);
+uint8_t agnes_ram(const agnes_t *, unsigned);
 agnes_t* agnes_make(void);
 void agnes_destroy(agnes_t *agn);
 bool agnes_load_ines_data(agnes_t *agnes, void *data, size_t data_size);
