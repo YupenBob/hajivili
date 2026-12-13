@@ -381,13 +381,19 @@ static const agnes_color_t g_colors[64] = {
     {0x00, 0xfc, 0xfc, 0xff}, {0xf8, 0xd8, 0xf8, 0xff}, {0x00, 0x00, 0x00, 0xff}, {0x00, 0x00, 0x00, 0xff},
 };
 
-agnes_t* agnes_make(void) {
+agnes_t* agnes_make_headless(void) {
     agnes_t *agnes = (agnes_t*)malloc(sizeof(*agnes));
     if (!agnes) {
         return NULL;
     }
     memset(agnes, 0, sizeof(*agnes));
     memset(agnes->ram, 0xff, sizeof(agnes->ram));
+    return agnes;
+}
+
+agnes_t* agnes_make(void) {
+    agnes_t *agnes = agnes_make_headless();
+    if (!agnes) return NULL;
     agnes->ppu.screen_buffer = calloc(AGNES_SCREEN_HEIGHT, AGNES_SCREEN_WIDTH);
     if (!agnes->ppu.screen_buffer) { free(agnes); return NULL; }
     return agnes;
@@ -400,7 +406,7 @@ bool agnes_load_ines_data(agnes_t *agnes, const void *data, size_t size) {
     uint8_t *screen = agnes->ppu.screen_buffer;
     memset(agnes, 0, sizeof(*agnes));
     memset(agnes->ram, 0xff, sizeof(agnes->ram));
-    memset(screen, 0, AGNES_SCREEN_WIDTH * AGNES_SCREEN_HEIGHT);
+    if (screen) memset(screen, 0, AGNES_SCREEN_WIDTH * AGNES_SCREEN_HEIGHT);
     agnes->ppu.screen_buffer = screen;
     agnes->gamepack = (gamepack_t){data, cart, hos_crc32(data, size)};
     mapper_init(agnes);
@@ -501,8 +507,13 @@ bool agnes_next_frame(agnes_t *agnes) {
 }
 
 bool agnes_skip_frame(agnes_t *a) {
+    return agnes_frame_to(a, NULL);
+}
+
+// Borrow pixels for just one call. Neither reset, state restore, nor destroy owns them.
+bool agnes_frame_to(agnes_t *a, uint8_t *pixels) {
     uint8_t *screen = a->ppu.screen_buffer;
-    a->ppu.screen_buffer = NULL;
+    a->ppu.screen_buffer = pixels;
     bool ok = agnes_next_frame(a);
     a->ppu.screen_buffer = screen;
     return ok;
@@ -510,7 +521,7 @@ bool agnes_skip_frame(agnes_t *a) {
 
 agnes_color_t agnes_get_screen_pixel(const agnes_t *agnes, int x, int y) {
     int ix = (y * AGNES_SCREEN_WIDTH) + x;
-    uint8_t color_ix = agnes->ppu.screen_buffer[ix];
+    uint8_t color_ix = agnes->ppu.screen_buffer ? agnes->ppu.screen_buffer[ix] : 0;
     return g_colors[color_ix & 0x3f];
 }
 

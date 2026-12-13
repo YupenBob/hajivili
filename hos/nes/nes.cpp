@@ -9,6 +9,7 @@ namespace hos::nes {
 namespace {
 agnes_t *machine = nullptr;
 uint32_t digest = 0;
+uint8_t *displayBuffer = nullptr;
 constexpr auto scaleX = []() {
     struct Map {
         uint8_t index[W];
@@ -46,6 +47,12 @@ void stop() {
     machine = nullptr;
     apu_drain(nullptr);
 }
+bool useDisplayBuffer(uint8_t (*buffer)[Screen]) {
+    if (machine)
+        return false;
+    displayBuffer = buffer ? *buffer : nullptr;
+    return true;
+}
 bool start(Rom rom) {
     stop();
     hos_cart cart{};
@@ -54,7 +61,7 @@ bool start(Rom rom) {
         std::fprintf(stderr, "FC: %s\n", cart_reason(result));
         return false;
     }
-    machine = agnes_make();
+    machine = displayBuffer ? agnes_make_headless() : agnes_make();
     if (!machine || !agnes_load_ines_data(machine, rom.bytes, rom.size)) {
         stop();
         return false;
@@ -70,7 +77,8 @@ bool frame(unsigned k, Hal &hal, bool sound, bool video) {
     if (!machine)
         return false;
     agnes_set_input(machine, &pad, nullptr);
-    if (!(video ? agnes_next_frame(machine) : agnes_skip_frame(machine)))
+    if (!(video ? (displayBuffer ? agnes_frame_to(machine, displayBuffer) : agnes_next_frame(machine))
+                : agnes_skip_frame(machine)))
         return false;
     int16_t samples[512];
     unsigned n = apu_drain(samples);
@@ -79,7 +87,7 @@ bool frame(unsigned k, Hal &hal, bool sound, bool video) {
     return true;
 }
 const uint8_t *pixels() {
-    return machine ? agnes_indices(machine) : nullptr;
+    return machine ? (displayBuffer ? displayBuffer : agnes_indices(machine)) : nullptr;
 }
 void draw(Canvas &v, const uint8_t *src, int left, int right) {
     static const auto lut = []() {

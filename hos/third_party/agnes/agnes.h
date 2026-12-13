@@ -72,6 +72,8 @@ agnes_color_t agnes_palette(unsigned);
 uint8_t agnes_ram(const agnes_t *, unsigned);
 uint32_t agnes_digest(const agnes_t *);
 agnes_t* agnes_make(void);
+agnes_t* agnes_make_headless(void);
+bool agnes_frame_to(agnes_t *agnes, uint8_t *indices);
 void agnes_destroy(agnes_t *agn);
 bool agnes_load_ines_data(agnes_t *agnes, const void *data, size_t data_size);
 void agnes_set_input(agnes_t *agnes, const agnes_input_t *input_1, const agnes_input_t *input_2);

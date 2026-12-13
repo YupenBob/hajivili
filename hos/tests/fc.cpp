@@ -1,3 +1,4 @@
+#include "core/pacing.hpp"
 #include "core/runtime.hpp"
 #include "core/store.hpp"
 #include "hal/spi_stripe.hpp"
@@ -12,6 +13,7 @@
 #include <filesystem>
 #include <fstream>
 #include <memory>
+#include <thread>
 
 using namespace hos;
 using namespace fc_test;
@@ -184,8 +186,8 @@ void pack() {
     std::array<Pixel, W * Stripe> input;
     for (size_t i = 0; i < input.size(); ++i)
         input[i] = i * 251;
-    for (int x = 0; x < W; x += 60) {
-        for (int w = 60; w <= W - x; w += 60) {
+    for (int x = 0; x < W; x += 30) {
+        for (int w = 30; w <= W - x; w += 30) {
             auto stripe = input;
             packForSpi(stripe.data(), x, w);
             for (int y = 0; y < Stripe; ++y)
@@ -193,7 +195,7 @@ void pack() {
                     CHECK(stripe[y * w + i] == __builtin_bswap16(input[y * W + x + i]));
         }
     }
-    puts("PASS SPI RGB565 packing, all 36 tile-aligned windows, in-place byte order and stride");
+    puts("PASS SPI RGB565 packing, all 136 tile-aligned windows, in-place byte order and stride");
 }
 
 void dirty() {
@@ -208,7 +210,7 @@ void dirty() {
     hw.acquisitions = hw.runs = 0;
     CHECK(r.render(hw, v) == 0 && hw.acquisitions == 0);
     img[0] = img[255] = img.back() = 0x23;
-    CHECK(r.render(hw, v) == 3 * 60 * 16 && hw.runs == 3 && hw.acquisitions == 3);
+    CHECK(r.render(hw, v) == 3 * 30 * 16 && hw.runs == 3 && hw.acquisitions == 3);
     checkFrame(hw, img.data());
     v.scene = Pause;
     CHECK(r.render(hw, v) == W * H);
@@ -216,6 +218,80 @@ void dirty() {
     CHECK(r.render(hw, v) == W * H);
     checkFrame(hw, img.data());
     puts("PASS 480x320 edge pixels, disjoint runs, zero idle acquire, pause invalidation");
+}
+
+void ownership() {
+    Monitor hw;
+    hw.image = generate(Grid);
+    uint8_t buffer[nes::Screen];
+    std::fill_n(buffer, nes::Screen, 0x77);
+    CHECK(nes::useDisplayBuffer(&buffer));
+    CHECK(nes::start(hw.rom(0)));
+    CHECK(!nes::useDisplayBuffer(nullptr));
+    CHECK(nes::pixels() == buffer);
+    for (int i = 0; i < 8; ++i)
+        CHECK(nes::frame(0, hw, false, false));
+    CHECK(std::all_of(buffer, buffer + nes::Screen, [](uint8_t c) { return c == 0x77; }));
+    CHECK(nes::frame(A, hw, false) && buffer[48 * 256 + 40] == 0x27);
+    Image held(buffer, buffer + nes::Screen);
+    CHECK(nes::save(hw, 0) && nes::frame(0, hw, false, false));
+    CHECK(nes::load(hw, 0));
+    nes::stop();
+    CHECK(nes::start(hw.rom(0)));
+    CHECK(std::equal(held.begin(), held.end(), buffer));
+    nes::stop();
+    CHECK(nes::useDisplayBuffer(nullptr));
+    puts("PASS display ownership across boot, skipped frames, snapshot, destroy and restart");
+}
+
+void latency() {
+    uint64_t t = 0;
+    Pacer pacer(t);
+    for (int i = 0; i < 600; ++i)
+        t += pacer.next(t, false);
+    CHECK(t == 10000000);
+    for (int i = 0; i < 6000; ++i)
+        t += pacer.next(t, true);
+    CHECK(t == 10000000 + 6000ull * 178683 * 1000000 / (6 * 1789773));
+    t += 1000000;
+    CHECK(pacer.next(t, true) == 0 && pacer.next(t, true) >= 16600);
+    Input pad;
+    Raw axis{};
+    axis.axis[0] = 20000;
+    CHECK(!pad.poll(axis, {}) && pad.poll(axis, {}) == Right && pad.read().hit == Right);
+    CHECK(!pad.poll({}, {}) && !pad.poll({}, {}) && !pad.read().down);
+    Monitor hw;
+    hw.image = generate(Grid);
+    Renderer render;
+    View v;
+    v.scene = Play;
+    start(v.game, FC);
+    CHECK(nes::start(hw.rom(0)));
+    for (int i = 0; i < 10; ++i)
+        CHECK(nes::frame(0, hw, false));
+    v.screen = nes::pixels();
+    render.render(hw, v);
+    std::vector<unsigned> times;
+    for (int i = 0; i < 100; ++i) {
+        Raw raw{};
+        raw.keys = i % 2 ? 0u : A;
+        auto then = hw.micros();
+        CHECK(!pad.poll(raw, {}));
+        std::this_thread::sleep_for(std::chrono::milliseconds(2));
+        CHECK(pad.poll(raw, {}) == raw.keys);
+        auto k = pad.read();
+        CHECK(k.down == raw.keys && k.hit == raw.keys);
+        auto old = hw.frame[64 * W + 75];
+        CHECK(nes::frame(k.down | k.hit, hw, false));
+        CHECK(render.render(hw, v) > 0);
+        times.push_back(unsigned(hw.micros() - then));
+        CHECK(hw.frame[64 * W + 75] != old && (v.screen[48 * 256 + 40] == 0x27) == bool(raw.keys));
+    }
+    nes::stop();
+    std::sort(times.begin(), times.end());
+    std::printf("BENCH host input 100 changes grid A, sample through 2ms sleep + immediate tick + memory "
+                "present us p50=%u p95=%u max=%u\n",
+                times[49], times[94], times[99]);
 }
 
 void loader() {
@@ -304,6 +380,8 @@ int main(int argc, char **argv) {
     loader();
     pack();
     dirty();
+    ownership();
+    latency();
     for (int i = 0; i < 4; ++i) {
         Monitor hw;
         hw.image = generate(i);

@@ -27,23 +27,23 @@ unsigned Renderer::render(Hal &hal, const View &s) {
     first |= fc != indexed;
     indexed = fc;
     for (int y = 0; y < H; y += Stripe) {
-        // One 32x12 index tile maps exactly to 60x16 RGB565. Hash before acquiring
+        // One 16x12 index tile maps exactly to 30x16 RGB565. Hash before acquiring
         // a DMA buffer, then scale only contiguous dirty runs. Never reuse submitted memory.
         if (fc) {
             int left = -1;
-            for (int i = 0; i <= 8; ++i) {
-                if (i < 8) {
+            for (int i = 0; i <= 16; ++i) {
+                if (i < 16) {
                     auto &old = hashes[y / Stripe][i];
-                    auto h = hashTile(s.screen + (y * 3 / 4) * 256 + i * 32, 12, 32, 256);
+                    auto h = hashTile(s.screen + (y * 3 / 4) * 256 + i * 16, 12, 16, 256);
                     if (first || h != old) {
                         old = h;
                         if (left < 0)
-                            left = i * 60;
+                            left = i * 30;
                         continue;
                     }
                 }
                 if (left >= 0) {
-                    int right = i * 60;
+                    int right = i * 30;
                     Canvas v{hal.acquire(), y};
                     nes::draw(v, s.screen, left, right);
                     hal.submit(left, y, right - left, v.p);

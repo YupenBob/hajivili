@@ -13,7 +13,7 @@ class Input {
     uint8_t held[4]{};
 
   public:
-    void poll(Raw r, const Settings &s) {
+    unsigned poll(Raw r, const Settings &s) {
         for (int i = 0; i < 4; i++) {
             int v = r.axis[i] - s.center[i];
             unsigned minus = 1u << (2 * i), plus = minus * 2;
@@ -47,8 +47,10 @@ class Input {
             return bits;
         };
         down = mapped(stable);
-        latched |= mapped(changed & stable);
+        auto pressed = mapped(changed & stable);
+        latched |= pressed;
         prev = k;
+        return pressed;
     }
     Keys read() {
         Keys k{down, latched, latched};

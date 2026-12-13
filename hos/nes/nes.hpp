@@ -2,6 +2,8 @@
 #include "ui/canvas.hpp"
 namespace hos::nes {
 constexpr size_t Screen = 256 * 240;
+// Set before start. The display owner provides one 256x240 index buffer for the session.
+bool useDisplayBuffer(uint8_t (*buffer)[Screen]);
 bool start(Rom);
 bool frame(unsigned input, Hal &, bool sound, bool video = true);
 void stop();
