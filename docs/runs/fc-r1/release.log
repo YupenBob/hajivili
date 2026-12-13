@@ -1,0 +1,112 @@
+HajiVILI-H1 software-only NOT FOR FABRICATION
+Sun Dec 13 01:28:12 UTC 2026
+48016cc42f54b2ba1718a7ec4e4d382cd104ae92
+astra/fc-r1
++ uname -sm
+Linux aarch64
++ cc --version
+cc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ pkg-config --modversion sdl2
+2.0.20
++ [[ release = san ]]
++ cmake -S hos -B hos/build/release -G Ninja -DCMAKE_BUILD_TYPE=Release
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-astra-fc/hos/build/release
++ cmake --build hos/build/release -j4
+[1/31] Building CXX object CMakeFiles/hos_core.dir/core/render.cpp.o
+[2/31] Building CXX object CMakeFiles/hos_core.dir/core/store.cpp.o
+[3/31] Building CXX object CMakeFiles/hos_core.dir/core/runtime.cpp.o
+[4/31] Building CXX object CMakeFiles/hos_core.dir/games/games.cpp.o
+[5/31] Building CXX object CMakeFiles/hos_core.dir/ui/scenes.cpp.o
+[6/31] Building CXX object CMakeFiles/hos_core.dir/ui/canvas.cpp.o
+[7/31] Building CXX object CMakeFiles/hos_core.dir/games/puzzle.cpp.o
+[8/31] Building CXX object CMakeFiles/hos_core.dir/games/snake.cpp.o
+[9/31] Building CXX object CMakeFiles/hos_core.dir/games/adventure.cpp.o
+[10/31] Building C object CMakeFiles/hos_core.dir/nes/cartridge.c.o
+[11/31] Building CXX object CMakeFiles/hos_core.dir/nes/nes.cpp.o
+[12/31] Building C object CMakeFiles/hos_core.dir/nes/apu.c.o
+[13/31] Building CXX object CMakeFiles/hos_core.dir/games/race.cpp.o
+[14/31] Building C object CMakeFiles/hos_core.dir/third_party/agnes/agnes.c.o
+[15/31] Linking CXX static library libhos_core.a
+[16/31] Building CXX object CMakeFiles/hos.dir/host/main.cpp.o
+[17/31] Building CXX object CMakeFiles/hos.dir/host/desktop.cpp.o
+[18/31] Building CXX object CMakeFiles/hos_tests.dir/tests/tests.cpp.o
+[19/31] Linking CXX executable hos
+[20/31] Linking CXX executable hos_tests
+[21/31] Building CXX object CMakeFiles/hos_pad.dir/tests/desktop.cpp.o
+[22/31] Building C object CMakeFiles/fc_bus.dir/nes/apu.c.o
+[23/31] Building C object CMakeFiles/fc_bus.dir/nes/cartridge.c.o
+[24/31] Building CXX object CMakeFiles/hos_pad.dir/host/desktop.cpp.o
+[25/31] Linking CXX executable hos_pad
+[26/31] Building CXX object CMakeFiles/hos_replay.dir/tests/replay.cpp.o
+[27/31] Linking CXX executable hos_replay
+[28/31] Building C object CMakeFiles/fc_bus.dir/tests/fc_bus.c.o
+[29/31] Linking C executable fc_bus
+[30/31] Building CXX object CMakeFiles/fc_tests.dir/tests/fc.cpp.o
+[31/31] Linking CXX executable fc_tests
++ ctest --test-dir hos/build/release --output-on-failure -j2
+Internal ctest changing into directory: /home/ubuntu/hajivili-astra-fc/hos/build/release
+Test project /home/ubuntu/hajivili-astra-fc/hos/build/release
+      Start  2: make_probe
+      Start 12: fc_roms
+ 1/16 Test  #2: make_probe .......................   Passed    0.00 sec
+      Start  1: logic
+ 2/16 Test  #1: logic ............................   Passed    0.12 sec
+      Start  3: sdl_0
+ 3/16 Test  #3: sdl_0 ............................   Passed    0.29 sec
+      Start  4: sdl_1
+ 4/16 Test  #4: sdl_1 ............................   Passed    0.29 sec
+      Start  5: sdl_2
+ 5/16 Test  #5: sdl_2 ............................   Passed    0.32 sec
+      Start  6: sdl_3
+ 6/16 Test  #6: sdl_3 ............................   Passed    0.30 sec
+      Start  7: sdl_4
+ 7/16 Test  #7: sdl_4 ............................   Passed    0.29 sec
+      Start  8: sdl_5
+ 8/16 Test  #8: sdl_5 ............................   Passed    0.36 sec
+      Start  9: controller
+ 9/16 Test  #9: controller .......................   Passed    0.43 sec
+      Start 10: replay
+10/16 Test #12: fc_roms ..........................   Passed    2.76 sec
+      Start 11: fc_bus
+11/16 Test #11: fc_bus ...........................   Passed    0.03 sec
+      Start 13: sdl_nrom-scroll
+12/16 Test #10: replay ...........................   Passed    0.76 sec
+      Start 14: sdl_mmc3-split
+13/16 Test #13: sdl_nrom-scroll ..................   Passed    0.64 sec
+      Start 15: sdl_nrom-grid
+14/16 Test #14: sdl_mmc3-split ...................   Passed    0.63 sec
+      Start 16: sdl_cnrom-banks
+15/16 Test #15: sdl_nrom-grid ....................   Passed    0.63 sec
+16/16 Test #16: sdl_cnrom-banks ..................   Passed    0.66 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) =   4.48 sec
++ sha256sum hos/build/release/fc-roms/cnrom-banks.nes hos/build/release/fc-roms/mmc3-split.nes hos/build/release/fc-roms/nrom-grid.nes hos/build/release/fc-roms/nrom-scroll.nes
+79d59a1e21ffbdc125de514532e98d0e2819847df8d2e75b0ca6a08f03a3df24  hos/build/release/fc-roms/cnrom-banks.nes
+d910859fd06e8da3aa3ca53d6b30c221c3ff444d0ee1235f1e4b1508decffb87  hos/build/release/fc-roms/mmc3-split.nes
+ee43805c84bd998d6d1380fc67e35d8d0328e4fdf247ce1483c6ac5da4744da4  hos/build/release/fc-roms/nrom-grid.nes
+d031553a56340a51f61489b9e6403038f8de41b2e0d2ec53ea5a338594018737  hos/build/release/fc-roms/nrom-scroll.nes
++ status=0
++ date -u
+Sun Dec 13 01:28:24 UTC 2026
++ echo exit=0
+exit=0

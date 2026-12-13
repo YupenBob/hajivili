@@ -1,6 +1,6 @@
 # HajiVILI-H1 · HOS R1
 
-**软件工程候选 · NOT FOR FABRICATION**　[架构与 HAL](ARCHITECTURE.md) · [运行记录、测试与限制](../docs/runs/hos-r1.md) · [第三方许可](third_party/README.md)
+**软件工程候选 · NOT FOR FABRICATION**　[架构与 HAL](ARCHITECTURE.md) · [FC 兼容 R1 矩阵与基准](../docs/runs/fc-r1.md) · [HOS R1 历史记录](../docs/runs/hos-r1.md) · [第三方许可](third_party/README.md)
 
 ![HOS 启动器实帧](../docs/preview/hos-r1/launcher.png)
 
@@ -40,7 +40,7 @@ cmake --build hos/build -j4
 
 ## 卡带库与存档
 
-只读取用户自行提供且有权使用的本地 iNES 文件。仓库未附商业 ROM、商业游戏截图或下载器。四个名称是任务书中的适配目标，未验证任一商业发行版。可以给每个槽指定不同的本地测试文件。槽名不用于检测文件身份。
+只读取用户自行提供且有权使用的本地 iNES 或受支持的 NES 2.0 文件。仓库未附商业 ROM、商业游戏截图或下载器。四个名称是任务书中的适配目标，未验证任一商业发行版。可以给每个槽指定不同的本地测试文件。槽名不用于检测文件身份。
 
 | 槽 | 适配目标 | 主机参数 | 目标默认分区 |
 |---|---|---|---|
@@ -49,7 +49,7 @@ cmake --build hos/build -j4
 | 3 | 坦克大战 | `--rom3` | rom3 |
 | 4 | 冒险岛 | `--rom4` | rom4 |
 
-卡带库按 A 新启动，X 读该槽快照。快照按槽号和内容 CRC 校验，不跨架构或存档格式版本迁移。请仅使用可信的本地文件。主机文件上限 4 MiB，目标端按实际分区检查。暂不处理 NES 2.0、trainer 或扩展主机。详见 [NES 适配边界](ARCHITECTURE.md#nes)。
+卡带库按 A 新启动，X 读该槽快照。快照按槽号和内容 CRC 校验，不跨架构或存档格式版本迁移。请仅使用可信的本地文件。主机文件上限 4 MiB，目标端按实际分区检查。支持常规 NTSC、部分 NES 2.0 和带 RAM 的 trainer，拒绝越界、未知板型及格式。FC R1 需新建快照。详见 [NES 适配边界](ARCHITECTURE.md#nes)。
 
 用仓库原创诊断程序试跑。第一条命令在构建目录现场生成 iNES 文件，按游戏 A 切换图案前景色。
 
@@ -57,6 +57,21 @@ cmake --build hos/build -j4
 ./hos/build/hos_tests hos/build/probe.nes
 ./hos/build/hos --rom hos/build/probe.nes --game 5
 ```
+
+### 四个槽位的合成验证与本地复核
+
+在仓库根目录执行。构建目录下的四个文件分别是本项目原创的滚动、分屏、精灵和分页诊断程序。名称仅描述功能。
+
+```sh
+bash hos/tools/fc-check.sh release
+bash hos/tools/fc-check.sh bench
+bash hos/tools/fc-check.sh san
+./hos/build/release/hos --game 5 --slot 2 --rom2 hos/build/release/fc-roms/mmc3-split.nes
+```
+
+如需复核自己有权使用的本地卡带，将最后一条命令的文件路径换成仓库外的可信文件，保持 `--slot N` 和 `--romN` 一致。也可同时提供四个参数并进入卡带库。未指定槽号时直接启动槽 1。用独立的 `--saves` 目录隔离不同版本。
+
+复核时记录本地文件摘要、版本和地区、核心提交、mapper、运行环境、按键序列、启动和关卡进度。逐项检查滚动接缝、分屏稳定性、精灵遮挡、换页后图块、音频和暂停读档。遇到问题记录最短复现步骤与首个异常位置。仅凭启动、槽名或相同 mapper 不能提升验证等级。不要提交文件、游戏画面或含个人路径的日志。
 
 ## 复验
 
@@ -66,7 +81,7 @@ bash hos/tools/bench.sh
 bash hos/tools/screens.sh
 ```
 
-CTest 自带 SDL dummy 配置，包含逻辑、回放、虚拟手柄、启动器及五个游戏入口。基准另需 pkg-config、GNU time、Xvfb、xauth、xdotool。截图转存需要 ImageMagick，默认更新本轮证据目录，也可在脚本后给出独立输出目录。主机参数 `--game 0..5` 按主页、四个原生游戏、槽 1 排列。指定 `--frames N` 后默认不限速，附加 `--realtime` 按逻辑时钟运行，`--shot FILE.bmp` 在结束时写出画面。
+CTest 自带 SDL dummy 配置，包含逻辑、回放、虚拟手柄、启动器及五个游戏入口。基准另需 pkg-config、GNU time、Xvfb、xauth、xdotool。截图转存需要 ImageMagick，默认更新本轮证据目录，也可在脚本后给出独立输出目录。主机参数 `--game 0..5` 按主页、四个原生游戏、FC 排列，FC 槽号由 `--slot 1..4` 指定。指定 `--frames N` 后默认不限速，附加 `--realtime` 按逻辑时钟运行，`--shot FILE.bmp` 在结束时写出画面。
 
 ## 编译经典 ESP32
 

@@ -228,3 +228,4 @@ graph TD
 | 2026-12-12 | **R3 已排程**：14:30 UTC 定时触发新 `gpt-6.3-astra` / xhigh 工程会话；R2.2.2 为基线 | `docs/handoffs/astra-r3.md` |
 | 2026-12-12 | **R3 启动**：14:30 UTC 新会话 `astra/r3`；模型/档位已核验 | session `01a26aa9-c93b-7223-8d0f-ddcebd0f6f00` |
 | 2026-12-12 | **补充协议**：采用 MIT License；版权人 HajiVILI；第三方/商标/加工放行边界见 `docs/license.md` | `LICENSE` |
+| 2026-12-13 | **FC 兼容 R1 软件候选，REVIEW** · 单独分支 `astra/fc-r1`，基于 HOS R1 `490b5fd`。四个目标均为合成测试。T71、T72、G2–G7 状态不变。 | [任务书](astra-fc-r1-brief.md) · [兼容矩阵与运行清单](runs/fc-r1.md) · D58-FC-01–03 |
