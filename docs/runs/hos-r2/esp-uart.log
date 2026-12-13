@@ -1,0 +1,114 @@
++ date -u
+Sun Dec 13 06:38:38 UTC 2026
++ git rev-parse HEAD
+6146c17c033aa38e2cf8f912e8a84e80c1e842b1
++ bash hos/tools/build-stream.sh uart
+Executing action: all (aliases: build)
+Running ninja in directory /home/ubuntu/hajivili-hos-r2/hos/target/build/uart
+Executing "ninja all"...
+[0/1] Re-running CMake...
+-- Building ESP-IDF components for target esp32
+-- Project sdkconfig file /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/sdkconfig
+Loading defaults file /home/ubuntu/hajivili-hos-r2/hos/target/sdkconfig.defaults...
+Loading defaults file /home/ubuntu/hajivili-hos-r2/hos/target/sdkconfig.stream...
+-- Compiler supported targets: xtensa-esp-elf
+-- USING O3
+-- App "hos" version: 6146c17
+-- Adding linker script /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script /tmp/hos-tools/esp-idf/components/esp_rom/esp32/ld/esp32.rom.ld
+-- Adding linker script /tmp/hos-tools/esp-idf/components/esp_rom/esp32/ld/esp32.rom.api.ld
+-- Adding linker script /tmp/hos-tools/esp-idf/components/esp_rom/esp32/ld/esp32.rom.libgcc.ld
+-- Adding linker script /tmp/hos-tools/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-data.ld
+-- Adding linker script /tmp/hos-tools/esp-idf/components/esp_rom/esp32/ld/esp32.rom.syscalls.ld
+-- Adding linker script /tmp/hos-tools/esp-idf/components/esp_rom/esp32/ld/esp32.rom.newlib-funcs.ld
+-- Adding linker script /tmp/hos-tools/esp-idf/components/soc/esp32/ld/esp32.peripherals.ld
+-- Components: app_update bootloader bootloader_support cxx driver efuse esp_adc esp_app_format esp_bootloader_format esp_coex esp_common esp_driver_ana_cmpr esp_driver_dac esp_driver_gpio esp_driver_gptimer esp_driver_i2c esp_driver_i2s esp_driver_ledc esp_driver_mcpwm esp_driver_parlio esp_driver_pcnt esp_driver_rmt esp_driver_sdio esp_driver_sdm esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_tsens esp_driver_uart esp_driver_usb_serial_jtag esp_event esp_hw_support esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_ringbuf esp_rom esp_security esp_system esp_timer esp_vfs_console esp_wifi esptool_py freertos hal heap log lwip main mbedtls newlib nvs_flash partition_table pthread sdmmc soc spi_flash vfs wpa_supplicant xtensa
+-- Component paths: /tmp/hos-tools/esp-idf/components/app_update /tmp/hos-tools/esp-idf/components/bootloader /tmp/hos-tools/esp-idf/components/bootloader_support /tmp/hos-tools/esp-idf/components/cxx /tmp/hos-tools/esp-idf/components/driver /tmp/hos-tools/esp-idf/components/efuse /tmp/hos-tools/esp-idf/components/esp_adc /tmp/hos-tools/esp-idf/components/esp_app_format /tmp/hos-tools/esp-idf/components/esp_bootloader_format /tmp/hos-tools/esp-idf/components/esp_coex /tmp/hos-tools/esp-idf/components/esp_common /tmp/hos-tools/esp-idf/components/esp_driver_ana_cmpr /tmp/hos-tools/esp-idf/components/esp_driver_dac /tmp/hos-tools/esp-idf/components/esp_driver_gpio /tmp/hos-tools/esp-idf/components/esp_driver_gptimer /tmp/hos-tools/esp-idf/components/esp_driver_i2c /tmp/hos-tools/esp-idf/components/esp_driver_i2s /tmp/hos-tools/esp-idf/components/esp_driver_ledc /tmp/hos-tools/esp-idf/components/esp_driver_mcpwm /tmp/hos-tools/esp-idf/components/esp_driver_parlio /tmp/hos-tools/esp-idf/components/esp_driver_pcnt /tmp/hos-tools/esp-idf/components/esp_driver_rmt /tmp/hos-tools/esp-idf/components/esp_driver_sdio /tmp/hos-tools/esp-idf/components/esp_driver_sdm /tmp/hos-tools/esp-idf/components/esp_driver_sdmmc /tmp/hos-tools/esp-idf/components/esp_driver_sdspi /tmp/hos-tools/esp-idf/components/esp_driver_spi /tmp/hos-tools/esp-idf/components/esp_driver_tsens /tmp/hos-tools/esp-idf/components/esp_driver_uart /tmp/hos-tools/esp-idf/components/esp_driver_usb_serial_jtag /tmp/hos-tools/esp-idf/components/esp_event /tmp/hos-tools/esp-idf/components/esp_hw_support /tmp/hos-tools/esp-idf/components/esp_mm /tmp/hos-tools/esp-idf/components/esp_netif /tmp/hos-tools/esp-idf/components/esp_netif_stack /tmp/hos-tools/esp-idf/components/esp_partition /tmp/hos-tools/esp-idf/components/esp_phy /tmp/hos-tools/esp-idf/components/esp_pm /tmp/hos-tools/esp-idf/components/esp_ringbuf /tmp/hos-tools/esp-idf/components/esp_rom /tmp/hos-tools/esp-idf/components/esp_security /tmp/hos-tools/esp-idf/components/esp_system /tmp/hos-tools/esp-idf/components/esp_timer /tmp/hos-tools/esp-idf/components/esp_vfs_console /tmp/hos-tools/esp-idf/components/esp_wifi /tmp/hos-tools/esp-idf/components/esptool_py /tmp/hos-tools/esp-idf/components/freertos /tmp/hos-tools/esp-idf/components/hal /tmp/hos-tools/esp-idf/components/heap /tmp/hos-tools/esp-idf/components/log /tmp/hos-tools/esp-idf/components/lwip /home/ubuntu/hajivili-hos-r2/hos/target/main /tmp/hos-tools/esp-idf/components/mbedtls /tmp/hos-tools/esp-idf/components/newlib /tmp/hos-tools/esp-idf/components/nvs_flash /tmp/hos-tools/esp-idf/components/partition_table /tmp/hos-tools/esp-idf/components/pthread /tmp/hos-tools/esp-idf/components/sdmmc /tmp/hos-tools/esp-idf/components/soc /tmp/hos-tools/esp-idf/components/spi_flash /tmp/hos-tools/esp-idf/components/vfs /tmp/hos-tools/esp-idf/components/wpa_supplicant /tmp/hos-tools/esp-idf/components/xtensa
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-hos-r2/hos/target/build/uart
+[1/14] Performing build step for 'bootloader'
+[1/1] cd /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/bootloader/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/bootloader/bootloader.bin
+Bootloader binary size 0x4660 bytes. 0x29a0 bytes (37%) free.
+[2/12] Building C object esp-idf/esp_app_format/CMakeFiles/__idf_esp_app_format.dir/esp_app_desc.c.obj
+[3/12] Linking C static library esp-idf/esp_app_format/libesp_app_format.a
+[4/12] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display.cpp.obj
+[5/12] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/home/ubuntu/hajivili-hos-r2/hos/stream/wire.cpp.obj
+[6/12] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/board.cpp.obj
+[7/12] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/stream.cpp.obj
+[8/12] Linking C static library esp-idf/main/libmain.a
+[9/12] Generating ld/sections.ld
+[10/12] Linking CXX executable hos.elf
+[11/12] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+Generated /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/hos.bin
+[12/12] cd /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/partition_table/partition-table.bin /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/hos.bin
+hos.bin binary size 0x59460 bytes. Smallest app partition is 0x180000 bytes. 0x126ba0 bytes (77%) free.
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 4MB --flash_freq 40m 0x1000 build/uart/bootloader/bootloader.bin 0x8000 build/uart/partition_table/partition-table.bin 0x10000 build/uart/hos.bin
+or from the "/home/ubuntu/hajivili-hos-r2/hos/target/build/uart" directory
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
+Executing action: size
+Running ninja in directory /home/ubuntu/hajivili-hos-r2/hos/target/build/uart
+Executing "ninja all"...
+[1/4] cd /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/partition_table/partition-table.bin /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/hos.bin
+hos.bin binary size 0x59460 bytes. Smallest app partition is 0x180000 bytes. 0x126ba0 bytes (77%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/bootloader/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/bootloader/bootloader.bin
+Bootloader binary size 0x4660 bytes. 0x29a0 bytes (37%) free.
+Running ninja in directory /home/ubuntu/hajivili-hos-r2/hos/target/build/uart
+Executing "ninja size"...
+[0/1] cd /home/ubuntu/hajivili-hos-r2/hos/target/build/uart && /usr/bin/cmake -D "IDF_SIZE_TOOL=/home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/home/ubuntu/hajivili-hos-r2/hos/target/build/uart/hos.map -D OUTPUT_JSON= -P /tmp/hos-tools/esp-idf/tools/cmake/run_size_tool.cmake
+                           Memory Type Usage Summary
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory            ┃              ┃          ┃                ┃               ┃
+┃ Type/Section      ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Data        │       159768 │          │                │               │
+│    .rodata        │       159512 │          │                │               │
+│    .appdesc       │          256 │          │                │               │
+│ Flash Code        │       132660 │          │                │               │
+│    .text          │       132660 │          │                │               │
+│ IRAM              │        63174 │     48.2 │          67898 │        131072 │
+│    .text          │        62147 │    47.41 │                │               │
+│    .vectors       │         1027 │     0.78 │                │               │
+│ DRAM              │        15400 │     8.52 │         165336 │        180736 │
+│    .data          │         9912 │     5.48 │                │               │
+│    .bss           │         5488 │     3.04 │                │               │
+│ RTC FAST          │           28 │     0.34 │           8164 │          8192 │
+│    .force_fast    │           28 │     0.34 │                │               │
+│ RTC SLOW          │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_slow_rese │           24 │     0.29 │                │               │
+│ rved              │              │          │                │               │
+└───────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 365542 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical
+reference manual due to reserved memory and application configuration. The total
+flash size available for the application is not included by default, as it
+cannot be reliably determined due to the presence of other data like the
+bootloader, partition table, and application partition size.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_HOS_LCD_MHZ=40
+CONFIG_HOS_PCF=0
+CONFIG_HOS_STREAM=y
+CONFIG_HOS_STREAM_BAUD=921600
+CONFIG_ESP_CONSOLE_NONE=y
+CONFIG_FREERTOS_HZ=1000
+688ac2626bff3eeda106e26fb049639aac4f91728438d49bd9f196bb8bd03054  /home/ubuntu/hajivili-hos-r2/hos/target/build/uart/hos.bin
++ wc -c hos/target/build/uart/hos.bin
+365664 hos/target/build/uart/hos.bin
++ grep -E '^ +0x[0-9a-f]+ +(spi_device_queue_trans|spi_device_get_trans_result|uart_driver_install)$' hos/target/build/uart/hos.map
+                0x400db950                spi_device_queue_trans
+                0x400db9f8                spi_device_get_trans_result
+                0x400de03c                uart_driver_install
++ date -u
+Sun Dec 13 06:38:52 UTC 2026

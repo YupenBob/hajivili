@@ -228,3 +228,4 @@ graph TD
 | 2026-12-12 | **R3 已排程**：14:30 UTC 定时触发新 `gpt-6.3-astra` / xhigh 工程会话；R2.2.2 为基线 | `docs/handoffs/astra-r3.md` |
 | 2026-12-12 | **R3 启动**：14:30 UTC 新会话 `astra/r3`；模型/档位已核验 | session `01a26aa9-c93b-7223-8d0f-ddcebd0f6f00` |
 | 2026-12-12 | **补充协议**：采用 MIT License；版权人 HajiVILI；第三方/商标/加工放行边界见 `docs/license.md` | `LICENSE` |
+| 2026-12-13 | HOS R2「H1 Stream」软件候选待复核，主机闭环与两套目标编译有记录，物理链路与 30 FPS 真机结果待测，T71、T72 和硬件门槛不变 | [任务书](hos-r2-brief.md) · [运行证据](runs/hos-r2.md) |

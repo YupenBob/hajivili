@@ -1,0 +1,215 @@
++ export TMPDIR=/home/ubuntu/hajivili-hos-r2/hos/build/tmp
++ TMPDIR=/home/ubuntu/hajivili-hos-r2/hos/build/tmp
++ date -u
+Sun Dec 13 06:38:36 UTC 2026
++ pwd
+/home/ubuntu/hajivili-hos-r2
++ git branch --show-current
+hos/r2
++ git rev-parse HEAD
+6146c17c033aa38e2cf8f912e8a84e80c1e842b1
++ uname -sm
+Linux aarch64
++ c++ --version
+c++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ pkg-config --modversion sdl2 x11
+2.0.20
+1.7.5
++ cmake -S hos -B hos/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-hos-r2/hos/build
++ cmake --build hos/build -j3
+ninja: no work to do.
++ ctest --test-dir hos/build --output-on-failure
+Internal ctest changing into directory: /home/ubuntu/hajivili-hos-r2/hos/build
+Test project /home/ubuntu/hajivili-hos-r2/hos/build
+      Start  1: logic
+ 1/11 Test  #1: logic ............................   Passed    0.11 sec
+      Start  2: make_probe
+ 2/11 Test  #2: make_probe .......................   Passed    0.01 sec
+      Start  3: sdl_0
+ 3/11 Test  #3: sdl_0 ............................   Passed    0.40 sec
+      Start  4: sdl_1
+ 4/11 Test  #4: sdl_1 ............................   Passed    0.58 sec
+      Start  5: sdl_2
+ 5/11 Test  #5: sdl_2 ............................   Passed    0.34 sec
+      Start  6: sdl_3
+ 6/11 Test  #6: sdl_3 ............................   Passed    0.33 sec
+      Start  7: sdl_4
+ 7/11 Test  #7: sdl_4 ............................   Passed    0.44 sec
+      Start  8: sdl_5
+ 8/11 Test  #8: sdl_5 ............................   Passed    0.42 sec
+      Start  9: controller
+ 9/11 Test  #9: controller .......................   Passed    0.49 sec
+      Start 10: replay
+10/11 Test #10: replay ...........................   Passed    0.69 sec
+      Start 11: stream_protocol
+11/11 Test #11: stream_protocol ..................   Passed    0.95 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =   4.76 sec
++ hos/build/stream/h1_tests
+PASS CRC32, COBS, controls, RGB565/332, raw/RLE, every pixel, partial updates, invalid packets, reorder, wrap
+PASS /dev/pts/1: data+ACK loss, stale pad, release, timeout, reconnect, full repair; retries=5
+PASS 127.0.0.1:49977: data+ACK loss, stale pad, release, timeout, reconnect, full repair; retries=5
++ xvfb-run -a bash hos/tools/stream-smoke.sh
+  Depth: 24
+  Visual: 0x22
+  Visual Class: DirectColor
+  Map State: IsViewable
+captures=42 completed_updates=16 elapsed_us=1371083 skipped=0 sessions=1 sent_B=40772 inputs=141 retries=0 timeouts=0
+sim=127.0.0.1:41301
+sim completed_updates=16 rx_B=40772
+PASS udp: simulated handheld -> PC window -> R1 game save and streamed capture
+  Depth: 24
+  Visual: 0x22
+  Visual Class: DirectColor
+  Map State: IsViewable
+captures=41 completed_updates=16 elapsed_us=1337419 skipped=0 sessions=1 sent_B=41053 inputs=145 retries=0 timeouts=0
+sim=/dev/pts/1
+sim completed_updates=16 rx_B=41053
+PASS uart: simulated handheld -> PC window -> R1 game save and streamed capture
++ flags='-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all'
++ cmake -S hos -B hos/build/san -G Ninja -DCMAKE_BUILD_TYPE=Debug '-DCMAKE_C_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all' '-DCMAKE_CXX_FLAGS=-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all'
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found X11: /usr/include
+-- Looking for XOpenDisplay in /usr/lib/aarch64-linux-gnu/libX11.so;/usr/lib/aarch64-linux-gnu/libXext.so
+-- Looking for XOpenDisplay in /usr/lib/aarch64-linux-gnu/libX11.so;/usr/lib/aarch64-linux-gnu/libXext.so - found
+-- Looking for gethostbyname
+-- Looking for gethostbyname - found
+-- Looking for connect
+-- Looking for connect - found
+-- Looking for remove
+-- Looking for remove - found
+-- Looking for shmat
+-- Looking for shmat - found
+-- Looking for IceConnectionNumber in ICE
+-- Looking for IceConnectionNumber in ICE - found
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-hos-r2/hos/build/san
++ cmake --build hos/build/san -j3
+[1/40] Building CXX object CMakeFiles/hos_core.dir/core/store.cpp.o
+[2/40] Building CXX object CMakeFiles/hos_core.dir/core/render.cpp.o
+[3/40] Building CXX object CMakeFiles/hos_core.dir/core/runtime.cpp.o
+[4/40] Building CXX object CMakeFiles/hos_core.dir/ui/scenes.cpp.o
+[5/40] Building CXX object CMakeFiles/hos_core.dir/games/games.cpp.o
+[6/40] Building CXX object CMakeFiles/hos_core.dir/ui/canvas.cpp.o
+[7/40] Building CXX object CMakeFiles/hos_core.dir/games/adventure.cpp.o
+[8/40] Building CXX object CMakeFiles/hos_core.dir/games/puzzle.cpp.o
+[9/40] Building CXX object CMakeFiles/hos_core.dir/games/race.cpp.o
+[10/40] Building C object CMakeFiles/hos_core.dir/nes/apu.c.o
+[11/40] Building CXX object CMakeFiles/hos_core.dir/nes/nes.cpp.o
+[12/40] Building CXX object CMakeFiles/hos_core.dir/games/snake.cpp.o
+[13/40] Building C object CMakeFiles/hos_core.dir/third_party/agnes/agnes.c.o
+[14/40] Linking CXX static library libhos_core.a
+[15/40] Building CXX object CMakeFiles/hos.dir/host/main.cpp.o
+[16/40] Building CXX object CMakeFiles/hos.dir/host/desktop.cpp.o
+[17/40] Linking CXX executable hos
+[18/40] Building CXX object CMakeFiles/hos_tests.dir/tests/tests.cpp.o
+[19/40] Linking CXX executable hos_tests
+[20/40] Building CXX object CMakeFiles/hos_pad.dir/tests/desktop.cpp.o
+[21/40] Building CXX object stream/CMakeFiles/h1_link.dir/wire.cpp.o
+[22/40] Building CXX object stream/CMakeFiles/h1_link.dir/encode.cpp.o
+[23/40] Building CXX object CMakeFiles/hos_pad.dir/host/desktop.cpp.o
+[24/40] Linking CXX executable hos_pad
+[25/40] Building CXX object stream/CMakeFiles/h1_link.dir/window.cpp.o
+[26/40] Building CXX object CMakeFiles/hos_replay.dir/tests/replay.cpp.o
+[27/40] Linking CXX executable hos_replay
+[28/40] Building CXX object stream/CMakeFiles/h1_link.dir/link.cpp.o
+[29/40] Linking CXX static library stream/libh1_link.a
+[30/40] Building CXX object stream/CMakeFiles/h1_stream.dir/main.cpp.o
+[31/40] Linking CXX executable stream/h1_stream
+[32/40] Building CXX object stream/CMakeFiles/h1_sim.dir/sim.cpp.o
+[33/40] Building CXX object stream/CMakeFiles/h1_tests.dir/tests.cpp.o
+[34/40] Linking CXX executable stream/h1_tests
+[35/40] Building CXX object stream/CMakeFiles/h1_sim.dir/__/host/desktop.cpp.o
+[36/40] Linking CXX executable stream/h1_sim
+[37/40] Building CXX object stream/CMakeFiles/h1_tune.dir/tune.cpp.o
+[38/40] Linking CXX executable stream/h1_tune
+[39/40] Building CXX object stream/CMakeFiles/h1_bench.dir/bench.cpp.o
+[40/40] Linking CXX executable stream/h1_bench
++ ctest --test-dir hos/build/san --output-on-failure
+Internal ctest changing into directory: /home/ubuntu/hajivili-hos-r2/hos/build/san
+Test project /home/ubuntu/hajivili-hos-r2/hos/build/san
+      Start  1: logic
+ 1/11 Test  #1: logic ............................   Passed    8.83 sec
+      Start  2: make_probe
+ 2/11 Test  #2: make_probe .......................   Passed    7.17 sec
+      Start  3: sdl_0
+ 3/11 Test  #3: sdl_0 ............................   Passed    6.22 sec
+      Start  4: sdl_1
+ 4/11 Test  #4: sdl_1 ............................   Passed    4.07 sec
+      Start  5: sdl_2
+ 5/11 Test  #5: sdl_2 ............................   Passed    4.42 sec
+      Start  6: sdl_3
+ 6/11 Test  #6: sdl_3 ............................   Passed    5.08 sec
+      Start  7: sdl_4
+ 7/11 Test  #7: sdl_4 ............................   Passed    4.91 sec
+      Start  8: sdl_5
+ 8/11 Test  #8: sdl_5 ............................   Passed    9.04 sec
+      Start  9: controller
+ 9/11 Test  #9: controller .......................   Passed   10.15 sec
+      Start 10: replay
+10/11 Test #10: replay ...........................   Passed   39.59 sec
+      Start 11: stream_protocol
+11/11 Test #11: stream_protocol ..................   Passed    9.11 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) = 108.59 sec
++ xvfb-run -a hos/build/san/stream/h1_bench udp dense 565 5 0
+endpoint=127.0.0.1:53218 scene=dense rgb=565 pace=0 captured=5 updates=5 elapsed_us=1721460 cpu_pct=36.357 rss_KiB=34688 video_attempts=1600 video_received=1600 input=5 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=768000
+frame,elapsed_us,capture_us,encode_us,decode_ns,ack_us,input_x11_us,pixels,packets,forward_B,reverse_B,retries
+0,403498,46237,261339,14376776,377663,2312,153600,320,316160,8998,0
+1,685303,16684,152050,30576462,257153,2693,153600,320,316160,8998,0
+2,1131288,20465,277118,14464975,416434,5838,153600,320,316160,8998,0
+3,1462287,23035,207074,17436772,283665,1341,153600,320,316160,8998,0
+4,1721319,17023,151548,32567157,236703,156,153600,320,316160,8998,0
++ xvfb-run -a hos/build/san/stream/h1_bench uart star 332 20 0
+endpoint=/dev/pts/1 scene=star rgb=332 pace=0 captured=20 updates=20 elapsed_us=442911 cpu_pct=95.800 rss_KiB=50816 video_attempts=121 video_received=121 input=20 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=3072000
+frame,elapsed_us,capture_us,encode_us,decode_ns,ack_us,input_x11_us,pixels,packets,forward_B,reverse_B,retries
+0,36291,7841,11827,3003391,25562,1911,153600,20,6956,640,0
+1,57315,7302,741,63200,8731,163,1880,5,490,190,0
+2,82548,8299,787,56280,9432,134,2050,5,364,190,0
+3,102989,7326,734,60761,8420,157,1888,5,497,190,0
+4,126513,8683,731,41320,10835,296,1292,3,266,130,0
+5,148901,7803,982,112800,9257,102,3136,10,906,340,0
+6,169635,7280,572,40240,8150,133,1292,3,278,130,0
+7,189861,7421,616,73921,8421,117,1888,5,513,190,0
+8,210735,8183,772,55601,9262,105,2050,5,388,190,0
+9,232028,7398,701,62080,8521,221,1880,5,491,190,0
+10,252645,8202,623,41400,9138,113,1284,3,274,130,0
+11,274125,7736,1112,96560,9268,102,3164,10,908,340,0
+12,294587,7440,560,40321,8279,110,1300,3,273,130,0
+13,314560,7429,608,59200,8362,100,1880,5,490,190,0
+14,334808,7467,871,62601,8719,106,2034,5,382,190,0
+15,355780,7990,706,84321,9094,147,1872,5,500,190,0
+16,377429,8314,595,55360,9483,127,1292,3,297,130,0
+17,399021,7432,1380,119283,9299,111,3592,11,991,370,0
+18,419301,7438,671,53481,8468,164,1648,4,314,160,0
+19,439495,7535,721,75761,8630,115,2190,6,522,220,0
++ date -u
+Sun Dec 13 06:41:01 UTC 2026

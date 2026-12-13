@@ -1,5 +1,7 @@
 # HajiVILI-H1 · HOS R1
 
+[HOS R2 · H1 Stream 串流运行说明](stream/README.md) · [R2 实测与证据](../docs/runs/hos-r2.md)
+
 **软件工程候选 · NOT FOR FABRICATION**　[架构与 HAL](ARCHITECTURE.md) · [运行记录、测试与限制](../docs/runs/hos-r1.md) · [第三方许可](third_party/README.md)
 
 ![HOS 启动器实帧](../docs/preview/hos-r1/launcher.png)

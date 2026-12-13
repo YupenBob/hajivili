@@ -1,0 +1,48 @@
++ date -u
+Sun Dec 13 06:40:42 UTC 2026
++ git rev-parse HEAD
+6172d73df1cc16f40d89836d4b3cfbfa86e65914
++ cmake --build hos/build -j2
+ninja: no work to do.
++ ctest --test-dir hos/build --output-on-failure
+Internal ctest changing into directory: /home/ubuntu/hajivili-hos-r2/hos/build
+Test project /home/ubuntu/hajivili-hos-r2/hos/build
+      Start  1: logic
+ 1/12 Test  #1: logic ............................   Passed    0.27 sec
+      Start  2: make_probe
+ 2/12 Test  #2: make_probe .......................   Passed    0.01 sec
+      Start  3: sdl_0
+ 3/12 Test  #3: sdl_0 ............................   Passed    0.67 sec
+      Start  4: sdl_1
+ 4/12 Test  #4: sdl_1 ............................   Passed    0.87 sec
+      Start  5: sdl_2
+ 5/12 Test  #5: sdl_2 ............................   Passed    0.88 sec
+      Start  6: sdl_3
+ 6/12 Test  #6: sdl_3 ............................   Passed    0.79 sec
+      Start  7: sdl_4
+ 7/12 Test  #7: sdl_4 ............................   Passed    0.63 sec
+      Start  8: sdl_5
+ 8/12 Test  #8: sdl_5 ............................   Passed    0.36 sec
+      Start  9: controller
+ 9/12 Test  #9: controller .......................   Passed    0.47 sec
+      Start 10: replay
+10/12 Test #10: replay ...........................   Passed    0.78 sec
+      Start 11: stream_protocol
+11/12 Test #11: stream_protocol ..................   Passed    0.96 sec
+      Start 12: stream_window
+12/12 Test #12: stream_window ....................   Passed    0.21 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Total Test time (real) =   6.94 sec
++ cmake --build hos/build/san -j2 --target h1_window_test
+[0/1] Re-running CMake...
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-hos-r2/hos/build/san
+[1/2] Building CXX object stream/CMakeFiles/h1_window_test.dir/window_test.cpp.o
+[2/2] Linking CXX executable stream/h1_window_test
++ xvfb-run -a hos/build/san/stream/h1_window_test
+PASS 736x414 -> 480x320 full coverage; 10 buttons, 4 axes, focus, dead zone and injection opt-in
++ date -u
+Sun Dec 13 06:40:56 UTC 2026

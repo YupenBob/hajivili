@@ -1,0 +1,857 @@
+{
+  "host_only": {
+    "star-565-0-uart": {
+      "rgb": 565,
+      "pace": 0,
+      "captured": 200,
+      "updates": 200,
+      "elapsed_us": 777615,
+      "cpu_pct": 93.485,
+      "rss_KiB": 11260,
+      "video_attempts": 9874,
+      "video_received": 9874,
+      "input": 200,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 30720000,
+      "capture_us": {
+        "mean": 1994.52,
+        "p50": 1961.5,
+        "p95": 2285,
+        "p95_minus_p50": 323.5,
+        "maximum": 3100
+      },
+      "encode_us": {
+        "mean": 323.39,
+        "p50": 358.0,
+        "p95": 407,
+        "p95_minus_p50": 49.0,
+        "maximum": 544
+      },
+      "decode_ns": {
+        "mean": 144892.46,
+        "p50": 164460.5,
+        "p95": 191481,
+        "p95_minus_p50": 27020.5,
+        "maximum": 306084
+      },
+      "ack_us": {
+        "mean": 3045.93,
+        "p50": 3036.5,
+        "p95": 3717,
+        "p95_minus_p50": 680.5,
+        "maximum": 5713
+      },
+      "input_x11_us": {
+        "mean": 89.73,
+        "p50": 79.0,
+        "p95": 109,
+        "p95_minus_p50": 30.0,
+        "maximum": 1016
+      },
+      "pixels": {
+        "mean": 54387.84,
+        "p50": 61274.0,
+        "p95": 71002,
+        "p95_minus_p50": 9728.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 49.37,
+        "p50": 58.0,
+        "p95": 67,
+        "p95_minus_p50": 9.0,
+        "maximum": 71
+      },
+      "forward_B": {
+        "mean": 7259.66,
+        "p50": 8548.0,
+        "p95": 9474,
+        "p95_minus_p50": 926.0,
+        "maximum": 10507
+      },
+      "reverse_B": {
+        "mean": 1521.1,
+        "p50": 1780.0,
+        "p95": 2050,
+        "p95_minus_p50": 270.0,
+        "maximum": 2170
+      },
+      "host_update_hz": 257.197,
+      "forward_MB_s": 1.8672,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 1,
+      "uart921600_payload_over_budget": 181
+    },
+    "star-565-0-udp": {
+      "rgb": 565,
+      "pace": 0,
+      "captured": 200,
+      "updates": 200,
+      "elapsed_us": 989385,
+      "cpu_pct": 78.052,
+      "rss_KiB": 11644,
+      "video_attempts": 9874,
+      "video_received": 9874,
+      "input": 200,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 30720000,
+      "capture_us": {
+        "mean": 2689.975,
+        "p50": 2618.5,
+        "p95": 3708,
+        "p95_minus_p50": 1089.5,
+        "maximum": 7046
+      },
+      "encode_us": {
+        "mean": 336.19,
+        "p50": 362.5,
+        "p95": 428,
+        "p95_minus_p50": 65.5,
+        "maximum": 1047
+      },
+      "decode_ns": {
+        "mean": 145480.695,
+        "p50": 163841.0,
+        "p95": 195641,
+        "p95_minus_p50": 31800.0,
+        "maximum": 329604
+      },
+      "ack_us": {
+        "mean": 4118.025,
+        "p50": 4097.0,
+        "p95": 5652,
+        "p95_minus_p50": 1555.0,
+        "maximum": 12518
+      },
+      "input_x11_us": {
+        "mean": 137.44,
+        "p50": 87.0,
+        "p95": 132,
+        "p95_minus_p50": 45.0,
+        "maximum": 3096
+      },
+      "pixels": {
+        "mean": 54387.84,
+        "p50": 61274.0,
+        "p95": 71002,
+        "p95_minus_p50": 9728.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 49.37,
+        "p50": 58.0,
+        "p95": 67,
+        "p95_minus_p50": 9.0,
+        "maximum": 71
+      },
+      "forward_B": {
+        "mean": 7160.91,
+        "p50": 8432.0,
+        "p95": 9344,
+        "p95_minus_p50": 912.0,
+        "maximum": 10463
+      },
+      "reverse_B": {
+        "mean": 1420.36,
+        "p50": 1662.0,
+        "p95": 1914,
+        "p95_minus_p50": 252.0,
+        "maximum": 2026
+      },
+      "host_update_hz": 202.146,
+      "forward_MB_s": 1.4475,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 1
+    },
+    "dense-565-0-uart": {
+      "rgb": 565,
+      "pace": 0,
+      "captured": 90,
+      "updates": 90,
+      "elapsed_us": 1238075,
+      "cpu_pct": 81.812,
+      "rss_KiB": 11644,
+      "video_attempts": 28800,
+      "video_received": 28800,
+      "input": 90,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 13824000,
+      "capture_us": {
+        "mean": 2224.067,
+        "p50": 2051.5,
+        "p95": 3029,
+        "p95_minus_p50": 977.5,
+        "maximum": 4320
+      },
+      "encode_us": {
+        "mean": 2364.178,
+        "p50": 2256.0,
+        "p95": 2981,
+        "p95_minus_p50": 725.0,
+        "maximum": 3601
+      },
+      "decode_ns": {
+        "mean": 1306746.633,
+        "p50": 1183929.5,
+        "p95": 1824380,
+        "p95_minus_p50": 640450.5,
+        "maximum": 3461437
+      },
+      "ack_us": {
+        "mean": 12541.622,
+        "p50": 11383.5,
+        "p95": 22026,
+        "p95_minus_p50": 10642.5,
+        "maximum": 43040
+      },
+      "input_x11_us": {
+        "mean": 413.778,
+        "p50": 105.0,
+        "p95": 3302,
+        "p95_minus_p50": 3197.0,
+        "maximum": 6067
+      },
+      "pixels": {
+        "mean": 153600,
+        "p50": 153600.0,
+        "p95": 153600,
+        "p95_minus_p50": 0.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 320,
+        "p50": 320.0,
+        "p95": 320,
+        "p95_minus_p50": 0.0,
+        "maximum": 320
+      },
+      "forward_B": {
+        "mean": 317398.722,
+        "p50": 317398.5,
+        "p95": 317420,
+        "p95_minus_p50": 21.5,
+        "maximum": 317443
+      },
+      "reverse_B": {
+        "mean": 9640,
+        "p50": 9640.0,
+        "p95": 9640,
+        "p95_minus_p50": 0.0,
+        "maximum": 9640
+      },
+      "host_update_hz": 72.693,
+      "forward_MB_s": 23.0728,
+      "retries": 0,
+      "ack_over_33ms": 1,
+      "spi40_payload_over_budget": 90,
+      "uart921600_payload_over_budget": 90
+    },
+    "dense-565-0-udp": {
+      "rgb": 565,
+      "pace": 0,
+      "captured": 90,
+      "updates": 90,
+      "elapsed_us": 1109737,
+      "cpu_pct": 101.3,
+      "rss_KiB": 11644,
+      "video_attempts": 28800,
+      "video_received": 28800,
+      "input": 90,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 13824000,
+      "capture_us": {
+        "mean": 2207.9,
+        "p50": 1953.5,
+        "p95": 3136,
+        "p95_minus_p50": 1182.5,
+        "maximum": 8168
+      },
+      "encode_us": {
+        "mean": 2438.2,
+        "p50": 2264.0,
+        "p95": 3037,
+        "p95_minus_p50": 773.0,
+        "maximum": 6335
+      },
+      "decode_ns": {
+        "mean": 1150548.878,
+        "p50": 1140448.5,
+        "p95": 1262374,
+        "p95_minus_p50": 121925.5,
+        "maximum": 1336654
+      },
+      "ack_us": {
+        "mean": 11194.033,
+        "p50": 10928.5,
+        "p95": 16641,
+        "p95_minus_p50": 5712.5,
+        "maximum": 20831
+      },
+      "input_x11_us": {
+        "mean": 204.4,
+        "p50": 110.0,
+        "p95": 642,
+        "p95_minus_p50": 532.0,
+        "maximum": 3166
+      },
+      "pixels": {
+        "mean": 153600,
+        "p50": 153600.0,
+        "p95": 153600,
+        "p95_minus_p50": 0.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 320,
+        "p50": 320.0,
+        "p95": 320,
+        "p95_minus_p50": 0.0,
+        "maximum": 320
+      },
+      "forward_B": {
+        "mean": 316160,
+        "p50": 316160.0,
+        "p95": 316160,
+        "p95_minus_p50": 0.0,
+        "maximum": 316160
+      },
+      "reverse_B": {
+        "mean": 8998,
+        "p50": 8998.0,
+        "p95": 8998,
+        "p95_minus_p50": 0.0,
+        "maximum": 8998
+      },
+      "host_update_hz": 81.1,
+      "forward_MB_s": 25.6407,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 90
+    },
+    "star-332-0-uart": {
+      "rgb": 332,
+      "pace": 0,
+      "captured": 200,
+      "updates": 200,
+      "elapsed_us": 1063979,
+      "cpu_pct": 70.265,
+      "rss_KiB": 11644,
+      "video_attempts": 9872,
+      "video_received": 9872,
+      "input": 200,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 30720000,
+      "capture_us": {
+        "mean": 2473.72,
+        "p50": 2203.5,
+        "p95": 3820,
+        "p95_minus_p50": 1616.5,
+        "maximum": 6892
+      },
+      "encode_us": {
+        "mean": 473.505,
+        "p50": 472.0,
+        "p95": 646,
+        "p95_minus_p50": 174.0,
+        "maximum": 3809
+      },
+      "decode_ns": {
+        "mean": 151662.515,
+        "p50": 166842.0,
+        "p95": 218601,
+        "p95_minus_p50": 51759.0,
+        "maximum": 353482
+      },
+      "ack_us": {
+        "mean": 4307.025,
+        "p50": 3714.0,
+        "p95": 8024,
+        "p95_minus_p50": 4310.0,
+        "maximum": 16052
+      },
+      "input_x11_us": {
+        "mean": 261.99,
+        "p50": 86.0,
+        "p95": 787,
+        "p95_minus_p50": 701.0,
+        "maximum": 7220
+      },
+      "pixels": {
+        "mean": 54303.38,
+        "p50": 61139.0,
+        "p95": 70932,
+        "p95_minus_p50": 9793.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 49.36,
+        "p50": 58.0,
+        "p95": 67,
+        "p95_minus_p50": 9.0,
+        "maximum": 71
+      },
+      "forward_B": {
+        "mean": 4992.76,
+        "p50": 5951.5,
+        "p95": 6475,
+        "p95_minus_p50": 523.5,
+        "maximum": 6956
+      },
+      "reverse_B": {
+        "mean": 1520.8,
+        "p50": 1780.0,
+        "p95": 2050,
+        "p95_minus_p50": 270.0,
+        "maximum": 2170
+      },
+      "host_update_hz": 187.974,
+      "forward_MB_s": 0.9385,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 1,
+      "uart921600_payload_over_budget": 176
+    },
+    "star-332-0-udp": {
+      "rgb": 332,
+      "pace": 0,
+      "captured": 200,
+      "updates": 200,
+      "elapsed_us": 1046984,
+      "cpu_pct": 79.676,
+      "rss_KiB": 11644,
+      "video_attempts": 9872,
+      "video_received": 9872,
+      "input": 200,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 30720000,
+      "capture_us": {
+        "mean": 2536.98,
+        "p50": 2229.0,
+        "p95": 4225,
+        "p95_minus_p50": 1996.0,
+        "maximum": 6338
+      },
+      "encode_us": {
+        "mean": 504.025,
+        "p50": 473.0,
+        "p95": 682,
+        "p95_minus_p50": 209.0,
+        "maximum": 5616
+      },
+      "decode_ns": {
+        "mean": 162165.64,
+        "p50": 162481.5,
+        "p95": 274084,
+        "p95_minus_p50": 111602.5,
+        "maximum": 970171
+      },
+      "ack_us": {
+        "mean": 4246.825,
+        "p50": 3789.5,
+        "p95": 7055,
+        "p95_minus_p50": 3265.5,
+        "maximum": 11974
+      },
+      "input_x11_us": {
+        "mean": 181.95,
+        "p50": 91.0,
+        "p95": 413,
+        "p95_minus_p50": 322.0,
+        "maximum": 5489
+      },
+      "pixels": {
+        "mean": 54303.38,
+        "p50": 61139.0,
+        "p95": 70932,
+        "p95_minus_p50": 9793.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 49.36,
+        "p50": 58.0,
+        "p95": 67,
+        "p95_minus_p50": 9.0,
+        "maximum": 71
+      },
+      "forward_B": {
+        "mean": 4894.04,
+        "p50": 5830.5,
+        "p95": 6359,
+        "p95_minus_p50": 528.5,
+        "maximum": 6916
+      },
+      "reverse_B": {
+        "mean": 1420.08,
+        "p50": 1662.0,
+        "p95": 1914,
+        "p95_minus_p50": 252.0,
+        "maximum": 2026
+      },
+      "host_update_hz": 191.025,
+      "forward_MB_s": 0.9349,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 1
+    },
+    "dense-332-0-uart": {
+      "rgb": 332,
+      "pace": 0,
+      "captured": 90,
+      "updates": 90,
+      "elapsed_us": 950201,
+      "cpu_pct": 77.421,
+      "rss_KiB": 11644,
+      "video_attempts": 14400,
+      "video_received": 14400,
+      "input": 90,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 13824000,
+      "capture_us": {
+        "mean": 2414.189,
+        "p50": 2113.5,
+        "p95": 4224,
+        "p95_minus_p50": 2110.5,
+        "maximum": 7228
+      },
+      "encode_us": {
+        "mean": 2007.956,
+        "p50": 1805.5,
+        "p95": 3443,
+        "p95_minus_p50": 1637.5,
+        "maximum": 4327
+      },
+      "decode_ns": {
+        "mean": 978158.522,
+        "p50": 906449.0,
+        "p95": 1405410,
+        "p95_minus_p50": 498961.0,
+        "maximum": 2079625
+      },
+      "ack_us": {
+        "mean": 9044.4,
+        "p50": 8030.5,
+        "p95": 16180,
+        "p95_minus_p50": 8149.5,
+        "maximum": 18321
+      },
+      "input_x11_us": {
+        "mean": 411.067,
+        "p50": 115.0,
+        "p95": 2179,
+        "p95_minus_p50": 2064.0,
+        "maximum": 3515
+      },
+      "pixels": {
+        "mean": 153600,
+        "p50": 153600.0,
+        "p95": 153600,
+        "p95_minus_p50": 0.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 160,
+        "p50": 160.0,
+        "p95": 160,
+        "p95_minus_p50": 0.0,
+        "maximum": 160
+      },
+      "forward_B": {
+        "mean": 158696.2,
+        "p50": 158696.0,
+        "p95": 158716,
+        "p95_minus_p50": 20.0,
+        "maximum": 158724
+      },
+      "reverse_B": {
+        "mean": 4840,
+        "p50": 4840.0,
+        "p95": 4840,
+        "p95_minus_p50": 0.0,
+        "maximum": 4840
+      },
+      "host_update_hz": 94.717,
+      "forward_MB_s": 15.0312,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 90,
+      "uart921600_payload_over_budget": 90
+    },
+    "dense-332-0-udp": {
+      "rgb": 332,
+      "pace": 0,
+      "captured": 90,
+      "updates": 90,
+      "elapsed_us": 785429,
+      "cpu_pct": 98.186,
+      "rss_KiB": 11644,
+      "video_attempts": 14400,
+      "video_received": 14400,
+      "input": 90,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 13824000,
+      "capture_us": {
+        "mean": 2074.256,
+        "p50": 2006.0,
+        "p95": 2440,
+        "p95_minus_p50": 434.0,
+        "maximum": 4790
+      },
+      "encode_us": {
+        "mean": 1880.378,
+        "p50": 1775.0,
+        "p95": 2651,
+        "p95_minus_p50": 876.0,
+        "maximum": 3495
+      },
+      "decode_ns": {
+        "mean": 934112.4,
+        "p50": 908967.5,
+        "p95": 1091169,
+        "p95_minus_p50": 182201.5,
+        "maximum": 1498299
+      },
+      "ack_us": {
+        "mean": 7512.211,
+        "p50": 7329.0,
+        "p95": 9526,
+        "p95_minus_p50": 2197.0,
+        "maximum": 14283
+      },
+      "input_x11_us": {
+        "mean": 161.256,
+        "p50": 99.0,
+        "p95": 229,
+        "p95_minus_p50": 130.0,
+        "maximum": 3811
+      },
+      "pixels": {
+        "mean": 153600,
+        "p50": 153600.0,
+        "p95": 153600,
+        "p95_minus_p50": 0.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 160,
+        "p50": 160.0,
+        "p95": 160,
+        "p95_minus_p50": 0.0,
+        "maximum": 160
+      },
+      "forward_B": {
+        "mean": 158080,
+        "p50": 158080.0,
+        "p95": 158080,
+        "p95_minus_p50": 0.0,
+        "maximum": 158080
+      },
+      "reverse_B": {
+        "mean": 4518,
+        "p50": 4518.0,
+        "p95": 4518,
+        "p95_minus_p50": 0.0,
+        "maximum": 4518
+      },
+      "host_update_hz": 114.587,
+      "forward_MB_s": 18.1139,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 90
+    },
+    "star-565-30-uart": {
+      "rgb": 565,
+      "pace": 30,
+      "captured": 200,
+      "updates": 200,
+      "elapsed_us": 6667352,
+      "cpu_pct": 11.884,
+      "rss_KiB": 11644,
+      "video_attempts": 9874,
+      "video_received": 9874,
+      "input": 200,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 30720000,
+      "capture_us": {
+        "mean": 3290.635,
+        "p50": 2537.5,
+        "p95": 5891,
+        "p95_minus_p50": 3353.5,
+        "maximum": 8474
+      },
+      "encode_us": {
+        "mean": 828.715,
+        "p50": 437.0,
+        "p95": 3379,
+        "p95_minus_p50": 2942.0,
+        "maximum": 8897
+      },
+      "decode_ns": {
+        "mean": 180525.125,
+        "p50": 179421.0,
+        "p95": 239563,
+        "p95_minus_p50": 60142.0,
+        "maximum": 2589265
+      },
+      "ack_us": {
+        "mean": 7272.61,
+        "p50": 7041.5,
+        "p95": 12587,
+        "p95_minus_p50": 5545.5,
+        "maximum": 20508
+      },
+      "input_x11_us": {
+        "mean": 1391.12,
+        "p50": 487.0,
+        "p95": 4705,
+        "p95_minus_p50": 4218.0,
+        "maximum": 7917
+      },
+      "pixels": {
+        "mean": 54387.84,
+        "p50": 61274.0,
+        "p95": 71002,
+        "p95_minus_p50": 9728.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 49.37,
+        "p50": 58.0,
+        "p95": 67,
+        "p95_minus_p50": 9.0,
+        "maximum": 71
+      },
+      "forward_B": {
+        "mean": 7259.66,
+        "p50": 8548.0,
+        "p95": 9474,
+        "p95_minus_p50": 926.0,
+        "maximum": 10507
+      },
+      "reverse_B": {
+        "mean": 1521.1,
+        "p50": 1780.0,
+        "p95": 2050,
+        "p95_minus_p50": 270.0,
+        "maximum": 2170
+      },
+      "host_update_hz": 29.997,
+      "forward_MB_s": 0.2178,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 1,
+      "uart921600_payload_over_budget": 181
+    },
+    "star-565-30-udp": {
+      "rgb": 565,
+      "pace": 30,
+      "captured": 200,
+      "updates": 200,
+      "elapsed_us": 6668915,
+      "cpu_pct": 13.509,
+      "rss_KiB": 11644,
+      "video_attempts": 9874,
+      "video_received": 9874,
+      "input": 200,
+      "input_gaps": 0,
+      "crc_or_length_errors": 0,
+      "timeouts": 0,
+      "validated_pixels": 30720000,
+      "capture_us": {
+        "mean": 3372.15,
+        "p50": 2573.0,
+        "p95": 7023,
+        "p95_minus_p50": 4450.0,
+        "maximum": 11394
+      },
+      "encode_us": {
+        "mean": 645.745,
+        "p50": 428.0,
+        "p95": 3359,
+        "p95_minus_p50": 2931.0,
+        "maximum": 6348
+      },
+      "decode_ns": {
+        "mean": 167999.135,
+        "p50": 181281.5,
+        "p95": 225643,
+        "p95_minus_p50": 44361.5,
+        "maximum": 1210291
+      },
+      "ack_us": {
+        "mean": 7059.075,
+        "p50": 5611.5,
+        "p95": 15497,
+        "p95_minus_p50": 9885.5,
+        "maximum": 30339
+      },
+      "input_x11_us": {
+        "mean": 1114.205,
+        "p50": 116.5,
+        "p95": 4728,
+        "p95_minus_p50": 4611.5,
+        "maximum": 8412
+      },
+      "pixels": {
+        "mean": 54387.84,
+        "p50": 61274.0,
+        "p95": 71002,
+        "p95_minus_p50": 9728.0,
+        "maximum": 153600
+      },
+      "packets": {
+        "mean": 49.37,
+        "p50": 58.0,
+        "p95": 67,
+        "p95_minus_p50": 9.0,
+        "maximum": 71
+      },
+      "forward_B": {
+        "mean": 7160.91,
+        "p50": 8432.0,
+        "p95": 9344,
+        "p95_minus_p50": 912.0,
+        "maximum": 10463
+      },
+      "reverse_B": {
+        "mean": 1420.36,
+        "p50": 1662.0,
+        "p95": 1914,
+        "p95_minus_p50": 252.0,
+        "maximum": 2026
+      },
+      "host_update_hz": 29.99,
+      "forward_MB_s": 0.2148,
+      "retries": 0,
+      "ack_over_33ms": 0,
+      "spi40_payload_over_budget": 1
+    }
+  },
+  "physical": {
+    "usb_uart": null,
+    "wifi_24GHz": null,
+    "esp32_fps": null,
+    "lcd_latency_us": null,
+    "input_to_photon_us": null,
+    "minimum_heap_B": null
+  }
+}

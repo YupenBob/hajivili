@@ -1,0 +1,58 @@
++ date -u
+Sun Dec 13 06:44:32 UTC 2026
++ git branch --show-current
+hos/r2
++ git rev-parse HEAD
+6172d73df1cc16f40d89836d4b3cfbfa86e65914
++ git merge-base --is-ancestor 490b5fd HEAD
++ git diff --exit-code 490b5fd -- hardware
++ git diff --cached --check
++ python3 tools/check_repo.py
+== 哈基维利仓库数据检查 ==
+  info  必需文件 58 项
+  info  元件 9 类；未知尺寸字段 18 个
+  info  BOM 装机 16 件，候选 1 件，备用 1 件
+  info  PCF8574 地址仍为未定（等待到货拨码扫描）
+  info  GPIO 优先 19 路，已分配 17 路
+  info  照片索引 59 张
+  info  检查相对链接 590 个（全部 Markdown）
+结果: 0 错误 / 0 警告
+++ mktemp -d /home/ubuntu/hajivili-hos-r2/.r2tests.XXXXXXXX
++ tmp=/home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz
++ trap 'rm -rf "$tmp"' EXIT
++ mkdir -p /home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz/repo /home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz/tmp
++ git checkout-index -a --prefix=/home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz/repo/
++ export TMPDIR=/home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz/tmp PYTHONDONTWRITEBYTECODE=1
++ TMPDIR=/home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz/tmp
++ PYTHONDONTWRITEBYTECODE=1
++ cd /home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz/repo
++ python3 tools/check_repo.py
+== 哈基维利仓库数据检查 ==
+  info  必需文件 58 项
+  info  元件 9 类；未知尺寸字段 18 个
+  info  BOM 装机 16 件，候选 1 件，备用 1 件
+  info  PCF8574 地址仍为未定（等待到货拨码扫描）
+  info  GPIO 优先 19 路，已分配 17 路
+  info  照片索引 59 张
+  info  检查相对链接 590 个（全部 Markdown）
+结果: 0 错误 / 0 警告
++ python3 -m unittest discover -s tests -p 'test_*.py' -v
+test_baseline_passes (test_check_repo.CheckRepoTests) ... ok
+test_broken_relative_link_fails (test_check_repo.CheckRepoTests) ... ok
+test_duplicate_component_id_fails (test_check_repo.CheckRepoTests) ... ok
+test_empty_photo_index_fails (test_check_repo.CheckRepoTests) ... ok
+test_measured_must_use_s09 (test_check_repo.CheckRepoTests) ... ok
+test_measured_with_s09_passes (test_check_repo.CheckRepoTests) ... ok
+test_reserved_gpio_fails (test_check_repo.CheckRepoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 7.144s
+
+OK
++ python3 -
+docs/runs/hos-r2/p1 PASS 10 runs
+docs/runs/hos-r2/p2 PASS 10 runs
+PASS links, raw data, metrics, physical nulls, smoke updates
++ date -u
+Sun Dec 13 06:44:44 UTC 2026
++ rm -rf /home/ubuntu/hajivili-hos-r2/.r2tests.DSPF4ogz
