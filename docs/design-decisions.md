@@ -68,3 +68,4 @@
 | D62 | 审批主体改为创作者 | 用户 2026-12-12 指定：项目审批/确认/签字主体统一为 **创作者**（HajiVILI / HajiVILI_official / LYP & ZTY）；不再使用旧审批称谓作为审批主体。加工负责人只负责工艺与现场安全，不替代创作者审批；所有放行、偏差接受与加工前确认由创作者签字。 |
 | D63 | FC 兼容 R1 | Astra `gpt-6.3-astra` / xhigh 在 `astra/fc-r1` 完成四目标 mapper/APU/PPU/ROM 装载与目标优化，分支 `24b8c6d`。四目标只达“合成测试通过”，未下载/提交商业 ROM，未真机；不得写“商业游戏可玩”。T73 交审、T74 待合法 ROM/独立验收。 |
 | D64 | HOS R2「H1 Stream」 | 用户 2026-12-13 立项：不更改现有硬件，PC 游戏画面串流到 H1，双向操控；对比 USB-UART/Wi-Fi；优化解码/SPI/DMA/延迟，挑战 480×320 全屏 30 FPS；以实测为准，不虚报。分支 `hos/r2` 从 HOS R1 `490b5fd`，T75/T76；硬件未到货，真机项 null。 |
+| D65 | FC 兼容 R1.1 | Astra 在 `astra/fc-r1` `5050e00` 完成 R1.1：UART/Flash 上传与断点/擦写恢复、MMC3/CNROM/PPU/APU 硬化、双 DMA 条带、七原创探针；Release/ASan 18/18，目标 410,608 B。四目标仍为合成测试，商业 ROM/真机未验证。 |

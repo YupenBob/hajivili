@@ -86,7 +86,7 @@
 | T70 | HOS R1 软件工程（中文系统/仿真/NES/原生游戏） | Codex `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T71 | HOS 完成；`hos/r1` `490b5fd` 已推 | SDL2 主机 10/10、ESP-IDF 5.4.2 真实编译、hos.bin 378K、四游戏三关、全屏像素、MIT agnes；未真机/商业 ROM |
 | T71 | HOS R1 独立验收 | lead + 独立审计 | READY | T70 `490b5fd` | 复核四游戏/全屏/中文/许可证/内存/性能/仿真/目标编译；真机与商业 ROM 单列未验证；通过后才可合并 |
 | T72 | HOS R2 真机适配与实测 | Codex + 创作者 | BLOCKED | T71；硬件到货 | 真机 SPI/帧率/输入延迟/存档/ROM/电源；HOS R1 不伪造 | 真机实测后再评估合并；商业 ROM/APU/Flash/PCF 地址与极性未验证 |
-| T73 | FC 兼容与优化 R1（四目标/mapper/APU/PPU/ROM 装载） | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T74 | `astra/fc-r1` `24b8c6d` 已推；基线 HOS R1 `490b5fd` | mapper 0/3/4 合成测试、APU 五通道、MMC3 IRQ、CNROM、480×320 全屏；商业 ROM 0 份，真机未测；390,448 B hos.bin |
+| T73 | FC 兼容与优化 R1.1（上传/Flash/PPU/APU/性能） | Codex Astra `gpt-6.3-astra` / xhigh（续跑） | READY_FOR_T74 | `astra/fc-r1` `5050e00` 已推；R1.1 完成 | 18/18 Release+ASan；UART/Flash 上传/断点/299 故障点；七探针；410,608 B；四目标仍合成测试，商业 ROM/真机未测 |
 | T74 | FC 兼容 R1 独立验收 | lead + 合法 ROM 实测（待用户协商） | READY | T73；需合法 ROM | 逐标题验证、ROM 装载/存档/音频/性能/真机；无 ROM 前只承认“合成测试”，不写“可玩” |
 | T75 | HOS R2「H1 Stream」PC 串流 + 双向操控 | Codex `gpt-6.3-astra` / xhigh（新会话） | READY | `hos/r2` `d232fd6`；06:20 UTC 启动 | 不改硬件；USB-UART/Wi-Fi 对比；480×320 全屏 30 FPS 挑战；解码/SPI/DMA/延迟；实测为准 |
 | T76 | HOS R2 独立验收 | lead + PC/真机实测 | BLOCKED | T75；硬件/PC 流媒体 | 吞吐/延迟/抖动/丢包/全屏/双向/30FPS；真机未测项 null；不虚报 |
