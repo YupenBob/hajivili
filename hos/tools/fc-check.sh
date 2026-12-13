@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HajiVILI-H1 · FC R1 · software-only · NOT FOR FABRICATION
+# HajiVILI-H1 · FC R1.1 · software-only · NOT FOR FABRICATION
 # Run from the repository root. Only the generated probes are used.
 set -eo pipefail
 mkdir -p hos/build/tmp
@@ -16,6 +16,7 @@ case "$1" in
         uname -sm
         cc --version
         pkg-config --modversion sdl2
+        python3 -c 'import serial; print("pyserial", serial.__version__)'
         if [[ "$1" = san ]]; then
             flags="-O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie"
             export ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
@@ -32,6 +33,8 @@ case "$1" in
     bench)
         set -x
         dir=hos/build/release
+        "$dir/fc_upload_tests"
+        python3 -B hos/tests/fc_pty.py "$dir/fc_upload_tests" "$dir/fc-roms/mmc3-split.nes"
         "$dir/fc_bus"
         "$dir/fc_tests" "$dir/fc-roms"
         export SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=dummy
@@ -53,7 +56,11 @@ case "$1" in
         idf.py build
         idf.py size
         xtensa-esp32-elf-gdb -nx -batch -ex 'p sizeof(agnes_t)' -ex 'p sizeof(hos::Renderer)' \
-            -ex 'p sizeof(hos::View)' build/hos.elf
+            -ex 'p sizeof(hos::View)' -ex 'p sizeof(hos::upload::Protocol)' \
+            -ex 'p sizeof(hos::Game)' -ex 'p sizeof(hos::Settings)' build/hos.elf
+        grep -E 'CONFIG_(HOS_|ESP_CONSOLE_UART|FREERTOS_HZ|FREERTOS_UNICORE|ESPTOOLPY_FLASHSIZE|SPIRAM[ =])' sdkconfig
+        grep -q '^CONFIG_HOS_UPLOAD=y' sdkconfig
+        cat partitions.csv
         stat -c '%n %s bytes' build/hos.bin
         sha256sum build/hos.bin
         ;;

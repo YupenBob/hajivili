@@ -182,9 +182,9 @@ static void mmc3(void) {
     advance(a, 3, &(bool){false});
     ppu_write_register(p, 0x2006, 16);
     ppu_write_register(p, 0x2006, 0);
-    CHECK(!m->irq_pending && p->regs.v==0);
+    CHECK(!m->irq_pending && p->regs.v == 0);
     advance(a, 1, &(bool){false});
-    CHECK(m->irq_pending && p->regs.v==0x1000);
+    CHECK(m->irq_pending && p->regs.v == 0x1000);
 
     for (int mode = 0; mode < 6; ++mode) {
         board(4, 2, 1, 0, 0);
@@ -198,6 +198,82 @@ static void mmc3(void) {
     }
     puts("PASS MMC3 PRG/CHR inversion, four-screen, SRAM gates, A12 filtering, IRQ level and 12-line "
          "counts");
+}
+
+static void bus_edges(void) {
+    bool frame = false;
+    // A12 must come from fetches, not fine Y of a mid-line scroll write.
+    board(4, 2, 1, 0, 0);
+    mapper_write(a, 0xc000, 4);
+    mapper_write(a, 0xc001, 0);
+    ppu_write_register(p, 0x2001, 8);
+    advance(a, 5, &frame);
+    ppu_write_register(p, 0x2006, 0x10);
+    ppu_write_register(p, 0x2006, 0x01);
+    uint16_t old = p->regs.v;
+    ppu_tick(p, &frame);
+    ppu_tick(p, &frame);
+    CHECK(p->regs.v == old + 1); // normal coarse X step at dot 16
+    ppu_tick(p, &frame);
+    CHECK(p->regs.v == 0x1001 && !a->mapper.a12 && a->mapper.reload);
+    ppu_write_register(p, 0x2001, 0);
+    CHECK(a->mapper.a12 && a->mapper.counter == 4 && !a->mapper.reload);
+    mapper_write(a, 0xc001, 0);
+    CHECK(!a->mapper.counter && a->mapper.reload);
+
+    // Four separated sprite table rises on one 8x16 fetch line. Adjacent
+    // high-table sprites, on the other hand, do not meet the low-time filter.
+    for (int alternate = 0; alternate < 2; ++alternate) {
+        board(4, 2, 1, 0, 0);
+        mapper_write(a, 0xc000, 10);
+        for (int j = 0; j < 8; ++j) {
+            p->oam_data[4 * j] = 0;
+            p->oam_data[4 * j + 1] = alternate ? (j & 1) : 1;
+        }
+        ppu_write_register(p, 0x2000, 32);
+        ppu_write_register(p, 0x2001, 0x18);
+        advance(a, 107, &frame);
+        CHECK(p->dot == 321 && a->mapper.counter == (alternate ? 7 : 10));
+    }
+
+    // OAM read on an odd dot is stable for the following evaluation dot.
+    board(0, 2, 0, 0, 0);
+    memset(p->oam_data, 0xff, sizeof p->oam_data);
+    p->oam_data[0] = 0;
+    ppu_write_register(p, 0x2001, 0x18);
+    advance(a, 21, &frame);
+    CHECK(ppu_read_register(p, 0x2004) == 0xff);
+    ppu_tick(p, &frame);
+    ppu_tick(p, &frame);
+    CHECK(ppu_read_register(p, 0x2004) == 0);
+    p->oam_data[0] = 0xff;
+    ppu_tick(p, &frame);
+    CHECK(p->eval_m == 1 && p->sprites[0].y_pos == 0);
+    ppu_write_register(p, 0x2001, 0);
+    ppu_write_register(p, 0x2003, 2);
+    CHECK(ppu_read_register(p, 0x2004) == 0xe3);
+    p->sprite_line[8] = 0x91;
+    p->dot = 256;
+    ppu_tick(p, &frame);
+    CHECK(!p->sprite_line[8]);
+
+    // Reading status or disabling NMI cancels only a pulse not yet sampled.
+    for (int action = 0; action < 3; ++action) {
+        board(0, 2, 0, 0, 0);
+        ppu_write_register(p, 0x2000, 128);
+        p->scanline = 241;
+        ppu_tick(p, &frame);
+        ppu_tick(p, &frame);
+        CHECK(p->nmi_delay == 1 && a->cpu.interrupt == INTERRUPT_NONE);
+        if (action == 0)
+            CHECK(ppu_read_register(p, 0x2002) & 128);
+        if (action == 1)
+            ppu_write_register(p, 0x2000, 0);
+        ppu_tick(p, &frame);
+        ppu_read_register(p, 0x2002);
+        CHECK(a->cpu.interrupt == (action == 2 ? INTERRUPT_NMI : INTERRUPT_NONE));
+    }
+    puts("PASS MMC3 8x16 mixed A12, scroll bus/forced blank, OAM latch and NMI cancellation window");
 }
 
 static void pixels(void) {
@@ -231,8 +307,8 @@ static void pixels(void) {
     p->status.in_vblank = true;
     ppu_write_register(p, 0x2000, 128);
     CHECK(a->cpu.interrupt == INTERRUPT_NONE);
-    ppu_tick(p,&frame);
-    ppu_tick(p,&frame);
+    ppu_tick(p, &frame);
+    ppu_tick(p, &frame);
     CHECK(a->cpu.interrupt == INTERRUPT_NMI);
     a->cpu.interrupt = INTERRUPT_NONE;
     ppu_write_register(p, 0x2000, 128);
@@ -387,7 +463,9 @@ static void sound(void) {
     CHECK(!a->apu.dmc.full && !a->apu.dmc.irq && a->cpu.cycles == 2);
     CHECK(agnes_tick(a, NULL) && a->apu.dmc.full && a->apu.dmc.irq);
     CHECK(a->apu.dmc.buffer == 5 && a->apu.dmc.level == 0 && a->cpu.cycles == 3);
-    advance(a, 54 * 8 - 2, &(bool){false});
+    advance(a, 54 * 7 - 2, &(bool){false});
+    CHECK(!a->apu.dmc.full && a->apu.dmc.active && a->apu.dmc.bits == 8 && !a->apu.dmc.level);
+    advance(a, 54, &(bool){false});
     CHECK(a->apu.dmc.level == 2);
     cpu_write8(&a->cpu, 0x4015, 16);
     CHECK(agnes_tick(a, NULL) && a->apu.dmc.dma);
@@ -450,6 +528,12 @@ static void snapshot(void) {
     s->agnes.ppu.dot = 341;
     CHECK(!agnes_restore_state(a, s) && mapper_read(a, 0x6000) == 20);
     s->agnes.ppu.dot = 0;
+    s->agnes.apu.dmc.dma = 5;
+    CHECK(!agnes_restore_state(a, s));
+    s->agnes.apu.dmc.dma = 0;
+    s->agnes.ppu.addr_delay = 4;
+    CHECK(!agnes_restore_state(a, s));
+    s->agnes.ppu.addr_delay = 0;
     s->agnes.mapper.prg[0] = 0xffffffff;
     CHECK(agnes_restore_state(a, s) && mapper_read(a, 0x8000) == 5 && mapper_read(a, 0x6000) == 42);
     board(4, 4, 2, 1, 0);
@@ -463,6 +547,7 @@ int main(void) {
     CHECK(a);
     mapping();
     mmc3();
+    bus_edges();
     pixels();
     scroll_boundaries();
     sprites();

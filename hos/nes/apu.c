@@ -153,6 +153,12 @@ static void sequencer(hos_apu *a) {
         a->clock = 0;
 }
 
+static void shift_byte(hos_dmc *d) {
+    d->bits = 8;
+    d->active = d->full;
+    d->shift = d->buffer;
+    d->full = 0;
+}
 static void oscillators(hos_apu *a) {
     static const uint16_t noise[] = {4,   8,   16,  32,  64,  96,   128,  160,
                                      202, 254, 380, 508, 762, 1016, 2034, 4068};
@@ -190,19 +196,18 @@ static void oscillators(hos_apu *a) {
         --d->timer;
     else {
         d->timer = rates[a->reg[16] & 15] - 1;
-        if (!d->bits) {
-            d->bits = 8;
-            d->active = d->full;
-            d->shift = d->buffer;
-            d->full = 0;
-        }
+        if (!d->bits)
+            shift_byte(d); // power-on output unit
         if (d->active) {
             int level = d->level + ((d->shift & 1) ? 2 : -2);
             if (level >= 0 && level <= 127)
                 d->level = level;
         }
         d->shift >>= 1;
-        --d->bits;
+        // Empty the sample buffer as the eighth bit finishes, so the next
+        // memory fetch can start before the next timer edge.
+        if (!--d->bits)
+            shift_byte(d);
     }
 }
 

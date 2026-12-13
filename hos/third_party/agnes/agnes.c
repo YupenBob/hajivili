@@ -906,7 +906,10 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
     // pulses can disappear before sampling, but never clear an accepted CPU edge.
     if (ppu->addr_delay && !--ppu->addr_delay) {
         ppu->regs.v = ppu->pending_v;
-        mapper_ppu_address(ppu, ppu->regs.v);
+        // During rendering the fetch sequencer drives the external address.
+        // Fine Y in v is not a pattern-table select signal.
+        if (!rendering_enabled || (ppu->scanline >= 240 && ppu->scanline < 261))
+            mapper_ppu_address(ppu, ppu->regs.v);
     }
     if (ppu->nmi_delay && !--ppu->nmi_delay)
         cpu_trigger_nmi(&ppu->agnes->cpu);
@@ -1255,6 +1258,8 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
             break;
         }
         case 0x2001: { // PPUMASK
+            if (!(val & 0x18) && (ppu->masks.show_background || ppu->masks.show_sprites))
+                mapper_ppu_address(ppu, ppu->regs.v);
             ppu->color_mask = (val & 1) ? 0x30 : 0x3f;
             ppu->masks.show_leftmost_bg = AGNES_GET_BIT(val, 1);
             ppu->masks.show_leftmost_sprites = AGNES_GET_BIT(val, 2);
