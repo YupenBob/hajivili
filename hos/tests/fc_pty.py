@@ -31,11 +31,15 @@ try:
         assert f"verified slot=2 crc32={crc32(image):08x}" in out.stdout
         if attempt == 0:
             assert "resume=0\n" in out.stdout and "resume=8192\n" in out.stdout, out.stdout
-            assert "resync" in out.stderr, out.stderr
+            assert out.stdout.count("resume=8192") == 2, out.stdout
+            assert "resync after flash I/O" in out.stderr, out.stderr
+            assert "resync after wrong offset" in out.stderr, out.stderr
         else:
             assert "resume=" not in out.stdout
     print(f"PASS PTY CLI {len(image)} B CRC32={crc32(image):08x}, damaged frames, console noise, "
-          "dropped ACK, reboot resume=8192, repeat commit")
+          "DATA/COMMIT ACK loss, failed erase, reboot resume=8192, repeat commit")
 finally:
     os.close(slave)
-    assert receiver.wait(timeout=5) == 0
+    result = receiver.wait(timeout=10)
+    assert result == 0, result
+print("PASS boot from PTY uploaded flash slot 2, generation=1, NMI=9 IRQ=9 PRG=$5a")

@@ -1,0 +1,65 @@
+{
+  "source": "/home/ubuntu/.codex/sessions/2026/12/13/rollout-2026-12-13T01-11-14-01a26cf4-37e7-7da2-b6eb-ae7e258d1e75.jsonl",
+  "stdout": "/home/ubuntu/hajivili-runs/raw/codex-astra-fc-r1.1-resume-63-xhigh.jsonl",
+  "argv": [
+    "/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+    "exec",
+    "resume",
+    "01a26cf4-37e7-7da2-b6eb-ae7e258d1e75",
+    "-m",
+    "gpt-6.3-astra",
+    "-c",
+    "model_reasoning_effort=xhigh",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "--dangerously-bypass-hook-trust",
+    "--json",
+    "-o",
+    "/home/ubuntu/hajivili-runs/codex-astra-fc-r1.1-resume-final.txt"
+  ],
+  "session_id": "01a26cf4-37e7-7da2-b6eb-ae7e258d1e75",
+  "provider": "openai",
+  "timestamp": "2026-12-13T06:15:13.355Z",
+  "turn_context": {
+    "turn_id": "01a26e0a-848b-7310-ba3d-9684065c5130",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "cwd": "/home/ubuntu/hajivili-astra-fc"
+  },
+  "preflight": [
+    {
+      "cmd": "codex --version",
+      "exit": 0,
+      "output": "codex-cli 0.177.3\n"
+    },
+    {
+      "cmd": "codex login status",
+      "exit": 0,
+      "output": "Logged in using ChatGPT\n"
+    },
+    {
+      "cmd": "git branch --show-current",
+      "exit": 0,
+      "output": "astra/fc-r1\n"
+    },
+    {
+      "cmd": "git rev-parse HEAD",
+      "exit": 0,
+      "output": "e76b690726ad7734853b129bae53f0a74e7db97e\n"
+    },
+    {
+      "cmd": "git status --porcelain",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "git merge-base --is-ancestor 24b8c6d HEAD",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "cmd": "git merge-base --is-ancestor e76b690 HEAD",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

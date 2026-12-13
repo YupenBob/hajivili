@@ -58,11 +58,14 @@ Result Store::validate(const Location &loc) {
 }
 
 Result Store::scan(Location (&active)[Slots], Location &resume, unsigned &spare, Image requested) {
-    bool legacy[Banks]{};
+    bool legacy[Banks]{}, unused[Banks]{};
+    const bool lookup = requested.size == 0;
+    Result lookupError = Result::Missing;
     for (unsigned b = 0; b < Banks; ++b) {
         Record r;
         if (!flash.read(b, 0, &r, sizeof r))
             return Result::Io; // never mistake a read failure for an available bank
+        unused[b] = r.magic == Blank;
         legacy[b] = b && !std::memcmp(&r, "NES\x1a", 4);
         if (r.magic != Magic || !sane(r.image) || !r.generation ||
             r.check != hos_crc32(&r, offsetof(Record, check)))
@@ -70,8 +73,7 @@ Result Store::scan(Location (&active)[Slots], Location &resume, unsigned &spare,
         Location loc{r.image, r.generation, b};
         if (r.published == Blank && r.image == requested) {
             resume = loc;
-        } else if (r.published == Published &&
-                   (!requested.slot || requested.size || r.image.slot == requested.slot)) {
+        } else if (r.published == Published && (!lookup || r.image.slot == requested.slot)) {
             auto &current = active[r.image.slot - 1];
             if (current.bank != Banks && int32_t(r.generation - current.generation) <= 0)
                 continue;
@@ -80,10 +82,12 @@ Result Store::scan(Location (&active)[Slots], Location &resume, unsigned &spare,
                 return result;
             if (result == Result::Ok)
                 current = loc;
+            else
+                lookupError = result;
         }
     }
-    if (requested.slot && !requested.size)
-        return Result::Ok; // lookup only, no allocation
+    if (lookup)
+        return active[requested.slot - 1].bank < Banks ? Result::Ok : lookupError;
     // With four active logical slots there is always a fifth bank. Do not reclaim a
     // legacy R1 raw slot until an independently verified replacement exists.
     bool protectedBank[Banks]{};
@@ -93,12 +97,17 @@ Result Store::scan(Location (&active)[Slots], Location &resume, unsigned &spare,
         else if (legacy[i + 1])
             protectedBank[i + 1] = true;
     }
-    for (unsigned b = 0; b < Banks; ++b)
-        if (!protectedBank[b]) {
+    // Use blank banks first. Keep an older generation for fallback while space permits.
+    spare = Banks;
+    for (unsigned b = 0; b < Banks; ++b) {
+        if (protectedBank[b])
+            continue;
+        if (spare == Banks || unused[b])
             spare = b;
-            return Result::Ok;
-        }
-    return Result::Io;
+        if (unused[b])
+            break;
+    }
+    return spare == Banks ? Result::Io : Result::Ok;
 }
 
 Result Store::find(unsigned slot, Location &out) {
@@ -110,7 +119,23 @@ Result Store::find(unsigned slot, Location &out) {
     if (result != Result::Ok)
         return result;
     out = active[slot - 1];
-    return out.bank < Banks ? Result::Ok : Result::Missing;
+    return Result::Ok;
+}
+
+bool Store::erase(unsigned pos) {
+    // An interrupted/partial erase must not leave a previous mark or publication
+    // word in a new journal. Never attempt to program a non-erased sector.
+    if (!flash.eraseSector(staging.bank, pos))
+        return false;
+    uint8_t bytes[512];
+    for (unsigned i = 0; i < Sector; i += sizeof bytes) {
+        if (!flash.read(staging.bank, pos + i, bytes, sizeof bytes))
+            return false;
+        for (auto b : bytes)
+            if (b != 0xff)
+                return false;
+    }
+    return true;
 }
 
 Result Store::put(unsigned pos, const void *data, size_t n) {
@@ -181,7 +206,7 @@ Result Store::begin(Image image, const uint8_t *header, bool restart) {
     staging = {image, generation, spare};
     Record r{Magic, image, generation, 0, Blank};
     r.check = hos_crc32(&r, offsetof(Record, check));
-    if (!flash.eraseSector(spare, 0) || put(0, &r, sizeof r) != Result::Ok) {
+    if (!erase(0) || put(0, &r, sizeof r) != Result::Ok) {
         disconnect();
         return Result::Io;
     }
@@ -204,8 +229,7 @@ Result Store::data(Image image, unsigned offset, const uint8_t *bytes, size_t n)
     if (!offset && !matches(bytes, image))
         return Result::BadImage;
     Mark mark{crc, ~crc};
-    if (!flash.eraseSector(staging.bank, Sector + offset) ||
-        put(Sector + offset, bytes, n) != Result::Ok ||
+    if (!erase(Sector + offset) || put(Sector + offset, bytes, n) != Result::Ok ||
         put(markAt(offset), &mark, sizeof mark) != Result::Ok) {
         disconnect();
         return Result::Io;

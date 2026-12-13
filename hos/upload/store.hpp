@@ -31,6 +31,7 @@ class Store {
     Result validate(const Location &);
     Result checksum(unsigned bank, unsigned pos, unsigned count, uint32_t &crc);
     Result recover();
+    bool erase(unsigned pos);
     Result put(unsigned pos, const void *data, size_t n);
 
   public:

@@ -1,10 +1,10 @@
 #include "nes/identity.h"
 #include "tests/fc_roms.hpp"
+#include "third_party/agnes/agnes.h"
 #include "upload/protocol.hpp"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-#include <iostream>
 #include <vector>
 
 using namespace hos::upload;
@@ -38,7 +38,7 @@ struct Memory final : Flash {
         bool ok = ++operations != fail;
         auto p = at(b, pos, Sector);
         std::memset(p, 255, ok ? Sector : Sector / 2);
-        return ok;
+        return ok || silent;
     }
     bool write(unsigned b, unsigned pos, const void *src, size_t n) override {
         auto p = at(b, pos, n);
@@ -152,13 +152,25 @@ void storage() {
     Store legacy(torn);
     CHECK(legacy.find(1, loc) == Result::Missing);
     CHECK(legacy.begin(i, v.data()) == Result::Ok);
-    torn.fail = torn.operations + 2;
+    // Simulate a device which returns success after clearing only half the sector.
+    *torn.at(0, Sector * 2 - 1, 1) = 0;
+    unsigned writes = torn.writes;
+    torn.fail = torn.operations + 1;
+    torn.silent = true;
+    CHECK(chunk(legacy, v, i, 0) == Result::Io && torn.writes == writes);
+    CHECK(legacy.begin(i, v.data()) == Result::Ok);
+    torn.fail = torn.operations + 2 + Sector / 512;
     torn.silent = true;
     CHECK(chunk(legacy, v, i, 0) == Result::Io);
     CHECK(send(legacy, v, i) == Result::Done && check(torn, v) == 0);
     for (unsigned b = 1; b <= 4; ++b)
         CHECK(!std::memcmp(torn.at(b, 0, v.size()), v.data(), v.size()));
-    puts("PASS four slots, raw bank protection, chunk replay, invalid length/CRC, silent short write, "
+    *torn.at(0, Sector + 16, 1) ^= 1;
+    CHECK(legacy.find(1, loc) == Result::Checksum);
+    CHECK(send(legacy, v, i) == Result::Done);
+    check(torn, v);
+    puts("PASS four slots, raw bank protection, chunk replay, invalid length/CRC, silent partial "
+         "erase/write, "
          "forced restart");
 }
 
@@ -168,6 +180,7 @@ int serve() {
     Protocol receiver(s);
     uint8_t answer[Protocol::Reply];
     unsigned responses = 0;
+    bool lostCommit = false;
     int c;
     while ((c = std::getchar()) != EOF) {
         auto n = receiver.feed(uint8_t(c), answer);
@@ -178,11 +191,29 @@ int serve() {
             continue;
         if (responses == 4)
             receiver.reset();
+        if (responses == 6)
+            f.fail = f.operations + 1; // first erase after resuming fails
+        if (answer[5] == 0x83 && !lostCommit) {
+            CHECK(answer[7] == uint8_t(Result::Done));
+            lostCommit = true;
+            receiver.reset(); // power cut between publication and ACK
+            continue;
+        }
         std::fputs("console log\n", stdout);
         CHECK(std::fwrite(answer, 1, n, stdout) == n);
         std::fflush(stdout);
     }
-    return responses > 5 ? 0 : 1;
+    CHECK(lostCommit && f.fail && f.operations > f.fail);
+    Location loc;
+    CHECK(Store(f).find(2, loc) == Result::Ok && loc.generation == 1);
+    auto core = agnes_make();
+    CHECK(core && agnes_load_ines_data(core, f.at(loc.bank, Sector, loc.image.size), loc.image.size));
+    CHECK(agnes_digest(core) == loc.image.crc);
+    for (int i = 0; i < 12; ++i)
+        CHECK(agnes_next_frame(core));
+    CHECK(agnes_ram(core, 0) == 9 && agnes_ram(core, 1) == 9 && agnes_ram(core, 5) == 0x5a);
+    agnes_destroy(core);
+    return 0;
 }
 } // namespace
 int main(int argc, char **argv) {
