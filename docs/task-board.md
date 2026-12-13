@@ -86,6 +86,8 @@
 | T70 | HOS R1 软件工程（中文系统/仿真/NES/原生游戏） | Codex `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T71 | HOS 完成；`hos/r1` `490b5fd` 已推 | SDL2 主机 10/10、ESP-IDF 5.4.2 真实编译、hos.bin 378K、四游戏三关、全屏像素、MIT agnes；未真机/商业 ROM |
 | T71 | HOS R1 独立验收 | lead + 独立审计 | READY | T70 `490b5fd` | 复核四游戏/全屏/中文/许可证/内存/性能/仿真/目标编译；真机与商业 ROM 单列未验证；通过后才可合并 |
 | T72 | HOS R2 真机适配与实测 | Codex + 创作者 | BLOCKED | T71；硬件到货 | 真机 SPI/帧率/输入延迟/存档/ROM/电源；HOS R1 不伪造 | 真机实测后再评估合并；商业 ROM/APU/Flash/PCF 地址与极性未验证 |
+| T73 | FC 兼容与优化 R1（四目标/mapper/APU/PPU/ROM 装载） | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T74 | `astra/fc-r1` `24b8c6d` 已推；基线 HOS R1 `490b5fd` | mapper 0/3/4 合成测试、APU 五通道、MMC3 IRQ、CNROM、480×320 全屏；商业 ROM 0 份，真机未测；390,448 B hos.bin |
+| T74 | FC 兼容 R1 独立验收 | lead + 合法 ROM 实测（待用户协商） | READY | T73；需合法 ROM | 逐标题验证、ROM 装载/存档/音频/性能/真机；无 ROM 前只承认“合成测试”，不写“可玩” |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | READY | T61 `bed1e8e` | MASTER 双面/切雕层/REF 过滤、136 件、施工方案、ZIP 复现；通过后才合并 main；不放行加工 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
 | T34 | 纸板/无电样机验证 | 指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
