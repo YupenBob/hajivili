@@ -1,7 +1,9 @@
 #include "nes/nes.hpp"
 #include "core/store.hpp"
 #include "nes/apu.h"
+#include "nes/cartridge.h"
 #include "third_party/agnes/agnes.h"
+#include <cstdio>
 #include <cstring>
 namespace hos::nes {
 namespace {
@@ -15,19 +17,22 @@ constexpr auto scaleX = []() {
         map.index[i] = i * 256 / W;
     return map;
 }();
+constexpr uint32_t StateFormat = 0x32434648; // HFC2, local ABI
 constexpr size_t offset = 8;
 bool codec(uint8_t *payload, bool writing) {
     auto state = reinterpret_cast<agnes_state_t *>(payload + offset);
     if (writing) {
-        std::memset(payload, 0, offset);
+        std::memcpy(payload + 4, &StateFormat, 4);
         std::memcpy(payload, &digest, sizeof digest);
         agnes_dump_state(machine, state);
         return true;
     }
-    return !std::memcmp(payload, &digest, sizeof digest) && agnes_restore_state(machine, state);
+    return !std::memcmp(payload + 4, &StateFormat, 4) && !std::memcmp(payload, &digest, sizeof digest) &&
+           agnes_restore_state(machine, state);
 }
 bool snapshot(Hal &hal, int slot, bool writing) {
-    return machine && transferSave(hal, slot + 10, offset + agnes_state_size(), writing, codec);
+    return machine && slot >= 0 && slot < 4 &&
+           transferSave(hal, slot + 10, offset + agnes_state_size(), writing, codec);
 }
 } // namespace
 bool save(Hal &h, int i) {
@@ -43,22 +48,20 @@ void stop() {
 }
 bool start(Rom rom) {
     stop();
-    auto b = rom.bytes;
-    if (!b || rom.size < 16 || std::memcmp(b, "NES\x1a", 4) || !b[4] || (b[7] & 0x0f) || (b[6] & 4))
+    hos_cart cart{};
+    auto result = cart_image(rom.bytes, rom.size, &cart);
+    if (result != CART_OK) {
+        std::fprintf(stderr, "FC: %s\n", cart_reason(result));
         return false;
-    int mapper = (b[6] >> 4) | (b[7] & 0xf0);
-    if (mapper > 4 || ((mapper == 0 || mapper == 3) && b[4] > 2) || (mapper == 0 && b[5] > 1) ||
-        (mapper == 3 && !b[5]) || (mapper == 2 && b[5]))
-        return false;
-    size_t n = 16 + b[4] * 16384 + b[5] * 8192;
-    if (n > rom.size)
-        return false;
+    }
     machine = agnes_make();
-    if (!machine || !agnes_load_ines_data(machine, const_cast<uint8_t *>(b), n)) {
+    if (!machine || !agnes_load_ines_data(machine, rom.bytes, rom.size)) {
         stop();
         return false;
     }
-    digest = crc(b, n);
+    digest = agnes_digest(machine);
+    std::fprintf(stderr, "FC: mapper=%u sub=%u PRG16=%u CHR8=%u CRC32=%08lx\n", cart.mapper,
+                 cart.submapper, cart.prg16, cart.chr8, (unsigned long)digest);
     return true;
 }
 bool frame(unsigned k, Hal &hal, bool sound) {

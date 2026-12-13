@@ -1,4 +1,5 @@
 #include "board.hpp"
+#include "nes/cartridge.h"
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "pins.hpp"
@@ -130,6 +131,8 @@ Rom Board::rom(int slot) {
         esp_partition_munmap(mapping);
         mapped = false;
     }
+    if (slot < 0 || slot >= 4)
+        return {};
     char label[17];
     int len = snprintf(label, sizeof label, "%s%d", CONFIG_HOS_ROM, slot + 1);
     if (len <= 0 || len > 16)
@@ -137,13 +140,17 @@ Rom Board::rom(int slot) {
     auto part = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_ANY, label);
     if (!part || part->subtype != 0x40)
         return {};
+    uint8_t header[16];
+    hos_cart cart{};
+    if (esp_partition_read(part, 0, header, sizeof header) != ESP_OK ||
+        cart_header(header, sizeof header, &cart) != CART_OK || cart.size > part->size) {
+        ESP_LOGW("FC", "empty, invalid or oversized ROM in %s", label);
+        return {};
+    }
     const void *p;
-    if (esp_partition_mmap(part, 0, part->size, ESP_PARTITION_MMAP_DATA, &p, &mapping) != ESP_OK)
+    if (esp_partition_mmap(part, 0, cart.size, ESP_PARTITION_MMAP_DATA, &p, &mapping) != ESP_OK)
         return {};
     mapped = true;
-    auto b = static_cast<const uint8_t *>(p);
-    if (*b == 0xff)
-        return {};
-    return {b, part->size};
+    return {static_cast<const uint8_t *>(p), cart.size};
 }
 } // namespace hos

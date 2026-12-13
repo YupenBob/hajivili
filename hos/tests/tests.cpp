@@ -148,15 +148,17 @@ void emulation() {
     CHECK(!nes::start({rom.data(), rom.size() - 1}));
     auto valid = rom;
     for (int h : {0, 4, 7}) {
-        rom[h] = h == 7 ? 8 : 0;
+        rom[h] = h == 7 ? 4 : 0;
         CHECK(!nes::start(b.rom(0)));
         rom = valid;
     }
     for (int mapper : {0, 1, 2, 3, 4}) {
         rom = valid;
         rom[6] = mapper * 16;
-        if (mapper == 2)
+        if (mapper == 2) {
             rom[5] = 0;
+            rom.resize(16 + 16384);
+        }
         CHECK(nes::start(b.rom(0)));
         for (int i = 0; i < 5; i++)
             CHECK(nes::frame(A, b, true));
@@ -178,7 +180,7 @@ void emulation() {
     rom[6] = 0x30;
     rom[5] = 2;
     rom.resize(rom.size() + 8192);
-    constexpr uint8_t switchBank[] = {0xa9, 1, 0x8d, 0x00, 0x80, 0x4c, 0x00, 0x80};
+    constexpr uint8_t switchBank[] = {0xa9, 1, 0x8d, 0x01, 0x81, 0x4c, 0x00, 0x80};
     std::copy(std::begin(switchBank), std::end(switchBank), rom.begin() + 16 + 0x100);
     rom[16 + 16384 - 3] = 0x81;
     CHECK(nes::start(b.rom(0)));

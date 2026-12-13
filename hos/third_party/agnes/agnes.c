@@ -26,6 +26,8 @@ THE SOFTWARE.
 
 // HOS R1: external indexed screen, compact snapshots, CNROM, bank bounds and APU.
 #include "nes/apu.h"
+#include "nes/cartridge.h"
+#include "nes/identity.h"
 #define AGNES_AMALGAMATED
 
 #ifdef _MSC_VER
@@ -112,6 +114,7 @@ typedef struct ppu {
 
     int scanline;
     int dot;
+    uint32_t m2;
 
     uint8_t ppudata_buffer;
     uint8_t last_reg_write;
@@ -154,12 +157,15 @@ typedef struct ppu {
     } status;
 
     bool is_odd_frame;
+    bool suppress_vblank;
+    uint8_t color_mask;
 
     uint8_t oam_address;
     uint8_t oam_data[256];
     sprite_t sprites[8];
-    int sprite_ixs[8];
-    int sprite_ixs_count;
+    uint8_t sprite_ixs[8];
+    uint8_t sprite_ixs_count, eval_n, eval_m, sprite_lo;
+    uint8_t sprite_line[256]; // bit 7 = sprite zero, 6 = behind BG, 4..0 = palette address
 } ppu_t;
 
 /********************************** MAPPERS **********************************/
@@ -173,66 +179,19 @@ typedef enum {
     MIRRORING_MODE_FOUR_SCREEN
 } mirroring_mode_t;
 
-typedef struct mapper0 {
-    unsigned chr_offset;
-    struct agnes *agnes;
-
-    unsigned prg_bank_offsets[2];
-    bool use_chr_ram;
-    uint8_t chr_ram[8 * 1024];
-} mapper0_t;
-
-typedef struct mapper1 {
-    struct agnes *agnes;
-
-    uint8_t shift;
-    int shift_count;
-    uint8_t control;
-    int prg_mode;
-    int chr_mode;
-    int chr_banks[2];
-    int prg_bank;
-    unsigned chr_bank_offsets[2];
-    unsigned prg_bank_offsets[2];
-    bool use_chr_ram;
-    uint8_t chr_ram[8 * 1024];
-    uint8_t prg_ram[8 * 1024];
-} mapper1_t;
-
-typedef struct mapper2 {
-    struct agnes *agnes;
-
-    unsigned prg_bank_offsets[2];
-    uint8_t chr_ram[8 * 1024];
-} mapper2_t;
-
-typedef struct mapper4 {
-    struct agnes *agnes;
-
-    unsigned prg_mode;
-    unsigned chr_mode;
-    bool irq_enabled;
-    int reg_ix;
-    uint8_t regs[8];
-    uint8_t counter;
-    uint8_t counter_reload;
-    unsigned chr_bank_offsets[8];
-    unsigned prg_bank_offsets[4];
-    uint8_t prg_ram[8 * 1024];
-    bool use_chr_ram;
-    uint8_t chr_ram[8 * 1024];
-} mapper4_t;
-
-/********************************* GAMEPACK **********************************/
+typedef struct {
+    unsigned prg[4], chr[8];
+    uint8_t prg_ram[8192], chr_ram[8192];
+    uint8_t control, bank, regs[8], ram_control;
+    uint8_t shift, bits;
+    uint8_t latch, counter, reload, irq_enabled, irq_pending, a12;
+    uint32_t low_since;
+} mapper_t;
 
 typedef struct {
     const uint8_t *data;
-    unsigned prg_rom_offset;
-    unsigned chr_rom_offset;
-    int prg_rom_banks_count;
-    int chr_rom_banks_count;
-    bool has_prg_ram;
-    unsigned char mapper;
+    hos_cart cart;
+    uint32_t digest;
 } gamepack_t;
 
 /******************************** CONTROLLER *********************************/
@@ -252,13 +211,7 @@ typedef struct agnes {
     controller_t controllers[2];
     bool controllers_latch;
 
-    union {
-        mapper0_t m0;
-        mapper1_t m1;
-        mapper2_t m2;
-        mapper4_t m4;
-    } mapper;
-
+    mapper_t mapper;
     mirroring_mode_t mirroring_mode;
 } agnes_t;
 
@@ -276,7 +229,7 @@ typedef struct agnes agnes_t;
 typedef struct cpu cpu_t;
 
 AGNES_INTERNAL void cpu_init(cpu_t *cpu, agnes_t *agnes);
-AGNES_INTERNAL int cpu_tick(cpu_t *cpu);
+AGNES_INTERNAL int cpu_tick(cpu_t *cpu, bool *frame);
 AGNES_INTERNAL void cpu_update_zn_flags(cpu_t *cpu, uint8_t val);
 AGNES_INTERNAL void cpu_stack_push8(cpu_t *cpu, uint8_t val);
 AGNES_INTERNAL void cpu_stack_push16(cpu_t *cpu, uint16_t val);
@@ -286,7 +239,7 @@ AGNES_INTERNAL uint8_t cpu_get_flags(const cpu_t *cpu);
 AGNES_INTERNAL void cpu_restore_flags(cpu_t *cpu, uint8_t flags);
 AGNES_INTERNAL void cpu_set_dma_stall(cpu_t *cpu);
 AGNES_INTERNAL void cpu_trigger_nmi(cpu_t *cpu);
-AGNES_INTERNAL void cpu_trigger_irq(cpu_t *cpu);
+
 AGNES_INTERNAL void cpu_write8(cpu_t *cpu, uint16_t addr, uint8_t val);
 AGNES_INTERNAL uint8_t cpu_read8(cpu_t *cpu, uint16_t addr);
 AGNES_INTERNAL uint16_t cpu_read16(cpu_t *cpu, uint16_t addr);
@@ -365,81 +318,12 @@ AGNES_INTERNAL uint8_t instruction_get_size(addr_mode_t mode);
 
 typedef struct agnes agnes_t;
 
-AGNES_INTERNAL bool mapper_init(agnes_t *agnes);
-AGNES_INTERNAL uint8_t mapper_read(agnes_t *agnes, uint16_t addr);
-AGNES_INTERNAL void mapper_write(agnes_t *agnes, uint16_t addr, uint8_t val);
-AGNES_INTERNAL void mapper_pa12_rising_edge(agnes_t *agnes);
-
-#endif /* mapper_h */
-//FILE_END
-//FILE_START:mapper0.h
-#ifndef mapper0_h
-#define mapper0_h
-
-#ifndef AGNES_AMALGAMATED
-#include "common.h"
+AGNES_INTERNAL void mapper_init(agnes_t *);
+AGNES_INTERNAL uint8_t mapper_read(agnes_t *, uint16_t);
+AGNES_INTERNAL void mapper_write(agnes_t *, uint16_t, uint8_t);
+AGNES_INTERNAL void map_banks(agnes_t *);
+AGNES_INTERNAL void mapper_ppu_address(ppu_t *, uint16_t);
 #endif
-
-typedef struct mapper0 mapper0_t;
-typedef struct agnes agnes_t;
-
-AGNES_INTERNAL void mapper0_init(mapper0_t *mapper, agnes_t *agnes);
-AGNES_INTERNAL uint8_t mapper0_read(mapper0_t *mapper, uint16_t addr);
-AGNES_INTERNAL void mapper0_write(mapper0_t *mapper, uint16_t addr, uint8_t val);
-
-#endif /* mapper0_h */
-//FILE_END
-//FILE_START:mapper1.h
-#ifndef mapper1_h
-#define mapper1_h
-
-#ifndef AGNES_AMALGAMATED
-#include "common.h"
-#endif
-
-typedef struct mapper1 mapper1_t;
-typedef struct agnes agnes_t;
-
-AGNES_INTERNAL void mapper1_init(mapper1_t *mapper, agnes_t *agnes);
-AGNES_INTERNAL uint8_t mapper1_read(mapper1_t *mapper, uint16_t addr);
-AGNES_INTERNAL void mapper1_write(mapper1_t *mapper, uint16_t addr, uint8_t val);
-
-#endif /* mapper1_h */
-//FILE_END
-//FILE_START:mapper2.h
-#ifndef mapper2_h
-#define mapper2_h
-
-#ifndef AGNES_AMALGAMATED
-#include "common.h"
-#endif
-
-typedef struct mapper2 mapper2_t;
-typedef struct agnes agnes_t;
-
-AGNES_INTERNAL void mapper2_init(mapper2_t *mapper, agnes_t *agnes);
-AGNES_INTERNAL uint8_t mapper2_read(mapper2_t *mapper, uint16_t addr);
-AGNES_INTERNAL void mapper2_write(mapper2_t *mapper, uint16_t addr, uint8_t val);
-
-#endif /* mapper2_h */
-//FILE_END
-//FILE_START:mapper4.h
-#ifndef mapper4_h
-#define mapper4_h
-
-#ifndef AGNES_AMALGAMATED
-#include "common.h"
-#endif
-
-typedef struct mapper4 mapper4_t;
-typedef struct agnes agnes_t;
-
-AGNES_INTERNAL void mapper4_init(mapper4_t *mapper, agnes_t *agnes);
-AGNES_INTERNAL uint8_t mapper4_read(mapper4_t *mapper, uint16_t addr);
-AGNES_INTERNAL void mapper4_write(mapper4_t *mapper, uint16_t addr, uint8_t val);
-AGNES_INTERNAL void mapper4_pa12_rising_edge(mapper4_t *mapper);
-
-#endif /* mapper4_h */
 //FILE_END
 
 //-----------------------------------------------------------------------------
@@ -471,25 +355,13 @@ AGNES_INTERNAL void mapper4_pa12_rising_edge(mapper4_t *mapper);
     #error "Version mismatch"
 #endif
 
-typedef struct {
-    uint8_t magic[4];
-    uint8_t prg_rom_banks_count;
-    uint8_t chr_rom_banks_count;
-    uint8_t flags_6;
-    uint8_t flags_7;
-    uint8_t prg_ram_banks_count;
-    uint8_t flags_9;
-    uint8_t flags_10;
-    uint8_t zeros[5];
-} ines_header_t;
-
 typedef struct agnes_state {
     agnes_t agnes;
 } agnes_state_t;
 
 static uint8_t get_input_byte(const agnes_input_t* input);
 
-static agnes_color_t g_colors[64] = {
+static const agnes_color_t g_colors[64] = {
     {0x7c, 0x7c, 0x7c, 0xff}, {0x00, 0x00, 0xfc, 0xff}, {0x00, 0x00, 0xbc, 0xff}, {0x44, 0x28, 0xbc, 0xff},
     {0x94, 0x00, 0x84, 0xff}, {0xa8, 0x00, 0x20, 0xff}, {0xa8, 0x10, 0x00, 0xff}, {0x88, 0x14, 0x00, 0xff},
     {0x50, 0x30, 0x00, 0xff}, {0x00, 0x78, 0x00, 0xff}, {0x00, 0x68, 0x00, 0xff}, {0x00, 0x58, 0x00, 0xff},
@@ -520,51 +392,24 @@ agnes_t* agnes_make(void) {
     return agnes;
 }
 
-bool agnes_load_ines_data(agnes_t *agnes, void *data, size_t data_size) {
-    if (data_size < sizeof(ines_header_t)) {
+bool agnes_load_ines_data(agnes_t *agnes, const void *data, size_t size) {
+    hos_cart cart;
+    if (!agnes || cart_image(data, size, &cart) != CART_OK)
         return false;
-    }
-
-    ines_header_t *header = (ines_header_t*)data;
-    if (strncmp((char*)header->magic, "NES\x1a", 4) != 0) {
-        return false;
-    }
-
-    unsigned prg_rom_offset = sizeof(ines_header_t);
-    bool has_trainer = AGNES_GET_BIT(header->flags_6, 2);
-    if (has_trainer) {
-        prg_rom_offset += 512;
-    }
-    agnes->gamepack.chr_rom_banks_count = header->chr_rom_banks_count;
-    agnes->gamepack.prg_rom_banks_count = header->prg_rom_banks_count;
-    if (AGNES_GET_BIT(header->flags_6, 3)) {
-        agnes->mirroring_mode = MIRRORING_MODE_FOUR_SCREEN;
-    } else {
-        agnes->mirroring_mode = AGNES_GET_BIT(header->flags_6, 0) ? MIRRORING_MODE_VERTICAL : MIRRORING_MODE_HORIZONTAL;
-    }
-    agnes->gamepack.mapper = ((header->flags_6 & 0xf0) >> 4) | (header->flags_7 & 0xf0);
-    unsigned prg_rom_size = header->prg_rom_banks_count * (16 * 1024);
-    unsigned chr_rom_size = header->chr_rom_banks_count * (8 * 1024);
-    unsigned chr_rom_offset = prg_rom_offset + prg_rom_size;
-
-    if (!prg_rom_size || (chr_rom_offset + chr_rom_size) > data_size) {
-        return false;
-    }
-
-    agnes->gamepack.data = (const uint8_t *)data;
-    agnes->gamepack.prg_rom_offset = prg_rom_offset;
-    agnes->gamepack.chr_rom_offset = chr_rom_offset;
-
-    bool ok = mapper_init(agnes);
-    if (!ok) {
-        return false;
-    }
-
+    uint8_t *screen = agnes->ppu.screen_buffer;
+    memset(agnes, 0, sizeof(*agnes));
+    memset(agnes->ram, 0xff, sizeof(agnes->ram));
+    memset(screen, 0, AGNES_SCREEN_WIDTH * AGNES_SCREEN_HEIGHT);
+    agnes->ppu.screen_buffer = screen;
+    agnes->gamepack = (gamepack_t){data, cart, hos_crc32(data, size)};
+    mapper_init(agnes);
     cpu_init(&agnes->cpu, agnes);
     ppu_init(&agnes->ppu, agnes);
-
+    apu_drain(NULL);
     return true;
 }
+
+uint32_t agnes_digest(const agnes_t *a) { return a->gamepack.digest; }
 
 void agnes_set_input(agnes_t *agn, const agnes_input_t *input_1, const agnes_input_t *input_2) {
     if (input_1 != NULL) {
@@ -585,48 +430,50 @@ void agnes_dump_state(const agnes_t *agnes, agnes_state_t *out_res) {
     out_res->agnes.cpu.agnes = NULL;
     out_res->agnes.ppu.agnes = NULL;
     out_res->agnes.ppu.screen_buffer = NULL;
-    switch (out_res->agnes.gamepack.mapper) {
-        case 3: case 0: out_res->agnes.mapper.m0.agnes = NULL; break;
-        case 1: out_res->agnes.mapper.m1.agnes = NULL; break;
-        case 2: out_res->agnes.mapper.m2.agnes = NULL; break;
-        case 4: out_res->agnes.mapper.m4.agnes = NULL; break;
-    }
 }
 
 bool agnes_restore_state(agnes_t *agnes, const agnes_state_t *state) {
+    if (!agnes || !state || !agnes->gamepack.data)
+        return false;
     gamepack_t pack = agnes->gamepack;
     uint8_t *screen = agnes->ppu.screen_buffer;
-    if (state->agnes.gamepack.mapper != pack.mapper ||
-        state->agnes.ppu.dot < 0 || state->agnes.ppu.dot > 340 ||
-        state->agnes.ppu.scanline < 0 || state->agnes.ppu.scanline > 261 ||
-        (unsigned)state->agnes.ppu.sprite_ixs_count > 8 ||
-        state->agnes.ppu.regs.x > 7) return false;
+    const agnes_t *s = &state->agnes;
+    if (s->gamepack.digest != pack.digest || s->gamepack.cart.mapper != pack.cart.mapper ||
+        s->gamepack.cart.size != pack.cart.size || s->mapper.bits > 4 ||
+        s->mirroring_mode < MIRRORING_MODE_SINGLE_LOWER || s->mirroring_mode > MIRRORING_MODE_FOUR_SCREEN ||
+        (unsigned)s->ppu.dot > 340 || (unsigned)s->ppu.scanline > 261 ||
+        (unsigned)s->ppu.sprite_ixs_count > 8 || s->ppu.eval_n > 64 || s->ppu.eval_m > 3 || s->ppu.regs.x > 7 ||
+        s->cpu.stall > 514 || s->cpu.interrupt > INTERRUPT_IRQ)
+        return false;
     memmove(agnes, state, sizeof(agnes_t));
     agnes->gamepack = pack;
     agnes->ppu.screen_buffer = screen;
     agnes->cpu.agnes = agnes;
     agnes->ppu.agnes = agnes;
-    switch (agnes->gamepack.mapper) {
-        case 3: case 0: agnes->mapper.m0.agnes = agnes; break;
-        case 1: agnes->mapper.m1.agnes = agnes; break;
-        case 2: agnes->mapper.m2.agnes = agnes; break;
-        case 4: agnes->mapper.m4.agnes = agnes; break;
-    }
+    map_banks(agnes); // never trust serialized offsets
+    apu_drain(NULL);
     return true;
 }
 
+static void advance(agnes_t *agnes, int cycles, bool *frame) {
+    apu_tick(&agnes->apu, cycles);
+    agnes->cpu.cycles += cycles;
+    while (cycles--) {
+        ++agnes->ppu.m2;
+        ppu_tick(&agnes->ppu, frame);
+        ppu_tick(&agnes->ppu, frame);
+        ppu_tick(&agnes->ppu, frame);
+    }
+}
+
 bool agnes_tick(agnes_t *agnes, bool *out_new_frame) {
-    int cpu_cycles = cpu_tick(&agnes->cpu);
-    if (cpu_cycles == 0) {
+    bool frame = false;
+    int cycles = cpu_tick(&agnes->cpu, &frame);
+    if (!cycles)
         return false;
-    }
-
-    apu_tick(&agnes->apu, cpu_cycles);
-    int ppu_cycles = cpu_cycles * 3;
-    for (int i = 0; i < ppu_cycles; i++) {
-        ppu_tick(&agnes->ppu, out_new_frame);
-    }
-
+    advance(agnes, cycles, &frame);
+    if (out_new_frame)
+        *out_new_frame = frame;
     return true;
 }
 
@@ -694,17 +541,17 @@ void cpu_init(cpu_t *cpu, agnes_t *agnes) {
     cpu_restore_flags(cpu, 0x24);
 }
 
-int cpu_tick(cpu_t *cpu) {
+int cpu_tick(cpu_t *cpu, bool *frame) {
     if (cpu->stall > 0) {
         cpu->stall--;
         return 1;
     }
 
-    int cycles = 0;
-
-    if (cpu->interrupt != INTERRPUT_NONE) {
-        cycles += handle_interrupt(cpu);
-    }
+    if (cpu->interrupt == INTERRPUT_NONE && !cpu->flag_dis_interrupt &&
+        cpu->agnes->mapper.irq_pending)
+        cpu->interrupt = INTERRUPT_IRQ;
+    if (cpu->interrupt != INTERRPUT_NONE)
+        return handle_interrupt(cpu);
 
     uint8_t opcode = cpu_read8(cpu, cpu->pc);
     instruction_t *ins = instruction_get(opcode);
@@ -718,16 +565,13 @@ int cpu_tick(cpu_t *cpu) {
 
     cpu->pc += ins_size;
 
-    cycles += ins->cycles;
-    cycles += ins->operation(cpu, addr, ins->mode);
-
-    if (page_crossed && ins->page_cross_cycle) {
-        cycles += 1;
+    int cycles = ins->cycles + (page_crossed && ins->page_cross_cycle);
+    // Synchronize before the final I/O access, keeping the common RAM/ROM path batched.
+    if ((addr >= 0x2000 && addr < 0x4020) || (addr >= 0x8000 && (opcode & 0xe0) == 0x80)) {
+        advance(cpu->agnes, cycles - 1, frame);
+        cycles = 1;
     }
-
-    cpu->cycles += cycles;
-
-    return cycles;
+    return cycles + ins->operation(cpu, addr, ins->mode);
 }
 
 void cpu_update_zn_flags(cpu_t *cpu, uint8_t val) {
@@ -784,14 +628,8 @@ void cpu_trigger_nmi(cpu_t *cpu) {
     cpu->interrupt = INTERRUPT_NMI;
 }
 
-void cpu_trigger_irq(cpu_t *cpu) {
-    if (!cpu->flag_dis_interrupt) {
-        cpu->interrupt = INTERRUPT_IRQ;
-    }
-}
-
 void cpu_set_dma_stall(cpu_t *cpu) {
-    cpu->stall = (cpu->cycles & 0x1) ? 514 : 513;
+    cpu->stall = ((cpu->cycles + 1) & 0x1) ? 514 : 513;
 }
 
 void cpu_write8(cpu_t *cpu, uint16_t addr, uint8_t val) {
@@ -804,11 +642,11 @@ void cpu_write8(cpu_t *cpu, uint16_t addr, uint8_t val) {
     } else if (addr == 0x4014) {
         ppu_write_register(&agnes->ppu, 0x4014, val);
     } else if (addr == 0x4016) {
-        agnes->controllers_latch = val & 0x1;
-        if (agnes->controllers_latch) {
+        if (agnes->controllers_latch || (val & 1)) {
             agnes->controllers[0].shift = agnes->controllers[0].state;
             agnes->controllers[1].shift = agnes->controllers[1].state;
         }
+        agnes->controllers_latch = val & 1;
     } else if (addr < 0x4018) { // apu and io
         apu_write(&agnes->apu, addr - 0x4000, val);
     } else if (addr < 0x4020) { // disabled
@@ -836,7 +674,7 @@ uint8_t cpu_read8(cpu_t *cpu, uint16_t addr) {
             agnes->controllers[controller].shift = agnes->controllers[controller].state;
         }
         res = agnes->controllers[controller].shift & 0x1;
-        agnes->controllers[controller].shift >>= 1;
+        agnes->controllers[controller].shift = (agnes->controllers[controller].shift >> 1) | 0x80;
     }
     return res;
 }
@@ -952,14 +790,14 @@ static void inc_hori_v(ppu_t *ppu);
 static void inc_vert_v(ppu_t *ppu);
 static void emit_pixel(ppu_t *ppu);
 static uint16_t get_bg_color_addr(ppu_t *ppu);
-static uint16_t get_sprite_color_addr(ppu_t *ppu, int *out_sprite_ix, bool *out_behind_bg);
+static void fetch_sprite(ppu_t *ppu);
 static void eval_sprites(ppu_t *ppu);
 static void set_pixel_color_ix(ppu_t *ppu, int x, int y, uint8_t color_ix);
 static uint8_t ppu_read8(ppu_t *ppu, uint16_t addr);
 static void ppu_write8(ppu_t *ppu, uint16_t addr, uint8_t val);
 static uint16_t mirror_address(ppu_t *ppu, uint16_t addr);
 
-static unsigned g_palette_addr_map[32] = {
+static const uint8_t g_palette_addr_map[32] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
     0x00, 0x11, 0x12, 0x13, 0x04, 0x15, 0x16, 0x17, 0x08, 0x19, 0x1a, 0x1b, 0x0c, 0x1d, 0x1e, 0x1f,
 };
@@ -1006,6 +844,11 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
 
     if (rendering_enabled && (scanline_visible || scanline_pre)) {
         scanline_visible_pre(ppu, out_new_frame);
+    } else if (scanline_visible && ppu->dot <= 256) {
+        // Forced blank still drives the backdrop (or the addressed palette entry).
+        uint16_t v = ppu->regs.v & 0x3fff;
+        unsigned index = v >= 0x3f00 ? g_palette_addr_map[v & 31] : 0;
+        set_pixel_color_ix(ppu, ppu->dot - 1, ppu->scanline, ppu->palette[index]);
     }
 
     if (ppu->dot == 1) {
@@ -1014,9 +857,10 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
             ppu->status.sprite_zero_hit = false;
             ppu->status.in_vblank = false;
         } else if (scanline_post) {
-            ppu->status.in_vblank = true;
+            ppu->status.in_vblank = !ppu->suppress_vblank;
+            ppu->suppress_vblank = false;
             *out_new_frame = true;
-            if (ppu->ctrl.nmi_enabled) {
+            if (ppu->status.in_vblank && ppu->ctrl.nmi_enabled) {
                 cpu_trigger_nmi(&ppu->agnes->cpu);
             }
         }
@@ -1074,11 +918,9 @@ static void scanline_visible_pre(ppu_t *ppu, bool *out_new_frame) {
 
                 ppu->at_latch = ppu->at & 0x3;
 
-                if (ppu->dot == 256) {
+                inc_hori_v(ppu);
+                if (ppu->dot == 256)
                     inc_vert_v(ppu);
-                } else {
-                    inc_hori_v(ppu);
-                }
                 break;
             }
             default:
@@ -1086,15 +928,21 @@ static void scanline_visible_pre(ppu_t *ppu, bool *out_new_frame) {
         }
     }
 
+    if (ppu->dot == 1) {
+        ppu->eval_n = ppu->eval_m = ppu->sprite_ixs_count = 0;
+    } else if (scanline_visible && ppu->dot >= 66 && ppu->dot <= 256 && !(ppu->dot & 1)) {
+        eval_sprites(ppu);
+    }
+
     if (ppu->dot == 257) {
         // v: |_...|.F..| |...E|DCBA| = t: |_...|.F..| |...E|DCBA|
         ppu->regs.v = (ppu->regs.v & 0xfbe0) | (ppu->regs.t & ~(0xfbe0));
 
-        if (scanline_visible) {
-            eval_sprites(ppu);
-        } else {
-            ppu->sprite_ixs_count = 0;
-        }
+        memset(ppu->sprite_line, 0, sizeof(ppu->sprite_line));
+    }
+    if (ppu->dot >= 257 && ppu->dot <= 320) {
+        ppu->oam_address = 0;
+        fetch_sprite(ppu);
     }
 
     if (scanline_pre && ppu->dot >= 280 && ppu->dot <= 304) {
@@ -1102,17 +950,6 @@ static void scanline_visible_pre(ppu_t *ppu, bool *out_new_frame) {
         ppu->regs.v = (ppu->regs.v & 0x841f) | (ppu->regs.t & ~(0x841f));
     }
 
-    if (ppu->masks.show_background && ppu->masks.show_sprites) {
-        if ((ppu->ctrl.bg_table_addr == 0x0000 && ppu->dot == 270) // Should be 260 but it caused glitches in Kirby
-         || (ppu->ctrl.bg_table_addr == 0x1000 && ppu->dot == 324)) { // Not tested so far.
-            // https://wiki.nesdev.com/w/index.php/MMC3#IRQ_Specifics
-            // PA12 is 12th bit of PPU address bus that's toggled when switching between
-            // background and sprite pattern tables (should happen once per scanline).
-            // This might not work correctly with games using 8x16 sprites
-            // or games writing to CHR RAM.
-            mapper_pa12_rising_edge(ppu->agnes);
-        }
-    }
 }
 
 #define GET_COARSE_X(v) ((v) & 0x1f)
@@ -1157,62 +994,88 @@ static void inc_vert_v(ppu_t *ppu) {
 #undef GET_FINE_Y
 #undef SET_FINE_Y
 
-static void eval_sprites(ppu_t *ppu) {
-    ppu->sprite_ixs_count = 0;
-    const sprite_t* sprites = (const sprite_t*)ppu->oam_data;
-    int sprite_height = ppu->ctrl.use_8x16_sprites ? 16 : 8;
-    for (int i = 0; i < 64; i++) {
-        const sprite_t* sprite = &sprites[i];
-
-        if (sprite->y_pos > 0xef) {
-            continue;
-        }
-
-        int s_y = ppu->scanline - sprite->y_pos;
-        if (s_y < 0 || s_y >= sprite_height) {
-            continue;
-        }
-
-        if (ppu->sprite_ixs_count < 8) {
-            ppu->sprites[ppu->sprite_ixs_count] = *sprite;
-            ppu->sprite_ixs[ppu->sprite_ixs_count] = i;
-            ppu->sprite_ixs_count++;
+// Evaluate one OAM byte per two dots, using the current scanline for next line's Y-1.
+static void eval_sprites(ppu_t *p) {
+    if (p->eval_n >= 64)
+        return;
+    unsigned n = p->eval_n, m = p->eval_m;
+    uint8_t data = p->oam_data[4 * n + m];
+    bool in_range = (unsigned)(p->scanline - data) < (p->ctrl.use_8x16_sprites ? 16u : 8u);
+    unsigned count = p->sprite_ixs_count;
+    if (count == 8) {
+        // Secondary OAM full: diagonal search can produce false positives and misses.
+        if (in_range) {
+            p->status.sprite_overflow = true;
+            p->eval_n = 64;
         } else {
-            ppu->status.sprite_overflow = true;
+            p->eval_m = (m + 1) & 3;
+            ++p->eval_n;
+        }
+    } else if (!m && !in_range) {
+        ++p->eval_n;
+    } else {
+        sprite_t *sp = &p->sprites[count];
+        switch (m) {
+        case 0: sp->y_pos = data; break;
+        case 1: sp->tile_num = data; break;
+        case 2: sp->attrs = data; break;
+        case 3:
+            sp->x_pos = data;
+            p->sprite_ixs[count] = n;
+            ++p->sprite_ixs_count;
+            ++p->eval_n;
             break;
         }
+        p->eval_m = (m + 1) & 3;
     }
 }
 
-static void emit_pixel(ppu_t *ppu) {
-    const int x = ppu->dot - 1;
-    const int y = ppu->scanline;
-
-    if (x < 8 && !ppu->masks.show_leftmost_bg && !ppu->masks.show_leftmost_sprites) {
-        set_pixel_color_ix(ppu, x, y, ppu->palette[0]); // HOS: left mask uses the universal backdrop
+static void fetch_sprite(ppu_t *p) {
+    unsigned slot = (p->dot - 257) >> 3;
+    unsigned phase = p->dot & 7;
+    if (phase == 1 || phase == 3)
+        mapper_ppu_address(p, 0x2000); // garbage nametable fetches
+    if (phase != 5 && phase != 7)
+        return;
+    const sprite_t *sp = &p->sprites[slot];
+    bool active = slot < p->sprite_ixs_count;
+    unsigned tile = active ? sp->tile_num : 0xff;
+    unsigned row = active ? (unsigned)(p->scanline - sp->y_pos) : 0;
+    if (sp->attrs & 0x80)
+        row ^= 15;
+    unsigned table = p->ctrl.sprite_table_addr;
+    if (p->ctrl.use_8x16_sprites) {
+        table = (tile & 1) << 12;
+        tile = (tile & 0xfe) | ((row >> 3) & 1);
+    }
+    unsigned addr = table + tile * 16 + (row & 7);
+    if (phase == 5) {
+        p->sprite_lo = ppu_read8(p, addr);
         return;
     }
-
-    uint16_t bg_color_addr = get_bg_color_addr(ppu);
-
-    int sprite_ix = -1;
-    bool behind_bg = false;
-    uint16_t sp_color_addr = get_sprite_color_addr(ppu, &sprite_ix, &behind_bg);
-
-    uint16_t color_addr = 0x3f00;
-    if (bg_color_addr && sp_color_addr) {
-        if (sprite_ix == 0 && x != 255) {
-            ppu->status.sprite_zero_hit = true;
-        }
-        color_addr = behind_bg ? bg_color_addr : sp_color_addr;
-    } else if (bg_color_addr && !sp_color_addr) {
-        color_addr = bg_color_addr;
-    } else if (!bg_color_addr && sp_color_addr) {
-        color_addr = sp_color_addr;
+    unsigned hi = ppu_read8(p, addr + 8);
+    if (!active || !(hi | p->sprite_lo))
+        return;
+    unsigned flags = (p->sprite_ixs[slot] == 0 ? 128 : 0) | ((sp->attrs & 32) << 1)
+                   | 16 | ((sp->attrs & 3) << 2);
+    for (unsigned i = 0; i < 8 && sp->x_pos + i < 256; ++i) {
+        unsigned bit = (sp->attrs & 64) ? i : 7 - i;
+        unsigned color = ((p->sprite_lo >> bit) & 1) | (((hi >> bit) & 1) << 1);
+        uint8_t *pixel = &p->sprite_line[sp->x_pos + i];
+        if (color && !*pixel)
+            *pixel = flags | color; // lower OAM number wins even when behind the background
     }
+}
 
-    uint8_t output_color_ix = ppu_read8(ppu, color_addr);
-    set_pixel_color_ix(ppu, x, y, output_color_ix);
+static void emit_pixel(ppu_t *p) {
+    unsigned x = p->dot - 1;
+    unsigned bg = get_bg_color_addr(p) & 31;
+    unsigned sp = p->masks.show_sprites && (x >= 8 || p->masks.show_leftmost_sprites)
+                  ? p->sprite_line[x] : 0;
+    if (bg && (sp & 128) && x != 255)
+        p->status.sprite_zero_hit = true;
+    unsigned index = sp && (!bg || !(sp & 64)) ? sp & 31 : bg;
+    set_pixel_color_ix(p, x, p->scanline, p->palette[index]);
 }
 
 static uint16_t get_bg_color_addr(ppu_t *ppu) {
@@ -1233,65 +1096,15 @@ static uint16_t get_bg_color_addr(ppu_t *ppu) {
     return color_address;
 }
 
-static uint16_t get_sprite_color_addr(ppu_t *ppu, int *out_sprite_ix, bool *out_behind_bg) {
-    *out_sprite_ix = -1;
-    *out_behind_bg = false;
-
-    const int x = ppu->dot - 1;
-    const int y = ppu->scanline;
-
-    if (!ppu->masks.show_sprites || (!ppu->masks.show_leftmost_sprites && x < 8)) {
-        return 0;
+static void increment_data_address(ppu_t *p) {
+    if ((p->masks.show_sprites || p->masks.show_background) &&
+        (p->scanline < 240 || p->scanline == 261)) {
+        inc_hori_v(p);
+        inc_vert_v(p);
+    } else {
+        p->regs.v = (p->regs.v + p->ctrl.addr_increment) & 0x7fff;
+        mapper_ppu_address(p, p->regs.v);
     }
-
-    int sprite_height = ppu->ctrl.use_8x16_sprites ? 16 : 8;
-    uint16_t table = ppu->ctrl.sprite_table_addr;
-
-    for (int i = 0; i < ppu->sprite_ixs_count; i++) {
-        const sprite_t *sprite = &ppu->sprites[i];
-        int s_x = x - sprite->x_pos;
-        if (s_x < 0 || s_x >= 8) {
-            continue;
-        }
-
-        int s_y = y - sprite->y_pos - 1;
-
-        s_x = AGNES_GET_BIT(sprite->attrs, 6) ? 7 - s_x : s_x; // flip hor
-        s_y = AGNES_GET_BIT(sprite->attrs, 7) ? (sprite_height - 1 - s_y) : s_y; // flip vert
-
-        uint8_t tile_num = sprite->tile_num;
-        if (ppu->ctrl.use_8x16_sprites) {
-            table = tile_num & 0x1 ? 0x1000 : 0x0000;
-            tile_num &= 0xfe;
-            if (s_y >= 8) {
-                tile_num += 1;
-                s_y -= 8;
-            }
-        }
-
-        uint16_t offset = table + (tile_num << 4) + s_y;
-
-        uint8_t lo_byte = ppu_read8(ppu, offset);
-        uint8_t hi_byte = ppu_read8(ppu, offset + 8);
-
-        if (!lo_byte && !hi_byte) {
-            continue;
-        }
-
-        bool lo_bit = AGNES_GET_BIT(lo_byte, 7 - s_x);
-        bool hi_bit = AGNES_GET_BIT(hi_byte, 7 - s_x);
-
-        if (lo_bit || hi_bit) {
-            *out_sprite_ix = ppu->sprite_ixs[i];
-            if (AGNES_GET_BIT(sprite->attrs, 5)) {
-                *out_behind_bg = true;
-            }
-            uint8_t palette_ix = ((uint8_t)hi_bit << 1) | (uint8_t)lo_bit;
-            uint16_t color_address = 0x3f10 | ((sprite->attrs & 0x3) << 2) | palette_ix;
-            return color_address;
-        }
-    }
-    return 0;
 }
 
 uint8_t ppu_read_register(ppu_t *ppu, uint16_t addr) {
@@ -1302,29 +1115,33 @@ uint8_t ppu_read_register(ppu_t *ppu, uint16_t addr) {
             res |= ppu->status.sprite_overflow << 5;
             res |= ppu->status.sprite_zero_hit << 6;
             res |= ppu->status.in_vblank << 7;
+            if (ppu->scanline == 241 && ppu->dot == 0)
+                ppu->suppress_vblank = true;
+            if (ppu->scanline == 241 && ppu->dot <= 2 &&
+                ppu->agnes->cpu.interrupt == INTERRUPT_NMI)
+                ppu->agnes->cpu.interrupt = INTERRPUT_NONE;
             ppu->status.in_vblank = false;
-            //    res |= ppu->status_in_vblank
-            //    w:                  = 0
             ppu->regs.w = 0;
-            return res;
+            return ppu->last_reg_write = res;
         }
         case 0x2004: { // OAMDATA
-            return ppu->oam_data[ppu->oam_address];
+            return ppu->last_reg_write = ppu->oam_data[ppu->oam_address];
         }
         case 0x2007: { // PPUDATA
             uint8_t res = 0;
-            if (ppu->regs.v < 0x3f00) {
+            uint16_t v = ppu->regs.v & 0x3fff;
+            if (v < 0x3f00) {
                 res = ppu->ppudata_buffer;
-                ppu->ppudata_buffer = ppu_read8(ppu, ppu->regs.v);
+                ppu->ppudata_buffer = ppu_read8(ppu, v);
             } else {
-                res = ppu_read8(ppu, ppu->regs.v);
-                ppu->ppudata_buffer = ppu_read8(ppu, ppu->regs.v - 0x1000);
+                res = (ppu->last_reg_write & 0xc0) | (ppu_read8(ppu, v) & ppu->color_mask);
+                ppu->ppudata_buffer = ppu_read8(ppu, v - 0x1000);
             }
-            ppu->regs.v += ppu->ctrl.addr_increment;
-            return res;
+            increment_data_address(ppu);
+            return ppu->last_reg_write = res;
         }
     }
-    return 0;
+    return ppu->last_reg_write;
 }
 
 void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
@@ -1335,6 +1152,8 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
             ppu->ctrl.sprite_table_addr = AGNES_GET_BIT(val, 3) ? 0x1000 : 0x0000;
             ppu->ctrl.bg_table_addr = AGNES_GET_BIT(val, 4) ? 0x1000 : 0x0000;
             ppu->ctrl.use_8x16_sprites = AGNES_GET_BIT(val, 5);
+            if ((val & 0x80) && !ppu->ctrl.nmi_enabled && ppu->status.in_vblank)
+                cpu_trigger_nmi(&ppu->agnes->cpu);
             ppu->ctrl.nmi_enabled = AGNES_GET_BIT(val, 7);
 
             //    t: |_...|BA..| |....|....| = d: |....|..BA|
@@ -1342,6 +1161,7 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
             break;
         }
         case 0x2001: { // PPUMASK
+            ppu->color_mask = (val & 1) ? 0x30 : 0x3f;
             ppu->masks.show_leftmost_bg = AGNES_GET_BIT(val, 1);
             ppu->masks.show_leftmost_sprites = AGNES_GET_BIT(val, 2);
             ppu->masks.show_background = AGNES_GET_BIT(val, 3);
@@ -1381,6 +1201,7 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
                 //    w:                  = 0
                 ppu->regs.t = (ppu->regs.t & 0xff00) | val;
                 ppu->regs.v = ppu->regs.t;
+                mapper_ppu_address(ppu, ppu->regs.v);
                 ppu->regs.w = 0;
             } else {
                 //    t: |_.FE|DCBA| |....|....| = d: |..FE|DCBA|
@@ -1394,7 +1215,7 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
         }
         case 0x2007: { // PPUDATA
             ppu_write8(ppu, ppu->regs.v, val);
-            ppu->regs.v += ppu->ctrl.addr_increment;
+            increment_data_address(ppu);
             break;
         }
         case 0x4014: { // OAMDMA
@@ -1412,11 +1233,12 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
 
 static void set_pixel_color_ix(ppu_t *ppu, int x, int y, uint8_t color_ix) {
     int ix = (y * AGNES_SCREEN_WIDTH) + x;
-    ppu->screen_buffer[ix] = color_ix;
+    ppu->screen_buffer[ix] = color_ix & ppu->color_mask;
 }
 
 static uint8_t ppu_read8(ppu_t *ppu, uint16_t addr) {
     addr = addr & 0x3fff;
+    if (addr < 0x3f00) mapper_ppu_address(ppu, addr);
     uint8_t res = 0;
     if (addr >= 0x3f00) { // $3F00 - $3FFF, palette reads are most common
         unsigned palette_ix = g_palette_addr_map[addr & 0x1f];
@@ -1432,9 +1254,10 @@ static uint8_t ppu_read8(ppu_t *ppu, uint16_t addr) {
 
 static void ppu_write8(ppu_t *ppu, uint16_t addr, uint8_t val) {
     addr = addr & 0x3fff;
+    if (addr < 0x3f00) mapper_ppu_address(ppu, addr);
     if (addr >= 0x3f00) { // $3F00 - $3FFF
         int palette_ix = g_palette_addr_map[addr & 0x1f];
-        ppu->palette[palette_ix] = val;
+        ppu->palette[palette_ix] = val & 63;
     } else if (addr < 0x2000) { // $0000 - $1FFF
         mapper_write(ppu->agnes, addr, val);
     } else { // $2000 - $3EFF
@@ -1812,6 +1635,19 @@ uint8_t instruction_get_size(addr_mode_t mode) {
     }
 }
 
+static uint8_t rmw_read(cpu_t *cpu, uint16_t addr) {
+    uint8_t old = cpu_read8(cpu, addr);
+    if (addr >= 0x2000)
+        cpu_write8(cpu, addr, old);
+    return old;
+}
+
+static void rmw_write(cpu_t *cpu, uint16_t addr, uint8_t val) {
+    if (addr >= 0x8000 && cpu->agnes->gamepack.cart.mapper == 1 && !(val & 0x80))
+        return;
+    cpu_write8(cpu, addr, val);
+}
+
 static int op_adc(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
     uint8_t old_acc = cpu->acc;
     uint8_t val = cpu_read8(cpu, addr);
@@ -1836,10 +1672,10 @@ static int op_asl(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
         cpu->acc = cpu->acc << 1;
         cpu_update_zn_flags(cpu, cpu->acc);
     } else {
-        uint8_t val = cpu_read8(cpu, addr);
+        uint8_t val = rmw_read(cpu, addr);
         cpu->flag_carry = AGNES_GET_BIT(val, 7);
         val = val << 1;
-        cpu_write8(cpu, addr, val);
+        rmw_write(cpu, addr, val);
         cpu_update_zn_flags(cpu, val);
     }
     return 0;
@@ -1937,8 +1773,8 @@ static int op_cpy(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
 }
 
 static int op_dec(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
-    uint8_t val = cpu_read8(cpu, addr);
-    cpu_write8(cpu, addr, val - 1);
+    uint8_t val = rmw_read(cpu, addr);
+    rmw_write(cpu, addr, val - 1);
     cpu_update_zn_flags(cpu, val - 1);
     return 0;
 }
@@ -1963,8 +1799,8 @@ static int op_eor(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
 }
 
 static int op_inc(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
-    uint8_t val = cpu_read8(cpu, addr);
-    cpu_write8(cpu, addr, val + 1);
+    uint8_t val = rmw_read(cpu, addr);
+    rmw_write(cpu, addr, val + 1);
     cpu_update_zn_flags(cpu, val + 1);
     return 0;
 }
@@ -2019,10 +1855,10 @@ static int op_lsr(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
         cpu->acc = cpu->acc >> 1;
         cpu_update_zn_flags(cpu, cpu->acc);
     } else {
-        uint8_t val = cpu_read8(cpu, addr);
+        uint8_t val = rmw_read(cpu, addr);
         cpu->flag_carry = AGNES_GET_BIT(val, 0);
         val = val >> 1;
-        cpu_write8(cpu, addr, val);
+        rmw_write(cpu, addr, val);
         cpu_update_zn_flags(cpu, val);
     }
     return 0;
@@ -2069,10 +1905,10 @@ static int op_rol(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
         cpu->acc = (cpu->acc << 1) | old_carry;
         cpu_update_zn_flags(cpu, cpu->acc);
     } else {
-        uint8_t val = cpu_read8(cpu, addr);
+        uint8_t val = rmw_read(cpu, addr);
         cpu->flag_carry = AGNES_GET_BIT(val, 7);
         val = (val << 1) | old_carry;
-        cpu_write8(cpu, addr, val);
+        rmw_write(cpu, addr, val);
         cpu_update_zn_flags(cpu, val);
     }
     return 0;
@@ -2085,10 +1921,10 @@ static int op_ror(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
         cpu->acc = (cpu->acc >> 1) | (old_carry << 7);
         cpu_update_zn_flags(cpu, cpu->acc);
     } else {
-        uint8_t val = cpu_read8(cpu, addr);
+        uint8_t val = rmw_read(cpu, addr);
         cpu->flag_carry = AGNES_GET_BIT(val, 0);
         val = (val >> 1) | (old_carry << 7);
-        cpu_write8(cpu, addr, val);
+        rmw_write(cpu, addr, val);
         cpu_update_zn_flags(cpu, val);
     }
     return 0;
@@ -2189,423 +2025,177 @@ static int take_branch(cpu_t *cpu, uint16_t addr) {
 }
 //FILE_END
 //FILE_START:mapper.c
-#ifndef AGNES_AMALGAMATED
-#include "mapper0.h"
-
-#include "agnes_types.h"
-
-#include "mapper0.h"
-#include "mapper1.h"
-#include "mapper2.h"
-#include "mapper4.h"
-#endif
-
-bool mapper_init(agnes_t *agnes) {
-    switch (agnes->gamepack.mapper) {
-        case 3: case 0: mapper0_init(&agnes->mapper.m0, agnes); return true;
-        case 1: mapper1_init(&agnes->mapper.m1, agnes); return true;
-        case 2: mapper2_init(&agnes->mapper.m2, agnes); return true;
-        case 4: mapper4_init(&agnes->mapper.m4, agnes); return true;
-        default: return false;
+// HOS FC R1. Decode cartridge registers once per write, never index with an unchecked bank.
+// PRG windows are 8 KiB, CHR windows are 1 KiB (including banked CHR RAM).
+static void map_banks(agnes_t *a) {
+    mapper_t *m = &a->mapper;
+    const hos_cart *cart = &a->gamepack.cart;
+    const unsigned last = cart->prg16 * 2 - 1;
+    const unsigned mask = (cart->chr8 ? cart->chr8 : 1) * 8 - 1;
+    unsigned prg[4] = {0, 1, 2, 3};
+    unsigned chr[8] = {0, 1, 2, 3, 4, 5, 6, 7};
+    switch (cart->mapper) {
+    case 0: break;
+    case 1: {
+        const unsigned mode = (m->control >> 2) & 3;
+        unsigned bank = (m->bank & 15) * 2;
+        prg[0] = mode < 2 ? bank & ~3u : mode == 2 ? 0 : bank;
+        prg[2] = mode < 2 ? prg[0] + 2 : mode == 2 ? bank : last - 1;
+        prg[1] = prg[0] + 1;
+        prg[3] = prg[2] + 1;
+        for (int i = 0; i < 8; i++)
+            chr[i] = (m->control & 16) ? m->regs[i >> 2] * 4 + (i & 3)
+                                       : (m->regs[0] & 30) * 4 + i;
+        a->mirroring_mode = (mirroring_mode_t[]){
+            MIRRORING_MODE_SINGLE_LOWER, MIRRORING_MODE_SINGLE_UPPER,
+            MIRRORING_MODE_VERTICAL, MIRRORING_MODE_HORIZONTAL}[m->control & 3];
+        break;
     }
-}
-
-uint8_t mapper_read(agnes_t *agnes, uint16_t addr) {
-    switch (agnes->gamepack.mapper) {
-        case 3: case 0: return mapper0_read(&agnes->mapper.m0, addr);
-        case 1: return mapper1_read(&agnes->mapper.m1, addr);
-        case 2: return mapper2_read(&agnes->mapper.m2, addr);
-        case 4: return mapper4_read(&agnes->mapper.m4, addr);
-        default: return 0;
+    case 2:
+        prg[0] = m->bank * 2;
+        prg[1] = prg[0] + 1;
+        prg[2] = last - 1;
+        prg[3] = last;
+        break;
+    case 3: // CNROM, fixed PRG and a single switchable 8 KiB pattern window
+        for (int i = 0; i < 8; i++)
+            chr[i] += m->bank * 8;
+        break;
+    case 4: {
+        unsigned inv = (m->control & 0x80) ? 4 : 0;
+        for (unsigned i = 0; i < 4; i++) {
+            chr[i ^ inv] = (m->regs[i >> 1] & 0xfe) | (i & 1);
+            chr[(4 + i) ^ inv] = m->regs[2 + i];
+        }
+        unsigned swap = (m->control & 0x40) ? 2 : 0;
+        prg[swap] = m->regs[6] & 63;
+        prg[1] = m->regs[7] & 63;
+        prg[2 ^ swap] = last - 1;
+        prg[3] = last;
+        break;
     }
-}
-
-void mapper_write(agnes_t *agnes, uint16_t addr, uint8_t val) {
-    switch (agnes->gamepack.mapper) {
-        case 3: case 0: mapper0_write(&agnes->mapper.m0, addr, val); break;
-        case 1: mapper1_write(&agnes->mapper.m1, addr, val); break;
-        case 2: mapper2_write(&agnes->mapper.m2, addr, val); break;
-        case 4: mapper4_write(&agnes->mapper.m4, addr, val); break;
     }
+    for (unsigned i = 0; i < 4; i++)
+        m->prg[i] = cart->prg_start + ((prg[i] & last) << 13);
+    for (unsigned i = 0; i < 8; i++)
+        m->chr[i] = (chr[i] & mask) << 10;
 }
 
-void mapper_pa12_rising_edge(agnes_t *agnes) {
-    switch (agnes->gamepack.mapper) {
-        case 4: mapper4_pa12_rising_edge(&agnes->mapper.m4); break;
+static void mapper_init(agnes_t *a) {
+    const hos_cart *cart = &a->gamepack.cart;
+    mapper_t *m = &a->mapper;
+    a->mirroring_mode = (cart->flags & 8) ? MIRRORING_MODE_FOUR_SCREEN :
+                         (cart->flags & 1) ? MIRRORING_MODE_VERTICAL : MIRRORING_MODE_HORIZONTAL;
+    m->ram_control = 0x80;
+    if (cart->flags & 4)
+        memcpy(m->prg_ram + 0x1000, a->gamepack.data + 16, 512);
+    if (cart->mapper == 1)
+        m->control = 0x0c;
+    if (cart->mapper == 4) {
+        const uint8_t init[] = {0, 2, 4, 5, 6, 7, 0, 1};
+        memcpy(m->regs, init, sizeof(init));
     }
-}
-//FILE_END
-//FILE_START:mapper0.c
-#ifndef AGNES_AMALGAMATED
-#include "mapper0.h"
-
-#include "agnes_types.h"
-#endif
-
-void mapper0_init(mapper0_t *mapper, agnes_t *agnes) {
-    mapper->agnes = agnes;
-
-    mapper->prg_bank_offsets[0] = 0;
-    mapper->prg_bank_offsets[1] = agnes->gamepack.prg_rom_banks_count > 1 ? (16 * 1024) : 0;
-    mapper->use_chr_ram = agnes->gamepack.chr_rom_banks_count == 0;
+    map_banks(a);
 }
 
-uint8_t mapper0_read(mapper0_t *mapper, uint16_t addr) {
-    uint8_t res = 0;
+static uint8_t mapper_read(agnes_t *a, uint16_t addr) {
+    mapper_t *m = &a->mapper;
+    const gamepack_t *g = &a->gamepack;
+    if (addr >= 0x8000)
+        return g->data[m->prg[(addr >> 13) & 3] + (addr & 0x1fff)];
     if (addr < 0x2000) {
-        if (mapper->use_chr_ram) {
-            res = mapper->chr_ram[addr];
-        } else {
-            res = mapper->agnes->gamepack.data[mapper->agnes->gamepack.chr_rom_offset + mapper->chr_offset + addr];
-        }
-    } else if (addr >= 0x8000) {
-        int bank = addr >> 14 & 0x1;
-        unsigned bank_offset = mapper->prg_bank_offsets[bank];
-        unsigned addr_offset = addr & 0x3fff;
-        unsigned offset = mapper->agnes->gamepack.prg_rom_offset + bank_offset + addr_offset;
-        res = mapper->agnes->gamepack.data[offset];
+        unsigned offset = m->chr[addr >> 10] + (addr & 1023);
+        return g->cart.chr8 ? g->data[g->cart.chr_start + offset] : m->chr_ram[offset];
     }
-    return res;
+    if (addr >= 0x6000 && g->cart.ram && (m->ram_control & 0x80))
+        return m->prg_ram[addr & 0x1fff];
+    return 0; // CPU open bus approximation
 }
 
-void mapper0_write(mapper0_t *mapper, uint16_t addr, uint8_t val) {
-    if (addr >= 0x8000 && mapper->agnes->gamepack.mapper == 3 && !mapper->use_chr_ram)
-        mapper->chr_offset = (val % mapper->agnes->gamepack.chr_rom_banks_count) * 8192;
-    if (mapper->use_chr_ram && addr < 0x2000) {
-        mapper->chr_ram[addr] = val;
-    }
-}
-//FILE_END
-//FILE_START:mapper1.c
-#ifndef AGNES_AMALGAMATED
-#include "mapper1.h"
-
-#include "agnes_types.h"
-#endif
-
-static void mapper1_write_control(mapper1_t *mapper, uint8_t val);
-static void mapper1_set_offsets(mapper1_t *mapper);
-
-void mapper1_init(mapper1_t *mapper, agnes_t *agnes) {
-    mapper->agnes = agnes;
-
-    mapper->shift = 0;
-    mapper->shift_count = 0;
-    mapper->control = 0;
-    mapper->prg_mode = 3;
-    mapper->chr_mode = 0;
-    mapper->chr_banks[0] = 0;
-    mapper->chr_banks[1] = 0;
-    mapper->prg_bank = 0;
-    mapper->use_chr_ram = agnes->gamepack.chr_rom_banks_count == 0;
-
-    mapper1_set_offsets(mapper);
-}
-
-uint8_t mapper1_read(mapper1_t *mapper, uint16_t addr) {
-
-    uint8_t res = 0;
-    if (addr < 0x2000) {
-        if (mapper->use_chr_ram) {
-            res = mapper->chr_ram[addr];
-        } else {
-            unsigned bank = (addr >> 12) & 0x1;
-            unsigned bank_offset = mapper->chr_bank_offsets[bank];
-            unsigned addr_offset = addr & 0xfff;
-            unsigned offset = mapper->agnes->gamepack.chr_rom_offset + bank_offset + addr_offset;
-            res = mapper->agnes->gamepack.data[offset];
-        }
-    } else if (addr >= 0x6000 && addr < 0x8000) {
-        res = mapper->prg_ram[addr - 0x6000];
-    } else if (addr >= 0x8000) {
-        int bank = (addr >> 14) & 0x1;
-        unsigned bank_offset = mapper->prg_bank_offsets[bank];
-        unsigned addr_offset = addr & 0x3fff;
-        unsigned offset = mapper->agnes->gamepack.prg_rom_offset + bank_offset + addr_offset;
-        res = mapper->agnes->gamepack.data[offset];
-    }
-    return res;
-}
-
-void mapper1_write(mapper1_t *mapper, uint16_t addr, uint8_t val) {
-
-    if (addr < 0x2000) {
-        if (mapper->use_chr_ram) {
-            mapper->chr_ram[addr] = val;
-        }
-    } else if (addr >= 0x6000 && addr < 0x8000) {
-        mapper->prg_ram[addr - 0x6000] = val;
-    } else if (addr >= 0x8000) {
-        if (AGNES_GET_BIT(val, 7)) {
-            mapper->shift = 0;
-            mapper->shift_count = 0;
-            mapper1_write_control(mapper,  mapper->control | 0x0c);
-            mapper1_set_offsets(mapper);
-        } else {
-            mapper->shift >>= 1;
-            mapper->shift = mapper->shift | ((val & 0x1) << 4);
-            mapper->shift_count++;
-            if (mapper->shift_count == 5) {
-                uint8_t shift_val = mapper->shift & 0x1f;
-                mapper->shift = 0;
-                mapper->shift_count = 0;
-                uint8_t reg = (addr >> 13) & 0x3; // bits 13 and 14 select register
-                switch (reg) {
-                    case 0: mapper1_write_control(mapper, shift_val); break;
-                    case 1: mapper->chr_banks[0] = shift_val; break;
-                    case 2: mapper->chr_banks[1] = shift_val; break;
-                    case 3: mapper->prg_bank = shift_val & 0xf; break;
-                }
-                mapper1_set_offsets(mapper);
-            }
-        }
-    }
-}
-
-static void mapper1_write_control(mapper1_t *mapper, uint8_t val) {
-    mapper->control = val;
-    switch (val & 0x3) {
-        case 0: mapper->agnes->mirroring_mode = MIRRORING_MODE_SINGLE_LOWER; break;
-        case 1: mapper->agnes->mirroring_mode = MIRRORING_MODE_SINGLE_UPPER; break;
-        case 2: mapper->agnes->mirroring_mode = MIRRORING_MODE_VERTICAL; break;
-        case 3: mapper->agnes->mirroring_mode = MIRRORING_MODE_HORIZONTAL; break;
-    }
-    mapper->prg_mode = (val >> 2) & 0x3;
-    mapper->chr_mode = (val >> 4) & 0x1;
-}
-
-static void mapper1_set_offsets(mapper1_t *mapper) {
-    switch (mapper->chr_mode) {
-        case 0: {
-            mapper->chr_bank_offsets[0] = (mapper->chr_banks[0] & 0xfe) * (4 * 1024);
-            mapper->chr_bank_offsets[1] = (mapper->chr_banks[0] & 0xfe) * (4 * 1024) + (4 * 1024);
-            break;
-        }
-        case 1: {
-            mapper->chr_bank_offsets[0] = mapper->chr_banks[0] * (4 * 1024);
-            mapper->chr_bank_offsets[1] = mapper->chr_banks[1] * (4 * 1024);
-            break;
-        }
-    }
-
-    switch (mapper->prg_mode) {
-        case 0: case 1: {
-            mapper->prg_bank_offsets[0] = (mapper->prg_bank & 0xe) * (16 * 1024);
-            mapper->prg_bank_offsets[1] = (mapper->prg_bank & 0xe) * (16 * 1024) + (16 * 1024);
-            break;
-        }
-        case 2: {
-            mapper->prg_bank_offsets[0] = 0;
-            mapper->prg_bank_offsets[1] = mapper->prg_bank * (16 * 1024);
-            break;
-        }
-        case 3: {
-            mapper->prg_bank_offsets[0] = mapper->prg_bank * (16 * 1024);
-            mapper->prg_bank_offsets[1] = (mapper->agnes->gamepack.prg_rom_banks_count - 1) * (16 * 1024);
-            break;
-        }
-    }
-    for (int i = 0; i < 2; ++i) {
-        mapper->prg_bank_offsets[i] %= mapper->agnes->gamepack.prg_rom_banks_count * 16384;
-        if (!mapper->use_chr_ram)
-            mapper->chr_bank_offsets[i] %= mapper->agnes->gamepack.chr_rom_banks_count * 8192;
-    }
-}
-//FILE_END
-//FILE_START:mapper2.c
-#ifndef AGNES_AMALGAMATED
-#include "mapper2.h"
-#include "agnes_types.h"
-#endif
-
-void mapper2_init(mapper2_t *mapper, agnes_t *agnes) {
-    mapper->agnes = agnes;
-    mapper->prg_bank_offsets[0] = 0;
-    mapper->prg_bank_offsets[1] = (agnes->gamepack.prg_rom_banks_count - 1) * (16 * 1024);
-}
-
-uint8_t mapper2_read(mapper2_t *mapper, uint16_t addr) {
-    uint8_t res = 0;
-    if (addr < 0x2000) {
-        res = mapper->chr_ram[addr];
-    } else if (addr >= 0x8000) {
-        int bank = (addr >> 14) & 0x1;
-        unsigned bank_offset = mapper->prg_bank_offsets[bank];
-        unsigned addr_offset = addr & 0x3fff;
-        unsigned offset = mapper->agnes->gamepack.prg_rom_offset + bank_offset + addr_offset;
-        res = mapper->agnes->gamepack.data[offset];
-    }
-    return res;
-}
-
-void mapper2_write(mapper2_t *mapper, uint16_t addr, uint8_t val) {
-    if (addr < 0x2000) {
-        mapper->chr_ram[addr] = val;
-    } else if (addr >= 0x8000) {
-        int bank = val % (mapper->agnes->gamepack.prg_rom_banks_count);
-        mapper->prg_bank_offsets[0] = bank * (16 * 1024);
-    }
-}
-//FILE_END
-//FILE_START:mapper4.c
-#ifndef AGNES_AMALGAMATED
-#include "mapper4.h"
-
-#include "agnes_types.h"
-#include "cpu.h"
-#endif
-
-static void mapper4_write_register(mapper4_t *mapper, uint16_t addr, uint8_t val);
-static void mapper4_set_offsets(mapper4_t *mapper);
-
-void mapper4_init(mapper4_t *mapper, agnes_t *agnes) {
-    mapper->agnes = agnes;
-
-    mapper->prg_mode = 0;
-    mapper->chr_mode = 0;
-    mapper->irq_enabled = false;
-    mapper->reg_ix = 0;
-
-    mapper->regs[0] = 0;
-    mapper->regs[1] = 2;
-    mapper->regs[2] = 4;
-    mapper->regs[3] = 5;
-    mapper->regs[4] = 6;
-    mapper->regs[5] = 7;
-    mapper->regs[6] = 0;
-    mapper->regs[7] = 1;
-
-    mapper->counter = 0;
-    mapper->counter_reload = 0;
-    mapper->use_chr_ram = agnes->gamepack.chr_rom_banks_count == 0;
-
-    mapper4_set_offsets(mapper);
-}
-
-void mapper4_pa12_rising_edge(mapper4_t *mapper) {
-    if (mapper->counter == 0) {
-        mapper->counter = mapper->counter_reload;
+static void mmc1_write(agnes_t *a, uint16_t addr, uint8_t val) {
+    mapper_t *m = &a->mapper;
+    if (val & 0x80) {
+        m->shift = m->bits = 0;
+        m->control |= 0x0c;
     } else {
-        mapper->counter--;
-        if (mapper->counter == 0 && mapper->irq_enabled) {
-            cpu_trigger_irq(&mapper->agnes->cpu);
+        m->shift |= (val & 1) << m->bits;
+        if (++m->bits < 5)
+            return;
+        switch ((addr >> 13) & 3) {
+        case 0: m->control = m->shift; break;
+        case 1: m->regs[0] = m->shift; break;
+        case 2: m->regs[1] = m->shift; break;
+        case 3:
+            m->bank = m->shift;
+            m->ram_control = (m->bank & 16) ? 0 : 0x80;
+            break;
         }
+        m->shift = m->bits = 0;
+    }
+    map_banks(a);
+}
+
+static void mmc3_write(agnes_t *a, uint16_t addr, uint8_t val) {
+    mapper_t *m = &a->mapper;
+    switch (addr & 0xe001) {
+    case 0x8000: m->control = val; map_banks(a); break;
+    case 0x8001: m->regs[m->control & 7] = val; map_banks(a); break;
+    case 0xa000:
+        if (!(a->gamepack.cart.flags & 8))
+            a->mirroring_mode = (val & 1) ? MIRRORING_MODE_HORIZONTAL : MIRRORING_MODE_VERTICAL;
+        break;
+    case 0xa001: m->ram_control = val & 0xc0; break;
+    case 0xc000: m->latch = val; break;
+    case 0xc001: m->reload = true; break;
+    case 0xe000: m->irq_enabled = m->irq_pending = false; break;
+    case 0xe001: m->irq_enabled = true; break;
     }
 }
 
-uint8_t mapper4_read(mapper4_t *mapper, uint16_t addr) {
-    uint8_t res = 0;
+static void mapper_write(agnes_t *a, uint16_t addr, uint8_t val) {
+    mapper_t *m = &a->mapper;
+    const hos_cart *cart = &a->gamepack.cart;
     if (addr < 0x2000) {
-        int bank = (addr >> 10) & 0x7;
-        unsigned bank_offset = mapper->chr_bank_offsets[bank];
-        unsigned addr_offset = addr & 0x3ff;
-        unsigned offset = bank_offset + addr_offset;
-        if (mapper->use_chr_ram) {
-            offset = offset & ((8 * 1024) - 1);
-            res = mapper->chr_ram[offset];
-        } else {
-            unsigned chr_rom_size = (mapper->agnes->gamepack.chr_rom_banks_count * 8 * 1024);
-            offset = offset % chr_rom_size;
-            res = mapper->agnes->gamepack.data[mapper->agnes->gamepack.chr_rom_offset + offset];
+        if (!cart->chr8)
+            m->chr_ram[m->chr[addr >> 10] + (addr & 1023)] = val;
+    } else if (addr < 0x8000) {
+        if (addr >= 0x6000 && cart->ram && m->ram_control == 0x80)
+            m->prg_ram[addr & 0x1fff] = val;
+    } else {
+        switch (cart->mapper) {
+        case 0: break; // NROM has no register
+        case 1: mmc1_write(a, addr, val); break;
+        case 2: // UxROM and CNROM submapper 1 are conflict-free
+        case 3:
+            m->bank = cart->submapper == 1 ? val : val & mapper_read(a, addr);
+            map_banks(a);
+            break;
+        case 4: mmc3_write(a, addr, val); break;
         }
-    } else if (addr >= 0x6000 && addr < 0x8000) {
-        return mapper->prg_ram[addr - 0x6000];
-    } else if (addr >= 0x8000) {
-        int bank = (addr >> 13) & 0x3;
-        unsigned bank_offset = mapper->prg_bank_offsets[bank];
-        unsigned addr_offset = addr & 0x1fff;
-        unsigned offset = mapper->agnes->gamepack.prg_rom_offset + bank_offset + addr_offset;
-        res = mapper->agnes->gamepack.data[offset];
-    }
-    return res;
-}
-
-void mapper4_write(mapper4_t *mapper, uint16_t addr, uint8_t val) {
-    if (addr < 0x2000 && mapper->use_chr_ram) {
-        int bank = (addr >> 10) & 0x7;
-        unsigned bank_offset = mapper->chr_bank_offsets[bank];
-        unsigned addr_offset = addr & 0x3ff;
-        unsigned full_offset = (bank_offset + addr_offset) & ((8 * 1024) - 1);
-        mapper->chr_ram[full_offset] = val;
-    } else if (addr >= 0x6000 && addr < 0x8000) {
-         mapper->prg_ram[addr - 0x6000] = val;
-    } else if (addr >= 0x8000) {
-        mapper4_write_register(mapper, addr, val);
     }
 }
 
-static void mapper4_write_register(mapper4_t *mapper, uint16_t addr, uint8_t val) {
-    bool addr_odd = addr & 0x1;
-    bool addr_even = !addr_odd;
-    if (addr <= 0x9ffe && addr_even) { // Bank select ($8000-$9FFE, even)
-        mapper->reg_ix = val & 0x7;
-        mapper->prg_mode = (val >> 6) & 0x1;
-        mapper->chr_mode = (val >> 7) & 0x1;
-        mapper4_set_offsets(mapper);
-    } else if (addr <= 0x9fff && addr_odd) { // Bank data ($8001-$9FFF, odd)
-        mapper->regs[mapper->reg_ix] = val;
-        mapper4_set_offsets(mapper);
-    } else if (addr <= 0xbffe && addr_even) { // Mirroring ($A000-$BFFE, even)
-        if (mapper->agnes->mirroring_mode != MIRRORING_MODE_FOUR_SCREEN) {
-            mapper->agnes->mirroring_mode = (val & 0x1) ? MIRRORING_MODE_HORIZONTAL : MIRRORING_MODE_VERTICAL;
-        }
-    } else if (addr <= 0xbfff && addr_odd) { // PRG RAM protect ($A001-$BFFF, odd)
-        // probably not required (according to https://wiki.nesdev.com/w/index.php/MMC3)
-    } else if (addr <= 0xdffe && addr_even) { // IRQ latch ($C000-$DFFE, even)
-        mapper->counter_reload = val;
-    } else if (addr <= 0xdfff && addr_odd) { // IRQ reload ($C001-$DFFF, odd)
-        mapper->counter = 0;
-    } else if (addr <= 0xfffe && addr_even) { // IRQ disable ($E000-$FFFE, even)
-        mapper->irq_enabled = false;
-    } else if (addr_odd) { // IRQ enable ($E001-$FFFF, odd)
-        mapper->irq_enabled = true;
+// MMC3B/C: qualify A12 against three CPU clock edges. Palette lookups are internal.
+static void mapper_ppu_address(ppu_t *ppu, uint16_t addr) {
+    agnes_t *a = ppu->agnes;
+    if (a->gamepack.cart.mapper != 4)
+        return;
+    mapper_t *m = &a->mapper;
+    bool high = (addr & 0x1000) != 0;
+    if (high == m->a12)
+        return;
+    m->a12 = high;
+    if (!high) {
+        m->low_since = ppu->m2;
+    } else if ((uint32_t)(ppu->m2 - m->low_since) >= 3) {
+        if (!m->counter || m->reload)
+            m->counter = m->latch;
+        else
+            --m->counter;
+        m->reload = false;
+        if (!m->counter && m->irq_enabled)
+            m->irq_pending = true;
     }
-}
-
-static void mapper4_set_offsets(mapper4_t *mapper) {
-    switch (mapper->chr_mode) {
-        case 0: { // R0_1, R0_2, R1_1, R1_2, R2, R3, R4, R5
-            mapper->chr_bank_offsets[0] = (mapper->regs[0] & 0xfe) * 1024;
-            mapper->chr_bank_offsets[1] = (mapper->regs[0] & 0xfe) * 1024 + 1024;
-            mapper->chr_bank_offsets[2] = (mapper->regs[1] & 0xfe) * 1024;
-            mapper->chr_bank_offsets[3] = (mapper->regs[1] & 0xfe) * 1024 + 1024;
-            mapper->chr_bank_offsets[4] = mapper->regs[2] * 1024;
-            mapper->chr_bank_offsets[5] = mapper->regs[3] * 1024;
-            mapper->chr_bank_offsets[6] = mapper->regs[4] * 1024;
-            mapper->chr_bank_offsets[7] = mapper->regs[5] * 1024;
-            break;
-        }
-        case 1: { // R2, R3, R4, R5, R0_1, R0_2, R1_1, R1_2
-            mapper->chr_bank_offsets[0] = mapper->regs[2] * 1024;
-            mapper->chr_bank_offsets[1] = mapper->regs[3] * 1024;
-            mapper->chr_bank_offsets[2] = mapper->regs[4] * 1024;
-            mapper->chr_bank_offsets[3] = mapper->regs[5] * 1024;
-            mapper->chr_bank_offsets[4] = (mapper->regs[0] & 0xfe) * 1024;
-            mapper->chr_bank_offsets[5] = (mapper->regs[0] & 0xfe) * 1024 + 1024;
-            mapper->chr_bank_offsets[6] = (mapper->regs[1] & 0xfe) * 1024;
-            mapper->chr_bank_offsets[7] = (mapper->regs[1] & 0xfe) * 1024 + 1024;
-            break;
-        }
-    }
-
-    switch (mapper->prg_mode) {
-        case 0: { // R6, R7, -2, -1
-            mapper->prg_bank_offsets[0] = mapper->regs[6] * (8 * 1024);
-            mapper->prg_bank_offsets[1] = mapper->regs[7] * (8 * 1024);
-            mapper->prg_bank_offsets[2] = (mapper->agnes->gamepack.prg_rom_banks_count - 1) * (16 * 1024);
-            mapper->prg_bank_offsets[3] = (mapper->agnes->gamepack.prg_rom_banks_count - 1) * (16 * 1024) + (8 * 1024);
-            break;
-        }
-        case 1: { // -2, R7, R6, -1
-            mapper->prg_bank_offsets[0] = (mapper->agnes->gamepack.prg_rom_banks_count - 1) * (16 * 1024);
-            mapper->prg_bank_offsets[1] = mapper->regs[7] * (8 * 1024);
-            mapper->prg_bank_offsets[2] = mapper->regs[6] * (8 * 1024);
-            mapper->prg_bank_offsets[3] = (mapper->agnes->gamepack.prg_rom_banks_count - 1) * (16 * 1024) + (8 * 1024);
-            break;
-        }
-    }
-    for (int i = 0; i < 4; ++i)
-        mapper->prg_bank_offsets[i] %= mapper->agnes->gamepack.prg_rom_banks_count * 16384;
 }
 //FILE_END
 const uint8_t *agnes_indices(const agnes_t *a) { return a->ppu.screen_buffer; }

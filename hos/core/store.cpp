@@ -1,18 +1,12 @@
 #include "core/store.hpp"
+#include "nes/identity.h"
 #include <cstdio>
 #include <cstring>
 #include <memory>
 #include <new>
 namespace hos {
 uint32_t crc(const void *buf, size_t size) {
-    uint32_t c = ~0u;
-    auto p = static_cast<const uint8_t *>(buf);
-    while (size--) {
-        c ^= *p++;
-        for (int bit = 0; bit < 8; bit++)
-            c = (c >> 1) ^ (0xedb88320u & -(c & 1));
-    }
-    return ~c;
+    return hos_crc32(buf, size);
 }
 namespace {
 struct Header {
@@ -82,7 +76,10 @@ bool transferSave(Hal &hal, int key, size_t n, bool writing, SaveCodec codec) {
     if (!j.scan(nullptr))
         return false;
     Header h;
-    return j.readSlot(j.current, h) && h.seq == j.seq && codec(j.buf.get() + sizeof h, false);
+    if (j.readSlot(j.current, h) && h.seq == j.seq && codec(j.buf.get() + sizeof h, false))
+        return true;
+    // A newer intact record may belong to a different ROM or state format.
+    return j.readSlot(j.current ^ 1, h) && codec(j.buf.get() + sizeof h, false);
 }
 bool readSave(Hal &h, int k, void *out, size_t n) {
     return Journal(h, k, n).scan(out);

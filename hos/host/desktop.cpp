@@ -1,4 +1,5 @@
 #include "host/desktop.hpp"
+#include "nes/cartridge.h"
 #include <algorithm>
 #include <fstream>
 #include <stdexcept>
@@ -153,8 +154,19 @@ Rom Desktop::rom(int i) {
     std::ifstream f(paths[i], std::ios::binary | std::ios::ate);
     if (!f || f.tellg() < 16 || f.tellg() > 4 * 1024 * 1024)
         return {};
-    image.resize(f.tellg());
-    if (!f.seekg(0).read(reinterpret_cast<char *>(image.data()), image.size()))
+    auto n = size_t(f.tellg());
+    uint8_t header[16];
+    hos_cart cart{};
+    if (!f.seekg(0).read(reinterpret_cast<char *>(header), sizeof header))
+        return {};
+    auto result = cart_header(header, sizeof header, &cart);
+    if (result != CART_OK || n != cart.size) {
+        SDL_Log("FC: %s", cart_reason(result == CART_OK ? CART_LENGTH : result));
+        return {};
+    }
+    image.resize(n);
+    std::copy_n(header, 16, image.data());
+    if (!f.read(reinterpret_cast<char *>(image.data() + 16), n - 16))
         return {};
     return {image.data(), image.size()};
 }
