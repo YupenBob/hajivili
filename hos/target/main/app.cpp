@@ -39,7 +39,7 @@ void scanTask(void *) {
 void renderTask(void *) {
     Renderer render;
     ESP_ERROR_CHECK(esp_task_wdt_add(nullptr));
-    unsigned frames = 0;
+    unsigned frames = 0, transfers = 0;
     uint64_t total = 0, previous = hw.micros();
     for (;;) {
         ESP_ERROR_CHECK(esp_task_wdt_reset());
@@ -49,16 +49,17 @@ void renderTask(void *) {
         auto now = hw.micros();
         if (!frames)
             ESP_LOGI("LCD", "first completed us=%llu", now);
-        if (pendingEdge)
+        if (pendingEdge && px)
             ESP_LOGI("LCD", "button sample to DMA completion us=%llu", now - pendingEdge);
         xSemaphoreGive(empty);
         total += px;
+        transfers += px != 0;
         if (++frames % 120 == 0) {
-            ESP_LOGI("LCD", "120 presentations us=%llu pixels=%llu min_heap=%lu stack=%u", now - previous,
-                     total, (unsigned long)esp_get_minimum_free_heap_size(),
+            ESP_LOGI("LCD", "120 presentations us=%llu DMA frames=%u pixels=%llu min_heap=%lu stack=%u",
+                     now - previous, transfers, total, (unsigned long)esp_get_minimum_free_heap_size(),
                      unsigned(uxTaskGetStackHighWaterMark(nullptr)));
             previous = now;
-            total = 0;
+            total = transfers = 0;
         }
         vTaskDelay(1);
     }
@@ -67,7 +68,8 @@ void gameTask(void *) {
     Runtime rt(hw);
     ESP_ERROR_CHECK(esp_task_wdt_add(nullptr));
     uint64_t deadline = hw.micros(), lastEdge = 0;
-    unsigned missed = 0, steps = 0;
+    unsigned missed = 0, steps = 0, fcTicks = 0;
+    uint64_t window = deadline, fcTime = 0;
     bool dirty = true;
     for (;;) {
         ESP_ERROR_CHECK(esp_task_wdt_reset());
@@ -81,7 +83,13 @@ void gameTask(void *) {
         portEXIT_CRITICAL(&inputLock);
         auto old = rt.view.scene;
         int toast = rt.view.toast;
+        bool fc = old == Play && rt.view.game.title == FC;
+        auto start = hw.micros();
         rt.tick(keys);
+        if (fc) {
+            ++fcTicks;
+            fcTime += hw.micros() - start;
+        }
         auto &v = rt.view;
         dirty |= keys.repeat || old != v.scene || v.scene == Play || (toast && !v.toast);
         // 队列深度为一。DMA 未完成时继续推进逻辑，下一次只提交最新画面。
@@ -99,9 +107,12 @@ void gameTask(void *) {
         } else if (dirty)
             ++missed;
         if (++steps % 600 == 0) {
-            ESP_LOGI("HOS", "600 ticks skipped snapshots=%u stack=%u", missed,
-                     unsigned(uxTaskGetStackHighWaterMark(nullptr)));
-            missed = 0;
+            auto now = hw.micros();
+            ESP_LOGI(
+                "HOS", "600 ticks us=%llu FC ticks=%u FC compute us=%llu skipped snapshots=%u stack=%u",
+                now - window, fcTicks, fcTime, missed, unsigned(uxTaskGetStackHighWaterMark(nullptr)));
+            window = now;
+            fcTime = fcTicks = missed = 0;
         }
         deadline += 16666 + (steps % 3 != 0);
         auto now = hw.micros();

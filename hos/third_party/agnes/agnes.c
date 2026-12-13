@@ -443,7 +443,9 @@ bool agnes_restore_state(agnes_t *agnes, const agnes_state_t *state) {
         s->mirroring_mode < MIRRORING_MODE_SINGLE_LOWER || s->mirroring_mode > MIRRORING_MODE_FOUR_SCREEN ||
         (unsigned)s->ppu.dot > 340 || (unsigned)s->ppu.scanline > 261 ||
         (unsigned)s->ppu.sprite_ixs_count > 8 || s->ppu.eval_n > 64 || s->ppu.eval_m > 3 || s->ppu.regs.x > 7 ||
-        s->cpu.stall > 514 || s->cpu.interrupt > INTERRUPT_IRQ)
+        s->cpu.stall > 518 || s->cpu.interrupt > INTERRUPT_IRQ ||
+        s->apu.clock > 37281 || s->apu.sample >= 1789773 || s->apu.dmc.bits > 8 ||
+        s->apu.dmc.remaining > 4081 || (s->apu.dmc.remaining && s->apu.dmc.address < 0x8000))
         return false;
     memmove(agnes, state, sizeof(agnes_t));
     agnes->gamepack = pack;
@@ -456,6 +458,12 @@ bool agnes_restore_state(agnes_t *agnes, const agnes_state_t *state) {
 }
 
 static void advance(agnes_t *agnes, int cycles, bool *frame) {
+    // Fetch through the active PRG map. DMA arbitration is instruction-granular.
+    hos_dmc *d = &agnes->apu.dmc;
+    if (d->remaining && !d->full) {
+        apu_dmc_supply(&agnes->apu, mapper_read(agnes, d->address));
+        agnes->cpu.stall += 4;
+    }
     apu_tick(&agnes->apu, cycles);
     agnes->cpu.cycles += cycles;
     while (cycles--) {
@@ -548,7 +556,7 @@ int cpu_tick(cpu_t *cpu, bool *frame) {
     }
 
     if (cpu->interrupt == INTERRPUT_NONE && !cpu->flag_dis_interrupt &&
-        cpu->agnes->mapper.irq_pending)
+        (cpu->agnes->mapper.irq_pending || cpu->agnes->apu.frame_irq || cpu->agnes->apu.dmc.irq))
         cpu->interrupt = INTERRUPT_IRQ;
     if (cpu->interrupt != INTERRPUT_NONE)
         return handle_interrupt(cpu);

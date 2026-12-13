@@ -81,7 +81,7 @@ bool frame(unsigned k, Hal &hal, bool sound) {
 const uint8_t *pixels() {
     return machine ? agnes_indices(machine) : nullptr;
 }
-void draw(Canvas &v, const uint8_t *src) {
+void draw(Canvas &v, const uint8_t *src, int left, int right) {
     static const auto lut = []() {
         struct Palette {
             Pixel values[64];
@@ -95,11 +95,11 @@ void draw(Canvas &v, const uint8_t *src) {
     for (int y = v.top; y < v.top + Stripe; y++) {
         auto row = v.row(y);
         if (y != v.top && y % 4 == 1) {
-            std::memcpy(row, row - W, W * sizeof(Pixel));
+            std::memcpy(row + left, row - W + left, (right - left) * sizeof(Pixel));
             continue;
         }
         auto line = src + (y * 3 / 4) * 256;
-        for (int x = 0; x < W; x++)
+        for (int x = left; x < right; x++)
             row[x] = lut.values[line[scaleX.index[x]] & 63];
     }
 }

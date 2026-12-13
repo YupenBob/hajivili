@@ -34,7 +34,7 @@ class Runtime {
 void drawUI(Canvas &, const View &);
 class Renderer {
     uint32_t hashes[H / Stripe][8]{};
-    bool first = true;
+    bool first = true, indexed = false;
 
   public:
     unsigned render(Hal &, const View &);

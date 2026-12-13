@@ -6,7 +6,7 @@ bool start(Rom);
 bool frame(unsigned input, Hal &, bool sound);
 void stop();
 const uint8_t *pixels();
-void draw(Canvas &, const uint8_t *);
+void draw(Canvas &, const uint8_t *, int left = 0, int right = W);
 bool save(Hal &, int slot);
 bool load(Hal &, int slot);
 } // namespace hos::nes
