@@ -64,13 +64,13 @@ bool start(Rom rom) {
                  cart.submapper, cart.prg16, cart.chr8, (unsigned long)digest);
     return true;
 }
-bool frame(unsigned k, Hal &hal, bool sound) {
+bool frame(unsigned k, Hal &hal, bool sound, bool video) {
     agnes_input_t pad{bool(k & A),  bool(k & B),    bool(k & Y),    bool(k & X),
                       bool(k & Up), bool(k & Down), bool(k & Left), bool(k & Right)};
     if (!machine)
         return false;
     agnes_set_input(machine, &pad, nullptr);
-    if (!agnes_next_frame(machine))
+    if (!(video ? agnes_next_frame(machine) : agnes_skip_frame(machine)))
         return false;
     int16_t samples[512];
     unsigned n = apu_drain(samples);

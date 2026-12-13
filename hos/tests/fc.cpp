@@ -1,5 +1,6 @@
 #include "core/runtime.hpp"
 #include "core/store.hpp"
+#include "hal/spi_stripe.hpp"
 #include "nes/apu.h"
 #include "nes/nes.hpp"
 #include "nes/stream.hpp"
@@ -114,6 +115,15 @@ void replay(int profile, Monitor &hw) {
     nes::stop();
     CHECK(nes::start(hw.rom(profile)) && nes::load(hw, profile));
     CHECK(sequence() == saved && audio == hw.pcmData);
+    CHECK(nes::load(hw, profile));
+    hw.pcmData.clear();
+    for (int j = 0; j < 12; j++) {
+        bool video = j % 4 == 3;
+        CHECK(nes::frame((j & 1) ? A : 0u, hw, true, video));
+        if (video)
+            CHECK(std::equal(nes::pixels(), nes::pixels() + nes::Screen, saved.data() + j * nes::Screen));
+    }
+    CHECK(audio == hw.pcmData);
     CHECK(!nes::load(hw, (profile + 1) % 4));
     hw.fail = true;
     CHECK(!nes::save(hw, profile));
@@ -127,7 +137,8 @@ void replay(int profile, Monitor &hw) {
     CHECK(nes::start(hw.rom(profile)) && nes::load(hw, profile)); // valid but unrelated newer slot
     CHECK(sequence() == saved && audio == hw.pcmData);
     nes::stop();
-    std::printf("PASS save %s 12 frames identical video+PCM, wrong ROM, rollback, failed write\n",
+    std::printf("PASS save %s 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, "
+                "rollback, failed write\n",
                 names[profile]);
 }
 
@@ -167,6 +178,22 @@ void bench(int profile, Monitor &hw) {
                 names[profile], (unsigned long long)compute, (unsigned long long)render, changed, hw.runs,
                 (unsigned long long)bytes);
     nes::stop();
+}
+
+void pack() {
+    std::array<Pixel, W * Stripe> input;
+    for (size_t i = 0; i < input.size(); ++i)
+        input[i] = i * 251;
+    for (int x = 0; x < W; x += 60) {
+        for (int w = 60; w <= W - x; w += 60) {
+            auto stripe = input;
+            packForSpi(stripe.data(), x, w);
+            for (int y = 0; y < Stripe; ++y)
+                for (int i = 0; i < w; ++i)
+                    CHECK(stripe[y * w + i] == __builtin_bswap16(input[y * W + x + i]));
+        }
+    }
+    puts("PASS SPI RGB565 packing, all 36 tile-aligned windows, in-place byte order and stride");
 }
 
 void dirty() {
@@ -275,6 +302,7 @@ int main(int argc, char **argv) {
     std::filesystem::path dir = argv[1];
     std::filesystem::create_directories(dir);
     loader();
+    pack();
     dirty();
     for (int i = 0; i < 4; ++i) {
         Monitor hw;

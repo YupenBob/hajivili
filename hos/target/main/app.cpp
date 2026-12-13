@@ -85,7 +85,10 @@ void gameTask(void *) {
         int toast = rt.view.toast;
         bool fc = old == Play && rt.view.game.title == FC;
         auto start = hw.micros();
-        rt.tick(keys);
+        // Only the game task takes empty. A busy display may finish during this tick,
+        // but a skipped image must never be published as the new frame.
+        bool video = !fc || (keys.hit & Menu) || uxSemaphoreGetCount(empty);
+        rt.tick(keys, video);
         if (fc) {
             ++fcTicks;
             fcTime += hw.micros() - start;
@@ -93,7 +96,7 @@ void gameTask(void *) {
         auto &v = rt.view;
         dirty |= keys.repeat || old != v.scene || v.scene == Play || (toast && !v.toast);
         // 队列深度为一。DMA 未完成时继续推进逻辑，下一次只提交最新画面。
-        if (dirty && xSemaphoreTake(empty, 0)) {
+        if (dirty && video && xSemaphoreTake(empty, 0)) {
             pending = v;
             if (v.scene == Play && v.game.title == FC) {
                 std::memcpy(indexed, v.screen, sizeof indexed);

@@ -217,7 +217,7 @@ static int16_t mix(hos_apu *a) {
             pulse += volume(a, i);
     unsigned noise = a->length[3] && !(a->lfsr & 1) ? volume(a, 3) : 0;
     unsigned tnd = 3 * a->triangle + 2 * noise + a->dmc.level;
-    int value = 3129904u * pulse / (8128 + 100 * pulse) + 5360026u * tnd / (24329 + 100 * tnd);
+    int value = 3129904u * pulse / (8128 + 100 * pulse) + 5362975u * tnd / (24329 + 100 * tnd);
     int centered = value - a->dc / 64;
     a->dc += centered;
     return centered < -32768 ? -32768 : centered > 32767 ? 32767 : centered;

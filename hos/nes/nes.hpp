@@ -3,7 +3,7 @@
 namespace hos::nes {
 constexpr size_t Screen = 256 * 240;
 bool start(Rom);
-bool frame(unsigned input, Hal &, bool sound);
+bool frame(unsigned input, Hal &, bool sound, bool video = true);
 void stop();
 const uint8_t *pixels();
 void draw(Canvas &, const uint8_t *, int left = 0, int right = W);

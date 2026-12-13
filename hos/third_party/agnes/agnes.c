@@ -72,7 +72,7 @@ THE SOFTWARE.
 /************************************ CPU ************************************/
 
 typedef enum {
-    INTERRPUT_NONE = 0,
+    INTERRUPT_NONE = 0,
     INTERRUPT_NMI = 1,
     INTERRUPT_IRQ = 2
 } cpu_interrupt_t;
@@ -90,6 +90,7 @@ typedef struct cpu {
     uint8_t flag_decimal;
     uint8_t flag_overflow;
     uint8_t flag_negative;
+    uint8_t irq_delay;
     uint32_t stall;
     uint64_t cycles;
     cpu_interrupt_t interrupt;
@@ -499,6 +500,14 @@ bool agnes_next_frame(agnes_t *agnes) {
     return true;
 }
 
+bool agnes_skip_frame(agnes_t *a) {
+    uint8_t *screen = a->ppu.screen_buffer;
+    a->ppu.screen_buffer = NULL;
+    bool ok = agnes_next_frame(a);
+    a->ppu.screen_buffer = screen;
+    return ok;
+}
+
 agnes_color_t agnes_get_screen_pixel(const agnes_t *agnes, int x, int y) {
     int ix = (y * AGNES_SCREEN_WIDTH) + x;
     uint8_t color_ix = agnes->ppu.screen_buffer[ix];
@@ -555,10 +564,11 @@ int cpu_tick(cpu_t *cpu, bool *frame) {
         return 1;
     }
 
-    if (cpu->interrupt == INTERRPUT_NONE && !cpu->flag_dis_interrupt &&
+    if (cpu->interrupt == INTERRUPT_NONE && !cpu->flag_dis_interrupt && !cpu->irq_delay &&
         (cpu->agnes->mapper.irq_pending || cpu->agnes->apu.frame_irq || cpu->agnes->apu.dmc.irq))
         cpu->interrupt = INTERRUPT_IRQ;
-    if (cpu->interrupt != INTERRPUT_NONE)
+    cpu->irq_delay = 0;
+    if (cpu->interrupt != INTERRUPT_NONE)
         return handle_interrupt(cpu);
 
     uint8_t opcode = cpu_read8(cpu, cpu->pc);
@@ -767,7 +777,7 @@ static int handle_interrupt(cpu_t *cpu) {
     } else {
         return 0;
     }
-    cpu->interrupt = INTERRPUT_NONE;
+    cpu->interrupt = INTERRUPT_NONE;
     cpu_stack_push16(cpu, cpu->pc);
     uint8_t flags = cpu_get_flags(cpu);
     cpu_stack_push8(cpu, flags | 0x20);
@@ -793,7 +803,7 @@ static bool check_pages_differ(uint16_t a, uint16_t b) {
 #include "mapper.h"
 #endif
 
-static void scanline_visible_pre(ppu_t *ppu, bool *out_new_frame);
+static void scanline_visible_pre(ppu_t *ppu);
 static void inc_hori_v(ppu_t *ppu);
 static void inc_vert_v(ppu_t *ppu);
 static void emit_pixel(ppu_t *ppu);
@@ -851,8 +861,8 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
     bool scanline_post = ppu->scanline == 241;
 
     if (rendering_enabled && (scanline_visible || scanline_pre)) {
-        scanline_visible_pre(ppu, out_new_frame);
-    } else if (scanline_visible && ppu->dot <= 256) {
+        scanline_visible_pre(ppu);
+    } else if (scanline_visible && ppu->dot <= 256 && ppu->screen_buffer) {
         // Forced blank still drives the backdrop (or the addressed palette entry).
         uint16_t v = ppu->regs.v & 0x3fff;
         unsigned index = v >= 0x3f00 ? g_palette_addr_map[v & 31] : 0;
@@ -875,13 +885,15 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
     }
 }
 
-static void scanline_visible_pre(ppu_t *ppu, bool *out_new_frame) {
+static void scanline_visible_pre(ppu_t *ppu) {
     bool scanline_visible = ppu->scanline >= 0 && ppu->scanline < 240;
     bool scanline_pre = ppu->scanline == 261;
     bool dot_visible = ppu->dot > 0 && ppu->dot <= 256;
     bool dot_fetch = ppu->dot <= 256 || (ppu->dot >= 321 && ppu->dot < 337);
 
-    if (scanline_visible && dot_visible) {
+    // During a dropped presentation every fetch and status event still runs.
+    if (scanline_visible && dot_visible && (ppu->screen_buffer ||
+        (!ppu->status.sprite_zero_hit && (ppu->sprite_line[ppu->dot - 1] & 128)))) {
         emit_pixel(ppu);
     }
 
@@ -1082,6 +1094,7 @@ static void emit_pixel(ppu_t *p) {
                   ? p->sprite_line[x] : 0;
     if (bg && (sp & 128) && x != 255)
         p->status.sprite_zero_hit = true;
+    if (!p->screen_buffer) return;
     unsigned index = sp && (!bg || !(sp & 64)) ? sp & 31 : bg;
     set_pixel_color_ix(p, x, p->scanline, p->palette[index]);
 }
@@ -1127,7 +1140,7 @@ uint8_t ppu_read_register(ppu_t *ppu, uint16_t addr) {
                 ppu->suppress_vblank = true;
             if (ppu->scanline == 241 && ppu->dot <= 2 &&
                 ppu->agnes->cpu.interrupt == INTERRUPT_NMI)
-                ppu->agnes->cpu.interrupt = INTERRPUT_NONE;
+                ppu->agnes->cpu.interrupt = INTERRUPT_NONE;
             ppu->status.in_vblank = false;
             ppu->regs.w = 0;
             return ppu->last_reg_write = res;
@@ -1162,6 +1175,9 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
             ppu->ctrl.use_8x16_sprites = AGNES_GET_BIT(val, 5);
             if ((val & 0x80) && !ppu->ctrl.nmi_enabled && ppu->status.in_vblank)
                 cpu_trigger_nmi(&ppu->agnes->cpu);
+            if (!(val & 0x80) && ppu->scanline == 241 && ppu->dot <= 2 &&
+                ppu->agnes->cpu.interrupt == INTERRUPT_NMI)
+                ppu->agnes->cpu.interrupt = INTERRUPT_NONE;
             ppu->ctrl.nmi_enabled = AGNES_GET_BIT(val, 7);
 
             //    t: |_...|BA..| |....|....| = d: |....|..BA|
@@ -1750,6 +1766,7 @@ static int op_cld(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
 }
 
 static int op_cli(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
+    cpu->irq_delay = cpu->flag_dis_interrupt;
     cpu->flag_dis_interrupt = false;
     return 0;
 }
@@ -1902,6 +1919,7 @@ static int op_pla(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
 
 static int op_plp(cpu_t *cpu, uint16_t addr, addr_mode_t mode) {
     uint8_t flags = cpu_stack_pop8(cpu);
+    cpu->irq_delay = cpu->flag_dis_interrupt && !(flags & 4);
     cpu_restore_flags(cpu, flags);
     return 0;
 }

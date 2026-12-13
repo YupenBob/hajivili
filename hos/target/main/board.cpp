@@ -1,6 +1,6 @@
 #include "board.hpp"
-#include "nes/cartridge.h"
 #include "esp_log.h"
+#include "nes/cartridge.h"
 #include "nvs_flash.h"
 #include "pins.hpp"
 #include <cstdio>
@@ -142,14 +142,17 @@ Rom Board::rom(int slot) {
         return {};
     uint8_t header[16];
     hos_cart cart{};
-    if (esp_partition_read(part, 0, header, sizeof header) != ESP_OK ||
-        cart_header(header, sizeof header, &cart) != CART_OK || cart.size > part->size) {
-        ESP_LOGW("FC", "empty, invalid or oversized ROM in %s", label);
+    if (esp_partition_read(part, 0, header, sizeof header) != ESP_OK)
+        return {nullptr, 0, true};
+    if (header[0] == 0xff)
         return {};
+    if (cart_header(header, sizeof header, &cart) != CART_OK || cart.size > part->size) {
+        ESP_LOGW("FC", "invalid or oversized ROM in %s", label);
+        return {nullptr, 0, true};
     }
     const void *p;
     if (esp_partition_mmap(part, 0, cart.size, ESP_PARTITION_MMAP_DATA, &p, &mapping) != ESP_OK)
-        return {};
+        return {nullptr, 0, true};
     mapped = true;
     return {static_cast<const uint8_t *>(p), cart.size};
 }

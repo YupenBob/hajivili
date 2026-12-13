@@ -24,6 +24,7 @@ struct Raw {
 struct Rom {
     const uint8_t *bytes{};
     size_t size{};
+    bool invalid = false; // present, but unreadable or malformed
 };
 enum class Led { Ready, Playing, Alert };
 struct Hal {

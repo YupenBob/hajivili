@@ -60,7 +60,7 @@ void Runtime::launch(int title, bool resume) {
         view.screen = nullptr;
         auto rom = hal.rom(view.slot);
         if (!rom.bytes) {
-            error("未找到卡带文件");
+            error(rom.invalid ? "卡带无效或内存不足" : "未找到卡带文件");
             return;
         }
         if (!nes::start(rom)) {
@@ -126,7 +126,7 @@ void Runtime::options(Keys k) {
     } else
         notify("设置已保存");
 }
-void Runtime::tick(Keys k) {
+void Runtime::tick(Keys k, bool video) {
     auto &v = view;
     if (v.toast)
         --v.toast;
@@ -189,7 +189,7 @@ void Runtime::tick(Keys k) {
             break;
         }
         if (v.game.title == FC) {
-            if (!nes::frame(k.down | k.hit, hal, v.prefs.sound)) {
+            if (!nes::frame(k.down | k.hit, hal, v.prefs.sound, video)) {
                 leave();
                 error("模拟器已停止");
                 break;

@@ -167,6 +167,8 @@ static void mmc3(void) {
     a->cpu.pc = 0x100;
     a->ram[0x100] = 0x58; // CLI
     CHECK(agnes_tick(a, NULL) && m->irq_pending);
+    a->ram[0x101] = 0xea; // CLI delays a pending IRQ through one instruction
+    CHECK(agnes_tick(a, NULL) && a->cpu.pc == 0x102);
     cpu_trigger_nmi(&a->cpu);
     CHECK(agnes_tick(a, NULL) && m->irq_pending && a->cpu.sp == 0xfa);
     a->cpu.flag_dis_interrupt = 0;
@@ -227,16 +229,16 @@ static void pixels(void) {
     p->status.in_vblank = true;
     ppu_write_register(p, 0x2000, 128);
     CHECK(a->cpu.interrupt == INTERRUPT_NMI);
-    a->cpu.interrupt = INTERRPUT_NONE;
+    a->cpu.interrupt = INTERRUPT_NONE;
     ppu_write_register(p, 0x2000, 128);
-    CHECK(a->cpu.interrupt == INTERRPUT_NONE);
+    CHECK(a->cpu.interrupt == INTERRUPT_NONE);
     CHECK(ppu_read_register(p, 0x2002) & 128);
     CHECK(!(ppu_read_register(p, 0x2002) & 128));
     p->scanline = 241;
     p->dot = 0;
     ppu_read_register(p, 0x2002);
     ppu_tick(p, &frame);
-    CHECK(frame && !p->status.in_vblank && a->cpu.interrupt == INTERRPUT_NONE);
+    CHECK(frame && !p->status.in_vblank && a->cpu.interrupt == INTERRUPT_NONE);
     p->scanline = 261;
     p->dot = 339;
     p->is_odd_frame = true;
@@ -244,6 +246,30 @@ static void pixels(void) {
     CHECK(p->scanline == 0 && !p->dot && !p->is_odd_frame);
     puts("PASS PPU palette aliases/greyscale, PPUDATA buffer, XY wrap/reload, NMI edge/suppression, odd "
          "frame");
+}
+
+static void scroll_boundaries(void) {
+    // Different solid tiles on opposite sides of a nametable boundary. Exercise
+    // the output shifters, not just the v register increment functions.
+    for (int axis = 0; axis < 2; ++axis) {
+        board(0, 2, 0, axis == 0, 0);
+        for (unsigned i = 0; i < 8; i++) {
+            mapper_write(a, i, 0xff);
+            mapper_write(a, 24 + i, 0xff);
+        }
+        p->palette[1] = 8;
+        p->palette[2] = 25;
+        ppu_write8(p, axis ? 0x2800 : 0x2400, 1);
+        ppu_write_register(p, 0x2005, axis ? 0 : 253);
+        ppu_write_register(p, 0x2005, axis ? 237 : 0);
+        ppu_write_register(p, 0x2001, 10);
+        p->scanline = 261;
+        advance(a, 341 * 5, &(bool){false});
+        int stride = axis ? 256 : 1;
+        for (int i = 0; i < 13; i++)
+            CHECK(p->screen_buffer[i * stride] == (i >= 3 && i < 11 ? 25 : 8));
+    }
+    puts("PASS scrolled pixels across horizontal and vertical nametable boundaries");
 }
 
 static void sprites(void) {
@@ -353,7 +379,21 @@ static void sound(void) {
     cpu_write8(&a->cpu, 0x4015, 16);
     advance(a, 1, &(bool){false});
     CHECK(a->apu.dmc.buffer == 5 && a->apu.dmc.level == 2 && a->cpu.stall == 4);
-    puts("PASS frame IRQ, envelopes, length/sweep, five-step, DMC fetch/IRQ/loop/DAC");
+    hos_apu silent = {0};
+    unsigned count = 0;
+    apu_drain(NULL);
+    for (unsigned left = 1789773; left;) {
+        unsigned batch = left > 30000 ? 30000 : left;
+        apu_tick(&silent, batch);
+        unsigned n = apu_drain(samples);
+        count += n;
+        for (unsigned i = 0; i < n; i++)
+            CHECK(samples[i] == 0);
+        left -= batch;
+    }
+    CHECK(count == 24000 && silent.sample == 0);
+    puts("PASS frame IRQ, envelopes, length/sweep, five-step, DMC fetch/IRQ/loop/DAC, 24000 silent "
+         "samples");
 }
 
 static void snapshot(void) {
@@ -382,6 +422,7 @@ int main(void) {
     mapping();
     mmc3();
     pixels();
+    scroll_boundaries();
     sprites();
     sound();
     snapshot();

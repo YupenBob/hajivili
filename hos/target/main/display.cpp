@@ -1,4 +1,5 @@
 #include "board.hpp"
+#include "hal/spi_stripe.hpp"
 #include "esp_heap_caps.h"
 #include "pins.hpp"
 #include <cstring>
@@ -84,10 +85,7 @@ Pixel *Board::acquire() {
 }
 void Board::submit(int x, int y, int w, Pixel *p) {
     auto &b = batches[next];
-    // 原地收拢局部窗口。目标位置总在源位置之前，可按行正向写。
-    for (int j = 0; j < Stripe; j++)
-        for (int i = 0; i < w; i++)
-            p[j * w + i] = __builtin_bswap16(p[j * W + x + i]);
+    packForSpi(p, x, w);
     std::memset(b.tx, 0, sizeof b.tx);
     auto pair = [&](int i, uint8_t cmd, int first, int last) {
         auto &c = b.tx[i], &d = b.tx[i + 1];

@@ -29,7 +29,7 @@ class Runtime {
     explicit Runtime(Hal &);
     ~Runtime();
     Runtime(const Runtime &) = delete;
-    void tick(Keys);
+    void tick(Keys, bool video = true);
 };
 void drawUI(Canvas &, const View &);
 class Renderer {

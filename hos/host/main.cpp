@@ -17,7 +17,8 @@ int main(int argc, char **argv) try {
             continue;
         }
         if (a == "--help") {
-            std::puts("hos [--scale 1..4] [--saves DIR] [--rom FILE | --rom1..4 FILE] [--game 0..5] [--slot 1..4] "
+            std::puts("hos [--scale 1..4] [--saves DIR] [--rom FILE | --rom1..4 FILE] [--game 0..5] "
+                      "[--slot 1..4] "
                       "[--frames N] [--realtime] [--shot FILE.bmp]");
             return 0;
         }
