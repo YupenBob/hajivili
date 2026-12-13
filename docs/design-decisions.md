@@ -69,3 +69,4 @@
 | D63 | FC 兼容 R1 | Astra `gpt-6.3-astra` / xhigh 在 `astra/fc-r1` 完成四目标 mapper/APU/PPU/ROM 装载与目标优化，分支 `24b8c6d`。四目标只达“合成测试通过”，未下载/提交商业 ROM，未真机；不得写“商业游戏可玩”。T73 交审、T74 待合法 ROM/独立验收。 |
 | D64 | HOS R2「H1 Stream」 | 用户 2026-12-13 立项：不更改现有硬件，PC 游戏画面串流到 H1，双向操控；对比 USB-UART/Wi-Fi；优化解码/SPI/DMA/延迟，挑战 480×320 全屏 30 FPS；以实测为准，不虚报。分支 `hos/r2` 从 HOS R1 `490b5fd`，T75/T76；硬件未到货，真机项 null。 |
 | D65 | FC 兼容 R1.1 | Astra 在 `astra/fc-r1` `5050e00` 完成 R1.1：UART/Flash 上传与断点/擦写恢复、MMC3/CNROM/PPU/APU 硬化、双 DMA 条带、七原创探针；Release/ASan 18/18，目标 410,608 B。四目标仍为合成测试，商业 ROM/真机未验证。 |
+| D66 | HOS R2「H1 Stream」主机链路 | Astra 在 `hos/r2` `5c45780` 完成 PC 捕获/编码、USB-UART/Wi-Fi 传输、ESP32 解码/SPI 双 DMA/480×320、双向输入；主机 PTY/UDP 回环 30 Hz、12/12、三种目标编译。实机 USB/Wi-Fi/FPS/延迟/SPI 稳定时钟均为 null；Wi-Fi 主候选，不写 30 FPS 已达成。 |

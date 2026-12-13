@@ -88,8 +88,8 @@
 | T72 | HOS R2 真机适配与实测 | Codex + 创作者 | BLOCKED | T71；硬件到货 | 真机 SPI/帧率/输入延迟/存档/ROM/电源；HOS R1 不伪造 | 真机实测后再评估合并；商业 ROM/APU/Flash/PCF 地址与极性未验证 |
 | T73 | FC 兼容与优化 R1.1（上传/Flash/PPU/APU/性能） | Codex Astra `gpt-6.3-astra` / xhigh（续跑） | READY_FOR_T74 | `astra/fc-r1` `5050e00` 已推；R1.1 完成 | 18/18 Release+ASan；UART/Flash 上传/断点/299 故障点；七探针；410,608 B；四目标仍合成测试，商业 ROM/真机未测 |
 | T74 | FC 兼容 R1 独立验收 | lead + 合法 ROM 实测（待用户协商） | READY | T73；需合法 ROM | 逐标题验证、ROM 装载/存档/音频/性能/真机；无 ROM 前只承认“合成测试”，不写“可玩” |
-| T75 | HOS R2「H1 Stream」PC 串流 + 双向操控 | Codex `gpt-6.3-astra` / xhigh（新会话） | READY | `hos/r2` `d232fd6`；06:20 UTC 启动 | 不改硬件；USB-UART/Wi-Fi 对比；480×320 全屏 30 FPS 挑战；解码/SPI/DMA/延迟；实测为准 |
-| T76 | HOS R2 独立验收 | lead + PC/真机实测 | BLOCKED | T75；硬件/PC 流媒体 | 吞吐/延迟/抖动/丢包/全屏/双向/30FPS；真机未测项 null；不虚报 |
+| T75 | HOS R2「H1 Stream」PC 串流 + 双向操控 | Codex `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T76 | `hos/r2` `5c45780` 已推 | 主机 PTY/UDP 回环 30 Hz；12/12；串口/Wi-Fi/本地目标编译；实机 USB/Wi-Fi/FPS/延迟 null；Wi-Fi 主候选 |
+| T76 | HOS R2 独立验收 | lead + PC/真机实测 | READY | T75 `5c45780`；需物理 USB/Wi-Fi/真机 | 复核 480×320 全屏、双向、30 Hz 主机路径、真实桥/网络/SPI/延迟；真机未测项 null，不虚报 |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | READY | T61 `bed1e8e` | MASTER 双面/切雕层/REF 过滤、136 件、施工方案、ZIP 复现；通过后才合并 main；不放行加工 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
 | T34 | 纸板/无电样机验证 | 指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
