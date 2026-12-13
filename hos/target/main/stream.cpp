@@ -170,7 +170,8 @@ void streamTask(void *) {
     local("Waiting for PC");
     ESP_ERROR_CHECK(esp_task_wdt_add(nullptr));
     uint64_t last = 0, next = 0, yield = 0;
-    uint32_t serial = 0;
+    uint32_t serial = 0, frameNumber = 0, elapsed = 0;
+    uint64_t firstPacket = 0;
     bool held = false, paused = false;
     Raw r;
     for (;;) {
@@ -191,8 +192,24 @@ void streamTask(void *) {
         }
         bool wasActive = receiver.active();
         if (!paused && !chord && packet && receiver.accept(rx, tx, board)) {
+            if (rx.kind() == Video) {
+                if (!firstPacket || rx.seq() != frameNumber) {
+                    frameNumber = rx.seq();
+                    firstPacket = now;
+                    elapsed = 0;
+                }
+                // 最后一次 present 已 drain 两个 DMA 队列，重复 ACK 复用第一次完成的时间。
+                if (tx.complete()) {
+                    if (!elapsed)
+                        elapsed = board.micros() - firstPacket;
+                    tx.b[19] = 1;
+                    put32(tx.b + 20, elapsed);
+                    tx.finish();
+                }
+            }
             sendPacket();
             if (!wasActive) {
+                firstPacket = 0;
                 serial = 0;
                 board.status(Led::Playing);
             }

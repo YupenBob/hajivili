@@ -36,6 +36,7 @@ int main(int argc, char **argv) try {
     Packet p, reply;
     int64_t last = 0, next = 0;
     unsigned sample = 0, updates = 0;
+    uint32_t lastCompleted = 0;
     printf("sim=%s\n", name.c_str());
     fflush(stdout);
     while (screen.events()) {
@@ -78,10 +79,14 @@ int main(int argc, char **argv) try {
         if (link.receive(p, micros() + 3000) && receiver.accept(p, reply, screen)) {
             link.send(reply);
             last = micros();
-            if (reply.span())
+            if (reply.complete() && p.seq() != lastCompleted) {
                 ++updates;
-            if (p.kind() == Hello)
+                lastCompleted = p.seq();
+            }
+            if (p.kind() == Hello) {
                 sample = 0;
+                lastCompleted = p.seq();
+            }
         }
         if (receiver.active() && now >= next) {
             reply.input(receiver.active(), ++sample, screen.sample());

@@ -83,9 +83,12 @@ Pixel *Board::acquire() {
     return b.data;
 }
 void Board::submit(int x, int y, int w, Pixel *p) {
+    submitRows(x, y, w, Stripe, p);
+}
+void Board::submitRows(int x, int y, int w, int rows, Pixel *p) {
     auto &b = batches[next];
     // 原地收拢局部窗口。目标位置总在源位置之前，可按行正向写。
-    for (int j = 0; j < Stripe; j++)
+    for (int j = 0; j < rows; j++)
         for (int i = 0; i < w; i++)
             p[j * w + i] = __builtin_bswap16(p[j * W + x + i]);
     std::memset(b.tx, 0, sizeof b.tx);
@@ -96,7 +99,7 @@ void Board::submit(int x, int y, int w, Pixel *p) {
         c.tx_data[0] = cmd;
         d.user = this;
         if (i == 4) {
-            d.length = w * Stripe * 16;
+            d.length = w * rows * 16;
             d.tx_buffer = p;
             return;
         }
@@ -108,7 +111,7 @@ void Board::submit(int x, int y, int w, Pixel *p) {
         d.tx_data[3] = last;
     };
     pair(0, 0x2a, x, x + w - 1);
-    pair(2, 0x2b, y, y + Stripe - 1);
+    pair(2, 0x2b, y, y + rows - 1);
     pair(4, 0x2c, 0, 0);
     for (auto &t : b.tx)
         ESP_ERROR_CHECK(spi_device_queue_trans(lcd, &t, pdMS_TO_TICKS(500)));

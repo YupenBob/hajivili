@@ -27,7 +27,7 @@ void Packet::start(Kind k, uint32_t s, uint32_t f) {
     std::memset(b, 0, Header);
     b[0] = 'H';
     b[1] = '1';
-    b[2] = 1;
+    b[2] = 2;
     b[3] = k;
     put32(b + 4, s);
     put32(b + 8, f);
@@ -37,7 +37,7 @@ void Packet::finish(int n) {
     put32(b + Header + n, checksum(b, Header + n));
 }
 bool Packet::valid() const {
-    return size >= Header + 4 && size <= Max && b[0] == 'H' && b[1] == '1' && b[2] == 1 && session() &&
+    return size >= Header + 4 && size <= Max && b[0] == 'H' && b[1] == '1' && b[2] == 2 && session() &&
            checksum(b, size - 4) == get32(b + size - 4);
 }
 void Packet::input(uint32_t s, uint32_t f, const Raw &r) {
@@ -93,7 +93,7 @@ bool Parser::push(uint8_t c, Packet &p) {
 }
 bool Receiver::decode(const Packet &p, Pixel *dst) {
     const auto *src = p.b + Header, *end = src + p.bytes();
-    int width = p.span() * Tile, total = width * Stripe;
+    int width = p.width(), total = width * p.rows();
     bool runs = p.format() & 1, small = p.format() & 2;
     int step = small ? 1 : 2;
     auto pixel = [&]() {
@@ -101,6 +101,8 @@ bool Receiver::decode(const Packet &p, Pixel *dst) {
         src += step;
         return c;
     };
+    Pixel *first = dst;
+    bool vertical = p.format() & Vertical;
     int x = 0;
     while (total > 0) {
         if (src == end)
@@ -113,7 +115,10 @@ bool Receiver::decode(const Packet &p, Pixel *dst) {
         Pixel c = repeat ? pixel() : 0;
         total -= n;
         while (n--) {
-            dst[x++] = repeat ? c : pixel();
+            Pixel value = repeat ? c : pixel();
+            if (vertical && dst != first)
+                value ^= dst[x - W];
+            dst[x++] = value;
             if (x == width && total + n) {
                 x = 0;
                 dst += W;

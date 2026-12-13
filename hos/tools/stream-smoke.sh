@@ -25,7 +25,7 @@ for mode in udp uart; do
     xwininfo -id "$window" | grep -E "Visual|Depth|Map State"
     if [ "$mode" = uart ]; then args=(--uart "$(sed -n 's/^sim=//p' "$dir/sim.log")")
     else args=(--udp 127.0.0.1 --port "$port"); fi
-    "$bin/stream/h1_stream" --window "$window" "${args[@]}" --keys >"$dir/pc.log" &
+    "$bin/stream/h1_stream" --window "$window" "${args[@]}" --keys --trace "$dir/capture.csv" >"$dir/pc.log" &
     host=$!
     sleep .4
     for key in q Down z; do
@@ -42,5 +42,6 @@ for mode in udp uart; do
     cat "$dir/pc.log" "$dir/sim.log"
     test -s "$dir/hos0a.sav"
     test -s "$dir/view.bmp"
+    awk -F, 'NR>1 && $8 && $9>0 && $7=="" { ok++ } END { exit !(ok>1) }' "$dir/capture.csv"
     echo "PASS $mode: simulated handheld -> PC window -> R1 game save and streamed capture"
 done

@@ -40,6 +40,7 @@ class Sender {
   public:
     uint64_t attempts = 0, retries = 0, timeouts = 0, inputs = 0, gaps = 0;
     int64_t encodeUs = 0;
+    uint32_t deviceUs = 0;
     unsigned pixels = 0, packets = 0;
     Sender(Link &, bool small, int baud, std::function<void(const Raw &, uint32_t)>);
     bool connect();

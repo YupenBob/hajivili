@@ -11,6 +11,8 @@ int compress(const Pixel *in, int n, uint8_t *out, bool small) {
             out[used++] = p >> 8;
     };
     for (int i = 0; i < n;) {
+        if (used > Payload)
+            return used;
         int start = i++;
         if (i < n && in[i] == in[start]) {
             while (i < n && in[i] == in[start] && i - start < 128)
@@ -27,47 +29,80 @@ int compress(const Pixel *in, int n, uint8_t *out, bool small) {
     }
     return used;
 }
+struct Rect {
+    int x0 = W, y0 = H, x1 = 0, y1 = 0;
+    int area() const { return (x1 - x0) * (y1 - y0); }
+    void include(Rect r) {
+        x0 = std::min(x0, r.x0);
+        y0 = std::min(y0, r.y0);
+        x1 = std::max(x1, r.x1);
+        y1 = std::max(y1, r.y1);
+    }
+};
+Rect bounds(const Screen &now, const Screen *base, bool small, int x, int y) {
+    if (!base)
+        return {x, y, x + Tile, y + Stripe};
+    Rect box;
+    for (int j = y; j < y + Stripe; ++j) {
+        auto a = &now[j * W], b = &(*base)[j * W];
+        if (!std::memcmp(a + x, b + x, Tile * 2))
+            continue;
+        auto same = [&](int i) { return small ? pack(a[i]) == pack(b[i]) : a[i] == b[i]; };
+        int l = x, r = x + Tile;
+        while (l < r && same(l))
+            ++l;
+        if (l == r)
+            continue;
+        while (same(r - 1))
+            --r;
+        // 水平边界按两个像素对齐，保证 DMA 净数据长度是四字节倍数。
+        box.include({l & ~1, j, (r + 1) & ~1, j + 1});
+    }
+    return box;
+}
 } // namespace
-Encoded encode(const Screen &now, const Screen *base, uint32_t session, uint32_t seq, bool small) {
+Encoded encode(const Screen &now, const Screen *base, uint32_t session, uint32_t seq, bool small,
+               unsigned windowCost) {
     Encoded result;
-    Pixel data[Stripe * W];
-    uint8_t runs[Stripe * W * 3];
-    auto changed = [&](int tile) {
-        if (!base)
-            return true;
-        int pos = (tile / Cols) * Stripe * W + tile % Cols * Tile;
-        for (int y = 0; y < Stripe; ++y, pos += W) {
-            if (!small) {
-                if (std::memcmp(&now[pos], &(*base)[pos], Tile * 2))
-                    return true;
-            } else {
-                for (int x = pos; x < pos + Tile; ++x)
-                    if (pack(now[x]) != pack((*base)[x]))
-                        return true;
+    Pixel data[Stripe * W], delta[Stripe * W];
+    uint8_t runs[Payload + 257], vertical[Payload + 257]; // 最后一个字面量 token 最多另写 1 + 128×2 字节。
+    Rect dirty[Cols];
+    auto region = [&](auto &self, int start, int end) -> void {
+        Rect box;
+        for (int i = start; i < end; ++i)
+            box.include(dirty[i]);
+        int n = 0;
+        for (int y = box.y0; y < box.y1; ++y)
+            for (int x = box.x0; x < box.x1; ++x) {
+                Pixel c = now[y * W + x];
+                data[n++] = small ? pack(c) : c;
             }
-        }
-        return false;
-    };
-    auto region = [&](auto &self, int t, int span) -> void {
-        int width = Tile * span, n = 0;
-        int pos = (t / Cols) * Stripe * W + t % Cols * Tile;
-        for (int y = 0; y < Stripe; ++y, pos += W)
-            for (int x = pos; x < pos + width; ++x)
-                data[n++] = small ? pack(now[x]) : now[x];
         int rle = compress(data, n, runs, small), raw = n * (small ? 1 : 2);
-        int len = std::min(raw, rle);
+        // 同一区域内与上一行异或。行间图案重复时可将长段差值编码为零。
+        // RGB332 的扩展只重复位，异或与扩展可交换。原始数据保留给无压缩回退。
+        int width = box.x1 - box.x0;
+        std::copy_n(data, width, delta);
+        for (int i = width; i < n; ++i)
+            delta[i] = data[i] ^ data[i - width];
+        int predicted = compress(delta, n, vertical, small);
+        bool useDelta = predicted < rle && predicted < raw;
+        int len = useDelta ? predicted : std::min(raw, rle);
         if (len > Payload) {
-            self(self, t, span / 2);
-            self(self, t + span / 2, span - span / 2);
+            // 单个候选块至多 960 B，故拆分必定终止。
+            int mid = (start + end) / 2;
+            self(self, start, mid);
+            self(self, mid, end);
             return;
         }
         auto &p = result.packets.emplace_back();
         p.start(Video, session, seq);
-        put16(p.b + 16, t);
-        p.b[18] = span;
-        p.b[19] = (small ? Raw332 : Raw565) + (rle < raw);
-        if (rle < raw)
-            std::memcpy(p.b + Header, runs, len);
+        put16(p.b + 16, box.x0);
+        p.b[18] = box.y1 - box.y0;
+        p.b[19] = (small ? Raw332 : Raw565) | (len < raw) | (useDelta ? Vertical : 0);
+        put16(p.b + 20, box.y0);
+        put16(p.b + 22, box.x1 - box.x0);
+        if (len < raw)
+            std::memcpy(p.b + Header, useDelta ? vertical : runs, len);
         else
             for (int i = 0; i < n; ++i) {
                 if (small)
@@ -79,15 +114,29 @@ Encoded encode(const Screen &now, const Screen *base, uint32_t session, uint32_t
         result.pixels += n;
         result.bytes += p.size;
     };
-    for (int t = 0; t < Tiles;) {
-        if (!changed(t)) {
-            ++t;
-            continue;
+    for (int y = 0; y < H; y += Stripe) {
+        int count = 0;
+        for (int x = 0; x < W; x += Tile) {
+            auto r = bounds(now, base, small, x, y);
+            if (r.x0 < r.x1)
+                dirty[count++] = r;
         }
-        int start = t++;
-        while (t % Cols && changed(t))
-            ++t;
-        region(region, start, t - start);
+        // 每条带最多 16 个候选块。最小化像素数 + 每次开窗的启发式代价。
+        int cost[Cols + 1]{}, next[Cols];
+        for (int i = count - 1; i >= 0; --i) {
+            Rect box;
+            cost[i] = 1 << 30;
+            for (int j = i; j < count; ++j) {
+                box.include(dirty[j]);
+                int trial = box.area() + std::min(windowCost, 4096u) + cost[j + 1];
+                if (trial < cost[i]) {
+                    cost[i] = trial;
+                    next[i] = j + 1;
+                }
+            }
+        }
+        for (int i = 0; i < count; i = next[i])
+            region(region, i, next[i]);
     }
     for (unsigned i = 0; i < result.packets.size(); ++i) {
         auto &p = result.packets[i];

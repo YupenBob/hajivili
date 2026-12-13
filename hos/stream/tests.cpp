@@ -66,7 +66,12 @@ void codec(bool compact) {
             image.fill(0x55aa);
         if (k == 2)
             image.front() = image.back() = 0xffff;
-        if (k > 2)
+        if (k == 3) {
+            for (int y = 0; y < H; ++y)
+                for (int x = 0; x < W; ++x)
+                    image[y * W + x] = x * 3571;
+        }
+        if (k > 3)
             for (unsigned j = 0; j < 3000; ++j)
                 image[rng() % image.size()] = rng();
         auto video = encode(image, k ? &base : nullptr, 42, k - 1, compact);
@@ -74,7 +79,7 @@ void codec(bool compact) {
         if (!k)
             CHECK(video.pixels == W * H);
         if (k == 2)
-            CHECK(video.pixels == 2 * Tile * Stripe);
+            CHECK(video.pixels == 4);
         std::shuffle(video.packets.begin(), video.packets.end(), rng);
         unsigned before = lcd.submissions;
         for (auto &v : video.packets) {
@@ -82,13 +87,13 @@ void codec(bool compact) {
             CHECK(receiver.accept(v, reply, lcd) && reply.valid() && reply.index() == v.index());
             CHECK(receiver.accept(v, reply, lcd));
         }
-        CHECK(reply.span() == 1 && lcd.updates == k + 1 && lcd.submissions == before + video.packets.size());
+        CHECK(reply.complete() && lcd.updates == k + 1 && lcd.submissions == before + video.packets.size());
         for (size_t i = 0; i < image.size(); ++i)
             CHECK(lcd.image[i] == (compact ? expand(pack(image[i])) : image[i]));
         CHECK(encode(image, &image, 42, k, compact).packets.empty());
         base = image;
     }
-    CHECK(types == (compact ? 12u : 3u));
+    CHECK(types == (compact ? 140u : 35u));
     unsigned before = lcd.submissions;
     image.fill(1);
     auto good = encode(image, nullptr, 42, 30, compact).packets.front();
@@ -102,7 +107,7 @@ void codec(bool compact) {
         p.b[i] ^= 128;
         CHECK(!receiver.accept(p, reply, lcd));
     }
-    for (int i : {4, 13, 15, 17, 18, 19}) {
+    for (int i : {4, 13, 15, 17, 18, 19, 21, 23}) {
         p = good;
         p.b[i] = 255;
         p.finish(p.bytes());

@@ -1,6 +1,7 @@
 #include "stream/link.hpp"
 #include "stream/window.hpp"
 #include <csignal>
+#include <fstream>
 #include <cstdio>
 #include <stdexcept>
 #include <thread>
@@ -12,7 +13,7 @@ void stop(int) {
 }
 } // namespace
 int main(int argc, char **argv) try {
-    std::string ip, path;
+    std::string ip, path, trace;
     int baud = 921600, port = 48032, fps = 30, frames = 0;
     bool keys = false, small = false;
     Window id = 0;
@@ -20,7 +21,7 @@ int main(int argc, char **argv) try {
         std::string option = argv[i];
         if (option == "--help") {
             puts("h1_stream --window XID (--udp PRIVATE_IPV4 [--port 48032] | --uart PATH [--baud 921600])"
-                 " [--keys] [--rgb332] [--fps 1..60] [--frames N]");
+                 " [--keys] [--rgb332] [--fps 1..60] [--frames N] [--trace FILE.csv]");
             return 0;
         }
         if (option == "--keys") {
@@ -37,6 +38,8 @@ int main(int argc, char **argv) try {
             id = std::stoul(argv[i], nullptr, 0);
         else if (option == "--udp")
             ip = argv[i];
+        else if (option == "--trace")
+            trace = argv[i];
         else if (option == "--uart")
             path = argv[i];
         else if (option == "--port")
@@ -53,6 +56,13 @@ int main(int argc, char **argv) try {
     if (ip.empty() == path.empty() || !id || fps < 1 || fps > 60 || frames < 0)
         throw std::invalid_argument("check --help");
     Capture capture(id, keys);
+    std::ofstream output;
+    if (!trace.empty()) {
+        output.exceptions(std::ios::badbit | std::ios::failbit);
+        output.open(trace);
+        output << "capture,session,elapsed_us,capture_us,encode_us,ack_us,device_us,ok,pixels,packets,tx_B,"
+                  "retries,input_gaps\n";
+    }
     Link link(path.empty() ? udp(ip.c_str(), port) : serial(path.c_str(), baud), !path.empty());
     Sender sender(link, small, path.empty() ? 0 : baud, [&](auto &r, auto) { capture.apply(r); });
     std::signal(SIGINT, stop);
@@ -74,9 +84,25 @@ int main(int argc, char **argv) try {
             next = micros();
         }
         sender.wait(next);
+        auto t = micros();
         capture.grab(screen);
+        auto grabbed = micros();
+        auto bytes = link.sent, retries = sender.retries;
         ++captures;
-        if (!sender.transmit(screen)) {
+        bool ok = sender.transmit(screen);
+        auto end = micros();
+        if (output.is_open()) {
+            output << captures << ',' << sessions << ',' << end - begin << ',' << grabbed - t << ','
+                   << sender.encodeUs << ',';
+            if (ok)
+                output << end - t;
+            output << ',';
+            if (sender.deviceUs)
+                output << sender.deviceUs;
+            output << ',' << ok << ',' << sender.pixels << ',' << sender.packets << ',' << link.sent - bytes
+                   << ',' << sender.retries - retries << ',' << sender.gaps << '\n';
+        }
+        if (!ok) {
             sender.release();
             connected = false;
             continue;

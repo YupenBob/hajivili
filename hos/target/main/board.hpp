@@ -40,6 +40,7 @@ class Board final : public Hal {
     Rom rom(int) override;
     Pixel *acquire() override;
     void submit(int, int, int, Pixel *) override;
+    void submitRows(int x, int y, int width, int rows, Pixel *stripe);
     void present() override;
 };
 } // namespace hos

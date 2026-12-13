@@ -8,8 +8,8 @@ struct Memory {
     Pixel strip[W * Stripe]{};
     unsigned updates = 0, submissions = 0;
     Pixel *acquire() { return strip; }
-    void submit(int x, int y, int w, Pixel *p) {
-        for (int i = 0; i < Stripe; ++i)
+    void submitRows(int x, int y, int w, int rows, Pixel *p) {
+        for (int i = 0; i < rows; ++i)
             std::copy_n(p + i * W + x, w, image.data() + (i + y) * W + x);
         ++submissions;
     }

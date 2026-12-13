@@ -5,11 +5,11 @@
 
 namespace hos::stream {
 constexpr int Tile = 30, Cols = W / Tile, Tiles = Cols * (H / Stripe);
-constexpr int Header = 20, Payload = 1024, Max = Header + Payload + 4;
+constexpr int Header = 24, Payload = 1024, Max = Header + Payload + 4;
 constexpr int Framed = Max + Max / 254 + 2;
 static_assert(W % Tile == 0 && H % Stripe == 0 && Tile * Stripe * 2 <= Payload);
 enum Kind : uint8_t { Hello = 1, Video, Ping, Ack, Pad };
-enum Format : uint8_t { Raw565, Runs565, Raw332, Runs332 };
+enum Format : uint8_t { Raw565, Runs565, Raw332, Runs332, Vertical = 4 };
 
 inline unsigned get16(const uint8_t *p) {
     return p[0] | unsigned(p[1]) << 8;
@@ -40,8 +40,11 @@ struct Packet {
     uint32_t seq() const { return get32(b + 8); }
     unsigned index() const { return get16(b + 12); }
     unsigned count() const { return get16(b + 14); }
-    unsigned tile() const { return get16(b + 16); }
-    unsigned span() const { return b[18]; }
+    unsigned x() const { return get16(b + 16); }
+    unsigned y() const { return get16(b + 20); }
+    unsigned width() const { return get16(b + 22); }
+    unsigned rows() const { return b[18]; }
+    bool complete() const { return kind() == Ack && b[18] == 1; }
     unsigned format() const { return b[19]; }
     int bytes() const { return size - Header - 4; }
     void input(uint32_t session, uint32_t seq, const Raw &r);
@@ -87,8 +90,11 @@ class Receiver {
             return false;
         reply.start(Ack, session, p.seq());
         if (p.kind() == Video) {
-            unsigned i = p.index(), n = p.count(), t = p.tile(), w = p.span();
-            if (i >= n || n > Tiles || t >= Tiles || !w || t % Cols + w > Cols || p.format() > Runs332 ||
+            unsigned i = p.index(), n = p.count(), x = p.x(), w = p.width(), y = p.y(), h = p.rows();
+            if (i >= n || n > Tiles || !w || !h || (w & 1) || (x & 1) || x + w > W || y + h > H ||
+                y % Stripe + h > Stripe ||
+                (p.format() > Runs332 && p.format() != (Runs332 | Vertical) &&
+                 p.format() != (Runs565 | Vertical)) ||
                 !p.bytes())
                 return false;
             bool fresh = newer(p.seq(), seq);
@@ -97,7 +103,6 @@ class Receiver {
             uint32_t bit = 1u << (i % 32);
             if (fresh || !(seen[i / 32] & bit)) {
                 auto data = lcd.acquire();
-                int x = t % Cols * Tile;
                 if (!decode(p, data + x))
                     return false;
                 if (fresh) {
@@ -106,7 +111,7 @@ class Receiver {
                     received = 0;
                     std::memset(seen, 0, sizeof seen);
                 }
-                lcd.submit(x, t / Cols * Stripe, w * Tile, data);
+                lcd.submitRows(x, y, w, h, data);
                 seen[i / 32] |= bit;
                 if (++received == count)
                     lcd.present();

@@ -230,6 +230,7 @@ bool Sender::connect() {
     return control(Hello);
 }
 bool Sender::transmit(const Screen &now) {
+    deviceUs = 0;
     auto begin = micros();
     auto video = encode(now, synced ? &base : nullptr, session, ++seq, small);
     encodeUs = micros() - begin;
@@ -270,7 +271,11 @@ bool Sender::transmit(const Screen &now) {
         if (receive(until, reply) && reply.count() == packets && reply.index() < packets &&
             state[reply.index()].tries) {
             state[reply.index()].ack = true;
-            complete |= reply.span() == 1;
+            if (reply.complete()) {
+                complete = true;
+                if (reply.b[19] == 1)
+                    deviceUs = get32(reply.b + 20);
+            }
             while (first < packets && state[first].ack)
                 ++first;
         }

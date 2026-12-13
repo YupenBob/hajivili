@@ -114,9 +114,12 @@ void Desktop::pcm(const int16_t *s, size_t n) {
         SDL_QueueAudio(audio, s, n * sizeof(*s));
 }
 void Desktop::submit(int x, int y, int w, Pixel *p) {
-    for (int i = 0; i < Stripe; i++)
+    submitRows(x, y, w, Stripe, p);
+}
+void Desktop::submitRows(int x, int y, int w, int rows, Pixel *p) {
+    for (int i = 0; i < rows; i++)
         std::copy_n(p + i * W + x, w, surface.data() + (y + i) * W + x);
-    SDL_Rect rect{x, y, w, Stripe};
+    SDL_Rect rect{x, y, w, rows};
     if (SDL_UpdateTexture(texture, &rect, p + x, W * 2))
         throw std::runtime_error(SDL_GetError());
 }
