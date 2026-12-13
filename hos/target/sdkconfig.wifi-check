@@ -1,0 +1,4 @@
+# Synthetic values for link verification only. NOT FOR DEVICE USE.
+CONFIG_HOS_STREAM_SSID="H1-COMPILE-ONLY"
+CONFIG_HOS_STREAM_PASS="compile-only-fixture"
+CONFIG_HOS_STREAM_PC="192.0.2.1"

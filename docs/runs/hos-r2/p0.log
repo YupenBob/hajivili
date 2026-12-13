@@ -1,0 +1,37 @@
++ date -u
+Sun Dec 13 06:30:18 UTC 2026
++ git rev-parse HEAD
+d232fd60592bab6de4a28c085bc2ac4cb6d8f687
++ cmake --build hos/build -j4
+[1/11] Building CXX object stream/CMakeFiles/h1_link.dir/wire.cpp.o
+[2/11] Building CXX object stream/CMakeFiles/h1_link.dir/window.cpp.o
+[3/11] Building CXX object stream/CMakeFiles/h1_link.dir/encode.cpp.o
+[4/11] Building CXX object stream/CMakeFiles/h1_stream.dir/main.cpp.o
+[5/11] Building CXX object stream/CMakeFiles/h1_link.dir/link.cpp.o
+[6/11] Linking CXX static library stream/libh1_link.a
+[7/11] Linking CXX executable stream/h1_stream
+[8/11] Building CXX object stream/CMakeFiles/h1_tests.dir/tests.cpp.o
+[9/11] Linking CXX executable stream/h1_tests
+[10/11] Building CXX object stream/CMakeFiles/h1_sim.dir/sim.cpp.o
+[11/11] Linking CXX executable stream/h1_sim
++ hos/build/stream/h1_tests
+PASS CRC32, COBS, controls, RGB565/332, raw/RLE, every pixel, partial updates, invalid packets, reorder, wrap
+PASS /dev/pts/1: data+ACK loss, stale pad, release, timeout, reconnect, full repair; retries=5
+PASS 127.0.0.1:52537: data+ACK loss, stale pad, release, timeout, reconnect, full repair; retries=5
++ xvfb-run -a bash hos/tools/stream-smoke.sh
+  Depth: 24
+  Visual: 0x22
+  Visual Class: DirectColor
+  Map State: IsViewable
+captures=41 completed_updates=14 elapsed_us=1339306 skipped=0 sessions=1 sent_B=55089 inputs=138 retries=0 timeouts=0
+sim=127.0.0.1:49204
+sim completed_updates=14 rx_B=55089
+PASS udp: simulated handheld -> PC window -> R1 game save and streamed capture
+  Depth: 24
+  Visual: 0x22
+  Visual Class: DirectColor
+  Map State: IsViewable
+captures=44 completed_updates=16 elapsed_us=1438629 skipped=0 sessions=1 sent_B=57503 inputs=148 retries=0 timeouts=0
+sim=/dev/pts/1
+sim completed_updates=16 rx_B=57503
+PASS uart: simulated handheld -> PC window -> R1 game save and streamed capture

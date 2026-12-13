@@ -37,3 +37,34 @@ config HOS_ROM
     string "ROM partition label prefix (suffix 1..4)"
     default "rom"
 endmenu
+
+menu "H1 Stream"
+config HOS_STREAM
+    bool "Boot H1 Stream instead of the local R1 runtime"
+    default n
+if HOS_STREAM
+config HOS_STREAM_WIFI
+    bool "Use Wi-Fi UDP instead of UART0"
+    default n
+config HOS_STREAM_BAUD
+    int "UART0 baud (8N1)"
+    depends on !HOS_STREAM_WIFI
+    range 115200 2000000
+    default 921600
+if HOS_STREAM_WIFI
+config HOS_STREAM_SSID
+    string "Local WLAN SSID (keep sdkconfig private)"
+    default ""
+config HOS_STREAM_PASS
+    string "WLAN password"
+    default ""
+config HOS_STREAM_PC
+    string "Allowed sender IPv4"
+    default ""
+config HOS_STREAM_PORT
+    int "Local UDP port"
+    range 1024 65535
+    default 48032
+endif
+endif
+endmenu

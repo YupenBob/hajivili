@@ -1,0 +1,29 @@
+{
+  "session_rollout": "/home/ubuntu/.codex/sessions/2026/12/13/rollout-2026-12-13T06-20-10-01a26e0f-0f77-75a0-b00c-bf1a09b5abd6.jsonl",
+  "events": [
+    {
+      "id": "01a26e0f-0f77-75a0-b00c-bf1a09b5abd6",
+      "cwd": "/home/ubuntu/hajivili-hos-r2",
+      "cli_version": "0.177.3",
+      "source": "exec",
+      "model_provider": "openai",
+      "type": "session_meta",
+      "time": "2026-12-13T06:20:10.710Z"
+    },
+    {
+      "turn_id": "01a26e0f-1029-7580-91f0-f7dccb8a016f",
+      "cwd": "/home/ubuntu/hajivili-hos-r2",
+      "model": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "type": "turn_context",
+      "time": "2026-12-13T06:20:11.501Z"
+    }
+  ],
+  "login": "Logged in using ChatGPT",
+  "base": "490b5fdd1a7eb1e68e9cc2a5fee50391ee29131a",
+  "initial_head": "d232fd60592bab6de4a28c085bc2ac4cb6d8f687",
+  "branch": "hos/r2",
+  "initial_dirty": false,
+  "cutoff": "2026-12-13T06:21:37.689841+00:00",
+  "outer_exit_code": null
+}
