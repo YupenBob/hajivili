@@ -21,6 +21,7 @@ void apu_dmc_supply(hos_apu *a, uint8_t byte) {
     hos_dmc *d = &a->dmc;
     if (d->full || !d->remaining)
         return;
+    d->dma = d->load = 0;
     d->buffer = byte;
     d->full = 1;
     if (!++d->address)
@@ -49,10 +50,13 @@ void apu_write(hos_apu *a, unsigned index, uint8_t v) {
             if (!(v & (1 << j)))
                 a->length[j] = 0;
         a->dmc.irq = 0;
-        if (!(v & 16))
+        if (!(v & 16)) {
             a->dmc.remaining = 0;
-        else if (!a->dmc.remaining)
+            a->dmc.dma = a->dmc.load = 0;
+        } else if (!a->dmc.remaining) {
             restart(a);
+            a->dmc.load = !a->dmc.full;
+        }
     } else if (index == 16 && !(v & 128)) {
         a->dmc.irq = 0;
     } else if (index == 17) {
@@ -208,7 +212,7 @@ static unsigned volume(const hos_apu *a, int i) {
 }
 
 // NESdev APU Mixer 的两组非线性近似，按 32767 缩放。整数系数避免目标浮点运算。
-static int16_t mix(hos_apu *a) {
+static unsigned mix(const hos_apu *a) {
     static const uint8_t duty[] = {0x02, 0x06, 0x1e, 0xf9};
     unsigned pulse = 0;
     for (int i = 0; i < 2; ++i)
@@ -217,7 +221,10 @@ static int16_t mix(hos_apu *a) {
             pulse += volume(a, i);
     unsigned noise = a->length[3] && !(a->lfsr & 1) ? volume(a, 3) : 0;
     unsigned tnd = 3 * a->triangle + 2 * noise + a->dmc.level;
-    int value = 3129904u * pulse / (8128 + 100 * pulse) + 5362975u * tnd / (24329 + 100 * tnd);
+    return 3129904u * pulse / (8128 + 100 * pulse) + 5362975u * tnd / (24329 + 100 * tnd);
+}
+
+static int16_t filter(hos_apu *a, int value) {
     int centered = value - a->dc / 64;
     a->dc += centered;
     return centered < -32768 ? -32768 : centered > 32767 ? 32767 : centered;
@@ -227,10 +234,16 @@ void apu_tick(hos_apu *a, unsigned cycles) {
     while (cycles--) {
         sequencer(a);
         oscillators(a);
-        a->sample += 24000;
+        // Average two nonlinear mixes per 24 kHz sample before DC rejection.
+        a->sample += 48000;
         if (a->sample >= 1789773) {
             a->sample -= 1789773;
-            int16_t v = mix(a);
+            unsigned value = mix(a);
+            if ((a->half ^= 1)) {
+                a->first_sample = value;
+                continue;
+            }
+            int16_t v = filter(a, (value + a->first_sample + 1) / 2);
             if (used < 512)
                 fifo[used++] = v;
         }

@@ -91,6 +91,8 @@ typedef struct cpu {
     uint8_t flag_overflow;
     uint8_t flag_negative;
     uint8_t irq_delay;
+    uint8_t oam_align, oam_byte;
+    uint16_t oam_source;
     uint32_t stall;
     uint64_t cycles;
     cpu_interrupt_t interrupt;
@@ -159,6 +161,8 @@ typedef struct ppu {
 
     bool is_odd_frame;
     bool suppress_vblank;
+    uint8_t nmi_delay, addr_delay, eval_byte;
+    uint16_t pending_v;
     uint8_t color_mask;
 
     uint8_t oam_address;
@@ -450,8 +454,11 @@ bool agnes_restore_state(agnes_t *agnes, const agnes_state_t *state) {
         s->mirroring_mode < MIRRORING_MODE_SINGLE_LOWER || s->mirroring_mode > MIRRORING_MODE_FOUR_SCREEN ||
         (unsigned)s->ppu.dot > 340 || (unsigned)s->ppu.scanline > 261 ||
         (unsigned)s->ppu.sprite_ixs_count > 8 || s->ppu.eval_n > 64 || s->ppu.eval_m > 3 || s->ppu.regs.x > 7 ||
-        s->cpu.stall > 518 || s->cpu.interrupt > INTERRUPT_IRQ ||
+        s->ppu.nmi_delay > 2 || s->ppu.addr_delay > 3 || s->ppu.pending_v > 0x7fff ||
+        s->cpu.stall > 514 || s->cpu.oam_align > 1 || s->cpu.interrupt > INTERRUPT_IRQ ||
         s->apu.clock > 37281 || s->apu.sample >= 1789773 || s->apu.dmc.bits > 8 ||
+        s->apu.dmc.dma > 4 || s->apu.dmc.level > 127 || s->apu.half > 1 ||
+        s->apu.triangle > 15 || s->apu.dc < 0 || s->apu.dc > 32768 * 64 ||
         s->apu.dmc.remaining > 4081 || (s->apu.dmc.remaining && s->apu.dmc.address < 0x8000))
         return false;
     memmove(agnes, state, sizeof(agnes_t));
@@ -465,12 +472,6 @@ bool agnes_restore_state(agnes_t *agnes, const agnes_state_t *state) {
 }
 
 static void advance(agnes_t *agnes, int cycles, bool *frame) {
-    // Fetch through the active PRG map. DMA arbitration is instruction-granular.
-    hos_dmc *d = &agnes->apu.dmc;
-    if (d->remaining && !d->full) {
-        apu_dmc_supply(&agnes->apu, mapper_read(agnes, d->address));
-        agnes->cpu.stall += 4;
-    }
     apu_tick(&agnes->apu, cycles);
     agnes->cpu.cycles += cycles;
     while (cycles--) {
@@ -569,11 +570,49 @@ void cpu_init(cpu_t *cpu, agnes_t *agnes) {
     cpu_restore_flags(cpu, 0x24);
 }
 
-int cpu_tick(cpu_t *cpu, bool *frame) {
-    if (cpu->stall > 0) {
-        cpu->stall--;
-        return 1;
+// Instruction-boundary halt approximation. During the halt, transfer bytes one CPU
+// cycle at a time. A DMC get steals the OAM read slot and its following alignment.
+static bool dma_cycle(cpu_t *cpu) {
+    agnes_t *a = cpu->agnes;
+    hos_dmc *d = &a->apu.dmc;
+    if (!cpu->stall && (!d->remaining || d->full))
+        return false;
+    if (d->remaining && !d->full) {
+        if (!d->dma) {
+            d->dma = d->load ? 3 : 4;
+            d->load = 0;
+        }
+        if (d->dma == 1) {
+            if (!cpu->stall || cpu->stall > 512 || !(cpu->stall & 1)) {
+                d->dma = 0;
+                apu_dmc_supply(&a->apu, mapper_read(a, d->address));
+                if (cpu->stall)
+                    cpu->oam_align = 1;
+                return true;
+            }
+        } else {
+            --d->dma;
+        }
     }
+    if (cpu->oam_align) {
+        cpu->oam_align = 0;
+    } else if (cpu->stall) {
+        if (cpu->stall <= 512) {
+            if (cpu->stall & 1) {
+                uint8_t address = a->ppu.oam_address++;
+                a->ppu.oam_data[address] = cpu->oam_byte;
+            } else {
+                cpu->oam_byte = cpu_read8(cpu, cpu->oam_source++);
+            }
+        }
+        --cpu->stall;
+    }
+    return true;
+}
+
+int cpu_tick(cpu_t *cpu, bool *frame) {
+    if (dma_cycle(cpu))
+        return 1;
 
     if (cpu->interrupt == INTERRUPT_NONE && !cpu->flag_dis_interrupt && !cpu->irq_delay &&
         (cpu->agnes->mapper.irq_pending || cpu->agnes->apu.frame_irq || cpu->agnes->apu.dmc.irq))
@@ -863,6 +902,15 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
         }
     }
 
+    // Latch the PPU bus address after the second $2006 write. Short /NMI
+    // pulses can disappear before sampling, but never clear an accepted CPU edge.
+    if (ppu->addr_delay && !--ppu->addr_delay) {
+        ppu->regs.v = ppu->pending_v;
+        mapper_ppu_address(ppu, ppu->regs.v);
+    }
+    if (ppu->nmi_delay && !--ppu->nmi_delay)
+        cpu_trigger_nmi(&ppu->agnes->cpu);
+
     if (ppu->dot == 0) {
         return;
     }
@@ -871,6 +919,16 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
     bool scanline_pre = ppu->scanline == 261;
     bool scanline_post = ppu->scanline == 241;
 
+    // Invalidate stale secondary OAM and pixels even if rendering was disabled
+    // at the start of evaluation or during the hblank fetch window.
+    if (scanline_visible || scanline_pre) {
+        if (ppu->dot == 1) {
+            ppu->eval_n = ppu->eval_m = ppu->sprite_ixs_count = 0;
+            ppu->eval_byte = 0xff;
+        } else if (ppu->dot == 257) {
+            memset(ppu->sprite_line, 0, sizeof(ppu->sprite_line));
+        }
+    }
     if (rendering_enabled && (scanline_visible || scanline_pre)) {
         scanline_visible_pre(ppu);
     } else if (scanline_visible && ppu->dot <= 256 && ppu->screen_buffer) {
@@ -882,6 +940,7 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
 
     if (ppu->dot == 1) {
         if (scanline_pre) {
+            ppu->nmi_delay = 0;
             ppu->status.sprite_overflow = false;
             ppu->status.sprite_zero_hit = false;
             ppu->status.in_vblank = false;
@@ -889,9 +948,8 @@ void ppu_tick(ppu_t *ppu, bool *out_new_frame) {
             ppu->status.in_vblank = !ppu->suppress_vblank;
             ppu->suppress_vblank = false;
             *out_new_frame = true;
-            if (ppu->status.in_vblank && ppu->ctrl.nmi_enabled) {
-                cpu_trigger_nmi(&ppu->agnes->cpu);
-            }
+            if (ppu->status.in_vblank && ppu->ctrl.nmi_enabled)
+                ppu->nmi_delay = 2;
         }
     }
 }
@@ -959,18 +1017,18 @@ static void scanline_visible_pre(ppu_t *ppu) {
         }
     }
 
-    if (ppu->dot == 1) {
-        ppu->eval_n = ppu->eval_m = ppu->sprite_ixs_count = 0;
-    } else if (scanline_visible && ppu->dot >= 66 && ppu->dot <= 256 && !(ppu->dot & 1)) {
-        eval_sprites(ppu);
+    if (scanline_visible && ppu->dot >= 65 && ppu->dot <= 256 && ppu->eval_n < 64) {
+        if (ppu->dot & 1) {
+            ppu->eval_byte = ppu->oam_data[4 * ppu->eval_n + ppu->eval_m];
+            if (ppu->eval_m == 2)
+                ppu->eval_byte &= 0xe3;
+        } else {
+            eval_sprites(ppu);
+        }
     }
 
-    if (ppu->dot == 257) {
-        // v: |_...|.F..| |...E|DCBA| = t: |_...|.F..| |...E|DCBA|
-        ppu->regs.v = (ppu->regs.v & 0xfbe0) | (ppu->regs.t & ~(0xfbe0));
-
-        memset(ppu->sprite_line, 0, sizeof(ppu->sprite_line));
-    }
+    if (ppu->dot == 257)
+        ppu->regs.v = (ppu->regs.v & 0xfbe0) | (ppu->regs.t & 0x041f);
     if (ppu->dot >= 257 && ppu->dot <= 320) {
         ppu->oam_address = 0;
         fetch_sprite(ppu);
@@ -1030,7 +1088,7 @@ static void eval_sprites(ppu_t *p) {
     if (p->eval_n >= 64)
         return;
     unsigned n = p->eval_n, m = p->eval_m;
-    uint8_t data = p->oam_data[4 * n + m];
+    uint8_t data = p->eval_byte;
     bool in_range = (unsigned)(p->scanline - data) < (p->ctrl.use_8x16_sprites ? 16u : 8u);
     unsigned count = p->sprite_ixs_count;
     if (count == 8) {
@@ -1149,15 +1207,17 @@ uint8_t ppu_read_register(ppu_t *ppu, uint16_t addr) {
             res |= ppu->status.in_vblank << 7;
             if (ppu->scanline == 241 && ppu->dot == 0)
                 ppu->suppress_vblank = true;
-            if (ppu->scanline == 241 && ppu->dot <= 2 &&
-                ppu->agnes->cpu.interrupt == INTERRUPT_NMI)
-                ppu->agnes->cpu.interrupt = INTERRUPT_NONE;
+            ppu->nmi_delay = 0;
             ppu->status.in_vblank = false;
             ppu->regs.w = 0;
             return ppu->last_reg_write = res;
         }
         case 0x2004: { // OAMDATA
-            return ppu->last_reg_write = ppu->oam_data[ppu->oam_address];
+            if ((ppu->masks.show_background || ppu->masks.show_sprites) &&
+                ppu->scanline < 240 && ppu->dot && ppu->dot <= 256)
+                return ppu->last_reg_write = ppu->dot <= 64 ? 0xff : ppu->eval_byte;
+            uint8_t addr = ppu->oam_address;
+            return ppu->last_reg_write = ppu->oam_data[addr] & ((addr & 3) == 2 ? 0xe3 : 0xff);
         }
         case 0x2007: { // PPUDATA
             uint8_t res = 0;
@@ -1185,10 +1245,9 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
             ppu->ctrl.bg_table_addr = AGNES_GET_BIT(val, 4) ? 0x1000 : 0x0000;
             ppu->ctrl.use_8x16_sprites = AGNES_GET_BIT(val, 5);
             if ((val & 0x80) && !ppu->ctrl.nmi_enabled && ppu->status.in_vblank)
-                cpu_trigger_nmi(&ppu->agnes->cpu);
-            if (!(val & 0x80) && ppu->scanline == 241 && ppu->dot <= 2 &&
-                ppu->agnes->cpu.interrupt == INTERRUPT_NMI)
-                ppu->agnes->cpu.interrupt = INTERRUPT_NONE;
+                ppu->nmi_delay = 2;
+            if (!(val & 0x80))
+                ppu->nmi_delay = 0;
             ppu->ctrl.nmi_enabled = AGNES_GET_BIT(val, 7);
 
             //    t: |_...|BA..| |....|....| = d: |....|..BA|
@@ -1235,8 +1294,8 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
                 //    v                   = t
                 //    w:                  = 0
                 ppu->regs.t = (ppu->regs.t & 0xff00) | val;
-                ppu->regs.v = ppu->regs.t;
-                mapper_ppu_address(ppu, ppu->regs.v);
+                ppu->pending_v = ppu->regs.t & 0x7fff;
+                ppu->addr_delay = 3;
                 ppu->regs.w = 0;
             } else {
                 //    t: |_.FE|DCBA| |....|....| = d: |..FE|DCBA|
@@ -1254,12 +1313,8 @@ void ppu_write_register(ppu_t *ppu, uint16_t addr, uint8_t val) {
             break;
         }
         case 0x4014: { // OAMDMA
-            uint16_t dma_addr = ((uint16_t)val) << 8;
-            for (int i = 0; i < 256; i++) {
-                ppu->oam_data[ppu->oam_address] = cpu_read8(&ppu->agnes->cpu, dma_addr);
-                ppu->oam_address++;
-                dma_addr++;
-            }
+            ppu->agnes->cpu.oam_source = (uint16_t)val << 8;
+            ppu->agnes->cpu.oam_align = 0;
             cpu_set_dma_stall(&ppu->agnes->cpu);
             break;
         }
@@ -2183,7 +2238,7 @@ static void mmc3_write(agnes_t *a, uint16_t addr, uint8_t val) {
         break;
     case 0xa001: m->ram_control = val & 0xc0; break;
     case 0xc000: m->latch = val; break;
-    case 0xc001: m->reload = true; break;
+    case 0xc001: m->counter = 0; m->reload = true; break;
     case 0xe000: m->irq_enabled = m->irq_pending = false; break;
     case 0xe001: m->irq_enabled = true; break;
     }
@@ -2203,10 +2258,18 @@ static void mapper_write(agnes_t *a, uint16_t addr, uint8_t val) {
         case 0: break; // NROM has no register
         case 1: mmc1_write(a, addr, val); break;
         case 2: // UxROM and CNROM submapper 1 are conflict-free
-        case 3:
-            m->bank = cart->submapper == 1 ? val : val & mapper_read(a, addr);
-            map_banks(a);
+        case 3: {
+            // Resolve against the byte driven at this exact address before the
+            // write, including the dummy write of a read-modify-write operation.
+            unsigned driven = cart->submapper == 1 ? 0xff : mapper_read(a, addr);
+            unsigned mask = (cart->mapper == 3 ? cart->chr8 : cart->prg16) - 1;
+            uint8_t bank = val & driven & mask;
+            if (bank != m->bank) {
+                m->bank = bank;
+                map_banks(a);
+            }
             break;
+        }
         case 4: mmc3_write(a, addr, val); break;
         }
     }

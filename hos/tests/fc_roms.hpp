@@ -7,18 +7,25 @@
 // HajiVILI 原创诊断程序，MIT。仅包含 6502 指令、条纹和色块。
 // 代码均放在最后 8 KiB。$00 NMI 次数，$01 IRQ 次数，$02 状态，$03 手柄，$04 命中次数。
 namespace fc_test {
-enum Profile { Scroll, Split, Grid, Banks };
-constexpr const char *names[] = {"nrom-scroll", "mmc3-split", "nrom-grid", "cnrom-banks"};
+enum Profile { Scroll, Split, Grid, Banks, DoubleSplit, Direct, Conflict };
+constexpr const char *names[] = {"nrom-scroll",       "mmc3-split",   "nrom-grid", "cnrom-banks",
+                                 "mmc3-two-irqs-dmc", "cnrom-direct", "cnrom-and"};
 using Image = std::vector<uint8_t>;
 
-inline Image generate(int profile) {
-    const bool mmc = profile == Split, grid = profile == Grid, cn = profile == Banks;
+inline Image generate(int profile, uint8_t channels = 31) {
+    const bool two = profile == DoubleSplit;
+    const bool mmc = profile == Split || two, grid = profile == Grid;
+    const bool cn = profile == Banks || profile == Direct || profile == Conflict;
     unsigned prg = mmc ? 16 : grid ? 1 : 2, chr = mmc ? 16 : cn ? 4 : 1;
     unsigned patterns = 16 + prg * 16384;
     Image b(patterns + chr * 8192);
     uint8_t header[] = {
         'N', 'E', 'S', 0x1a, uint8_t(prg), uint8_t(chr), uint8_t(mmc ? 0x40 : cn ? 0x31 : grid ? 0 : 1)};
     std::copy(std::begin(header), std::end(header), b.begin());
+    if (profile == Direct || profile == Conflict) {
+        b[7] = 8;
+        b[8] = profile == Direct ? 0x10 : 0x20;
+    }
     // Background CHR, plus one sprite in table 1. Distinct CHR bits drive the bank tests.
     for (unsigned bank = 0; bank < (cn ? 4u : 1u); bank++) {
         unsigned base = patterns + 8192 * bank;
@@ -112,7 +119,16 @@ inline Image generate(int profile) {
         set(0x202 + i * 4, 0);
         set(0x203 + i * 4, 32 + i * 20);
     }
-    set(0x4015, 15);
+    if (two) {
+        // Repeating 17-byte DPCM waveform at $C000 in fixed PRG bank 30.
+        for (int i = 0; i < 17; ++i)
+            b[16 + 30 * 8192 + i] = i & 1 ? 0x33 : 0xf0;
+        set(0x4010, 0x4f);
+        set(0x4011, 64);
+        set(0x4012, 0);
+        set(0x4013, 1);
+    }
+    set(0x4015, two ? channels : 15);
     for (unsigned i = 0; i < 4; ++i) {
         set(0x4000 + i * 4, i == 2 ? 0xbf : 0xb6);
         set(0x4002 + i * 4, i == 3 ? 8 : 120 + 20 * i);
@@ -167,7 +183,17 @@ inline Image generate(int profile) {
     if (mmc) {
         set(0xe000, 0);
         set(0x8000, 0);
-        set(0x8001, 2);
+        if (two) {
+            emit({0xa5, 1, 0x29, 1, 0xf0, 0x17}); // even IRQ jumps to restore
+            set(0x8001, 2);
+            set(0xc000, 63);
+            set(0xc001, 0);
+            set(0xe001, 0);
+            abs(0x4c, pc + 8); // skip restore
+            set(0x8001, 0);
+        } else {
+            set(0x8001, 2);
+        }
     }
     emit({0x68, 0x40});
     seek(0xeff0);

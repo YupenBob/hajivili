@@ -179,10 +179,12 @@ static void mmc3(void) {
     mapper_write(a, 0xe001, 0);
     ppu_write_register(p, 0x2006, 0);
     ppu_write_register(p, 0x2006, 0);
-    p->m2 += 3;
+    advance(a, 3, &(bool){false});
     ppu_write_register(p, 0x2006, 16);
     ppu_write_register(p, 0x2006, 0);
-    CHECK(m->irq_pending);
+    CHECK(!m->irq_pending && p->regs.v==0);
+    advance(a, 1, &(bool){false});
+    CHECK(m->irq_pending && p->regs.v==0x1000);
 
     for (int mode = 0; mode < 6; ++mode) {
         board(4, 2, 1, 0, 0);
@@ -228,6 +230,9 @@ static void pixels(void) {
     CHECK(p->regs.v == p->regs.t);
     p->status.in_vblank = true;
     ppu_write_register(p, 0x2000, 128);
+    CHECK(a->cpu.interrupt == INTERRUPT_NONE);
+    ppu_tick(p,&frame);
+    ppu_tick(p,&frame);
     CHECK(a->cpu.interrupt == INTERRUPT_NMI);
     a->cpu.interrupt = INTERRUPT_NONE;
     ppu_write_register(p, 0x2000, 128);
@@ -376,9 +381,46 @@ static void sound(void) {
     CHECK(v.dmc.remaining == 1 && v.dmc.address == 0xc000 && !v.dmc.irq);
     board(4, 8, 0, 0, 0);
     bank(0x46, 5);
+    cpu_write8(&a->cpu, 0x4010, 0x8f);
     cpu_write8(&a->cpu, 0x4015, 16);
-    advance(a, 1, &(bool){false});
-    CHECK(a->apu.dmc.buffer == 5 && a->apu.dmc.level == 2 && a->cpu.stall == 4);
+    CHECK(agnes_tick(a, NULL) && agnes_tick(a, NULL));
+    CHECK(!a->apu.dmc.full && !a->apu.dmc.irq && a->cpu.cycles == 2);
+    CHECK(agnes_tick(a, NULL) && a->apu.dmc.full && a->apu.dmc.irq);
+    CHECK(a->apu.dmc.buffer == 5 && a->apu.dmc.level == 0 && a->cpu.cycles == 3);
+    advance(a, 54 * 8 - 2, &(bool){false});
+    CHECK(a->apu.dmc.level == 2);
+    cpu_write8(&a->cpu, 0x4015, 16);
+    CHECK(agnes_tick(a, NULL) && a->apu.dmc.dma);
+    cpu_write8(&a->cpu, 0x4015, 0);
+    CHECK(!a->apu.dmc.dma && !a->apu.dmc.remaining && !a->apu.dmc.irq);
+    hos_dmc *d = &a->apu.dmc;
+    d->address = 0xffff;
+    d->remaining = 2;
+    for (int j = 0; j < 3; ++j)
+        CHECK(agnes_tick(a, NULL) && !d->full);
+    CHECK(agnes_tick(a, NULL) && d->full && d->address == 0x8000 && d->remaining == 1);
+    for (int overlap = 0; overlap < 2; ++overlap) {
+        board(4, 8, 0, 0, 0);
+        bank(0x46, 5);
+        for (int j = 0; j < 256; ++j)
+            a->ram[512 + j] = j;
+        cpu_write8(&a->cpu, 0x2003, 13);
+        cpu_write8(&a->cpu, 0x4014, 2);
+        CHECK(a->cpu.stall == 514 && p->oam_data[12] == 0);
+        for (int j = 0; j < 8; ++j)
+            CHECK(agnes_tick(a, NULL));
+        CHECK(p->oam_address == 16 && p->oam_data[15] == 2);
+        if (overlap)
+            cpu_write8(&a->cpu, 0x4015, 16);
+        while (a->cpu.stall)
+            CHECK(agnes_tick(a, NULL));
+        CHECK(a->cpu.cycles == 514u + 2 * overlap && p->oam_address == 13);
+        if (overlap)
+            CHECK(a->apu.dmc.full && a->apu.dmc.buffer == 5);
+        for (int j = 0; j < 256; ++j)
+            CHECK(p->oam_data[(13 + j) & 255] == j);
+    }
+    puts("PASS DMC 3/4 cycle fetch, PRG read, cancellation, wrap and OAM DMA contention");
     hos_apu silent = {0};
     unsigned count = 0;
     apu_drain(NULL);

@@ -18,7 +18,7 @@ constexpr auto scaleX = []() {
         map.index[i] = i * 256 / W;
     return map;
 }();
-constexpr uint32_t StateFormat = 0x32434648; // HFC2, local ABI
+constexpr uint32_t StateFormat = 0x33434648; // HFC3, local ABI
 constexpr size_t offset = 8;
 bool codec(uint8_t *payload, bool writing) {
     auto state = reinterpret_cast<agnes_state_t *>(payload + offset);

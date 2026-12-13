@@ -74,6 +74,21 @@ void run(int profile, const Image &image) {
                     CHECK(pixel(192, y) == (y < 94 ? 0x16 : 0x2a));
             }
             break;
+        case DoubleSplit: {
+            CHECK(mem(5) == 0x5a && mem(1) == 2 * mem(0));
+            int changes = 0;
+            for (int y = 1; y < 240; ++y) {
+                if (pixel(192, y) == pixel(192, y - 1))
+                    continue;
+                if (i == 6)
+                    std::printf("MMC3 stress band y=%d color=%02x\n", y, pixel(192, y));
+                CHECK(pixel(192, y) == (changes ? 0x16 : 0x2a));
+                CHECK(changes ? (y >= 158 && y <= 162) : (y >= 94 && y <= 98));
+                ++changes;
+            }
+            CHECK(changes == 2 && pixel(192, 0) == 0x16);
+            break;
+        }
         case Grid:
             CHECK((mem(2) & 0x60) == 0x60);
             CHECK(pixel(pad.a ? 40 : 32, 48) == 0x27);
@@ -81,9 +96,11 @@ void run(int profile, const Image &image) {
             CHECK(pixel(pad.a ? 32 : 40, 48) != 0x27);
             CHECK(pixel(192, 48) != 0x27);
             break;
+        case Direct:
+        case Conflict:
         case Banks:
             constexpr uint8_t colors[] = {1, 0x16, 0x2a, 0x30};
-            CHECK(mem(5) == 0x92);
+            CHECK(mem(5) == (profile == Direct ? 0x93 : 0x92));
             CHECK(pixel(0, 0) == colors[mem(0) & 3] && pixel(255, 239) == colors[mem(0) & 3]);
             break;
         }
@@ -93,7 +110,7 @@ void run(int profile, const Image &image) {
                 checks, agnes_ram(a, 0), agnes_ram(a, 1), agnes_ram(a, 4), agnes_ram(a, 2));
 }
 
-void replay(int profile, Monitor &hw) {
+void replay(int profile, Monitor &hw, const char *label) {
     CHECK(nes::start(hw.rom(profile)));
     for (int i = 0; i < 12; i++)
         CHECK(nes::frame(0, hw, false));
@@ -141,7 +158,7 @@ void replay(int profile, Monitor &hw) {
     nes::stop();
     std::printf("PASS save %s 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, "
                 "rollback, failed write\n",
-                names[profile]);
+                label);
 }
 
 void checkFrame(const Monitor &h, const uint8_t *screen) {
@@ -218,6 +235,29 @@ void dirty() {
     CHECK(r.render(hw, v) == W * H);
     checkFrame(hw, img.data());
     puts("PASS 480x320 edge pixels, disjoint runs, zero idle acquire, pause invalidation");
+}
+
+std::vector<int16_t> mixProbe(uint8_t channels) {
+    auto image = generate(DoubleSplit, channels);
+    Monitor hw;
+    CHECK(nes::start({image.data(), image.size()}));
+    for (int i = 0; i < 12; ++i)
+        CHECK(nes::frame(0, hw, true, false));
+    nes::stop();
+    return hw.pcmData;
+}
+void fiveChannels() {
+    auto full = mixProbe(31);
+    for (unsigned i = 0; i < 5; ++i) {
+        auto without = mixProbe(31 ^ (1 << i));
+        CHECK(without.size() == full.size() || without.size() + 1 == full.size() ||
+              full.size() + 1 == without.size());
+        unsigned changed = 0;
+        for (size_t j = 0; j < std::min(full.size(), without.size()); ++j)
+            changed += full[j] != without[j];
+        CHECK(changed > 500);
+        std::printf("PASS five-channel PCM omitted=%u changed=%u samples=%zu\n", i, changed, full.size());
+    }
 }
 
 void ownership() {
@@ -382,7 +422,8 @@ int main(int argc, char **argv) {
     dirty();
     ownership();
     latency();
-    for (int i = 0; i < 4; ++i) {
+    fiveChannels();
+    for (int i = 0; i <= Conflict; ++i) {
         Monitor hw;
         hw.image = generate(i);
         std::ofstream out(dir / (std::string(names[i]) + ".nes"), std::ios::binary);
@@ -390,7 +431,10 @@ int main(int argc, char **argv) {
         out.close();
         CHECK(out);
         run(i, hw.image);
-        replay(i, hw);
-        bench(i, hw);
+        if (i <= Banks) {
+            replay(i, hw, names[i]);
+            bench(i, hw);
+        } else if (i == DoubleSplit)
+            replay(Split, hw, names[i]);
     }
 }
