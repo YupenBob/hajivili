@@ -1,0 +1,3 @@
+endpoint=127.0.0.1:42599 scene=star rgb=565 pace=0 captured=200 updates=200 elapsed_us=1228935 cpu_pct=68.230 rss_KiB=14848 video_attempts=10394 video_received=10394 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+Pillow 12.3.0 JPEG frames 200 payload_mean_B 16087.82 payload_max_B 16644 encode_cpu_mean_us 809.75 decode_cpu_mean_us 741.6 process_maxrss_KiB 19632
+Pillow 12.3.0 QOI frames 200 payload_mean_B 12324.14 payload_max_B 12959 encode_cpu_mean_us 82227.52 decode_cpu_mean_us 11485.35 process_maxrss_KiB 23408

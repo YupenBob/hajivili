@@ -1,0 +1,31 @@
+2026-12-13T06:33:05.821614+00:00 aarch64
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench uart star 565 200 0 exit 0
+endpoint=/dev/pts/1 scene=star rgb=565 pace=0 captured=200 updates=200 elapsed_us=777677 cpu_pct=94.513 rss_KiB=11260 video_attempts=10394 video_received=10394 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+star-565-0-uart 257.176 host Hz, 3.8417 MB/s, {'mean': 3023.335, 'p50': 2991.0, 'p95': 3581, 'p95_minus_p50': 590.0, 'maximum': 5220} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench udp star 565 200 0 exit 0
+endpoint=127.0.0.1:37797 scene=star rgb=565 pace=0 captured=200 updates=200 elapsed_us=888478 cpu_pct=86.868 rss_KiB=11644 video_attempts=10394 video_received=10394 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+star-565-0-udp 225.104 host Hz, 3.3371 MB/s, {'mean': 3667.275, 'p50': 3325.0, 'p95': 5439, 'p95_minus_p50': 2114.0, 'maximum': 20490} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench uart dense 565 90 0 exit 0
+endpoint=/dev/pts/1 scene=dense rgb=565 pace=0 captured=90 updates=90 elapsed_us=1323330 cpu_pct=74.374 rss_KiB=11644 video_attempts=28800 video_received=28800 input=90 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=13824000
+dense-565-0-uart 68.01 host Hz, 21.4993 MB/s, {'mean': 13324.978, 'p50': 11314.0, 'p95': 25115, 'p95_minus_p50': 13801.0, 'maximum': 26922} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench udp dense 565 90 0 exit 0
+endpoint=127.0.0.1:56509 scene=dense rgb=565 pace=0 captured=90 updates=90 elapsed_us=955960 cpu_pct=111.807 rss_KiB=11644 video_attempts=28800 video_received=28800 input=90 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=13824000
+dense-565-0-udp 94.146 host Hz, 29.6448 MB/s, {'mean': 9537.022, 'p50': 9120.5, 'p95': 11148, 'p95_minus_p50': 2027.5, 'maximum': 14135} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench uart star 332 200 0 exit 0
+endpoint=/dev/pts/1 scene=star rgb=332 pace=0 captured=200 updates=200 elapsed_us=1041784 cpu_pct=79.590 rss_KiB=11644 video_attempts=9878 video_received=9878 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+star-332-0-uart 191.978 host Hz, 1.9483 MB/s, {'mean': 4204.695, 'p50': 3516.0, 'p95': 7922, 'p95_minus_p50': 4406.0, 'maximum': 14996} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench udp star 332 200 0 exit 0
+endpoint=127.0.0.1:59388 scene=star rgb=332 pace=0 captured=200 updates=200 elapsed_us=955979 cpu_pct=89.311 rss_KiB=11644 video_attempts=9878 video_received=9878 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+star-332-0-udp 209.21 host Hz, 2.1016 MB/s, {'mean': 3830.355, 'p50': 3533.5, 'p95': 5949, 'p95_minus_p50': 2415.5, 'maximum': 9759} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench uart dense 332 90 0 exit 0
+endpoint=/dev/pts/1 scene=dense rgb=332 pace=0 captured=90 updates=90 elapsed_us=627327 cpu_pct=115.923 rss_KiB=11644 video_attempts=14400 video_received=14400 input=90 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=13824000
+dense-332-0-uart 143.466 host Hz, 22.6758 MB/s, {'mean': 5996.889, 'p50': 5969.5, 'p95': 6391, 'p95_minus_p50': 421.5, 'maximum': 6937} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench udp dense 332 90 0 exit 0
+endpoint=127.0.0.1:55419 scene=dense rgb=332 pace=0 captured=90 updates=90 elapsed_us=698074 cpu_pct=111.058 rss_KiB=11644 video_attempts=14400 video_received=14400 input=90 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=13824000
+dense-332-0-udp 128.926 host Hz, 20.2981 MB/s, {'mean': 6699.711, 'p50': 6387.0, 'p95': 7914, 'p95_minus_p50': 1527.0, 'maximum': 9770} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench uart star 565 200 30 exit 0
+endpoint=/dev/pts/1 scene=star rgb=565 pace=30 captured=200 updates=200 elapsed_us=6666744 cpu_pct=12.154 rss_KiB=11644 video_attempts=10394 video_received=10394 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+star-565-30-uart 30.0 host Hz, 0.4481 MB/s, {'mean': 3448.445, 'p50': 3250.5, 'p95': 4721, 'p95_minus_p50': 1470.5, 'maximum': 14906} capture to ACK (us)
+/home/ubuntu/hajivili-hos-r2/hos/build/stream/h1_bench udp star 565 200 30 exit 0
+endpoint=127.0.0.1:46337 scene=star rgb=565 pace=30 captured=200 updates=200 elapsed_us=6668964 cpu_pct=13.288 rss_KiB=11644 video_attempts=10394 video_received=10394 input=200 input_gaps=0 crc_or_length_errors=0 timeouts=0 validated_pixels=30720000
+star-565-30-udp 29.99 host Hz, 0.4446 MB/s, {'mean': 5325.78, 'p50': 3634.5, 'p95': 11931, 'p95_minus_p50': 8296.5, 'maximum': 24235} capture to ACK (us)
