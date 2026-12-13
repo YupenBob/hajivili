@@ -1,0 +1,59 @@
+HajiVILI-H1 software-only NOT FOR FABRICATION
+Sun Dec 13 06:25:48 UTC 2026
+6150c880a86bb67a724271f28af54325a6708e6f
+astra/fc-r1
++ python3 tools/check_repo.py
+== 哈基维利仓库数据检查 ==
+  info  必需文件 58 项
+  info  元件 9 类；未知尺寸字段 18 个
+  info  BOM 装机 16 件，候选 1 件，备用 1 件
+  info  PCF8574 地址仍为未定（等待到货拨码扫描）
+  info  GPIO 优先 19 路，已分配 17 路
+  info  照片索引 59 张
+  info  检查相对链接 612 个（全部 Markdown）
+结果: 0 错误 / 0 警告
+++ mktemp -d /home/ubuntu/hajivili-astra-fc/.fc-check-XXXXXXXX
++ work=/home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO
++ mkdir /home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO/src /home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO/tmp
++ git checkout-index --prefix=/home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO/src/ --all
++ cd /home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO/src
++ TMPDIR=/home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO/tmp
++ python3 -m unittest discover -s tests -v
+test_baseline_passes (test_check_repo.CheckRepoTests) ... ok
+test_broken_relative_link_fails (test_check_repo.CheckRepoTests) ... ok
+test_duplicate_component_id_fails (test_check_repo.CheckRepoTests) ... ok
+test_empty_photo_index_fails (test_check_repo.CheckRepoTests) ... ok
+test_measured_must_use_s09 (test_check_repo.CheckRepoTests) ... ok
+test_measured_with_s09_passes (test_check_repo.CheckRepoTests) ... ok
+test_reserved_gpio_fails (test_check_repo.CheckRepoTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 2.997s
+
+OK
++ python3 -c 'import shutil,sys; shutil.rmtree(sys.argv[1])' /home/ubuntu/hajivili-astra-fc/.fc-check-u0crNVdO
++ git merge-base --is-ancestor 490b5fd HEAD
++ git merge-base --is-ancestor 24b8c6d HEAD
++ git merge-base --is-ancestor e76b690 HEAD
++ git diff --check 24b8c6d
++ git diff --exit-code 6150c88 -- hos ':(exclude)**/*.md'
++ diff /dev/fd/63 /dev/fd/62
+++ grep -E '^[0-9a-f]{64} ' docs/runs/fc-r1.1/release.log
+++ sed s@/release/@/@
+++ grep -E '^[0-9a-f]{64} ' docs/runs/fc-r1.1/san.log
+++ sed s@/san/@/@
+++ git rev-parse hos/r1
+++ git rev-parse 490b5fd
++ test 490b5fdd1a7eb1e68e9cc2a5fee50391ee29131a = 490b5fdd1a7eb1e68e9cc2a5fee50391ee29131a
+++ git branch --show-current
++ test astra/fc-r1 = astra/fc-r1
++ git diff --exit-code 490b5fd -- hardware
+++ git ls-files '*.[nN][eE][sS]'
++ test -z ''
++ sha256sum hos/target/build/hos.bin
+0875d86b0c3fb0f02f67a3872ceeb3278b425d518c8a3d521ce1abf7d98749e1  hos/target/build/hos.bin
++ status=0
++ date -u
+Sun Dec 13 06:25:53 UTC 2026
++ echo exit=0
+exit=0

@@ -1,0 +1,123 @@
+HajiVILI-H1 software-only NOT FOR FABRICATION
+Sun Dec 13 06:21:57 UTC 2026
+6150c880a86bb67a724271f28af54325a6708e6f
+astra/fc-r1
++ dir=hos/build/release
++ hos/build/release/fc_upload_tests
+PASS four slots, raw bank protection, chunk replay, invalid length/CRC, silent partial erase/write, forced restart
+PASS flash failures and reboot at 299 API boundaries, fallback after corruption
++ python3 -B hos/tests/fc_pty.py hos/build/release/fc_upload_tests hos/build/release/fc-roms/mmc3-split.nes
+PASS PTY CLI 393232 B CRC32=de1ab698, damaged frames, console noise, DATA/COMMIT ACK loss, failed erase, reboot resume=8192, repeat commit
+PASS boot from PTY uploaded flash slot 2, generation=1, NMI=9 IRQ=9 PRG=$5a
++ hos/build/release/fc_bus
+PASS NROM trainer/mirroring, MMC1 PRG CHR RAM RMW, UxROM/CNROM AND and conflict-free
+PASS MMC3 PRG/CHR inversion, four-screen, SRAM gates, A12 filtering, IRQ level and 12-line counts
+PASS MMC3 8x16 mixed A12, scroll bus/forced blank, OAM latch and NMI cancellation window
+PASS PPU palette aliases/greyscale, PPUDATA buffer, XY wrap/reload, NMI edge/suppression, odd frame
+PASS scrolled pixels across horizontal and vertical nametable boundaries
+PASS sprite 0 exact x, x255 exclusion, masking, transparency, priority, 8x16 halves/XY flip, overflow
+PASS APU channel=0 n=400 min=-2614 max=4876
+PASS APU channel=1 n=400 min=-2614 max=4876
+PASS APU channel=2 n=400 min=-4372 max=7895
+PASS APU channel=3 n=400 min=-4779 max=5887
+PASS DMC 3/4 cycle fetch, PRG read, cancellation, wrap and OAM DMA contention
+PASS frame IRQ, envelopes, length/sweep, five-step, DMC fetch/IRQ/loop/DAC, 24000 silent samples
+PASS snapshot validation/rebuild, SRAM and wrong image
++ hos/build/release/fc_tests hos/build/release/fc-roms
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=868f4814
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=963f993a
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=a7eeea48
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=c44c0cac
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=0309c164
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=56f35cb5
+FC: mapper=0 sub=0 PRG16=2 CHR8=1 CRC32=f1440253
+FC: mapper=0 sub=0 PRG16=2 CHR8=1 CRC32=f1440253
+FC: mapper=0 sub=0 PRG16=2 CHR8=1 CRC32=864332c5
+FC: mapper=0 sub=0 PRG16=2 CHR8=1 CRC32=f1440253
+FC: mapper=0 sub=0 PRG16=2 CHR8=1 CRC32=f1440253
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=de1ab698
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=de1ab698
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=a91d860e
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=de1ab698
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=de1ab698
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=2c68bf73
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+FC: mapper=3 sub=0 PRG16=2 CHR8=4 CRC32=44550dd3
+FC: mapper=3 sub=0 PRG16=2 CHR8=4 CRC32=44550dd3
+FC: mapper=3 sub=0 PRG16=2 CHR8=4 CRC32=33523d45
+FC: mapper=3 sub=0 PRG16=2 CHR8=4 CRC32=44550dd3
+FC: mapper=3 sub=0 PRG16=2 CHR8=4 CRC32=44550dd3
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=868f4814
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=868f4814
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=f1887882
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=868f4814
+PASS iNES/NES2 bounds and fragmented input, timeout, capacity, sink error, bad CRC
+PASS SPI RGB565 packing, all 136 tile-aligned windows, in-place byte order and stride
+PASS 480x320 edge pixels, disjoint runs, zero idle acquire, pause invalidation
+PASS display ownership across boot, skipped frames, snapshot, destroy and restart
+BENCH host input 100 changes grid A, sample through 2ms sleep + immediate tick + memory present us p50=7738 p95=10892 max=12273
+PASS five-channel PCM omitted=0 changed=3704 samples=4760
+PASS five-channel PCM omitted=1 changed=3703 samples=4760
+PASS five-channel PCM omitted=2 changed=3657 samples=4760
+PASS five-channel PCM omitted=3 changed=3701 samples=4760
+PASS five-channel PCM omitted=4 changed=3699 samples=4760
+PASS ROM nrom-scroll frames=64 checked=58 nmi=61 irq=0 hits=61 status=c0
+PASS save nrom-scroll 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, rollback, failed write
+BENCH host nrom-scroll steps=180 matched=180 core_us=699939 draw_us=56338 changed=179 runs=2865 RGB565_bytes=44006400
+PASS ROM mmc3-split frames=64 checked=58 nmi=61 irq=61 hits=0 status=de
+PASS save mmc3-split 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, rollback, failed write
+BENCH host mmc3-split steps=180 matched=180 core_us=1022643 draw_us=4068 changed=113 runs=159 RGB565_bytes=843840
+PASS ROM nrom-grid frames=64 checked=58 nmi=61 irq=0 hits=0 status=fe
+PASS save nrom-grid 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, rollback, failed write
+BENCH host nrom-grid steps=180 matched=180 core_us=430614 draw_us=3155 changed=179 runs=401 RGB565_bytes=1090560
+PASS ROM cnrom-banks frames=64 checked=58 nmi=61 irq=0 hits=0 status=9e
+PASS save cnrom-banks 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, rollback, failed write
+BENCH host cnrom-banks steps=180 matched=180 core_us=342102 draw_us=25968 changed=179 runs=3569 RGB565_bytes=54817920
+MMC3 stress band y=95 color=2a
+MMC3 stress band y=159 color=16
+PASS ROM mmc3-two-irqs-dmc frames=64 checked=58 nmi=61 irq=122 hits=0 status=de
+PASS save mmc3-two-irqs-dmc 12 frames identical video+PCM (also with 3/4 video dropped), wrong ROM, rollback, failed write
+PASS ROM cnrom-direct frames=64 checked=58 nmi=61 irq=0 hits=0 status=9e
+PASS ROM cnrom-and frames=64 checked=58 nmi=61 irq=0 hits=0 status=9e
++ export SDL_AUDIODRIVER=dummy SDL_VIDEODRIVER=dummy
++ SDL_AUDIODRIVER=dummy
++ SDL_VIDEODRIVER=dummy
++ for slot in 1 2 3 4
++ hos/build/release/hos --game 5 --frames 120 --scale 1 --saves hos/build/release/saves --slot 1 --rom1 hos/build/release/fc-roms/nrom-scroll.nes --rom2 hos/build/release/fc-roms/mmc3-split.nes --rom3 hos/build/release/fc-roms/nrom-grid.nes --rom4 hos/build/release/fc-roms/cnrom-banks.nes
+FC: mapper=0 sub=0 PRG16=2 CHR8=1 CRC32=f1440253
+SDL frames=120 ticks=120 skipped_present=0 first_present_us=9440 elapsed_us=297850 RGB565_bytes=29260800 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
++ for slot in 1 2 3 4
++ hos/build/release/hos --game 5 --frames 120 --scale 1 --saves hos/build/release/saves --slot 2 --rom1 hos/build/release/fc-roms/nrom-scroll.nes --rom2 hos/build/release/fc-roms/mmc3-split.nes --rom3 hos/build/release/fc-roms/nrom-grid.nes --rom4 hos/build/release/fc-roms/cnrom-banks.nes
+FC: mapper=4 sub=0 PRG16=16 CHR8=16 CRC32=de1ab698
+SDL frames=120 ticks=120 skipped_present=0 first_present_us=12003 elapsed_us=268664 RGB565_bytes=806400 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
++ for slot in 1 2 3 4
++ hos/build/release/hos --game 5 --frames 120 --scale 1 --saves hos/build/release/saves --slot 3 --rom1 hos/build/release/fc-roms/nrom-scroll.nes --rom2 hos/build/release/fc-roms/mmc3-split.nes --rom3 hos/build/release/fc-roms/nrom-grid.nes --rom4 hos/build/release/fc-roms/cnrom-banks.nes
+FC: mapper=0 sub=0 PRG16=1 CHR8=1 CRC32=5b6f8fe5
+SDL frames=120 ticks=120 skipped_present=0 first_present_us=8890 elapsed_us=271403 RGB565_bytes=752640 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
++ for slot in 1 2 3 4
++ hos/build/release/hos --game 5 --frames 120 --scale 1 --saves hos/build/release/saves --slot 4 --rom1 hos/build/release/fc-roms/nrom-scroll.nes --rom2 hos/build/release/fc-roms/mmc3-split.nes --rom3 hos/build/release/fc-roms/nrom-grid.nes --rom4 hos/build/release/fc-roms/cnrom-banks.nes
+FC: mapper=3 sub=0 PRG16=2 CHR8=4 CRC32=44550dd3
+SDL frames=120 ticks=120 skipped_present=0 first_present_us=8749 elapsed_us=282847 RGB565_bytes=36385920 scene=5
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
++ head -c 512 hos/build/release/fc-roms/mmc3-split.nes
++ status=0
++ hos/build/release/hos --game 5 --frames 2 --saves hos/build/release/saves --rom hos/build/release/truncated.nes
+INFO: FC: ROM length mismatch
+SDL frames=2 ticks=2 skipped_present=0 first_present_us=14555 elapsed_us=14300 RGB565_bytes=307200 scene=8
+mode=uncapped clock_rebase_us=0 sampled_edges=0 mean_sample_to_present_us=0 max_sample_to_present_us=0
++ status=2
++ test 2 = 2
++ status=0
++ date -u
+Sun Dec 13 06:22:10 UTC 2026
++ echo exit=0
+exit=0

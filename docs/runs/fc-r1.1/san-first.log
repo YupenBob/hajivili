@@ -1,0 +1,133 @@
+HajiVILI-H1 software-only NOT FOR FABRICATION
+Sun Dec 13 06:20:24 UTC 2026
+0586430e6be8ced6172d2a679f65325a878c9ebd
+astra/fc-r1
++ uname -sm
+Linux aarch64
++ cc --version
+cc (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ pkg-config --modversion sdl2
+2.0.20
++ python3 -c 'import serial; print("pyserial", serial.__version__)'
+pyserial 3.5
++ [[ san = san ]]
++ flags='-O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie'
++ export ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
++ ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
++ export UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
++ UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
++ cmake -S hos -B hos/build/san -G Ninja -DCMAKE_BUILD_TYPE=Debug '-DCMAKE_C_FLAGS=-O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie' '-DCMAKE_CXX_FLAGS=-O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie' -DCMAKE_EXE_LINKER_FLAGS=-no-pie
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/ubuntu/hajivili-astra-fc/hos/build/san
++ cmake --build hos/build/san -j4
+[1/35] Building CXX object CMakeFiles/hos_core.dir/upload/protocol.cpp.o
+[2/35] Building CXX object CMakeFiles/hos_core.dir/core/render.cpp.o
+[3/35] Building CXX object CMakeFiles/hos_core.dir/core/runtime.cpp.o
+[4/35] Building CXX object CMakeFiles/hos_core.dir/upload/store.cpp.o
+[5/35] Building CXX object CMakeFiles/hos_core.dir/core/store.cpp.o
+[6/35] Building CXX object CMakeFiles/hos_core.dir/games/games.cpp.o
+[7/35] Building CXX object CMakeFiles/hos_core.dir/ui/scenes.cpp.o
+[8/35] Building CXX object CMakeFiles/hos_core.dir/ui/canvas.cpp.o
+[9/35] Building CXX object CMakeFiles/hos_core.dir/games/puzzle.cpp.o
+[10/35] Building CXX object CMakeFiles/hos_core.dir/games/snake.cpp.o
+[11/35] Building CXX object CMakeFiles/hos_core.dir/nes/nes.cpp.o
+[12/35] Building C object CMakeFiles/hos_core.dir/nes/cartridge.c.o
+[13/35] Building C object CMakeFiles/hos_core.dir/nes/apu.c.o
+[14/35] Building CXX object CMakeFiles/hos_core.dir/games/race.cpp.o
+[15/35] Building C object CMakeFiles/hos_core.dir/third_party/agnes/agnes.c.o
+[16/35] Building CXX object CMakeFiles/hos_core.dir/games/adventure.cpp.o
+[17/35] Linking CXX static library libhos_core.a
+[18/35] Building CXX object CMakeFiles/hos.dir/host/main.cpp.o
+[19/35] Building CXX object CMakeFiles/hos.dir/host/desktop.cpp.o
+[20/35] Linking CXX executable hos
+[21/35] Building CXX object CMakeFiles/hos_pad.dir/tests/desktop.cpp.o
+[22/35] Building CXX object CMakeFiles/hos_pad.dir/host/desktop.cpp.o
+[23/35] Linking CXX executable hos_pad
+[24/35] Building CXX object CMakeFiles/hos_tests.dir/tests/tests.cpp.o
+[25/35] Linking CXX executable hos_tests
+[26/35] Building C object CMakeFiles/fc_bus.dir/nes/apu.c.o
+[27/35] Building C object CMakeFiles/fc_bus.dir/nes/cartridge.c.o
+[28/35] Building C object CMakeFiles/fc_bus.dir/tests/fc_bus.c.o
+[29/35] Linking C executable fc_bus
+[30/35] Building CXX object CMakeFiles/hos_replay.dir/tests/replay.cpp.o
+[31/35] Linking CXX executable hos_replay
+[32/35] Building CXX object CMakeFiles/fc_upload_tests.dir/tests/fc_upload.cpp.o
+[33/35] Linking CXX executable fc_upload_tests
+[34/35] Building CXX object CMakeFiles/fc_tests.dir/tests/fc.cpp.o
+[35/35] Linking CXX executable fc_tests
++ ctest --test-dir hos/build/san --output-on-failure -j2
+Internal ctest changing into directory: /home/ubuntu/hajivili-astra-fc/hos/build/san
+Test project /home/ubuntu/hajivili-astra-fc/hos/build/san
+      Start  2: make_probe
+      Start 14: fc_roms
+ 1/18 Test  #2: make_probe .......................   Passed    3.24 sec
+      Start  1: logic
+ 2/18 Test  #1: logic ............................   Passed    3.76 sec
+      Start  3: sdl_0
+ 3/18 Test  #3: sdl_0 ............................   Passed    3.63 sec
+      Start  4: sdl_1
+ 4/18 Test  #4: sdl_1 ............................   Passed    3.69 sec
+      Start  5: sdl_2
+ 5/18 Test  #5: sdl_2 ............................   Passed    3.61 sec
+      Start  6: sdl_3
+ 6/18 Test #14: fc_roms ..........................   Passed   19.88 sec
+      Start  7: sdl_4
+ 7/18 Test  #6: sdl_3 ............................   Passed    3.58 sec
+      Start  8: sdl_5
+ 8/18 Test  #7: sdl_4 ............................   Passed    3.67 sec
+      Start  9: controller
+ 9/18 Test  #8: sdl_5 ............................   Passed    4.06 sec
+      Start 10: replay
+10/18 Test  #9: controller .......................   Passed    3.95 sec
+      Start 11: fc_upload
+11/18 Test #11: fc_upload ........................   Passed   10.41 sec
+      Start 12: fc_pty
+12/18 Test #10: replay ...........................   Passed   13.05 sec
+      Start 13: fc_bus
+13/18 Test #13: fc_bus ...........................   Passed    8.43 sec
+      Start 15: sdl_nrom-scroll
+14/18 Test #12: fc_pty ...........................   Passed   11.36 sec
+      Start 16: sdl_mmc3-split
+15/18 Test #15: sdl_nrom-scroll ..................   Passed   12.69 sec
+      Start 17: sdl_nrom-grid
+16/18 Test #16: sdl_mmc3-split ...................   Passed   11.68 sec
+      Start 18: sdl_cnrom-banks
+17/18 Test #17: sdl_nrom-grid ....................   Passed    7.93 sec
+18/18 Test #18: sdl_cnrom-banks ..................   Passed    6.94 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =  67.89 sec
++ sha256sum hos/build/san/fc-roms/cnrom-and.nes hos/build/san/fc-roms/cnrom-banks.nes hos/build/san/fc-roms/cnrom-direct.nes hos/build/san/fc-roms/mmc3-split.nes hos/build/san/fc-roms/mmc3-two-irqs-dmc.nes hos/build/san/fc-roms/nrom-grid.nes hos/build/san/fc-roms/nrom-scroll.nes
+dccda5ee13cd33baa7f7f576abb7e352b6371e87de1d244eacdc5ca8d1f60772  hos/build/san/fc-roms/cnrom-and.nes
+79d59a1e21ffbdc125de514532e98d0e2819847df8d2e75b0ca6a08f03a3df24  hos/build/san/fc-roms/cnrom-banks.nes
+08cc1974b96c1b29b8d0651b2fa25384a0b753f44ab1179e030d4c791e95b0e5  hos/build/san/fc-roms/cnrom-direct.nes
+d910859fd06e8da3aa3ca53d6b30c221c3ff444d0ee1235f1e4b1508decffb87  hos/build/san/fc-roms/mmc3-split.nes
+db4664d7cdc364b6a885ea332631850398d1d8204a3b76006446593cc140a913  hos/build/san/fc-roms/mmc3-two-irqs-dmc.nes
+ee43805c84bd998d6d1380fc67e35d8d0328e4fdf247ce1483c6ac5da4744da4  hos/build/san/fc-roms/nrom-grid.nes
+d031553a56340a51f61489b9e6403038f8de41b2e0d2ec53ea5a338594018737  hos/build/san/fc-roms/nrom-scroll.nes
++ build/hos.bin
+hos/tools/fc-check.sh: line 69: build/hos.bin: No such file or directory
++ status=127
++ date -u
+Sun Dec 13 06:21:57 UTC 2026
++ echo exit=127
+exit=127
