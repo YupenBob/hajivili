@@ -23,12 +23,15 @@ class Board final : public Hal {
     esp_partition_mmap_handle_t mapping{};
     esp_timer_handle_t buzzer{};
     unsigned errors = 0;
+    void initTransfer();
+    void unmap();
     void displayInit();
     void drain(Batch &);
     void command(uint8_t cmd, const uint8_t *data = nullptr, int n = 0);
 
   public:
     void init();
+    void pollTransfer(bool home);
     uint64_t micros() override { return esp_timer_get_time(); }
     Raw sample() override;
     Raw scan();

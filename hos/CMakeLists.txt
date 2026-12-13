@@ -33,6 +33,17 @@ if(BUILD_TESTING)
     target_compile_options(hos_replay PRIVATE -Wall -Wextra -Wpedantic)
     add_test(NAME replay COMMAND hos_replay "${CMAKE_CURRENT_BINARY_DIR}/captures")
 
+    add_executable(fc_upload_tests tests/fc_upload.cpp)
+    target_link_libraries(fc_upload_tests PRIVATE hos_core)
+    target_compile_options(fc_upload_tests PRIVATE -Wall -Wextra -Wpedantic)
+    add_test(NAME fc_upload COMMAND fc_upload_tests)
+    if(UNIX)
+        find_package(Python3 COMPONENTS Interpreter REQUIRED)
+        add_test(NAME fc_pty COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/tests/fc_pty.py"
+            $<TARGET_FILE:fc_upload_tests> "${CMAKE_CURRENT_BINARY_DIR}/fc-roms/mmc3-split.nes")
+        set_tests_properties(fc_pty PROPERTIES DEPENDS fc_roms TIMEOUT 60)
+    endif()
+
     add_executable(fc_bus tests/fc_bus.c nes/apu.c nes/cartridge.c)
     target_include_directories(fc_bus PRIVATE .)
     target_compile_options(fc_bus PRIVATE -Wall -Wextra -Wno-unused-parameter -Wpedantic)

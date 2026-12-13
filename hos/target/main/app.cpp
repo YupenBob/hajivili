@@ -89,6 +89,7 @@ void gameTask(void *) {
         // but a skipped image must never be published as the new frame.
         bool video = !fc || (keys.hit & Menu) || uxSemaphoreGetCount(empty);
         rt.tick(keys, video);
+        hw.pollTransfer(rt.view.scene == Home);
         if (fc) {
             ++fcTicks;
             fcTime += hw.micros() - start;

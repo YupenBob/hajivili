@@ -1,9 +1,7 @@
 #include "board.hpp"
 #include "esp_log.h"
-#include "nes/cartridge.h"
 #include "nvs_flash.h"
 #include "pins.hpp"
-#include <cstdio>
 #include <initializer_list>
 namespace hos {
 using namespace pins;
@@ -23,6 +21,7 @@ void silence(void *) {
 }
 } // namespace
 void Board::init() {
+    initTransfer();
     auto err = nvs_flash_init_partition(CONFIG_HOS_SAVE);
     if (err == ESP_OK)
         err = nvs_open_from_partition(CONFIG_HOS_SAVE, "hos", NVS_READWRITE, &saves);
@@ -125,35 +124,5 @@ bool Board::put(const char *key, const void *p, size_t n) {
 bool Board::get(const char *key, void *p, size_t n) {
     size_t got = n;
     return saves && nvs_get_blob(saves, key, p, &got) == ESP_OK && got == n;
-}
-Rom Board::rom(int slot) {
-    if (mapped) {
-        esp_partition_munmap(mapping);
-        mapped = false;
-    }
-    if (slot < 0 || slot >= 4)
-        return {};
-    char label[17];
-    int len = snprintf(label, sizeof label, "%s%d", CONFIG_HOS_ROM, slot + 1);
-    if (len <= 0 || len > 16)
-        return {};
-    auto part = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, ESP_PARTITION_SUBTYPE_ANY, label);
-    if (!part || part->subtype != 0x40)
-        return {};
-    uint8_t header[16];
-    hos_cart cart{};
-    if (esp_partition_read(part, 0, header, sizeof header) != ESP_OK)
-        return {nullptr, 0, true};
-    if (header[0] == 0xff)
-        return {};
-    if (cart_header(header, sizeof header, &cart) != CART_OK || cart.size > part->size) {
-        ESP_LOGW("FC", "invalid or oversized ROM in %s", label);
-        return {nullptr, 0, true};
-    }
-    const void *p;
-    if (esp_partition_mmap(part, 0, cart.size, ESP_PARTITION_MMAP_DATA, &p, &mapping) != ESP_OK)
-        return {nullptr, 0, true};
-    mapped = true;
-    return {static_cast<const uint8_t *>(p), cart.size};
 }
 } // namespace hos
