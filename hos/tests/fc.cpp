@@ -1,0 +1,290 @@
+#include "core/runtime.hpp"
+#include "core/store.hpp"
+#include "nes/apu.h"
+#include "nes/nes.hpp"
+#include "nes/stream.hpp"
+#include "tests/bench_hal.hpp"
+#include "tests/fc_roms.hpp"
+#include "third_party/agnes/agnes.h"
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <memory>
+
+using namespace hos;
+using namespace fc_test;
+#define CHECK(x)                                                                                         \
+    do {                                                                                                 \
+        if (!(x)) {                                                                                      \
+            std::fprintf(stderr, "%s:%d: %s\n", __FILE__, __LINE__, #x);                                 \
+            std::exit(1);                                                                                \
+        }                                                                                                \
+    } while (0)
+
+namespace {
+struct Monitor : Bench {
+    std::vector<int16_t> pcmData;
+    unsigned acquisitions = 0, runs = 0;
+    Pixel *acquire() override {
+        ++acquisitions;
+        return Bench::acquire();
+    }
+    void submit(int x, int y, int w, Pixel *p) override {
+        ++runs;
+        CHECK(x >= 0 && x + w <= W && y >= 0 && y + Stripe <= H && w > 0);
+        Bench::submit(x, y, w, p);
+    }
+    void pcm(const int16_t *data, size_t n) override {
+        CHECK(n >= 350 && n <= 401);
+        pcmData.insert(pcmData.end(), data, data + n);
+    }
+};
+
+void run(int profile, const Image &image) {
+    std::unique_ptr<agnes_t, decltype(&agnes_destroy)> core(agnes_make(), agnes_destroy);
+    auto a = core.get();
+    CHECK(a && agnes_load_ines_data(a, image.data(), image.size()));
+    unsigned checks = 0;
+    for (int i = 0; i < 64; ++i) {
+        agnes_input_t pad{};
+        pad.a = i & 1;
+        agnes_set_input(a, &pad, nullptr);
+        CHECK(agnes_next_frame(a));
+        CHECK(apu_drain(nullptr) >= 350);
+        if (i < 6)
+            continue;
+        auto mem = [&](int z) { return agnes_ram(a, z); };
+        auto pixel = [&](int x, int y) { return agnes_indices(a)[y * 256 + x]; };
+        CHECK(mem(3) == pad.a);
+        CHECK(mem(0) == i - 2);
+        switch (profile) {
+        case Scroll:
+            CHECK(mem(4) == mem(0) && (mem(2) & 64));
+            CHECK(pixel(0, 10) == 0x16 && pixel(1, 10) == 1);
+            CHECK(pixel(0, 150) == (mem(0) & 1 ? 1 : 0x16));
+            break;
+        case Split:
+            CHECK(mem(5) == 0x5a && mem(1) == mem(0));
+            for (int y = 0; y < 240; ++y) {
+                if (y < 94 || y >= 98)
+                    CHECK(pixel(192, y) == (y < 94 ? 0x16 : 0x2a));
+            }
+            break;
+        case Grid:
+            CHECK((mem(2) & 0x60) == 0x60);
+            CHECK(pixel(pad.a ? 40 : 32, 48) == 0x27);
+            CHECK(pixel(pad.a ? 40 : 32, 63) == 0x27);
+            CHECK(pixel(pad.a ? 32 : 40, 48) != 0x27);
+            CHECK(pixel(192, 48) != 0x27);
+            break;
+        case Banks:
+            constexpr uint8_t colors[] = {1, 0x16, 0x2a, 0x30};
+            CHECK(mem(5) == 0x92);
+            CHECK(pixel(0, 0) == colors[mem(0) & 3] && pixel(255, 239) == colors[mem(0) & 3]);
+            break;
+        }
+        ++checks;
+    }
+    std::printf("PASS ROM %s frames=64 checked=%u nmi=%d irq=%d hits=%d status=%02x\n", names[profile],
+                checks, agnes_ram(a, 0), agnes_ram(a, 1), agnes_ram(a, 4), agnes_ram(a, 2));
+}
+
+void replay(int profile, Monitor &hw) {
+    CHECK(nes::start(hw.rom(profile)));
+    for (int i = 0; i < 12; i++)
+        CHECK(nes::frame(0, hw, false));
+    CHECK(!nes::save(hw, -1) && !nes::load(hw, 4));
+    CHECK(nes::save(hw, profile));
+    auto sequence = [&]() {
+        hw.pcmData.clear();
+        Image pixels;
+        for (int j = 0; j < 12; j++) {
+            CHECK(nes::frame((j & 1) ? A : 0u, hw, true));
+            pixels.insert(pixels.end(), nes::pixels(), nes::pixels() + nes::Screen);
+        }
+        return pixels;
+    };
+    auto saved = sequence();
+    auto audio = hw.pcmData;
+    CHECK(*std::max_element(audio.begin(), audio.end()) > 100);
+    CHECK(nes::save(hw, profile));
+    auto &last = hw.store.at("hos" + std::to_string(10 + profile) + "b");
+    last.back() ^= 1;
+    nes::stop();
+    CHECK(nes::start(hw.rom(profile)) && nes::load(hw, profile));
+    CHECK(sequence() == saved && audio == hw.pcmData);
+    CHECK(!nes::load(hw, (profile + 1) % 4));
+    hw.fail = true;
+    CHECK(!nes::save(hw, profile));
+    hw.fail = false;
+    nes::stop();
+    hw.image.back() ^= 1;
+    CHECK(nes::start(hw.rom(profile)) && !nes::load(hw, profile));
+    CHECK(nes::save(hw, profile));
+    nes::stop();
+    hw.image.back() ^= 1;
+    CHECK(nes::start(hw.rom(profile)) && nes::load(hw, profile)); // valid but unrelated newer slot
+    CHECK(sequence() == saved && audio == hw.pcmData);
+    nes::stop();
+    std::printf("PASS save %s 12 frames identical video+PCM, wrong ROM, rollback, failed write\n",
+                names[profile]);
+}
+
+void checkFrame(const Monitor &h, const uint8_t *screen) {
+    for (int y = 0; y < H; ++y)
+        for (int x = 0; x < W; ++x) {
+            auto c = agnes_palette(screen[(y * 240 / H) * 256 + x * 256 / W]);
+            CHECK(h.frame[y * W + x] == rgb((c.r << 16) | (c.g << 8) | c.b));
+        }
+}
+
+void bench(int profile, Monitor &hw) {
+    Renderer r;
+    View v;
+    v.scene = Play;
+    start(v.game, FC);
+    CHECK(nes::start(hw.rom(profile)));
+    uint64_t compute = 0, render = 0, bytes = 0;
+    unsigned changed = 0;
+    hw.runs = 0;
+    hw.pcmData.clear();
+    for (int i = 0; i < 180; ++i) {
+        auto t = hw.micros();
+        CHECK(nes::frame(i & 1 ? A : 0u, hw, true));
+        v.screen = nes::pixels();
+        auto t1 = hw.micros();
+        unsigned n = r.render(hw, v);
+        auto t2 = hw.micros();
+        compute += t1 - t;
+        render += t2 - t1;
+        bytes += n * 2;
+        changed += n > 0;
+        checkFrame(hw, v.screen);
+    }
+    std::printf("BENCH host %s steps=180 matched=180 core_us=%llu draw_us=%llu changed=%u runs=%u "
+                "RGB565_bytes=%llu\n",
+                names[profile], (unsigned long long)compute, (unsigned long long)render, changed, hw.runs,
+                (unsigned long long)bytes);
+    nes::stop();
+}
+
+void dirty() {
+    Monitor hw;
+    Renderer r;
+    Image img(nes::Screen, 1);
+    View v;
+    v.scene = Play;
+    start(v.game, FC);
+    v.screen = img.data();
+    CHECK(r.render(hw, v) == W * H);
+    hw.acquisitions = hw.runs = 0;
+    CHECK(r.render(hw, v) == 0 && hw.acquisitions == 0);
+    img[0] = img[255] = img.back() = 0x23;
+    CHECK(r.render(hw, v) == 3 * 60 * 16 && hw.runs == 3 && hw.acquisitions == 3);
+    checkFrame(hw, img.data());
+    v.scene = Pause;
+    CHECK(r.render(hw, v) == W * H);
+    v.scene = Play;
+    CHECK(r.render(hw, v) == W * H);
+    checkFrame(hw, img.data());
+    puts("PASS 480x320 edge pixels, disjoint runs, zero idle acquire, pause invalidation");
+}
+
+void loader() {
+    auto image = generate(Banks);
+    hos_cart info{};
+    CHECK(cart_image(nullptr, 0, &info) == CART_HEADER);
+    CHECK(cart_image(image.data(), 15, &info) == CART_HEADER);
+    CHECK(cart_image(image.data(), image.size() - 1, &info) == CART_LENGTH);
+    CHECK(cart_image(image.data(), image.size() + 1, &info) == CART_LENGTH);
+    auto bad = [&](int index, int value, cart_error e) {
+        auto copy = image;
+        copy[index] = value;
+        CHECK(cart_image(copy.data(), copy.size(), &info) == e);
+        auto a = agnes_make();
+        CHECK(a && !agnes_load_ines_data(a, copy.data(), copy.size()));
+        agnes_destroy(a);
+    };
+    bad(0, 0, CART_HEADER);
+    bad(4, 0, CART_BOARD);
+    bad(4, 255, CART_BOARD);
+    bad(5, 3, CART_BOARD);
+    bad(6, 0x50, CART_BOARD);
+    bad(6, 0x20, CART_BOARD);
+    bad(6, 0x34, CART_LENGTH);
+    bad(7, 0x10, CART_BOARD);
+    bad(7, 1, CART_FORMAT);
+    bad(8, 2, CART_MEMORY);
+    bad(9, 1, CART_FORMAT);
+    image[7] = 8;
+    image[8] = 0x20;
+    CHECK(cart_image(image.data(), image.size(), &info) == CART_OK && info.submapper == 2);
+    bad(8, 0x30, CART_BOARD);
+    bad(8, 1, CART_FORMAT);
+    bad(9, 0x0f, CART_FORMAT);
+    bad(9, 0x10, CART_FORMAT);
+    bad(10, 0x77, CART_MEMORY);
+    bad(11, 7, CART_MEMORY);
+    bad(12, 1, CART_FORMAT);
+    bad(14, 1, CART_FORMAT);
+    bad(15, 2, CART_FORMAT);
+    bad(6, 0x34, CART_MEMORY);
+    auto stream = [&](size_t limit, size_t cap, bool fail, unsigned corrupt) {
+        size_t pos = 0;
+        Image dest(cap, 255);
+        auto read = [&](uint8_t *p, size_t n) {
+            n = std::min({size_t(31), n, limit - pos});
+            std::copy_n(image.data() + pos, n, p);
+            pos += n;
+            return n;
+        };
+        auto write = [&](size_t offset, const uint8_t *p, size_t n) {
+            CHECK(offset + n <= cap && n <= 512);
+            if (fail && offset >= 512)
+                return false;
+            std::copy_n(p, n, dest.data() + offset);
+            return true;
+        };
+        bool ok =
+            nes::receiveRom(image.size(), cap, crc(image.data(), image.size()) ^ corrupt, read, write);
+        if (ok)
+            CHECK(image == dest);
+        else
+            CHECK(dest[0] == 255);
+        return ok;
+    };
+    size_t n = image.size();
+    CHECK(stream(n, n, false, 0));
+    CHECK(!stream(n, n - 1, false, 0));
+    CHECK(!stream(n - 1, n, false, 0));
+    CHECK(!stream(n, n, true, 0));
+    CHECK(!stream(n, n, false, 1));
+    image[5] = 0;
+    image.resize(16 + 32768);
+    image[6] = 0x20;
+    CHECK(cart_image(image.data(), image.size(), &info) == CART_MEMORY);
+    image[11] = 7;
+    CHECK(cart_image(image.data(), image.size(), &info) == CART_OK);
+    puts("PASS iNES/NES2 bounds and fragmented input, timeout, capacity, sink error, bad CRC");
+}
+} // namespace
+
+int main(int argc, char **argv) {
+    CHECK(argc == 2);
+    std::filesystem::path dir = argv[1];
+    std::filesystem::create_directories(dir);
+    loader();
+    dirty();
+    for (int i = 0; i < 4; ++i) {
+        Monitor hw;
+        hw.image = generate(i);
+        std::ofstream out(dir / (std::string(names[i]) + ".nes"), std::ios::binary);
+        out.write(reinterpret_cast<const char *>(hw.image.data()), hw.image.size());
+        out.close();
+        CHECK(out);
+        run(i, hw.image);
+        replay(i, hw);
+        bench(i, hw);
+    }
+}

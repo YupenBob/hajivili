@@ -9,7 +9,7 @@ int main(int argc, char **argv) try {
     std::array<std::string, 4> paths{};
     std::string dir, shot;
     bool realtime = false;
-    int scale = 2, game = -1, limit = 0;
+    int scale = 2, game = -1, limit = 0, slot = 1;
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         if (a == "--realtime") {
@@ -17,7 +17,7 @@ int main(int argc, char **argv) try {
             continue;
         }
         if (a == "--help") {
-            std::puts("hos [--scale 1..4] [--saves DIR] [--rom FILE | --rom1..4 FILE] [--game 0..5] "
+            std::puts("hos [--scale 1..4] [--saves DIR] [--rom FILE | --rom1..4 FILE] [--game 0..5] [--slot 1..4] "
                       "[--frames N] [--realtime] [--shot FILE.bmp]");
             return 0;
         }
@@ -29,6 +29,8 @@ int main(int argc, char **argv) try {
             paths[0] = argv[i];
         else if (a.size() == 6 && a.substr(0, 5) == "--rom" && a[5] >= '1' && a[5] <= '4')
             paths[a[5] - '1'] = argv[i];
+        else if (a == "--slot")
+            slot = std::stoi(argv[i]);
         else if (a == "--scale")
             scale = std::stoi(argv[i]);
         else if (a == "--frames")
@@ -43,7 +45,7 @@ int main(int argc, char **argv) try {
         } else
             throw std::runtime_error("unknown option");
     }
-    if (scale < 1 || scale > 4 || game >= Count || game < -1 || limit < 0)
+    if (scale < 1 || scale > 4 || game >= Count || game < -1 || limit < 0 || slot < 1 || slot > 4)
         throw std::runtime_error("option out of range");
     Desktop hw(dir, paths, scale);
     Runtime rt(hw);
@@ -51,6 +53,7 @@ int main(int argc, char **argv) try {
     Input input;
     if (game >= 0) {
         rt.view.selection = game;
+        rt.view.slot = slot - 1;
         rt.tick({A, A, A});
         if (game == FC)
             rt.tick({A, A, A});
