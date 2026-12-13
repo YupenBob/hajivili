@@ -56,8 +56,10 @@ case "$1" in
         idf.py build
         idf.py size
         xtensa-esp32-elf-gdb -nx -batch -ex 'p sizeof(agnes_t)' -ex 'p sizeof(hos::Renderer)' \
-            -ex 'p sizeof(hos::View)' -ex 'p sizeof(hos::upload::Protocol)' \
+            -ex 'p sizeof(hos::View)' \
             -ex 'p sizeof(hos::Game)' -ex 'p sizeof(hos::Settings)' build/hos.elf
+        xtensa-esp32-elf-nm -C -S --radix=d build/hos.elf |
+            grep -E 'hos::\(anonymous namespace\)::(receiver|indexed|images|pending|flash)$'
         grep -E 'CONFIG_(HOS_|ESP_CONSOLE_UART|FREERTOS_HZ|FREERTOS_UNICORE|ESPTOOLPY_FLASHSIZE|SPIRAM[ =])' sdkconfig
         grep -q '^CONFIG_HOS_UPLOAD=y' sdkconfig
         cat partitions.csv
