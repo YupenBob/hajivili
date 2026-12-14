@@ -44,18 +44,45 @@ def master_xy(k, uv, back):
     return (W - x if back else x, H - p["y"] - uv[1])
 
 
+# S02 端口可斜视到这些层缝。把两枚基准移交给与该片相接的两条侧板。
+ON_LAPS = ("CA09", "CA10", "CA11", "CA12", "CB07", "CB08")
+
+
 def contacts():
-    yield from read("registration.json")["probes"]
-    # 承轨端点可检查偏转。ER2 不再依靠 ER1 的平移量间接找正。
-    for k, mate in (("F01", "DR1"), ("F01", "DR2"), ("MR", "ER2")):
-        b, m = wood[k], wood[mate]
-        u, z, t = m["origin"]
+    probes = read("registration.json")["probes"]
+    for q in probes:
+        k = q["id"]
+        b = wood[k]
+        mate = q["mate"][0].split("/")[0]
+        if k in ON_LAPS or (k == "MR" and mate == "ER1"):
+            continue
+        if k.startswith(("CC", "CD")) and world(b, q["uv"])[1] < assembly["outer"][1] - 6:
+            # 下角第二点与背钉共 X，置于靠底边的受遮区域。
+            new = screws["HB" + k[1]][0], assembly["outer"][1] - 4
+            q = dict(q, uv=local(b, new), old_uv=q["uv"])
+        yield q
+        if k.startswith("S") and mate.endswith("05"):
+            # 以第 5 片舌的中心作横向基准，深度取目标片的实际中平面。
+            for key in ON_LAPS:
+                if key[:2] != mate[:2]:
+                    continue
+                layer = wood[key]
+                z = layer["origin"][2] + layer["size"][2] / 2
+                uv = local(b, (world(b, q["uv"])[0], z))
+                yield dict(q, uv=uv, mate=[key + "/Ply.1", q["mate"][1]], lap_for=key)
+        if k == "MR" and mate.startswith("MP"):
+            # R3 assembly61.py / bridge() 的六垫中心。实际覆盖另从 STEP 回读。
+            x = world(b, q["uv"])[0]
+            for j, y in enumerate((55, 82), 1):
+                yield dict(q, uv=local(b, (x, y)), mate=[mate[:3] + str(j) + "/Pad.1", 0])
+    # 屏轨两端各增一枚对位点，可与原中心一起检查偏转。
+    for mate in ("DR1", "DR2"):
+        b, m = wood["F01"], wood[mate]
+        u, z, x = m["origin"]
         length, _, thickness = m["size"]
         for fraction in (0.1, 0.9):
-            xy = (u + length * fraction, t + thickness / 2)
-            if m["plane"] == "YZ":
-                xy = xy[::-1]
-            yield dict(id=k, uv=local(b, xy), normal="Z+",
+            xy = x + thickness / 2, u + length * fraction
+            yield dict(id="F01", uv=local(b, xy), normal="Z+",
                        mate=[mate + "/Ply.1", z - b["origin"][2] - b["size"][2]],
                        rail_fraction=fraction)
 
@@ -75,7 +102,7 @@ def aim(k, mate, xy):
         key = mate[:2] + "T1"
         pad = wood[key]
         return key, world(pad, pad["marks"][0])
-    if k.startswith("J") and k[2] == "R" or mate.startswith("J"):
+    if (k.startswith("J") and k[2] == "R") or mate.startswith("J"):
         prefix = "H" + (k if k.startswith("J") else mate)[:2]
         key = min((s for s in screws if s.startswith(prefix)), key=lambda s: math.dist(xy, screws[s]))
         return key, screws[key]
@@ -84,6 +111,11 @@ def aim(k, mate, xy):
         pose = assembly["poses"]["poses"][key]
         return key, (pose["x"], pose["y"])
     if mate.startswith("MP"):
+        if mate in ("MP11", "MP12"):
+            key = "ER" + mate[-1]
+            rail = wood[key]
+            u, _, y = rail["origin"]
+            return key, (u + rail["size"][0] / 2, y + rail["size"][2] / 2)
         pose = assembly["poses"]["poses"]["M"]
         return "M", (pose["x"], pose["y"])
     # 立板沿其足印长轴，指向整机正坐标端。
