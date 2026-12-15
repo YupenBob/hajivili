@@ -41,7 +41,7 @@ def baseline():
 
 
 def parse(data, name, design=False):
-    assert data.startswith(f"999\nHajiVILI-H1 | {Path(name).stem} | 1:1 mm | {STATUS}\n".encode()), name
+    assert data.startswith(f"999\nHajiVILI-H1 | {name.removesuffix('.dxf')} | 1:1 mm | {STATUS}\n".encode()), name
     assert b"MARK_POSITION" not in data, name
     d = ezdxf.read(io.StringIO(data.decode("utf8")))
     audit = d.audit()
@@ -186,3 +186,58 @@ def edge_check(cut, engravings):
                 if j < i:
                     assert line.intersection(lines[j]).length < EPS, (side, i, j)
     return {k: round(min(v), 6) for k, v in gaps.items()}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--visibility", action="store_true", help="运行 STEP 穿窗/端口斜视检查（较慢）")
+    args = parser.parse_args()
+
+    baseline()
+    rows = list(guides())
+    assert len(rows) == 237, len(rows)
+    print("marks", Counter(r["side"] for r in rows), flush=True)
+    regions = part_regions()
+    print("parts", len(regions), "OK", flush=True)
+
+    formal = HERE / "results" / "formal"
+    machine = formal / "machine"
+    cut = parse((machine / "R3.1.1-CUT-FRONT.dxf").read_bytes(), "R3.1.1-CUT-FRONT")
+    front = parse((machine / "R3.1.1-ENGRAVE-FRONT.dxf").read_bytes(), "R3.1.1-ENGRAVE-FRONT")
+    back = parse((machine / "R3.1.1-ENGRAVE-BACK.dxf").read_bytes(), "R3.1.1-ENGRAVE-BACK")
+    print("cut", cut[1], "front", front[1], "back", back[1], flush=True)
+
+    actual = []
+    for side, doc in (("FRONT", front[0]), ("BACK", back[0])):
+        for e in doc.modelspace():
+            if e.dxf.layer == ASM:
+                actual.append((side, points(e)))
+    assert len(actual) == 237, len(actual)
+    recover(rows, actual, regions)
+    print("recover 237 OK", flush=True)
+
+    gaps = edge_check(list(cut[0].modelspace()), {"FRONT": list(front[0].modelspace()), "BACK": list(back[0].modelspace())})
+    print("edge gaps", gaps, flush=True)
+
+    for name in ("R3.1.1-DESIGN-FRONT.dxf", "R3.1.1-DESIGN-BACK.dxf"):
+        parse((formal / "design" / name).read_bytes(), name, design=True)
+        print("design", name, "OK", flush=True)
+
+    quick = HERE / "results" / "quick"
+    for side in ("FRONT", "BACK"):
+        name = f"R3.1.1-ENGRAVE-{side}-QUICK.dxf"
+        q = parse((quick / name).read_bytes(), name)
+        marks = Counter(e.dxf.layer for e in q[0].modelspace())
+        assert marks.get(ASM, 0) == (178 if side == "FRONT" else 59), (side, marks)
+        print("quick", side, marks, flush=True)
+
+    if args.visibility:
+        report = inspect(rows)
+        print("visibility", report, flush=True)
+    else:
+        print("visibility SKIPPED (use --visibility for full acceptance)", flush=True)
+    print("R3.1.1 VERIFY PASS", flush=True)
+
+
+if __name__ == "__main__":
+    main()
