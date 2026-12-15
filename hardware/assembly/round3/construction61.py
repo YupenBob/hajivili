@@ -211,7 +211,7 @@ def plan():
         b.txt(
             14,
             276,
-            "创作者复核    /    HajiVILI   ·   HajiVILI_official   ·   LYP & ZTY",
+            "创作者复核    /    HajiVILI   ·   HajiVILI_official   ·   Yolsoh & Jutzly",
             2.9,
             GREEN,
             True,

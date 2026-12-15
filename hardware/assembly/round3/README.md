@@ -1,6 +1,6 @@
 # HajiVILI-H1 · R3 工程包
 
-**NOT FOR FABRICATION**　哈基维利 · HajiVILI_official · LYP & ZTY　|　T61　|　mm
+**NOT FOR FABRICATION**　哈基维利 · HajiVILI_official · Yolsoh & Jutzly　|　T61　|　mm
 
 [装配与剖面图册](results/atlas.pdf)　[单件原大图](results/parts.pdf)　[板件排版](results/nest.pdf)　[完整 STEP](results/HajiVILI-H1-R3.step)　[工程报告](../../../docs/astra-round3.md)　[运行记录](../../../docs/runs/2026-12-12-codex-astra-r3-63.md)
 

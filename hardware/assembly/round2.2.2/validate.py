@@ -78,7 +78,7 @@ def features(side, drawing, cad):
             (
                 "HajiVILI-H1",
                 "HajiVILI_official",
-                "LYP & ZTY",
+                "Yolsoh & Jutzly",
                 "https://github.com/YupenBob/hajivili",
             ),
         ):

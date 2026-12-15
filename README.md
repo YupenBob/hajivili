@@ -31,7 +31,7 @@
 |---|---|
 | **产品** | HajiVILI-H1（木质复古掌机） |
 | **团队** | 哈基维利 · `HajiVILI_official` |
-| **设计者** | LYP & ZTY |
+| **设计者** | Yolsoh & Jutzly |
 | **外形** | 220 × 118 × 40.5 mm，28 mm 转角、超椭圆轮廓 |
 | **显示** | 4.0" IPS，480 × 320，SPI，无触控 |
 | **主控** | ESP32-WROOM-32 30P + 学校扩展板 |
@@ -143,7 +143,7 @@
 ## 团队
 
 **哈基维利** · `HajiVILI_official`  
-设计者：**LYP & ZTY**  
+设计者：**Yolsoh & Jutzly**  
 仓库：https://github.com/YupenBob/hajivili
 
 <p align="center">
