@@ -98,4 +98,4 @@
 - **设计依据。** 品牌按 [任务书](astra-r2.2-brief.md)、D48、[约束文件](../hardware/constraints.json) 和用户 SVG。几何、颜色、线宽、版式与偏差扫描均为本轮评审参数。零件几何可信度随 [Sol 假设](../hardware/models/assumptions.json) 和 [C14 基线](../hardware/assembly/round2.1/results/C14-audit.json)。数值小数位供复算，照片未用作量尺。
 - **渲染链。** 同一份参数化装配分别导出 STEP 和 [三角面记录](../hardware/assembly/round2.2/results/mesh.json)。六面、两张光照图、分层和转台都用对应实体，标志和文字统一读[分层矢量](../hardware/assembly/round2.2/results/graphics.json)。屏幕只模拟反射。未添加虚构面板、端子、螺丝槽和游戏画面。内部青橙色块为线束占位，前组图隐藏后组和线束，爆炸隐藏线束。背向观察时左右反转。光照图模拟浅木、深棕、塑料与金属的材质差异，色差和手感仍未知。
 - **文件验证。** [CAD 曲线索引](../hardware/assembly/round2.2/results/layers.json)含 28 组默认图层、4,256 条边，C 增补 464 条边，回读均为零实体。Logo 仍包含三次曲线。转台解包 165,436 个三角面，9 张透明度贴图与本版 SVG 逐像素一致。浏览器离线回归覆盖六面、A/B/C、开盖、前组、爆炸、旋转、缩放及窄屏。[归档指纹](../hardware/assembly/round2.2/results/archive.json)可独立复核。
-- **待验收。** T47 提交 T48。按[测量清单](measurement-plan.md)回填屏偏、键线、柱孔、木板与实际关节，复核保持力、天线、拆装和同材图形清晰度。由 York/ZTY 与 lead 在 G2 后比较 C14 和本案。电气、材料、焊接、热熔胶及加工由加工负责人负责或指导。本轮不冻结、不提供加工文件。
+- **待验收。** T47 提交 T48。按[测量清单](measurement-plan.md)回填屏偏、键线、柱孔、木板与实际关节，复核保持力、天线、拆装和同材图形清晰度。由 York/Jutzly 与 lead 在 G2 后比较 C14 和本案。电气、材料、焊接、热熔胶及加工由加工负责人负责或指导。本轮不冻结、不提供加工文件。
