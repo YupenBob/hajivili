@@ -31,8 +31,11 @@ def save(doc, path, size=None):
 def machine(path, entities, layers, size):
     d = ezdxf.new("R2010", units=ezdxf.units.MM)
     d.header["$MEASUREMENT"] = 1
+    descriptions = {"ENGRAVE_ASSEMBLY": "内部安装辅助尖标（对位+方向）",
+                    "ENGRAVE_ART": "外饰/装饰雕刻", "ENGRAVE_LOGO": "星核 H/品牌字标雕刻",
+                    "CUT_OUTER": "零件外轮廓切割（贯通）", "CUT_INNER": "内孔/槽/接口切割"}
     for layer in layers:
-        d.layers.add(layer, color=COLORS[layer], linetype="CONTINUOUS")
+        d.layers.add(layer, color=COLORS[layer], linetype="CONTINUOUS").description = descriptions.get(layer, "")
     for e in entities:
         if e.dxf.layer in layers:
             d.modelspace().add_entity(e.copy())

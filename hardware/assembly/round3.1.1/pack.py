@@ -16,7 +16,8 @@ def bundle(path, files):
 
 
 def quick(root):
-    files = [(HERE / "QUICK.md", "QUICK.md")]
+    files = [(HERE / "QUICK.md", "QUICK.md"),
+             (HERE / "results" / "formal" / "marks.csv", "marks.csv")]
     for side in ("FRONT", "BACK"):
         name = f"R3.1.1-ENGRAVE-{side}-QUICK.dxf"
         files.append((root / "quick" / name, name))
