@@ -29,7 +29,7 @@ C「短弧与方向标」为唯一正式操控区方案；仅美学精修，不�
 ## 约束
 
 - 所有渲染必须对应真实参数化几何与实际雕刻层，不得添加工程中不存在的细节。
-- 保留准确文字：`HajiVILI-H1`、`HajiVILI_official`、`LYP & ZTY`、`https://github.com/YupenBob/hajivili`；字形转路径，不使用未授权字体。
+- 保留准确文字：`HajiVILI-H1`、`HajiVILI_official`、`Yolsoh & Jutzly`、`https://github.com/YupenBob/hajivili`；字形转路径，不使用未授权字体。
 - 不修改机械布局/硬件/供电；C14/R2.2 完整回退；不冻结、无加工文件。
 - 只提交 `astra/r2.2.1`，不 push main；NOT FOR FABRICATION。
 - 额度不足/中断保留 WIP、commit、日志、恢复命令；不得用 DSH 替代。

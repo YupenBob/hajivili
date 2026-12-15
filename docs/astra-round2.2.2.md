@@ -20,7 +20,7 @@
 | 21 | 16.8 | 238.14 | 8.14 | 5.25 |
 | 22 | 17.6 | 261.36 | 7.74 | 5.50 |
 
-三档都能放下。20 mm 保留最多留白，相比 22 mm 少约 17.4% 深色面积。标志与字标对齐后，字标仍是背面最宽的主要文字。背面短线、星点和四行路径均保持原坐标，逐项核对 `HajiVILI-H1`、`HajiVILI_official`、`LYP & ZTY`、`https://github.com/YupenBob/hajivili`。
+三档都能放下。20 mm 保留最多留白，相比 22 mm 少约 17.4% 深色面积。标志与字标对齐后，字标仍是背面最宽的主要文字。背面短线、星点和四行路径均保持原坐标，逐项核对 `HajiVILI-H1`、`HajiVILI_official`、`Yolsoh & Jutzly`、`https://github.com/YupenBob/hajivili`。
 
 ![背面光照，标志与原铭文](../hardware/assembly/round2.2.2/results/preview/light-back.jpg)
 

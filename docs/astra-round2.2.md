@@ -41,7 +41,7 @@
 
 ![背面光照](../hardware/assembly/round2.2/results/preview/light-back.jpg)
 
-[背视](../hardware/assembly/round2.2/results/preview/back.jpg)与[背面 SVG](../hardware/assembly/round2.2/results/back.svg)按背向观察者正读。三叶草可见约 29.49 × 30.26，向下依次读到 **HajiVILI-H1**、**HajiVILI_official**、**LYP & ZTY**、`https://github.com/YupenBob/hajivili`。产品名字格 1.02，团队、设计者和仓库分别用 0.47、0.43、0.412。两侧星点、短线止于字标之外，网址另占一行。四个实际紧固件在边框内侧，孔缘到副线最小 0.459。背板可整片移除，没有跨缝署名。
+[背视](../hardware/assembly/round2.2/results/preview/back.jpg)与[背面 SVG](../hardware/assembly/round2.2/results/back.svg)按背向观察者正读。三叶草可见约 29.49 × 30.26，向下依次读到 **HajiVILI-H1**、**HajiVILI_official**、**Yolsoh & Jutzly**、`https://github.com/YupenBob/hajivili`。产品名字格 1.02，团队、设计者和仓库分别用 0.47、0.43、0.412。两侧星点、短线止于字标之外，网址另占一行。四个实际紧固件在边框内侧，孔缘到副线最小 0.459。背板可整片移除，没有跨缝署名。
 
 ![顶底左右](../hardware/assembly/round2.2/results/preview/sides.jpg)
 

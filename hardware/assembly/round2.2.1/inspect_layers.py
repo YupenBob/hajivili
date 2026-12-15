@@ -255,7 +255,7 @@ def verify_layers():
             required = [
                 PRODUCT,
                 "HajiVILI_official",
-                "LYP & ZTY",
+                "Yolsoh & Jutzly",
                 "https://github.com/YupenBob/hajivili",
             ]
             assert required == [
