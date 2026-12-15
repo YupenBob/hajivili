@@ -90,7 +90,7 @@
 | T74 | FC 兼容 R1 独立验收 | lead + 合法 ROM 实测（待用户协商） | READY | T73；需合法 ROM | 逐标题验证、ROM 装载/存档/音频/性能/真机；无 ROM 前只承认“合成测试”，不写“可玩” |
 | T75 | HOS R2「H1 Stream」PC 串流 + 双向操控 | Codex `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T76 | `hos/r2` `5c45780` 已推 | 主机 PTY/UDP 回环 30 Hz；12/12；串口/Wi-Fi/本地目标编译；实机 USB/Wi-Fi/FPS/延迟 null；Wi-Fi 主候选 |
 | T76 | HOS R2 独立验收 | lead + PC/真机实测 | READY | T75 `5c45780`；需物理 USB/Wi-Fi/真机 | 复核 480×320 全屏、双向、30 Hz 主机路径、真实桥/网络/SPI/延迟；真机未测项 null，不虚报 |
-| T77 | R3.1.1 安装辅助标记雕刻与切雕分层 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | BLOCKED | `astra/r3.1.1` `fb13cad`；QUICK 已交；周额度到 2026-12-19 04:00 | 补 ENGRAVE_ASSEMBLY、切/雕分文件、正反分面；正式回读/237 内标复核未收尾；NOT FOR FABRICATION |
+| T77 | R3.1.1 安装辅助标记雕刻与切雕分层（DSH 接管） | DeepSeek V4.1 Flash max + 子代理 | IN_PROGRESS | `r3.1.1-dsh` `885d16e`；单工作树；R3.1.1 WIP fb13cad | 补验收入口；237 内标/136 件/切雕/REF/QUICK 已过离线检查；STEP 穿窗与正式包待收尾 |
 | T78 | R3.1.1 独立验收 | lead + 创作者 | BLOCKED | T77；需额度恢复 | 图层/标记/正反/REF 过滤/136 件/切雕零混层；未放行 |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | READY | T61 `bed1e8e` | MASTER 双面/切雕层/REF 过滤、136 件、施工方案、ZIP 复现；通过后才合并 main；不放行加工 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
