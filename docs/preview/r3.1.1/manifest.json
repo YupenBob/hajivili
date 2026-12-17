@@ -1,0 +1,154 @@
+{
+  "product": "HajiVILI-H1",
+  "team": "HajiVILI_official",
+  "revision": "R3.1.1",
+  "status": "NOT FOR FABRICATION",
+  "flip": "STOP",
+  "unit": "mm",
+  "source_commit": "13cf769",
+  "source_commit_full": "13cf769d71943632d83e8416d1045c40b71b96f1",
+  "source_sha256": {
+    "hardware/assembly/round3/results/HajiVILI-H1-R3.step": "e7cc7308aa5efaed67364e9712bc7b6774e95f85b284809432c7296e2088a4f9",
+    "hardware/assembly/round3/results/master.json": "33b56d6e8fcf417d7c3a8e11b1e51ce061501a7d0390b1a298a924b5c6034d18",
+    "hardware/assembly/round3/results/assembly.json": "b2c7bb503f97aea69a14b7b6fb65aed43439614681c4acee552e649be3287a74",
+    "hardware/assembly/round3.1.1/results/formal/machine/R3.1.1-ENGRAVE-FRONT.dxf": "2e961120bd88a0af6f601d55d06265c99ba7961a828f8931cc5b785c40f48d66",
+    "hardware/assembly/round2.2.2/results/caps.svg": "b47edf49867554aa7bf150f83e5646e05a4b8c703b26b2f37d20bd73358ad72e",
+    "hardware/assembly/round2.2/light.cpp": "c297564ae14fd58f5bb7d3ecaa09fe6783f2470e3aafe88e6030e8e34bb701db",
+    "hardware/assembly/round2.2.2/press.py": "a201b5996bda5085a7e634ea03e8b008dc644ef1adab8012113e39e02cdb78e6"
+  },
+  "renderer": "Open CASCADE 7.9.3.1.1 STEP/XCAF + Cairo 1.16.0 A8 + hardware/assembly/round2.2/light.cpp (g++ 11.4.0, C++17, OpenMP)",
+  "assembly": {
+    "step_components": 617,
+    "wood_parts": 136,
+    "triangles": 319169,
+    "linear_deflection_mm": 0.008,
+    "angular_deflection_rad": 0.07,
+    "mesh_sha256": "6dac7edc730b46aa2b9fa9d4c1af099614e24210191b7631df04a1ba8387129c"
+  },
+  "exterior": {
+    "layers": [
+      "ENGRAVE_ART",
+      "ENGRAVE_LOGO"
+    ],
+    "rings_by_face": {
+      "F01": 110,
+      "F02": 219,
+      "S01": 8,
+      "S02": 43,
+      "S03": 2,
+      "S04": 2
+    },
+    "fill_rule": "even-odd",
+    "pixels_per_mm": 32,
+    "maps_sha256": "89007d909e2d8f79d9c2a7614ddeddf876e76611ff6c2159815a8c467456a0e2",
+    "F02": {
+      "text": "Yulsoh & Jutzly",
+      "source": "ENGRAVE-FRONT",
+      "local_xy_mm": [
+        "X - 8",
+        "291 - Y"
+      ],
+      "credit_rings": 48,
+      "pitch_mm": 0.43,
+      "grid": [
+        81,
+        9
+      ],
+      "ink_cells": 160,
+      "rendered_cell_mismatches": 0
+    }
+  },
+  "method": "直接从总装 STEP 网格投射。六面外饰取正式 DXF 闭环。按键图标取原 caps.svg。木纹、光照、阴影和颜色为显示效果，未定义加工深度。未使用旧成品图或额外文字覆盖。",
+  "replay": "按 docs/runs/2026-12-17-verify2-r3.1.1.md 创建临时环境并从日志中提取脚本。于仓库根目录执行，输出到 $W/png。",
+  "script_log": "docs/runs/raw/verify2-r3.1.1.jsonl",
+  "script_sha256": {
+    "step.py": "9facde71071a65433414ab452437b8f1da99ef06682e7901c78c08d42adcd632",
+    "mesh.py": "6727ab2985804b0198963869eae43fb7291dcfca4347d93d0bb0a375fcdc9ab7",
+    "maps.py": "15b834d436ef05d48bacb66d5dd6a899e5fefc4c689beb2ec0da3860faccb2eb",
+    "render.py": "b58eaf03deade1699387c2b14c607911e4fce8d3c2f01f003f6807a0d82b51a5",
+    "pixels.py": "a2c8ff75e865138386f36dc6776744dac86da4b68bcc3b7924cdb20575f9fd0a",
+    "manifest.py": "6ab1981ec8308dfe1dc081b1acd5357405badb175b369c665ec9a8c649365b20"
+  },
+  "commands": [
+    "python3 \"$W/mesh.py\"",
+    "python3 \"$W/maps.py\"",
+    "python3 \"$W/render.py\" back front hero",
+    "python3 \"$W/pixels.py\" \"$W/png\"",
+    "python3 \"$W/manifest.py\""
+  ],
+  "camera": {
+    "center_mm": [
+      110,
+      59,
+      20
+    ],
+    "down": [
+      0,
+      1,
+      0
+    ],
+    "supersampling": [
+      2,
+      2
+    ]
+  },
+  "images": {
+    "front": {
+      "file": "front.png",
+      "format": "PNG",
+      "width": 3080,
+      "height": 1680,
+      "sha256": "96df995935ef54b7cc5b32f8c11dd4349f187c4c667537256fac256be29aefa2",
+      "projection": "orthographic",
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "span_mm": 242,
+      "lens_mm": null,
+      "floor_z_mm": null,
+      "spread": 0.86,
+      "stage": "studio",
+      "samples": 3
+    },
+    "back": {
+      "file": "back.png",
+      "format": "PNG",
+      "width": 3080,
+      "height": 1680,
+      "sha256": "aa85c012f7ffd71976df431ae70ca631e1f33c4ffa45562595494448057cf4df",
+      "projection": "orthographic",
+      "direction": [
+        0,
+        0,
+        -1
+      ],
+      "span_mm": 242,
+      "lens_mm": null,
+      "floor_z_mm": null,
+      "spread": 0.86,
+      "stage": "studio",
+      "samples": 3
+    },
+    "hero": {
+      "file": "hero.png",
+      "format": "PNG",
+      "width": 3200,
+      "height": 1800,
+      "sha256": "9882aefda4c2928b3b49efc091dea80bc601f23e6f6fab6b4677fb969fcd8f50",
+      "projection": "perspective",
+      "direction": [
+        -0.36,
+        -0.64,
+        1
+      ],
+      "span_mm": 314,
+      "lens_mm": 550,
+      "floor_z_mm": 41.8,
+      "spread": 0.78,
+      "stage": "dusk",
+      "samples": 6
+    }
+  }
+}
