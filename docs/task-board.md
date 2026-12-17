@@ -226,3 +226,4 @@ R2.2.2 为外观基准。T61 保留无电池路线。G2 实测后复核，G3 选
 | 2026-12-12 | **补充协议**：采用 MIT License；版权人 HajiVILI；第三方/商标/加工放行边界见 `docs/license.md` | `LICENSE` |
 | 2026-12-12 | T61 交审，T62 可开始。T63 待独立验收，G2、G2b、G3–G6 保持开放 | [R3 报告](astra-round3.md) · [运行证据](runs/2026-12-12-codex-astra-r3-63.md) |
 | 2026-12-12 | T61 自 0114c58 经 9023b39 同线程续跑，D59–D62 补充已交审。T62 由 lead 独立复核，T63 待验收。未加工放行 | [交付索引](../hardware/assembly/round3/README.md) |
+| 2026-12-17 | T61 补充 R3.1.1 正式审图包与离线装配手册，翻面实测和批准限值缺失，停切。T62 独立复核与后续门槛不变。NOT FOR FABRICATION | D65、[交审索引](astra-round3.1.1.md) |
