@@ -71,4 +71,3 @@
 | D65 | FC 兼容 R1.1 | Astra 在 `astra/fc-r1` `5050e00` 完成 R1.1：UART/Flash 上传与断点/擦写恢复、MMC3/CNROM/PPU/APU 硬化、双 DMA 条带、七原创探针；Release/ASan 18/18，目标 410,608 B。四目标仍为合成测试，商业 ROM/真机未验证。 |
 | D66 | HOS R2「H1 Stream」主机链路 | Astra 在 `hos/r2` `5c45780` 完成 PC 捕获/编码、USB-UART/Wi-Fi 传输、ESP32 解码/SPI 双 DMA/480×320、双向输入；主机 PTY/UDP 回环 30 Hz、12/12、三种目标编译。实机 USB/Wi-Fi/FPS/延迟/SPI 稳定时钟均为 null；Wi-Fi 主候选，不写 30 FPS 已达成。 |
 | D67 | R3.1.1 快速试刻与正式分层 | 用户 2026-12-14 要求先出机器雕刻 DXF，并重启 R3、新会话 `gpt-6.3-astra` / xhigh。R3.1.1 只补安装辅助标记雕刻、切/雕分层、正反分面；QUICK 前/后已交付（纯雕刻、ENGRAVE_ASSEMBLY、无切/REF），正式版切/雕分文件与 237 内标复核 WIP `fb13cad`。周额度到 2026-12-19 04:00，未放行；R3.1.2 未启动。 |
-| D68 | DSH 接管 R3.1.1 | 用户 2026-12-15 决定：Astra 周额度耗尽期间，R3.1.1 正式收尾交由 DeepSeek V4.1 Flash max（DSH 本模型）在单工作树 `r3.1.1-dsh` 完成，允许智能体团队并行；不改写 Astra 历史，不把 DSH 输出冒充 Astra。范围仍只 R3.1.1：安装辅助标记、切/雕分层、正反、REF；R3.1.2 未启动。 |
