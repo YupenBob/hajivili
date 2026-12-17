@@ -1,6 +1,6 @@
 """仅打包白名单文件，固定 ZIP 顺序和时间以便复核。"""
+
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
-from pathlib import Path
 from guides import HERE, STATUS
 
 

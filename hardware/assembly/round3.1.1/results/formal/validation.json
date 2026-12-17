@@ -1,0 +1,172 @@
+{
+  "files": {
+    "ENGRAVE-BACK": {
+      "layers": {
+        "ENGRAVE_ASSEMBLY": 1045,
+        "ENGRAVE_REGISTER": 21
+      },
+      "types": {
+        "LWPOLYLINE": 1066
+      },
+      "sha256": "21257220234e071666d119b081ead7706d16927de092f3784d60ff024e4a84ef"
+    },
+    "ENGRAVE-FRONT": {
+      "layers": {
+        "ENGRAVE_ART": 157,
+        "ENGRAVE_LOGO": 227,
+        "ENGRAVE_ASSEMBLY": 1101,
+        "ENGRAVE_REGISTER": 21
+      },
+      "types": {
+        "LWPOLYLINE": 1506
+      },
+      "sha256": "34cd51b2454efcf1f034e2c96847353d6ffa8fa3b28d17a49ba4dfe65f69ef98"
+    },
+    "CUT-FRONT": {
+      "layers": {
+        "CUT_INNER": 68,
+        "CUT_OUTER": 136
+      },
+      "types": {
+        "CIRCLE": 56,
+        "LWPOLYLINE": 148
+      },
+      "sha256": "5ba4e89388d9b473abe92fd0c3db458fbebe2e7dfed4b804e51a3de6fdc67e79"
+    },
+    "DESIGN-FRONT": {
+      "layers": {
+        "REF_NOTES": 5,
+        "REF_PART_NO": 137,
+        "REF_DIM": 2,
+        "CUT_OUTER": 136,
+        "CUT_INNER": 68,
+        "ENGRAVE_ART": 157,
+        "ENGRAVE_LOGO": 227,
+        "ENGRAVE_ASSEMBLY": 1101,
+        "ENGRAVE_REGISTER": 21
+      },
+      "types": {
+        "LWPOLYLINE": 1656,
+        "TEXT": 140,
+        "DIMENSION": 2,
+        "CIRCLE": 56
+      },
+      "sha256": "b8a60ed662d05581765d393ff1df8acaf3a731c1497ffaabf23fb718dd34e72b"
+    },
+    "DESIGN-BACK": {
+      "layers": {
+        "REF_NOTES": 42,
+        "REF_PART_NO": 7,
+        "REF_DIM": 2,
+        "ENGRAVE_ASSEMBLY": 1045,
+        "ENGRAVE_REGISTER": 21
+      },
+      "types": {
+        "LWPOLYLINE": 1077,
+        "TEXT": 10,
+        "DIMENSION": 2,
+        "CIRCLE": 28
+      },
+      "sha256": "33b17093931554880e1fd284e5c5b8f94d2ea602973b459bd346c28ca10e40d4"
+    }
+  },
+  "credit": {
+    "panel": "F02",
+    "designer": "Yulsoh & Jutzly",
+    "unchanged_curves": 336,
+    "removed_loops": 30,
+    "added_loops": 48,
+    "pixel_mm": 0.43,
+    "baseline_center_mm": [
+      110,
+      76.8
+    ],
+    "local_bounds_mm": [
+      92.58500000000001,
+      75.295,
+      127.415,
+      79.165
+    ],
+    "decoded_cells": 729,
+    "changed_elsewhere": 0
+  },
+  "minimum_cut_distance_mm": {
+    "FRONT/ENGRAVE_ART": 0.309311,
+    "FRONT/ENGRAVE_LOGO": 10.4,
+    "FRONT/ENGRAVE_ASSEMBLY": 0.325,
+    "FRONT/ENGRAVE_REGISTER": 2.781596,
+    "BACK/ENGRAVE_ASSEMBLY": 0.35,
+    "BACK/ENGRAVE_REGISTER": 2.781596
+  },
+  "feature_counts": {
+    "datum": 202,
+    "pair": 16,
+    "part": 102,
+    "weight": 85,
+    "glue_boundary": 69,
+    "glue_line": 64,
+    "seat": 26,
+    "flip": 86,
+    "direction": 42,
+    "pair_layer": 72,
+    "rail": 8,
+    "layer": 64
+  },
+  "covered_ids": 136,
+  "marks_by_face": {
+    "BACK": 357,
+    "FRONT": 479
+  },
+  "mixing": 0,
+  "machine_ref": 0,
+  "external_assembly_marks": 0,
+  "open_paths": 0,
+  "cut_fills": 0,
+  "registration_pairs": 6,
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3.1.1",
+  "unit": "mm",
+  "dxf": "AC1024",
+  "scale": "1:1",
+  "visibility": {
+    "port_detail": {
+      "targets": 15120,
+      "marks": 761,
+      "rays": 79267680,
+      "visible": 0
+    },
+    "opaque_solids": 530,
+    "triangles": 186345,
+    "holes": {
+      "F01": 25,
+      "F02": 4,
+      "S02": 2
+    },
+    "targets": 6944,
+    "samples_per_mark": 9,
+    "pairs_per_side": 52246656,
+    "rays_both_sides_after_normal_filter": 48076308,
+    "visible": 0,
+    "opposite_visible": 11297,
+    "contacts": 836,
+    "min_host_mm": 0.325,
+    "min_mate_mm": 0.325
+  },
+  "process": [
+    "ENGRAVE-BACK Fill",
+    "manual flip",
+    "ENGRAVE-FRONT Fill",
+    "CUT-FRONT Line: CUT_INNER",
+    "CUT-FRONT Line: CUT_OUTER"
+  ],
+  "trial": null,
+  "machine_import": null,
+  "physical_visibility": null,
+  "release": null,
+  "flip": {
+    "status": "NOT FOR FABRICATION",
+    "decision": "STOP",
+    "max_error_mm": null
+  },
+  "source_sha256_manifest": "292e3c7f192f8d214224e34553e54bad06f7ca3bd44976fa0f68b78b3356929c"
+}

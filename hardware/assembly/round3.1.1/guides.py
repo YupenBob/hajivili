@@ -1,4 +1,5 @@
 """R3.1.1 从已归档的装配接合点、承轨和紧固轴生成内侧对位符号。mm。"""
+
 import json
 import math
 from pathlib import Path
@@ -29,13 +30,17 @@ W, H = master["size"]
 
 def local(b, point):
     """整机平面坐标转 R3 零件正读 UV，尚未翻整板。"""
-    return tuple(b["size"][i] - (v - b["origin"][i]) if axis in b["flip"]
-                 else v - b["origin"][i] for i, (v, axis) in enumerate(zip(point, "uv")))
+    return tuple(
+        b["size"][i] - (v - b["origin"][i]) if axis in b["flip"] else v - b["origin"][i]
+        for i, (v, axis) in enumerate(zip(point, "uv"))
+    )
 
 
 def world(b, uv):
-    return tuple(b["origin"][i] + (b["size"][i] - v if axis in b["flip"] else v)
-                 for i, (v, axis) in enumerate(zip(uv, "uv")))
+    return tuple(
+        b["origin"][i] + (b["size"][i] - v if axis in b["flip"] else v)
+        for i, (v, axis) in enumerate(zip(uv, "uv"))
+    )
 
 
 def master_xy(k, uv, back):
@@ -82,9 +87,13 @@ def contacts():
         length, _, thickness = m["size"]
         for fraction in (0.1, 0.9):
             xy = x + thickness / 2, u + length * fraction
-            yield dict(id="F01", uv=local(b, xy), normal="Z+",
-                       mate=[mate + "/Ply.1", z - b["origin"][2] - b["size"][2]],
-                       rail_fraction=fraction)
+            yield dict(
+                id="F01",
+                uv=local(b, xy),
+                normal="Z+",
+                mate=[mate + "/Ply.1", z - b["origin"][2] - b["size"][2]],
+                rail_fraction=fraction,
+            )
 
 
 def aim(k, mate, xy):
@@ -104,7 +113,9 @@ def aim(k, mate, xy):
         return key, world(pad, pad["marks"][0])
     if (k.startswith("J") and k[2] == "R") or mate.startswith("J"):
         prefix = "H" + (k if k.startswith("J") else mate)[:2]
-        key = min((s for s in screws if s.startswith(prefix)), key=lambda s: math.dist(xy, screws[s]))
+        key = min(
+            (s for s in screws if s.startswith(prefix)), key=lambda s: math.dist(xy, screws[s])
+        )
         return key, screws[key]
     if k.startswith("J"):
         key = "J-" + k[1]
@@ -137,9 +148,16 @@ def guides():
         x, y = tip
         length = math.dist(tip, end)
         dx, dy = (end[0] - x) / length, (end[1] - y) / length
-        a, c = [(x - dx * LENGTH - dy * w, y - dy * LENGTH + dx * w)
-                for w in (-HALF_WIDTH, HALF_WIDTH)]
+        a, c = [
+            (x - dx * LENGTH - dy * w, y - dy * LENGTH + dx * w) for w in (-HALF_WIDTH, HALF_WIDTH)
+        ]
         back = k in COVERS
         vertices = [master_xy(k, local(b, p), back) for p in (a, tip, c)]
-        yield dict(**q, target=target, target_plane_mm=end, tip_plane_mm=tip,
-                   side="BACK" if back else "FRONT", dxf_mm=vertices)
+        yield dict(
+            **q,
+            target=target,
+            target_plane_mm=end,
+            tip_plane_mm=tip,
+            side="BACK" if back else "FRONT",
+            dxf_mm=vertices,
+        )

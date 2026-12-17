@@ -1,0 +1,89 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "unit": "mm",
+  "screening_cap_mm": 0.1,
+  "approved_limit_mm": null,
+  "measurement_uncertainty_mm": null,
+  "stock_id": null,
+  "reviewer": null,
+  "controls": [
+    {
+      "id": 1,
+      "front_nominal": [
+        4,
+        418
+      ],
+      "back_nominal": [
+        419,
+        418
+      ],
+      "front_mm": null,
+      "back_mm": null
+    },
+    {
+      "id": 2,
+      "front_nominal": [
+        419,
+        418
+      ],
+      "back_nominal": [
+        4,
+        418
+      ],
+      "front_mm": null,
+      "back_mm": null
+    },
+    {
+      "id": 3,
+      "front_nominal": [
+        419,
+        4
+      ],
+      "back_nominal": [
+        4,
+        4
+      ],
+      "front_mm": null,
+      "back_mm": null
+    },
+    {
+      "id": 4,
+      "front_nominal": [
+        4,
+        4
+      ],
+      "back_nominal": [
+        419,
+        4
+      ],
+      "front_mm": null,
+      "back_mm": null
+    },
+    {
+      "id": 5,
+      "front_nominal": [
+        211.5,
+        418
+      ],
+      "back_nominal": [
+        211.5,
+        418
+      ],
+      "front_mm": null,
+      "back_mm": null
+    },
+    {
+      "id": 6,
+      "front_nominal": [
+        211.5,
+        4
+      ],
+      "back_nominal": [
+        211.5,
+        4
+      ],
+      "front_mm": null,
+      "back_mm": null
+    }
+  ]
+}

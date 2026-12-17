@@ -1,29 +1,48 @@
 """R3.1.1 离线验收。按落盘文件反算面向、几何、接合及视线。NOT FOR FABRICATION。"""
+
 import argparse
-import csv
 from collections import Counter, defaultdict
 import hashlib
 import io
 import json
-import math
 from pathlib import Path
-from zipfile import ZipFile
 
 import ezdxf
 import numpy as np
 import shapely as sh
 
-from guides import (ART, ASM, COVERS, CUT, H, HERE, ON_LAPS, R3, REF, STATUS, W,
-                    guides, placements, read, wood)
+from guides import (
+    ART,
+    ASM,
+    COVERS,
+    CUT,
+    H,
+    HERE,
+    ON_LAPS,
+    R3,
+    REF,
+    STATUS,
+    W,
+    placements,
+    read,
+    wood,
+)
 from visibility import inspect
+from markings import features, registration, REG
+from credit import credit, rings, NAME, OLD, PITCH, CENTER, T47
+from shapely import affinity as aff
+from flip import blank, check
 
 if not __debug__:
     raise RuntimeError("请在未禁用断言的 Python 环境下复核")
 
 BASE_SHA = "292e3c7f192f8d214224e34553e54bad06f7ca3bd44976fa0f68b78b3356929c"
-COLORS = {**{k: v["aci"] for k, v in read("nest.json")["layers"].items()
-             if k != "MARK_POSITION"}, ASM: 6}
-ENG = (*ART, ASM)
+COLORS = {
+    **{k: v["aci"] for k, v in read("nest.json")["layers"].items() if k != "MARK_POSITION"},
+    ASM: 6,
+    REG: 2,
+}
+ENG = (*ART, ASM, REG)
 EPS = 1e-7
 
 
@@ -41,7 +60,9 @@ def baseline():
 
 
 def parse(data, name, design=False):
-    assert data.startswith(f"999\nHajiVILI-H1 | {Path(name).stem} | 1:1 mm | {STATUS}\n".encode()), name
+    assert data.startswith(
+        f"999\nHajiVILI-H1 | {Path(name).stem} | 1:1 mm | {STATUS}\n".encode()
+    ), name
     assert b"MARK_POSITION" not in data, name
     d = ezdxf.read(io.StringIO(data.decode("utf8")))
     audit = d.audit()
@@ -58,7 +79,9 @@ def parse(data, name, design=False):
         assert all(counts[k] for k in REF), name
         assert len(d.modelspace().query('DIMENSION[layer=="REF_DIM"]')) == 2
         assert any(STATUS in e.dxf.text for e in d.modelspace().query('TEXT[layer=="REF_NOTES"]'))
-        assert any("R3.1.1" in e.dxf.text for e in d.modelspace().query('TEXT[layer=="REF_PART_NO"]'))
+        assert any(
+            "R3.1.1" in e.dxf.text for e in d.modelspace().query('TEXT[layer=="REF_PART_NO"]')
+        )
     else:
         assert b"REF_" not in data and not (set(REF) & counts.keys()), name
         assert all(not len(b) for b in d.blocks if b.name != "*Model_Space"), name
@@ -79,15 +102,12 @@ def signature(e):
     if e.dxftype() == "CIRCLE":
         assert layer == "CUT_INNER" and e.dxf.radius > 0 and e.dxf.center.z == 0
         return layer, "CIRCLE", tuple(e.dxf.center), e.dxf.radius
-    assert e.dxftype() == "LWPOLYLINE" and e.closed == (layer != ASM)
+    assert e.dxftype() == "LWPOLYLINE" and e.closed
     assert not (e.has_arc or e.has_width or e.dxf.elevation)
     pts = tuple(points(e))
     assert len(pts) == len(set(pts)) and len(pts) >= 3
-    if layer == ASM:
-        assert len(pts) == 3 and sh.LineString(pts).is_simple
-    else:
-        shape = sh.Polygon(pts)
-        assert shape.is_valid and shape.area > 0
+    shape = sh.Polygon(pts)
+    assert shape.is_valid and shape.area > 0
     return layer, "LWPOLYLINE", pts
 
 
@@ -106,7 +126,7 @@ def part_regions():
     regions = {}
     for k, b in wood.items():
         ms = ezdxf.readfile(R3 / "machine" / (k + ".dxf")).modelspace()
-        outer, = ms.query('*[layer=="CUT_OUTER"]')
+        (outer,) = ms.query('*[layer=="CUT_OUTER"]')
         body = outline(outer)
         assert np.allclose(body.bounds, [0, 0, *b["size"][:2]], rtol=0, atol=EPS)
         holes = [outline(e) for e in ms if e.dxf.layer == "CUT_INNER"]
@@ -134,30 +154,6 @@ def plane_path(k, vertices, back):
     return np.column_stack((u, v)) + b["origin"][:2]
 
 
-def recover(rows, actual, regions):
-    expected = {(q["side"], mark_key(q["dxf_mm"])): q for q in rows}
-    assert len(expected) == len(rows) == 237
-    for side, pts in actual:
-        q = expected.pop((side, mark_key(pts)))
-        k = q["id"]
-        b, p = wood[k], placements[k]
-        back = side == "BACK"
-        assert back == (k in COVERS)
-        assert q["normal"] == COVERS.get(k, "Z+" if b["flip"] == "u" else "Z-")
-        assert b["plane"] == "".join(s for s in "XYZ" if s != q["normal"][0])
-        part = [( (W-x if back else x) - p["x"], y - (H-p["y"]-p["h"]) ) for x, y in pts]
-        assert regions[k].contains(sh.LineString(part)), (side, k, pts)
-        path = plane_path(k, pts, back)
-        assert math.dist(path[1], q["tip_plane_mm"]) < EPS
-        direction = path[1] - (path[0]+path[2])/2
-        target = q["target_plane_mm"] - path[1]
-        assert np.dot(direction, target) > 0 and abs(np.linalg.det([direction, target])) < EPS
-        q.update(plane_path_mm=path.tolist(), dxf_mm=pts)
-    assert not expected
-    assert Counter(r["lap_for"] for r in rows if "lap_for" in r) == {k: 2 for k in ON_LAPS}
-    assert {r["id"] for r in rows} == set(wood) - set(ON_LAPS) - set(read("registration.json")["edges_on_mate"])
-
-
 def edge_check(cut, engravings):
     # 将反面映回物理板面，只在内存中比对切边，不生成合面图。
     circles = [(sh.Point(e.dxf.center.xy), e.dxf.radius) for e in cut if e.dxftype() == "CIRCLE"]
@@ -167,17 +163,19 @@ def edge_check(cut, engravings):
         assert set(tree.query(line, predicate="intersects")) == {i}
     for i, (center, radius) in enumerate(circles):
         assert center.distance(loops[tree.nearest(center)]) > radius
-        assert all(center.distance(c) > radius+r for c, r in circles[:i])
+        assert all(center.distance(c) > radius + r for c, r in circles[:i])
     gaps = defaultdict(list)
     for side, entities in engravings.items():
         lines = []
         for e in entities:
-            pts = [(W-x if side == "BACK" else x, y) for x, y in points(e)]
-            line = sh.LineString(pts if e.dxf.layer == ASM else pts + pts[:1])
+            pts = [(W - x if side == "BACK" else x, y) for x, y in points(e)]
+            line = sh.LineString(pts + pts[:1])
             lines.append(line)
-            gap = min(line.distance(loops[tree.nearest(line)]),
-                      min(line.distance(c)-r for c, r in circles))
-            assert gap > EPS, (side, e, gap)
+            gap = min(
+                line.distance(loops[tree.nearest(line)]),
+                min(line.distance(c) - r for c, r in circles),
+            )
+            assert gap >= 0.30 - EPS, (side, e, gap)
             gaps[side + "/" + e.dxf.layer].append(gap)
         assert len(set(sh.to_wkb(sh.normalize(lines)))) == len(lines)
         index = sh.STRtree(lines)
@@ -186,3 +184,236 @@ def edge_check(cut, engravings):
                 if j < i:
                     assert line.intersection(lines[j]).length < EPS, (side, i, j)
     return {k: round(min(v), 6) for k, v in gaps.items()}
+
+
+def parity(polygons):
+    return sh.build_area(sh.MultiLineString([p.exterior.coords for p in polygons]))
+
+
+def audit_credit(front, source):
+    """坐标直接比对未修改字标和装饰。分别重建两版署名，在每个像素中心解码。"""
+    p = placements["F02"]
+    left, top = p["x"], H - p["y"]
+
+    def divide(doc):
+        unchanged, polys = Counter(), []
+        for e in doc.modelspace():
+            if e.dxf.layer not in ART:
+                continue
+            poly = sh.Polygon([(x - left, top - y) for x, y in points(e)])
+            if e.dxf.layer == "ENGRAVE_LOGO" and sh.box(90, 74, 130, 80).covers(poly):
+                polys.append(poly)
+            else:
+                unchanged[signature(e)] += 1
+        return unchanged, polys
+
+    before, old = divide(source)
+    after, new = divide(front)
+    assert before == after and len(old) == 30 and len(new) == 48
+    for text, polys in [(OLD, old), (NAME, new)]:
+        ink = parity(polys)
+        assert ink.symmetric_difference(credit(text)).area < EPS
+        bitmap = T47["bitmap"](text)
+        xx, yy = np.meshgrid(np.arange(len(bitmap[0])), np.arange(len(bitmap)))
+        filled = sh.contains_xy(
+            ink, 110 + (xx + 0.5 - len(bitmap[0]) / 2) * 0.43, 76.8 + (yy - 3) * 0.43
+        )
+        assert ["".join("#" if x else "." for x in row) for row in filled] == bitmap
+    return dict(
+        panel="F02",
+        designer=NAME,
+        unchanged_curves=sum(after.values()),
+        removed_loops=len(old),
+        added_loops=len(new),
+        pixel_mm=PITCH,
+        baseline_center_mm=CENTER,
+        local_bounds_mm=credit(NAME).bounds,
+        decoded_cells=int(filled.size),
+        changed_elsewhere=0,
+    )
+
+
+def recover(rows, actual, regions):
+    # 按读回闭环索引重建各组实面。每一环仅能匹配一次。
+    index = {}
+    for side, entities in actual.items():
+        for e in entities:
+            if e.dxf.layer == ASM:
+                key = (side, mark_key(points(e)))
+                assert key not in index
+                index[key] = e
+    for q in rows:
+        k = q["id"]
+        side = q["side"]
+        back = side == "BACK"
+        assert back == (k in COVERS)
+        b, p = wood[k], placements[k]
+        assert q["normal"] == COVERS.get(k, "Z+" if b["flip"] == "u" else "Z-")
+        assert b["plane"] == "".join(s for s in "XYZ" if s != q["normal"][0])
+        entities = [index.pop((side, mark_key(ring))) for ring in rings(q["geom"])]
+        ink = parity([outline(e) for e in entities])
+        assert ink.symmetric_difference(q["geom"]).area < EPS, (k, q["text"])
+        q["handles"] = [e.dxf.handle for e in entities]
+        q["plane_ink"] = sh.transform(ink, lambda xy: plane_path(k, xy, back))
+        q["bounds_mm"] = ink.bounds
+        local = aff.translate(ink, -(p["inside_x"] if back else p["x"]), p["y"] + p["h"] - H)
+        if back:
+            local = aff.scale(local, -1, 1, origin=(p["w"] / 2, 0))
+        assert regions[k].contains(local), k
+        if q["kind"] in ("weight", "glue_boundary", "glue_line"):
+            assert k != "F02" and "/Ply." in q["mate"][0] and q["mate"][1] > 0
+        if q["kind"] == "pair_layer":
+            assert q["text"] == q["mate"][0].split("/")[0]
+    assert not index
+    assert set(wood) <= {r["text"] for r in rows}
+    assert Counter(q["text"] for q in rows if q["kind"] == "pair_layer") == Counter(
+        {k: 1 for k in wood if k.startswith("C")}
+    )
+    assert all(
+        any(r["id"] == k and r["kind"] == "part" and r["text"] == k for r in rows)
+        for k in wood
+        if k.startswith("C") and k not in (*ON_LAPS, "CB05")
+    )
+    assert not any(r["id"] in ON_LAPS for r in rows)
+
+
+def filled_check(actual):
+    fid = {}
+    for side, entities in actual.items():
+        layers = {
+            k: parity([outline(e) for e in entities if e.dxf.layer == k])
+            for k in {e.dxf.layer for e in entities}
+        }
+        for k, shape in layers.items():
+            assert shape.is_valid and not shape.is_empty and sh.box(0, 0, W, H).covers(shape)
+            for other in layers:
+                if other != k:
+                    assert shape.intersection(layers[other]).area < EPS
+        fid[side] = layers[REG]
+        assert not sh.box(8, 8, W - 8, H - 8).intersects(fid[side])
+        assert (
+            fid[side].symmetric_difference(sh.union_all(list(registration(side == "BACK")))).area
+            < EPS
+        )
+    assert (
+        fid["FRONT"].symmetric_difference(aff.scale(fid["BACK"], -1, 1, origin=(W / 2, 0))).area
+        < EPS
+    )
+
+
+def drawings(root):
+    formal = root / "formal"
+    spec = {"ENGRAVE-BACK": {ASM, REG}, "ENGRAVE-FRONT": set(ENG), "CUT-FRONT": set(CUT)}
+    expected = {f"R3.1.1-{op}.dxf" for op in spec}
+    assert {f.name for f in (formal / "machine").iterdir()} == expected
+    assert {f.name for f in (formal / "design").iterdir()} == {
+        f"R3.1.1-DESIGN-{s}.dxf" for s in ("FRONT", "BACK")
+    }
+    assert not any(p.suffix.lower() == ".dwg" for p in root.rglob("*"))
+    docs, stats = {}, {}
+    for op in (*spec, "DESIGN-FRONT", "DESIGN-BACK"):
+        design = op.startswith("DESIGN")
+        f = formal / ("design" if design else "machine") / f"R3.1.1-{op}.dxf"
+        d, counts = parse(f.read_bytes(), f.name, design)
+        docs[op] = d
+        stats[op] = dict(
+            layers=counts,
+            types=Counter(e.dxftype() for e in d.modelspace()),
+            sha256=sha(f.read_bytes()),
+        )
+        if design:
+            assert [e.get_measurement() for e in d.modelspace().query("DIMENSION")] == [W, H]
+        else:
+            assert set(counts) == spec[op]
+            assert tuple(d.header["$EXTMAX"]) == (W, H, 0)
+            if op.startswith("ENGRAVE"):
+                assert f.read_bytes() == (root / "quick" / (f.stem + "-QUICK.dxf")).read_bytes()
+        print(op, dict(counts), flush=True)
+    full = {}
+    for side in ("FRONT", "BACK"):
+        design = docs["DESIGN-" + side]
+        original = ezdxf.readfile(
+            R3 / "design" / ("MASTER.dxf" if side == "FRONT" else "MASTER-I.dxf")
+        )
+        assert Counter(e.dxf.layer for e in design.modelspace() if e.dxf.layer in REF) == Counter(
+            e.dxf.layer for e in original.modelspace() if e.dxf.layer in REF
+        )
+        machine = docs["ENGRAVE-" + side]
+        assert paths(design, ENG) == paths(machine, ENG)
+        assert paths(design, CUT) == paths(original, CUT)
+        if side == "FRONT":
+            credit_report = audit_credit(machine, original)
+            assert paths(design, CUT) == paths(docs["CUT-FRONT"], CUT)
+        full[side] = list(machine.modelspace())
+    cut = list(docs["CUT-FRONT"].modelspace())
+    assert [e.dxf.layer for e in cut] == ["CUT_INNER"] * 68 + ["CUT_OUTER"] * 136
+    assert sum(e.dxftype() == "CIRCLE" for e in cut) == 56
+    rows = features()
+    recover(rows, full, part_regions())
+    filled_check(full)
+    gaps = edge_check(cut, full)
+    print("closed, separate, mapped", len(rows), "clearance", gaps, flush=True)
+    return rows, dict(
+        files=stats,
+        credit=credit_report,
+        minimum_cut_distance_mm=gaps,
+        feature_counts=Counter(q["kind"] for q in rows),
+        covered_ids=len(wood),
+        marks_by_face=Counter(q["side"] for q in rows),
+        mixing=0,
+        machine_ref=0,
+        external_assembly_marks=0,
+        open_paths=0,
+        cut_fills=0,
+        registration_pairs=6,
+    )
+
+
+def verify(root, record):
+    baseline()
+    rows, report = drawings(root)
+    sight = inspect(rows)
+    assert min(sight["min_host_mm"], sight["min_mate_mm"]) >= 0.30
+    common = dict(status=STATUS, revision="R3.1.1", unit="mm")
+    review = blank()
+    assert check(review)["decision"] == "STOP"
+    report.update(
+        **common,
+        dxf="AC1024",
+        scale="1:1",
+        visibility=sight,
+        process=[
+            "ENGRAVE-BACK Fill",
+            "manual flip",
+            "ENGRAVE-FRONT Fill",
+            "CUT-FRONT Line: CUT_INNER",
+            "CUT-FRONT Line: CUT_OUTER",
+        ],
+        trial=None,
+        machine_import=None,
+        physical_visibility=None,
+        release=None,
+        flip=check(review),
+        source_sha256_manifest=BASE_SHA,
+    )
+    table = [{k: v for k, v in q.items() if k not in ("geom", "plane_ink")} for q in rows]
+    for name, content in [
+        ("validation", report),
+        ("registration", dict(**common, marks=table)),
+        ("flip-record", review),
+    ]:
+        path = root / "formal" / (name + ".json")
+        data = json.dumps(content, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        if record:
+            path.write_text(data, encoding="utf8")
+        else:
+            assert path.read_text(encoding="utf8") == data, path
+    print("PASS", STATUS, flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--record", action="store_true")
+    parser.add_argument("--out", type=Path, default=HERE / "results")
+    args = parser.parse_args()
+    verify(args.out, args.record)
