@@ -55,7 +55,7 @@
 - 准确保留：
   - `HajiVILI-H1`
   - `HajiVILI_official`
-  - `Yolsoh & Jutzly`
+  - `Yulsoh & Jutzly`
   - `https://github.com/YupenBob/hajivili`
 - 目标：精致、低调、经过认真设计的消费电子背板，不是品牌海报。
 

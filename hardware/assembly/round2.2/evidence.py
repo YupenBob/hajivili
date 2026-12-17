@@ -173,7 +173,7 @@ def artcheck():
     names = [
         PRODUCT,
         "HajiVILI_official",
-        "Yolsoh & Jutzly",
+        "Yulsoh & Jutzly",
         "https://github.com/YupenBob/hajivili",
     ]
     assert all(labels("back.svg").count(n) == 1 for n in names)

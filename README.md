@@ -28,7 +28,7 @@
   <sub>R2.2.2 已验收外观：星核 H 正背统一、C 操控区、28 mm 转角与像素地景。</sub>
 </p>
 
-> **当前状态（2026-12-12）**：R2.2.2 的外观、品牌与 8 张宣传图已验收。R3 与 HOS R1 是交审候选：R3 在 `astra/r3` @ `bed1e8e` 等待 T62 独立复核；HOS R1 在 `hos/r1` @ `490b5fd` 等待 T71 独立复核。两支分支都不合并 main、不放行加工、不构成真机或商业兼容性结论。所有硬件文件继续 `NOT FOR FABRICATION`。审批主体：创作者 **HajiVILI / HajiVILI_official / Yolsoh & Jutzly**。
+> **当前状态（2026-12-12）**：R2.2.2 的外观、品牌与 8 张宣传图已验收。R3 与 HOS R1 是交审候选：R3 在 `astra/r3` @ `bed1e8e` 等待 T62 独立复核；HOS R1 在 `hos/r1` @ `490b5fd` 等待 T71 独立复核。两支分支都不合并 main、不放行加工、不构成真机或商业兼容性结论。所有硬件文件继续 `NOT FOR FABRICATION`。审批主体：创作者 **HajiVILI / HajiVILI_official / Yulsoh & Jutzly**。
 
 R2.2.2 已验收，回答它长什么样；R3 交审候选，回答它如何从 136 件木件中装起来；HOS R1 交审候选，回答它开机之后是什么样。三条线共用同一个星核 H、同一组 220 × 118 × 40.5 mm 外廓，以及同一套「先证据、后结论」的工程门槛。
 
@@ -89,7 +89,7 @@ R2.2.2 是当前外观与品牌基线。正面以连续外框、双层屏框和 
 </p>
 
 <p align="center">
-  <sub><strong>铭牌</strong>：HajiVILI-H1 / HajiVILI_official / Yolsoh & Jutzly / 仓库地址 · <strong>像素地景</strong>：问号方块、蘑菇、地面与植被共用一套网格</sub>
+  <sub><strong>铭牌</strong>：HajiVILI-H1 / HajiVILI_official / Yulsoh & Jutzly / 仓库地址 · <strong>像素地景</strong>：问号方块、蘑菇、地面与植被共用一套网格</sub>
 </p>
 
 - 星核 H：原始 SVG 路径、evenodd、中央菱形镂空；正面 **11.5 mm**，背面 **20 mm**。
@@ -376,17 +376,17 @@ idf.py size
 
 ## 许可
 
-代码与团队原创工程文件采用 **MIT License**；版权人 **HajiVILI（HajiVILI_official；Yolsoh & Jutzly）**。第三方库、字体、电子模块与参考素材保留各自许可：HOS 的 NES 核心为 **agnes（MIT）**，字形使用 Noto Sans CJK（OFL 1.1）。
+代码与团队原创工程文件采用 **MIT License**；版权人 **HajiVILI（HajiVILI_official；Yulsoh & Jutzly）**。第三方库、字体、电子模块与参考素材保留各自许可：HOS 的 NES 核心为 **agnes（MIT）**，字形使用 Noto Sans CJK（OFL 1.1）。
 
 MIT 不构成加工放行、电气安全认证或审核，也不授予 HajiVILI 名称、`HajiVILI_official` 标识或星核 H 的商标 / 来源识别权。详见 [LICENSE](LICENSE) 与 [许可边界](docs/license.md)。
 
 ## 团队
 
 **哈基维利** · `HajiVILI_official`  
-设计者：**Yolsoh & Jutzly**  
+设计者：**Yulsoh & Jutzly**  
 仓库：https://github.com/YupenBob/hajivili
 
-R2.2.2 / R3 / HOS R1 的审批主体均为创作者 **HajiVILI / HajiVILI_official / Yolsoh & Jutzly**。加工负责人负责工艺、现场安全与电源兼容性核实，不替代创作者审批。
+R2.2.2 / R3 / HOS R1 的审批主体均为创作者 **HajiVILI / HajiVILI_official / Yulsoh & Jutzly**。加工负责人负责工艺、现场安全与电源兼容性核实，不替代创作者审批。
 
 ## 免责声明
 
@@ -396,5 +396,5 @@ R2.2.2 / R3 / HOS R1 的审批主体均为创作者 **HajiVILI / HajiVILI_offici
 - **安全边界**：电源、焊接、热熔胶与激光加工由加工负责人负责或指导；开发仅使用创作者认可的成品 USB 供电；V1 不设计机内电池与充电。
 
 <p align="center">
-  <sub>NOT FOR FABRICATION · R2.2.2 accepted · R3 T61→T62 · HOS R1 T70→T71 · 哈基维利 · HajiVILI_official · Yolsoh & Jutzly · 2026-12-12</sub>
+  <sub>NOT FOR FABRICATION · R2.2.2 accepted · R3 T61→T62 · HOS R1 T70→T71 · 哈基维利 · HajiVILI_official · Yulsoh & Jutzly · 2026-12-12</sub>
 </p>

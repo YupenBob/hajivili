@@ -19,7 +19,7 @@ R2.1 的 C14 机械布局、紧凑键距、摇杆遮蔽结构、内部装配架�
 - 团队名称：**哈基维利**
 - 团队标识：**HajiVILI_official**
 - 正式产品名称：**HajiVILI-H1**
-- 设计者：**Yolsoh & Jutzly**
+- 设计者：**Yulsoh & Jutzly**
 - 仓库：`https://github.com/YupenBob/hajivili`
 - 品牌标识：用户提供的 `docs/references/r2/clover-logo.svg`（三叶草）
 - 严格保留大小写、连字符、下划线。
@@ -83,7 +83,7 @@ R2.1 的 C14 机械布局、紧凑键距、摇杆遮蔽结构、内部装配架�
 ```
 HajiVILI-H1
 HajiVILI_official
-Yolsoh & Jutzly
+Yulsoh & Jutzly
 https://github.com/YupenBob/hajivili
 ```
 

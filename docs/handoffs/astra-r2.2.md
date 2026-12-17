@@ -26,7 +26,7 @@
 5. 屏幕下铭牌 HajiVILI-H1；像素字体；最终文字转矢量路径；只用许可字体或自绘像素字形。
 6. 圆角/超椭圆联合优化：20/24/28/32 mm 候选 + 更细搜索；更新实际几何并复核角柱/螺丝/元件/线束/运动/强度。
 7. 顶/底/左/右四面完整设计；正/侧/背统一收边与接口/接缝/螺丝整合。
-8. 背面品牌铭牌，准确文字：`HajiVILI-H1`、`HajiVILI_official`、`Yolsoh & Jutzly`、`https://github.com/YupenBob/hajivili`；三叶草核心标识；螺丝/维修背板纳入构图。
+8. 背面品牌铭牌，准确文字：`HajiVILI-H1`、`HajiVILI_official`、`Yulsoh & Jutzly`、`https://github.com/YupenBob/hajivili`；三叶草核心标识；螺丝/维修背板纳入构图。
 9. 至少一轮全局美学审查；多轮内部迭代/自我批评；交付前后对照。
 10. 真实光照质感宣传图、360°预览、正/背/四侧图、内部/爆炸、圆角/装饰对照、SVG/CAD 独立雕刻层。
 

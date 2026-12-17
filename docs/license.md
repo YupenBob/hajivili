@@ -4,7 +4,7 @@
 
 除另有标注外，本仓库中由 HajiVILI 团队创作的源代码、文档、参数化 CAD/工程图、SVG 与渲染素材，按根目录 [MIT License](../LICENSE) 授权。
 
-- 版权人：**HajiVILI（HajiVILI_official；Yolsoh & Jutzly）**
+- 版权人：**HajiVILI（HajiVILI_official；Yulsoh & Jutzly）**
 - 年份：2026
 - 允许使用、复制、修改、合并、发布、分发、再许可和销售，但须保留版权与许可声明。
 
