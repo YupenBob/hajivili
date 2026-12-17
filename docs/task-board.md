@@ -90,7 +90,7 @@
 | T74 | FC 兼容 R1 独立验收 | lead + 合法 ROM 实测（待用户协商） | READY | T73；需合法 ROM | 逐标题验证、ROM 装载/存档/音频/性能/真机；无 ROM 前只承认“合成测试”，不写“可玩” |
 | T75 | HOS R2「H1 Stream」PC 串流 + 双向操控 | Codex `gpt-6.3-astra` / xhigh（新会话） | READY_FOR_T76 | `hos/r2` `5c45780` 已推 | 主机 PTY/UDP 回环 30 Hz；12/12；串口/Wi-Fi/本地目标编译；实机 USB/Wi-Fi/FPS/延迟 null；Wi-Fi 主候选 |
 | T76 | HOS R2 独立验收 | lead + PC/真机实测 | READY | T75 `5c45780`；需物理 USB/Wi-Fi/真机 | 复核 480×320 全屏、双向、30 Hz 主机路径、真实桥/网络/SPI/延迟；真机未测项 null，不虚报 |
-| T77 | R3.1.1 安装辅助标记/填充分层/HTML 拼装手册 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | BLOCKED | `astra/r3.1.1` `36b2449`；Astra 额度已恢复；等待名字/贯通切割口径 | 完整件号/层号/配对号/箭头/胶线/夹持位；`ENGRAVE_ASSEMBLY`/填充只雕不切；乐高式 HTML 手册；直接正式版 |
+| T77 | R3.1.1 背面署名 + 完整安装标记/HTML/填充分层 | Codex Astra `gpt-6.3-astra` / xhigh（续跑） | IN_PROGRESS | `astra/r3.1.1` `36b2449` + 最终口径；Astra 额度恢复 | 仅背面 LYP&ZTY→Yulsoh & Jutzly；背Fill→正Fill→最后Line；两份雕刻一份贯通切；完整安装标记；HTML 拼装书 |
 | T78 | R3.1.1 独立验收 | lead + 创作者 | BLOCKED | T77 | 复核完整安装标记、切雕/填充零混层、正反、REF、HTML 手册与实物可读性；未放行 |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | READY | T61 `bed1e8e` | MASTER 双面/切雕层/REF 过滤、136 件、施工方案、ZIP 复现；通过后才合并 main；不放行加工 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
