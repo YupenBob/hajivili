@@ -1,6 +1,6 @@
 # HajiVILI-H1 · R3 混合木壳工程交审
 
-**NOT FOR FABRICATION**　2026-12-12 · T61 → T62　哈基维利 · HajiVILI_official · LYP & ZTY
+**NOT FOR FABRICATION**　2026-12-12 · T61 → T62　哈基维利 · HajiVILI_official · Yulsoh & Jutzly
 
 [图册与索引](../hardware/assembly/round3/results/atlas.pdf)　[总装 STEP](../hardware/assembly/round3/results/HajiVILI-H1-R3.step)　[逐件图](../hardware/assembly/round3/results/parts.pdf)　[排版图](../hardware/assembly/round3/results/nest.pdf)　[工程包与重建](../hardware/assembly/round3/README.md)　[运行记录](runs/2026-12-12-codex-astra-r3-63.md)
 
@@ -39,7 +39,7 @@
 
 [双侧接触复算](../hardware/assembly/round3/results/interfaces.json)将每个贴合垫沿两面各虚移 0.01，用交体积除以位移估计支承面积。四个轴组 BG 垫在板侧为 37.05 / 38 mm²，其余垫两侧均达到名义面积。几何接触不证明粘接牢度。对边 4 的理想正六角跨角 4.619，捕获槽净增约 0.219 后可能失去止转。0.24 未补偿情景须退回。背钉、键托中钉、轴板螺钉各自的维修理由和替代条件见施工方案第 9 页。
 
-创作者 HajiVILI / HajiVILI_official / LYP & ZTY 负责确认、偏差接受及签字。加工负责人负责工艺、现场安全与电源兼容性核实。木质结构优先乳胶 / PVA，木靠模、垫板、配重、胶带和橡皮筋代替金属夹具。热熔胶只考虑临时或非承力用途，F02 禁胶。
+创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly 负责确认、偏差接受及签字。加工负责人负责工艺、现场安全与电源兼容性核实。木质结构优先乳胶 / PVA，木靠模、垫板、配重、胶带和橡皮筋代替金属夹具。热熔胶只考虑临时或非承力用途，F02 禁胶。
 
 ## 02　R2.2.2 → R3 差异
 
