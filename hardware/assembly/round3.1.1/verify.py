@@ -29,6 +29,7 @@ from guides import (
     read,
     wood,
 )
+from header_guard import check_dependency, check_header
 from markings import REG, features, registration
 from shapely import affinity as aff
 from visibility import inspect
@@ -64,6 +65,7 @@ def parse(data, name, design=False):
         f"999\nHajiVILI-H1 | {Path(name).stem} | 1:1 mm | {STATUS}\n".encode()
     ), name
     assert b"MARK_POSITION" not in data, name
+    check_header(data, name)
     d = ezdxf.read(io.StringIO(data.decode("utf8")))
     audit = d.audit()
     assert not audit.errors and not audit.fixes, name
@@ -329,7 +331,7 @@ def drawings(root):
             assert tuple(d.header["$EXTMAX"]) == (W, H, 0)
             if op.startswith("ENGRAVE"):
                 assert f.read_bytes() == (root / "quick" / (f.stem + "-QUICK.dxf")).read_bytes()
-        print(op, dict(counts), flush=True)
+        print(op, "HEADER $LIGHTGLYPHDISPLAY 280=1", dict(counts), flush=True)
     full = {}
     for side in ("FRONT", "BACK"):
         design = docs["DESIGN-" + side]
@@ -385,6 +387,7 @@ def drawings(root):
 
 
 def verify(root, record):
+    check_dependency()
     baseline()
     rows, report = drawings(root)
     sight = inspect(rows)

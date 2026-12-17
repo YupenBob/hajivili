@@ -1,9 +1,12 @@
 """仅为合成反例和内存内文件变异。无试切、机端或实物结果。"""
 
 import unittest
+from importlib.metadata import PackagePath
+from unittest.mock import patch
 
 from flip import blank, check
 from guides import HERE
+from header_guard import PINNED, check_dependency, check_header
 from verify import parse, signature
 
 
@@ -80,6 +83,48 @@ class FlipTests(unittest.TestCase):
         self.assertEqual(check(d)["decision"], "STOP")
         d["measurement_uncertainty_mm"] = 0
         self.assertEqual(check(d)["decision"], "REVIEW_ONLY")
+
+
+class HeaderTests(unittest.TestCase):
+    def test_tampered_source(self):
+        original = PackagePath.read_binary
+        for path in PINNED:
+
+            def corrupted(item, target=path):
+                data = original(item)
+                return data + b"!" if str(item) == target else data
+
+            with (
+                self.subTest(path=path),
+                patch.object(PackagePath, "read_binary", corrupted),
+                self.assertRaisesRegex(ValueError, "摘要异常"),
+            ):
+                check_dependency()
+
+    def test_all_raw_headers(self):
+        paths = sorted((HERE / "results").rglob("*.dxf"))
+        self.assertEqual(len(paths), 7)
+        for path in paths:
+            with self.subTest(name=path.name):
+                check_header(path.read_bytes(), path.name)
+
+    def test_header_defects_before_parser_defaults(self):
+        # 仅在内存构造反例。错误变量、丢项、重复、组码/值错误和额外变量均须失败。
+        name = "R3.1.1-DESIGN-BACK.dxf"
+        data = (HERE / "results" / "formal" / "design" / name).read_bytes()
+        field = b"  9\n$LIGHTGLYPHDISPLAY\n280\n1\n"
+        before, found, after = data.partition(field)
+        self.assertEqual(found, field)
+        for bad in (
+            b"  9\n$LIGHTG" + b"Yulsoh" + b"HDISPLAY\n280\n1\n",
+            b"",
+            field * 2,
+            b"  9\n$LIGHTGLYPHDISPLAY\n 70\n1\n",
+            b"  9\n$LIGHTGLYPHDISPLAY\n280\n0\n",
+            field + b"  9\n$UNEXPECTED\n280\n1\n",
+        ):
+            with self.subTest(tag=bad), self.assertRaisesRegex(ValueError, "HEADER"):
+                parse(before + bad + after, name, design=True)
 
 
 class CutTests(unittest.TestCase):

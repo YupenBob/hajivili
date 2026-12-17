@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from guides import HERE, STATUS
+from header_guard import check_header
 from manual import DOCS, MANUAL
 
 
@@ -71,6 +72,7 @@ def formal(root, html, check):
             raise ValueError(folder)
         for name, op in names.items():
             data = (source / folder / name).read_bytes()
+            check_header(data, name)
             if sha256(data).hexdigest() != report["files"][op]["sha256"]:
                 raise ValueError(name)
             files[folder + "/" + name] = data

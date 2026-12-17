@@ -8,7 +8,7 @@
       "types": {
         "LWPOLYLINE": 1066
       },
-      "sha256": "21257220234e071666d119b081ead7706d16927de092f3784d60ff024e4a84ef"
+      "sha256": "fd2fa733c7ec10e0a4ed3b675df64844be1533572bec0a6c420b5553c1fdf59f"
     },
     "ENGRAVE-FRONT": {
       "layers": {
@@ -20,7 +20,7 @@
       "types": {
         "LWPOLYLINE": 1506
       },
-      "sha256": "34cd51b2454efcf1f034e2c96847353d6ffa8fa3b28d17a49ba4dfe65f69ef98"
+      "sha256": "2e961120bd88a0af6f601d55d06265c99ba7961a828f8931cc5b785c40f48d66"
     },
     "CUT-FRONT": {
       "layers": {
@@ -31,7 +31,7 @@
         "CIRCLE": 56,
         "LWPOLYLINE": 148
       },
-      "sha256": "5ba4e89388d9b473abe92fd0c3db458fbebe2e7dfed4b804e51a3de6fdc67e79"
+      "sha256": "2c899c80d9b1425305369ae838b4600029ac1293c7716f293cb38e2f6bdd8a9b"
     },
     "DESIGN-FRONT": {
       "layers": {
@@ -51,7 +51,7 @@
         "DIMENSION": 2,
         "CIRCLE": 56
       },
-      "sha256": "b8a60ed662d05581765d393ff1df8acaf3a731c1497ffaabf23fb718dd34e72b"
+      "sha256": "1ae8ac6cc5d1a0248c1ad09543aa93edbff734ec19a4ada88466289404f07660"
     },
     "DESIGN-BACK": {
       "layers": {
@@ -67,7 +67,7 @@
         "DIMENSION": 2,
         "CIRCLE": 28
       },
-      "sha256": "33b17093931554880e1fd284e5c5b8f94d2ea602973b459bd346c28ca10e40d4"
+      "sha256": "af94d55d7f2e849eff33528e814536863f25f8451e13d300b6e592e7e7ad1ee5"
     }
   },
   "credit": {

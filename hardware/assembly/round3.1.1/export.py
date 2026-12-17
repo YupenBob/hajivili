@@ -3,12 +3,14 @@
 import argparse
 import shutil
 from collections import Counter
+from io import StringIO
 from pathlib import Path
 
 import ezdxf
 from credit import change, rings
 from ezdxf import zoom
 from guides import ART, ASM, CUT, HERE, R3, STATUS, H, W, placements, wood
+from header_guard import check_dependency, check_header
 from markings import REG, features, registration
 from shapely import affinity as aff
 
@@ -24,9 +26,13 @@ def save(doc, path, size=None):
         doc.header["$EXTMAX"] = doc.modelspace().dxf.extmax = (*size, 0)
         doc.modelspace().dxf.limmin = (0, 0)
         doc.modelspace().dxf.limmax = size
-    doc.saveas(path)
-    header = f"999\nHajiVILI-H1 | {path.stem} | 1:1 mm | {STATUS}\n"
-    path.write_bytes(header.encode("ascii") + path.read_bytes())
+    # 先在内存核查原始组码，避免异常写出器覆盖已有的有效图。
+    stream = StringIO()
+    stream.write(f"999\nHajiVILI-H1 | {path.stem} | 1:1 mm | {STATUS}\n")
+    doc.write(stream)
+    data = stream.getvalue().encode("utf8")
+    check_header(data, path.name)
+    path.write_bytes(data)
 
 
 def machine(path, entities, layers, size):
@@ -106,6 +112,7 @@ def sheet(root, side, marks, part=None):
 
 
 def generate(root, part=None):
+    check_dependency()
     ezdxf.options.write_fixed_meta_data_for_testing = True
     marks = features()
     if part:
