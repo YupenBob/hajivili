@@ -7,7 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 R3 = HERE.parent / "round3" / "results"
 STATUS = "NOT FOR FABRICATION"
-COVERS = dict(F01="Z+", F02="Z-", S01="Y+", S02="Y-", S03="X+", S04="X-")
+COVERS = {"F01": "Z+", "F02": "Z-", "S01": "Y+", "S02": "Y-", "S03": "X+", "S04": "X-"}
 ASM = "ENGRAVE_ASSEMBLY"
 ART = ("ENGRAVE_ART", "ENGRAVE_LOGO")
 CUT = ("CUT_OUTER", "CUT_INNER")
@@ -87,13 +87,13 @@ def contacts():
         length, _, thickness = m["size"]
         for fraction in (0.1, 0.9):
             xy = x + thickness / 2, u + length * fraction
-            yield dict(
-                id="F01",
-                uv=local(b, xy),
-                normal="Z+",
-                mate=[mate + "/Ply.1", z - b["origin"][2] - b["size"][2]],
-                rail_fraction=fraction,
-            )
+            yield {
+                "id": "F01",
+                "uv": local(b, xy),
+                "normal": "Z+",
+                "mate": [mate + "/Ply.1", z - b["origin"][2] - b["size"][2]],
+                "rail_fraction": fraction,
+            }
 
 
 def aim(k, mate, xy):

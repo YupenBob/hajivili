@@ -1,28 +1,27 @@
 """从 R3 总装 STEP 检查整个尖标的接合投影及穿窗视线。NOT FOR FABRICATION。"""
 
 import ctypes as ct
+import subprocess
 from functools import lru_cache
 from pathlib import Path
-import subprocess
 from tempfile import TemporaryDirectory
 
 import numpy as np
 import shapely as sh
+from guides import HERE, R3, assembly, wood
 from OCP.BRep import BRep_Tool
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPCAFControl import STEPCAFControl_Reader
 from OCP.TCollection import TCollection_ExtendedString
 from OCP.TDataStd import TDataStd_Name
-from OCP.TDF import TDF_LabelSequence, TDF_Label
+from OCP.TDF import TDF_Label, TDF_LabelSequence
 from OCP.TDocStd import TDocStd_Document
 from OCP.TopAbs import TopAbs_FACE
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopLoc import TopLoc_Location
 from OCP.TopoDS import TopoDS
 from OCP.XCAFDoc import XCAFDoc_DocumentTool
-
-from guides import HERE, R3, assembly, wood
 
 
 def triangles(shape):
@@ -268,20 +267,23 @@ def inspect(records):
     print("S02", len(extra), "oblique targets", tested_extra, "rays", exposed, flush=True)
     if failed or exposed or tested_extra == 0:
         raise ValueError("端口斜视暴露或试探无效")
-    return dict(
-        port_detail=dict(
-            targets=len(extra), marks=len(ids), rays=tested_extra, visible=int(narrow.sum())
-        ),
-        opaque_solids=len(meshes),
-        triangles=count,
-        holes=holes,
-        targets=len(targets),
-        samples_per_mark=9,
-        pairs_per_side=len(records) * 9 * len(targets),
-        rays_both_sides_after_normal_filter=tested,
-        visible=int(hits[:, 0].sum()),
-        opposite_visible=int(hits[:, 1].sum()),
-        contacts=len(records),
-        min_host_mm=min(r["host_edge_mm"] for r in records),
-        min_mate_mm=min(r["mate_edge_mm"] for r in records),
-    )
+    return {
+        "port_detail": {
+            "targets": len(extra),
+            "marks": len(ids),
+            "rays": tested_extra,
+            "visible": int(narrow.sum()),
+        },
+        "opaque_solids": len(meshes),
+        "triangles": count,
+        "holes": holes,
+        "targets": len(targets),
+        "samples_per_mark": 9,
+        "pairs_per_side": len(records) * 9 * len(targets),
+        "rays_both_sides_after_normal_filter": tested,
+        "visible": int(hits[:, 0].sum()),
+        "opposite_visible": int(hits[:, 1].sum()),
+        "contacts": len(records),
+        "min_host_mm": min(r["host_edge_mm"] for r in records),
+        "min_mate_mm": min(r["mate_edge_mm"] for r in records),
+    }

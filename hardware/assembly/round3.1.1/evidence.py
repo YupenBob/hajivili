@@ -1,12 +1,12 @@
 """生成可从 DXF 反查的零件索引、图层表及空白同材复核记录。"""
 
-from collections import defaultdict
 import csv
 import io
 import json
 import math
+from collections import defaultdict
 
-from guides import H, R3, STATUS, placements, read, wood
+from guides import R3, STATUS, H, placements, read, wood
 
 
 def csv_data(rows):
@@ -108,34 +108,40 @@ def trial(marks):
         height, width = sorted(math.dist(corners[j], corners[j + 1]) for j in (0, 1))
         columns = 4 * len(s) + 2 * s.count("M") - 1
         sizes[round(width / columns, 6), round(height, 6)].append((i, s))
-    return dict(
-        status=STATUS,
-        revision="R3.1.1",
-        unit="mm",
-        decision="STOP",
-        stock_id=None,
-        source="设计值取 R3 parts.csv 与本轮读回的矢量实面。每批另存副本，处理与实测记录由加工负责人提供，创作者复核。",
-        thickness_nominal_mm=2,
-        thickness_mm=[None] * 5,
-        kerf_mm=None,
-        process_records={
-            op: dict(power=None, speed=None, focus=None, passes=None, depth_mm=None)
+    return {
+        "status": STATUS,
+        "revision": "R3.1.1",
+        "unit": "mm",
+        "decision": "STOP",
+        "stock_id": None,
+        "source": "设计值取 R3 parts.csv 与本轮读回的矢量实面。每批另存副本，处理与实测记录由加工负责人提供，创作者复核。",
+        "thickness_nominal_mm": 2,
+        "thickness_mm": [None] * 5,
+        "kerf_mm": None,
+        "process_records": {
+            op: {"power": None, "speed": None, "focus": None, "passes": None, "depth_mm": None}
             for op in ("BACK Fill", "FRONT Fill", "FRONT Line")
         },
-        internal_text=[
-            dict(
-                column_mm=x,
-                height_mm=h,
-                count=len(examples),
-                mark_index=examples[0][0],
-                text=examples[0][1],
-                legible=None,
-                stroke_loss_mm=None,
-            )
+        "internal_text": [
+            {
+                "column_mm": x,
+                "height_mm": h,
+                "count": len(examples),
+                "mark_index": examples[0][0],
+                "text": examples[0][1],
+                "legible": None,
+                "stroke_loss_mm": None,
+            }
             for (x, h), examples in sorted(sizes.items())
         ],
-        checks=[
-            dict(item=name, criterion=goal, observation=None, evidence=None, accepted=None)
+        "checks": [
+            {
+                "item": name,
+                "criterion": goal,
+                "observation": None,
+                "evidence": None,
+                "accepted": None,
+            }
             for name, goal in [
                 ("材料与尺寸", "记录五点厚度、已知尺寸试样及切缝、平整度和碳化情况"),
                 ("孔槽及叠层", "记录孔轴、窗口、卡合、十八层叠高和四角差值"),
@@ -149,10 +155,10 @@ def trial(marks):
                 ("外观", "整机六面和端口斜视不露内标，复核遮光、板缝及装配偏差"),
             ]
         ],
-        process_owner=None,
-        creator_review=None,
-        release=None,
-    )
+        "process_owner": None,
+        "creator_review": None,
+        "release": None,
+    }
 
 
 def records(report, marks, colors):

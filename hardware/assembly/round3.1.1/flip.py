@@ -16,26 +16,32 @@ CAP = 0.10
 
 
 def blank():
-    return dict(
-        status=STATUS,
-        unit="mm",
-        screening_cap_mm=CAP,
-        approved_limit_mm=None,
-        measurement_uncertainty_mm=None,
-        stock_id=None,
-        reviewer=None,
-        controls=[
-            dict(id=i, front_nominal=[u, v], back_nominal=[W - u, v], front_mm=None, back_mm=None)
+    return {
+        "status": STATUS,
+        "unit": "mm",
+        "screening_cap_mm": CAP,
+        "approved_limit_mm": None,
+        "measurement_uncertainty_mm": None,
+        "stock_id": None,
+        "reviewer": None,
+        "controls": [
+            {
+                "id": i,
+                "front_nominal": [u, v],
+                "back_nominal": [W - u, v],
+                "front_mm": None,
+                "back_mm": None,
+            }
             for i, (u, v) in enumerate(FIDUCIALS, 1)
         ],
-    )
+    }
 
 
 def check(data):
     def valid(v):
         return type(v) in (int, float) and -1e6 < v < 1e6 and math.isfinite(v)
 
-    stop = dict(status=STATUS, decision="STOP", max_error_mm=None)
+    stop = {"status": STATUS, "decision": "STOP", "max_error_mm": None}
     if not isinstance(data, dict):
         return stop
     limit = data.get("approved_limit_mm")
@@ -72,9 +78,11 @@ def check(data):
             (math.dist(front, mapped), math.dist(front, station), math.dist(mapped, station))
         )
     peak = max(errors) + uncertainty
-    return dict(
-        status=STATUS, max_error_mm=peak, decision="STOP" if peak > limit else "REVIEW_ONLY"
-    )
+    return {
+        "status": STATUS,
+        "max_error_mm": peak,
+        "decision": "STOP" if peak > limit else "REVIEW_ONLY",
+    }
 
 
 if __name__ == "__main__":

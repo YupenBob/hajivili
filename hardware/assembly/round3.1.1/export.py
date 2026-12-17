@@ -1,17 +1,16 @@
 """R3.1.1 正式版直接出图。只读 R3。NOT FOR FABRICATION。"""
 
 import argparse
+import shutil
 from collections import Counter
 from pathlib import Path
-import shutil
 
 import ezdxf
-from ezdxf import zoom
-from shapely import affinity as aff
-
 from credit import change, rings
-from guides import ART, ASM, CUT, HERE, H, R3, STATUS, W, placements, wood
-from markings import features, registration, REG
+from ezdxf import zoom
+from guides import ART, ASM, CUT, HERE, R3, STATUS, H, W, placements, wood
+from markings import REG, features, registration
+from shapely import affinity as aff
 
 COLORS = {ASM: 6, REG: 2, ART[0]: 5, ART[1]: 30, CUT[0]: 1, CUT[1]: 3}
 

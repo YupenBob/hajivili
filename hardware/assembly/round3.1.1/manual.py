@@ -2,13 +2,14 @@
 
 import argparse
 import base64
+import json
+from functools import lru_cache
 from pathlib import Path
 
 import ezdxf
-
-from guides import ART, ASM, CUT, HERE, H, R3, STATUS, W, placements, read, wood
-from markings import REG
 from flip import FIDUCIALS
+from guides import ART, ASM, CUT, HERE, R3, STATUS, H, W, placements, read, wood
+from markings import REG
 
 MANUAL = "r3.1.1-assembly-manual.html"
 DOCS = HERE.parents[2] / "docs"
@@ -37,11 +38,16 @@ def drawing(entities, bounds, color="#673b24", edge=None):
     )
 
 
+@lru_cache(None)
+def cut_view(k):
+    return ezdxf.readfile(R3 / "machine" / (k + ".dxf")).modelspace()
+
+
 def tray(parts):
     result = []
     for k, count, desc in parts:
         w, h = wood[k]["size"][:2]
-        body = ezdxf.readfile(R3 / "machine" / (k + ".dxf")).modelspace()
+        body = cut_view(k)
         gap = max(w, h) * 0.065
         icon = drawing(
             [e for e in body if e.dxf.layer in CUT],
@@ -51,6 +57,52 @@ def tray(parts):
         )
         result.append(f'<div class="tile">{icon}<b>{k} × {count}</b><small>{desc}</small></div>')
     return '<div class="cards">' + "".join(result) + "</div>"
+
+
+def lookup(root, front, back):
+    """按落盘句柄展示每一件的原轮廓及完整件号，含转移到承件的字形。"""
+    options, cards = [], []
+    entities = {
+        (side, e.dxf.handle): e
+        for side, items in [("FRONT", front), ("BACK", back)]
+        for e in items
+        if e.dxf.layer == ASM
+    }
+    marks = json.loads((root / "formal" / "registration.json").read_text(encoding="utf8"))["marks"]
+    for k, b in wood.items():
+        title = f"{k}　{b['name']}"
+        options.append(f'<option value="{k}">{title}</option>')
+        p = placements[k]
+        w, h, t = b["size"]
+        found = [(i, r) for i, r in enumerate(marks, 1) if r["text"] == k]
+        found.sort(key=lambda item: item[1]["id"] != k)
+        if not found:
+            raise ValueError(k)
+        tags = []
+        for i, r in found:
+            a, c, d, f = r["bounds_mm"]
+            icon = drawing(
+                [entities[r["side"], handle] for handle in r["handles"]],
+                (a - 0.28, c - 0.28, d - a + 0.56, f - c + 0.56),
+                "#174c59",
+            )
+            tags.append(
+                f"<div>{icon}<span>{r['side']} · {r['id']}　#{i}<br>"
+                f"字框中心 ({(a + d) / 2:.3f}, {(c + f) / 2:.3f})</span></div>"
+            )
+        ref = "本件有完整号" if found[0][1]["id"] == k else "完整件号在配合件上"
+        cards.append(f"""<template id="card-{k}">
+<div class="partgrid">{tray([(k, 1, "正读轮廓")])}
+<div><b>{title}</b><p>{w:.3f} × {h:.3f} × {t:g} mm<br>基准面 {b["plane"]}　正读翻轴 {b["flip"] or "无"}</p>
+FRONT 展开框左下<br>({p["x"]:.3f}, {H - p["y"] - p["h"]:.3f})</div></div>
+<div class="bar">{ref}</div>
+<div class="tags">{"".join(tags)}</div></template>""")
+    return (
+        '<select id="parts" aria-label="按件号查找">'
+        + "".join(options)
+        + "</select>"
+        + "".join(cards)
+    )
 
 
 def build(root):
@@ -89,7 +141,7 @@ def build(root):
             ),
             (
                 "审阅方法",
-                "用方向键或上方目录换页。勾选只作当次阅读记录。全册可离线打印，图形随版面缩放，尺寸查 1:1 DXF。",
+                "用方向键或目录换页，点「查件」核对轮廓与内标。勾选仅供当次阅读。全册可离线打印，图形随版面缩放，尺寸查 1:1 DXF。",
             ),
         ],
         "整机无电池。加工负责人负责工艺及现场安全，创作者负责审批。",
@@ -526,6 +578,7 @@ def build(root):
     )
 
     template = (HERE / "manual.html.in").read_text(encoding="utf8")
+    template = template.replace("@@PARTS@@", lookup(root, front, back))
     return template.replace("@@PAGES@@", "\n".join(pages)).replace("@@TOTAL@@", str(len(pages)))
 
 

@@ -1,12 +1,11 @@
 """F02 署名几何差量。沿用 T47 正文字库和 T54 署名基线。"""
 
-from runpy import run_path
 import re
+from runpy import run_path
 
 import shapely as sh
-from shapely import affinity as aff
-
 from guides import HERE
+from shapely import affinity as aff
 
 T47 = run_path(str(HERE.parent / "round2.2" / "pixels.py"))
 # 仅在本轮扩展 3 个缺字。与同库 U、Z、g 的笔宽、x 高和下伸部一致。

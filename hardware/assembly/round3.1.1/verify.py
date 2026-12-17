@@ -1,38 +1,37 @@
 """R3.1.1 离线验收。按落盘文件反算面向、几何、接合及视线。NOT FOR FABRICATION。"""
 
 import argparse
-from collections import Counter, defaultdict
 import hashlib
 import io
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import ezdxf
 import numpy as np
 import shapely as sh
-
+from credit import CENTER, NAME, OLD, PITCH, T47, credit, rings
+from evidence import records
+from flip import blank, check
 from guides import (
     ART,
     ASM,
     COVERS,
     CUT,
-    H,
     HERE,
     ON_LAPS,
     R3,
     REF,
     STATUS,
+    H,
     W,
     placements,
     read,
     wood,
 )
-from visibility import inspect
-from evidence import records
-from markings import features, registration, REG
-from credit import credit, rings, NAME, OLD, PITCH, CENTER, T47
+from markings import REG, features, registration
 from shapely import affinity as aff
-from flip import blank, check
+from visibility import inspect
 
 if not __debug__:
     raise RuntimeError("请在未禁用断言的 Python 环境下复核")
@@ -221,18 +220,18 @@ def audit_credit(front, source):
             ink, 110 + (xx + 0.5 - len(bitmap[0]) / 2) * 0.43, 76.8 + (yy - 3) * 0.43
         )
         assert ["".join("#" if x else "." for x in row) for row in filled] == bitmap
-    return dict(
-        panel="F02",
-        designer=NAME,
-        unchanged_curves=sum(after.values()),
-        removed_loops=len(old),
-        added_loops=len(new),
-        pixel_mm=PITCH,
-        baseline_center_mm=CENTER,
-        local_bounds_mm=credit(NAME).bounds,
-        decoded_cells=int(filled.size),
-        changed_elsewhere=0,
-    )
+    return {
+        "panel": "F02",
+        "designer": NAME,
+        "unchanged_curves": sum(after.values()),
+        "removed_loops": len(old),
+        "added_loops": len(new),
+        "pixel_mm": PITCH,
+        "baseline_center_mm": CENTER,
+        "local_bounds_mm": credit(NAME).bounds,
+        "decoded_cells": int(filled.size),
+        "changed_elsewhere": 0,
+    }
 
 
 def recover(rows, actual, regions):
@@ -256,7 +255,7 @@ def recover(rows, actual, regions):
         ink = parity([outline(e) for e in entities])
         assert ink.symmetric_difference(q["geom"]).area < EPS, (k, q["text"])
         q["handles"] = [e.dxf.handle for e in entities]
-        q["plane_ink"] = sh.transform(ink, lambda xy: plane_path(k, xy, back))
+        q["plane_ink"] = sh.transform(ink, lambda xy, k=k, back=back: plane_path(k, xy, back))
         q["bounds_mm"] = ink.bounds
         local = aff.translate(ink, -(p["inside_x"] if back else p["x"]), p["y"] + p["h"] - H)
         if back:
@@ -288,9 +287,9 @@ def filled_check(actual):
         }
         for k, shape in layers.items():
             assert shape.is_valid and not shape.is_empty and sh.box(0, 0, W, H).covers(shape)
-            for other in layers:
+            for other, second in layers.items():
                 if other != k:
-                    assert shape.intersection(layers[other]).area < EPS
+                    assert shape.intersection(second).area < EPS
         fid[side] = layers[REG]
         assert not sh.box(8, 8, W - 8, H - 8).intersects(fid[side])
         assert (
@@ -318,11 +317,11 @@ def drawings(root):
         f = formal / ("design" if design else "machine") / f"R3.1.1-{op}.dxf"
         d, counts = parse(f.read_bytes(), f.name, design)
         docs[op] = d
-        stats[op] = dict(
-            layers=counts,
-            types=Counter(e.dxftype() for e in d.modelspace()),
-            sha256=sha(f.read_bytes()),
-        )
+        stats[op] = {
+            "layers": counts,
+            "types": Counter(e.dxftype() for e in d.modelspace()),
+            "sha256": sha(f.read_bytes()),
+        }
         if design:
             assert [e.get_measurement() for e in d.modelspace().query("DIMENSION")] == [W, H]
         else:
@@ -351,7 +350,7 @@ def drawings(root):
     assert [e.dxf.layer for e in cut] == ["CUT_INNER"] * 68 + ["CUT_OUTER"] * 136
     assert sum(e.dxftype() == "CIRCLE" for e in cut) == 56
     rows = features()
-    assert len(rows) == 836 and set(q["kind"] for q in rows) == {
+    assert len(rows) == 836 and {q["kind"] for q in rows} == {
         "part",
         "pair",
         "pair_layer",
@@ -369,20 +368,20 @@ def drawings(root):
     filled_check(full)
     gaps = edge_check(cut, full)
     print("closed, separate, mapped", len(rows), "clearance", gaps, flush=True)
-    return rows, dict(
-        files=stats,
-        credit=credit_report,
-        minimum_cut_distance_mm=gaps,
-        feature_counts=Counter(q["kind"] for q in rows),
-        covered_ids=len(wood),
-        marks_by_face=Counter(q["side"] for q in rows),
-        mixing=0,
-        machine_ref=0,
-        external_assembly_marks=0,
-        open_paths=0,
-        cut_fills=0,
-        registration_pairs=6,
-    )
+    return rows, {
+        "files": stats,
+        "credit": credit_report,
+        "minimum_cut_distance_mm": gaps,
+        "feature_counts": Counter(q["kind"] for q in rows),
+        "covered_ids": len(wood),
+        "marks_by_face": Counter(q["side"] for q in rows),
+        "mixing": 0,
+        "machine_ref": 0,
+        "external_assembly_marks": 0,
+        "open_paths": 0,
+        "cut_fills": 0,
+        "registration_pairs": 6,
+    }
 
 
 def verify(root, record):
@@ -390,7 +389,7 @@ def verify(root, record):
     rows, report = drawings(root)
     sight = inspect(rows)
     assert min(sight["min_host_mm"], sight["min_mate_mm"]) >= 0.30
-    common = dict(status=STATUS, revision="R3.1.1", unit="mm")
+    common = {"status": STATUS, "revision": "R3.1.1", "unit": "mm"}
     review = blank()
     assert check(review)["decision"] == "STOP"
     report.update(

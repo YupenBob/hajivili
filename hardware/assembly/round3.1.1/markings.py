@@ -1,13 +1,12 @@
 """R3.1.1 正式版。所有标记为实面闭环，面向读图者，坐标单位 mm。"""
 
-from functools import lru_cache
 import math
+from functools import lru_cache
 
 import shapely as sh
-from shapely import affinity as aff
-
 from flip import FIDUCIALS, FRAME
-from guides import COVERS, W, H, guides, local, master_xy, screws, wood
+from guides import COVERS, H, W, guides, local, master_xy, screws, wood
+from shapely import affinity as aff
 
 if (W, H) != FRAME:
     raise ValueError("翻面基准与 R3 局部框不符")
@@ -116,18 +115,18 @@ def features():
         if not geom.is_valid:
             raise ValueError((k, kind, text))
         out.append(
-            dict(
-                id=k,
-                side="BACK" if back else "FRONT",
-                normal=q["normal"],
-                mate=q["mate"],
-                kind=kind,
-                text=text,
-                refers=refers,
-                datum=datum,
-                center_mm=center,
-                geom=geom,
-            )
+            {
+                "id": k,
+                "side": "BACK" if back else "FRONT",
+                "normal": q["normal"],
+                "mate": q["mate"],
+                "kind": kind,
+                "text": text,
+                "refers": refers,
+                "datum": datum,
+                "center_mm": center,
+                "geom": geom,
+            }
         )
 
     def name(q, s, xy, angle=0, pitch=0.26, width=None, kind="part", datum=False):
@@ -210,7 +209,7 @@ def features():
             sx = 1 if k[1] in "AD" else -1
             sy = 1 if k[1] in "AB" else -1
 
-            def corner(u, v):
+            def corner(u, v, sx=sx, sy=sy):
                 return (u if sx == 1 else 220 - u, v if sy == 1 else 118 - v)
 
             name(q, k, corner(13.65, 3.15), pitch=0.32)
