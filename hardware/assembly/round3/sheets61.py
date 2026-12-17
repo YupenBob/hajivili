@@ -72,7 +72,7 @@ class Book:
         self.txt(
             self.w - 13,
             self.h - 8,
-            "HajiVILI_official    /    LYP & ZTY     +     %03d" % self.idx,
+            "HajiVILI_official    /    Yulsoh & Jutzly     +     %03d" % self.idx,
             2.9,
             INK,
             True,
@@ -413,7 +413,7 @@ def atlas(m, keys, holes):
     b.txt(
         16,
         269,
-        "哈基维利     /     HajiVILI_official     /     LYP & ZTY",
+        "哈基维利     /     HajiVILI_official     /     Yulsoh & Jutzly",
         4,
         INK,
         True,

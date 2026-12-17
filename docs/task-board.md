@@ -53,8 +53,8 @@
 
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
-| T20 | 到货确认、订单 SKU 与商家资料归档 | York/ZTY | WAITING | 快递到货 | 去隐私的 SKU/针脚/图纸信息进入 `docs/source-register.md` 与 `components.json` |
-| T21 | 来料尺寸与运动实测（不含切缝） | York/ZTY（现场审核更佳） | BLOCKED | T20 | `docs/measurement-plan.md` 表格填满；三次读数、量具、日期、基准齐全；切缝留给 T50 |
+| T20 | 到货确认、订单 SKU 与商家资料归档 | York/Jutzly | WAITING | 快递到货 | 去隐私的 SKU/针脚/图纸信息进入 `docs/source-register.md` 与 `components.json` |
+| T21 | 来料尺寸与运动实测（不含切缝） | York/Jutzly（现场审核更佳） | BLOCKED | T20 | `docs/measurement-plan.md` 表格填满；三次读数、量具、日期、基准齐全；切缝留给 T50 |
 | T22 | 参数回填与未决项关闭 | lead | BLOCKED | T21 | 更新 `components.json`/`gpio-map.json`/`open-issues.md`；实测值用 S09 并改为 `measured` |
 | T23 | 电源与电平安全审核 | 创作者 | WAITING | T20/T21 | 书面结论：供电方案、电平、上拉、电流、电池是否可用 |
 
@@ -63,29 +63,29 @@
 | ID | 任务 | 负责 | 状态 | 前置 | 产物 / 验收 |
 |---|---|---|---|---|---|
 | T30 | 布局 Round 1：多分类 + 冗余方案（G2 前可逆） | Codex Astra `gpt-6.2-astra` | DONE（不作最终） | G1 已过；G2 未完成，按 D36 | `docs/astra-round1.md`：9 维、4 案、2 finalist；R1 A/B **均不接受为最终布局**，仅保留研究 |
-| T31 | R1 方案选定与冻结 | York/ZTY + lead | BLOCKED | T30；R1 A/B 否决 | R1 不选案；由 R2（T37）重新求解后再进入选案 |
+| T31 | R1 方案选定与冻结 | York/Jutzly + lead | BLOCKED | T30；R1 A/B 否决 | R1 不选案；由 R2（T37）重新求解后再进入选案 |
 | T32 | 详细结构、侧壁、支架、预补偿 DXF、装配图 | Astra | BLOCKED | T31/R2 选案 | 参数化源、STEP、预切缝补偿 DXF 分层 1:1、爆炸图、装配说明；最终版由 T50b 修订；全程 NOT FOR FABRICATION |
 | T33 | 装配级碰撞、维修、重心、天线净空 | Astra | BLOCKED | T32 | 逐对检查表、最小间隙、未测参数敏感性；不得称为最终验证 |
 | T37 | Astra R2：紧凑化 + 标准操控 + ID 重构 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | 用户 D44；R2 任务书；G1；G2 未完成 | [T37 四案报告](astra-round2.md)；V 224×120×42 保留回退；NOT FOR FABRICATION |
 | T38 | R2 总控验收 | lead | DONE | T37 | 独立复跑通过；四案/无电池/文件边界通过；V 保留 |
-| T39 | R2 方案选定 | York/ZTY + lead | BLOCKED | T38；R2.1 重开 | R2.1 精修后再统一选案；V 保留回退 |
+| T39 | R2 方案选定 | York/Jutzly + lead | BLOCKED | T38；R2.1 重开 | R2.1 精修后再统一选案；V 保留回退 |
 | T44 | Astra R2.1：雕刻精修 + 摇杆遮蔽 + 八键紧凑 + 整机同步优化 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | R2 V 基线；D46；G2 未完成 | [R2.1 报告](astra-round2.1.md) · [C14 STEP](../hardware/assembly/round2.1/results/C14.step)。C14 220×118×40.5，r14，V 保留 |
 | T45 | R2.1 总控验收 | lead | DONE | T44 | 独立 verify 5 STEP/20 视图/3 SVG/150000 J；标准操控、V 保留、真实布尔、C12/C14 下界通过；摇杆内部互叠待实物 |
-| T46 | R2.1 方案选定 | York/ZTY + lead | BLOCKED | T45；R2.2 重开 | 由 R2.2 终审后统一选案；C14 保留回退 |
+| T46 | R2.1 方案选定 | York/Jutzly + lead | BLOCKED | T45；R2.2 重开 | 由 R2.2 终审后统一选案；C14 保留回退 |
 | T47 | HajiVILI-H1 R2.2：品牌/边框/Logo/字标/像素艺术/圆角/四侧/背面 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | C14 基线，D48，旧 6.3 会话 | [R2.2 报告](astra-round2.2.md) · [转台与图册](../hardware/assembly/round2.2/results/index.html)。B + 28 mm + 3.5 |
 | T48 | R2.2 总控验收 | lead | DONE | T47 | 独立复核通过；C14 保留；圆角柱风险已记录 |
-| T49 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T48；R2.2.1 重开 | 由 R2.2.1 终审后统一选案；C14/R2.2 保留回退 |
+| T49 | HajiVILI-H1 最终选案 | York/Jutzly + lead | BLOCKED | T48；R2.2.1 重开 | 由 R2.2.1 终审后统一选案；C14/R2.2 保留回退 |
 | T54 | HajiVILI-H1 R2.2.1：C 方案定稿 + 品牌减重/Logo/字标/背面克制 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | D50、D51，09:23 UTC 从 `8b404b7` 续跑原会话 | [正背与结构复核](astra-round2.2.1.md) · [转台与图册](../hardware/assembly/round2.2.1/results/index.html) · [证据](runs/2026-12-12-codex-astra-r2.2.1-63.md) |
 | T55 | R2.2.1 总控验收 | lead | DONE | T54 | 独立 verify 496,308 顶点/4,732 曲线/9 贴图；比例、轮廓非实心、文字、481 实体不变通过 |
-| T56 | HajiVILI-H1 最终选案 | York/ZTY + lead | BLOCKED | T55；R2.2.2 重开 | 由 R2.2.2 终审后统一选案；C14/R2.2/R2.2.1 保留回退 |
+| T56 | HajiVILI-H1 最终选案 | York/Jutzly + lead | BLOCKED | T55；R2.2.2 重开 | 由 R2.2.2 终审后统一选案；C14/R2.2/R2.2.1 保留回退 |
 | T57 | HajiVILI-H1 R2.2.2：星核 H 正背统一 + 品牌体系 | Codex Astra `gpt-6.3-astra` / xhigh | DONE | R2.2.1 C；D52/D53；原会话 | [R2.2.2 报告](astra-round2.2.2.md) · [六面/360](../hardware/assembly/round2.2.2/results/index.html) · [宣传图](../hardware/assembly/round2.2.2/press/README.md)；T57 主体 `46b5959` |
 | T58 | R2.2.2 总控验收 | lead | DONE | T57 | 独立 verify 496,308 顶点/7 遮罩/5 图/20 文件；正 11.5/背 20 mm、evenodd/菱形、C/机械不变、品牌资源同源 |
-| T59 | HajiVILI-H1 最终选案 | York/ZTY + lead | READY | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
+| T59 | HajiVILI-H1 最终选案 | York/Jutzly + lead | READY | T58；G2 回填后复核 | 在 C14/R2.2/R2.2.1/R2.2.2 间选案；冻结外廓/布局；G3 关闭 |
 | T60 | R2.2.2 宣传效果图（真实 CAD 多角度） | lead（本机真实渲染管线） | DONE | T57；最终 R2.2.2 几何 | 8 张：front/back/hero/desk/square/mark/plaque/block；[manifest](../hardware/assembly/round2.2.2/press/manifest.json)；真实 CAD/雕刻层，无虚构细节 |
 | T61 | R3 可制造性设计与工程图交付 | Codex Astra `gpt-6.3-astra` / xhigh（新会话） | REVIEW | R2.2.2 已验收（T58），[本轮报告](astra-round3.md) | 136 木件、149 对 DXF、222 独立 STEP、MASTER 大板、[施工方案](r3-construction-plan.md)、PVA 与低金属工装、碰撞与工艺验证；**切雕分层按 `docs/r3-layer-spec.md`；定位标记仅内部且必须有；原始图保留标注/件号/说明** |
 | T62 | R3 图纸/模型/文档独立交叉验收 | lead + 独立审计 | READY | T61 交审 | 图纸数量/尺寸/图层/编号/装配/文档一致性；**切雕层零混层；内部定位标记存在且外部不可见；原图保留 REF 内容**；区分名义/实测/放行 |
 | T63 | R3 GitHub 归档与复现说明 | lead | BLOCKED | T62 | 完整工程包、复现命令、版本/证据；NOT FOR FABRICATION |
-| T34 | 纸板/无电样机验证 | 指导 + York/ZTY | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
+| T34 | 纸板/无电样机验证 | 指导 + York/Jutzly | BLOCKED | T32/T33 | 装配顺序、开孔全行程、握持平衡、维修可行性记录 |
 
 ### E. 固件与游戏（Codex）
 
@@ -103,7 +103,7 @@
 | T50 | 试切、切缝/公差/螺丝参数确认（G2b 前半） | 创作者 | BLOCKED | T34 | 试切件与工艺参数记录；O09 关闭；切缝**不进入**来料 G2 |
 | T50b | 切缝/公差回填、最终 DXF 修订（G2b 后半） | Astra | BLOCKED | T50、T32 | 修订版 DXF/尺寸表与偏差说明；G6 只审修订版；不得只改台账 |
 | T51 | 加工放行与最终加工 | 创作者 | BLOCKED | G4、G6、T50 | 创作者签字确认；`NOT FOR FABRICATION` 解除记录 |
-| T52 | 装配、通电与整机验收 | York/ZTY + 创作者 | BLOCKED | T51、T43 | `tests/acceptance.md` 全关闭；照片与测试记录入库 |
+| T52 | 装配、通电与整机验收 | York/Jutzly + 创作者 | BLOCKED | T51、T43 | `tests/acceptance.md` 全关闭；照片与测试记录入库 |
 | T53 | 结课展示与工程档案 | lead | BLOCKED | T52 | 版本、测量依据、迭代与实测记录汇总 |
 
 ## 4. 依赖关系
@@ -150,7 +150,7 @@ graph TD
 |---|---|---|---|---|
 | 1 | Codex Sol `gpt-6.2-sol` | T10/T11 元件库重做/复核 | **已完成；G1 通过** | `docs/handoffs/sol-r1.md` |
 | 2 | Codex | T40/T42 固件骨架与主机仿真 | 待用户批准额度后转交 | `docs/handoffs/codex-r1.md` |
-| 3 | York/ZTY | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
+| 3 | York/Jutzly | T20/T21 到货核验与实测 | 等到货 | `docs/measurement-plan.md` |
 | 4 | 创作者 | T23 电源/电平/加工审核 | 等到货 | `docs/measurement-plan.md` 附录 |
 | 5 | lead + 独立审计 | T62 混合木壳与工程图 | T61 已交审 | [工程包](../hardware/assembly/round3/README.md) |
 
@@ -181,16 +181,16 @@ R2.2.2 为外观基准。T61 保留无电池路线。G2 实测后复核，G3 选
 
 | ID | 风险 | 影响 | 应对 | 责任 |
 |---|---|---|---|---|
-| R01 | 摇杆为手稿值：轴向总高 29.5（疑含0.9板厚）/ 裙边 25.8 角色已确认，帽径 14.8（19.8旧释读存疑）与轴向分段待核 | 面板开孔、支撑深度、厚度预算 | 到货实测；Sol 标 hand_sketch 并对帽径/分段做敏感性；Astra 开孔前复核 | York/ZTY + Sol |
+| R01 | 摇杆为手稿值：轴向总高 29.5（疑含0.9板厚）/ 裙边 25.8 角色已确认，帽径 14.8（19.8旧释读存疑）与轴向分段待核 | 面板开孔、支撑深度、厚度预算 | 到货实测；Sol 标 hand_sketch 并对帽径/分段做敏感性；Astra 开孔前复核 | York/Jutzly + Sol |
 | R02 | 屏幕 AA 垂直边距估算仅 3.03 mm | 前框开孔崩边、压屏、可视区偏心 | 实测 AA 偏移；前框局部加强；纸板验证 | 创作者 + Astra |
 | R03 | 屏侧宽度放不下四键单排 | 初始外廓/布局被迫调整 | Astra 比较 2×2 簇、错层、外廓演进；不预先锁定 | Astra |
 | R04 | 无 Sol/Astra 直连通道 | 协作延迟、版本错配 | 提示词 + 仓库契约 + lead 验收；每轮以 commit 为准 | lead |
 | R05 | Astra 轮次返工成本高 | 返工成本高 | G1+G2 后一次性派发 Round 1；Round 1 只比较不细化 | lead |
-| R06 | 屏幕/PCF 商家资料缺失 | 电气与开孔无法冻结 | 到货前只做元件库/资料准备；Astra 布局等 G1+G2；未知保持 null | York/ZTY + lead |
+| R06 | 屏幕/PCF 商家资料缺失 | 电气与开孔无法冻结 | 到货前只做元件库/资料准备；Astra 布局等 G1+G2；未知保持 null | York/Jutzly + lead |
 | R07 | 电源安全与电池方案未批 | 不可通电、不可内置电源 | 创作者书面审核；开发仅用成品 USB 供电 | 创作者 |
 | R08 | 板厚/切缝/公差未知 | DXF 装配间隙失准 | 试切件 + 测量；参数化补偿 | 创作者 |
 | R09 | 屏幕针序/PCF 极性未知 | 固件引脚与输入逻辑返工 | HAL 抽象 + 配置化；不硬编码 | Codex |
-| R10 | 产品名未定 | 外部雕刻无法定稿 | 保留可编辑留白；不擅自命名 | York/ZTY |
+| R10 | 产品名未定 | 外部雕刻无法定稿 | 保留可编辑留白；不擅自命名 | York/Jutzly |
 
 ## 8. 协作与验收规则
 

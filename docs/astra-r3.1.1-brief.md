@@ -5,7 +5,7 @@
 - 基线：`astra/r3` `bed1e8e`
 - 分支/worktree：`astra/r3.1.1` / `/home/ubuntu/hajivili-astra-r3.1.1`
 - 执行：Codex `gpt-6.3-astra` / xhigh，全新会话
-- 审批/确认主体：创作者 HajiVILI / HajiVILI_official / LYP & ZTY
+- 审批/确认主体：创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly
 
 ## 问题
 

@@ -1,6 +1,6 @@
 # HajiVILI-H1 · R3 施工方案
 
-**NOT FOR FABRICATION**　哈基维利 · HajiVILI_official · LYP & ZTY　／　T61 · D59–D64 · 2026-12-12
+**NOT FOR FABRICATION**　哈基维利 · HajiVILI_official · Yulsoh & Jutzly　／　T61 · D59–D64 · 2026-12-12
 
 [打印版 PDF](../hardware/assembly/round3/results/r3-construction-plan.pdf)　[MASTER 大图](../hardware/assembly/round3/results/MASTER.pdf)　[图册与孔表](../hardware/assembly/round3/results/atlas.pdf)　[清单](../hardware/assembly/round3/results/parts.csv)　[硬件 BOM](../hardware/bom.json)　[工程验证](astra-round3.md)
 
@@ -10,7 +10,7 @@
 
 ### 先核对版本
 
-本方案供创作者 HajiVILI / HajiVILI_official / LYP & ZTY 审查。选案、材料、偏差接受和最终签字均由创作者负责。加工负责人管工艺和现场安全，核实电源安全与兼容性。签字栏留空表示未放行。
+本方案供创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly 审查。选案、材料、偏差接受和最终签字均由创作者负责。加工负责人管工艺和现场安全，核实电源安全与兼容性。签字栏留空表示未放行。
 
 图册、总装 STEP、parts.csv、master.csv、assembly.json 和本方案须来自同一提交。用归档摘要核对版本，缺页、重号或图纸与实物不符就停在相应质量门。旧图保留追溯，禁止混批。
 
@@ -249,7 +249,7 @@ MR 上 M01/M02 组合六点支承，E01 由 ER1、ER2 支承。四个 MG 界面�
 
 工艺记录号 __________　开放时间 __________　固化时间 __________　偏差单号 __________
 
-创作者 HajiVILI / HajiVILI_official / LYP & ZTY　签字 __________　日期 __________
+创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly　签字 __________　日期 __________
 
 结论与适用版本 ______________________________________________________
 
