@@ -83,4 +83,4 @@ idf.py size
 
 `sdkconfig.defaults` 和 `partitions.csv` 是 **4 MiB Flash 候选配置**，设备容量未测。选择不同容量需同步调整分区和配置。用 `idf.py menuconfig` 的 HOS candidate board 设置分区标签、PCF 地址与极性、轴反向、LCD 参数及输出极性。默认 PCF 地址 0 表示未知，**八键读取停用**。确认真实地址和极性前不能宣称掌机菜单可操作。PCF 端口与 GPIO 只读自 [候选表](../hardware/gpio-map.json)，无 SD、PSRAM、触摸或串口传输协议依赖。ROM 分区只读，实际装载流程、显示模组初始化参数与线束稳定频率留待实物确认。
 
-没有实机测试、烧录或电气放行。项目确认主体为创作者 HajiVILI / HajiVILI_official / LYP & ZTY。硬件 R3 与本软件工作树隔离。
+没有实机测试、烧录或电气放行。项目确认主体为创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly。硬件 R3 与本软件工作树隔离。

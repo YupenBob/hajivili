@@ -1,6 +1,6 @@
 # T70 · HajiVILI-H1 HOS R1 运行清单与工程自检
 
-**NOT FOR FABRICATION · 软件候选，交 lead 独立复核。** 未关闭 T71、T72 或任何硬件门槛。确认主体为创作者 HajiVILI / HajiVILI_official / LYP & ZTY。
+**NOT FOR FABRICATION · 软件候选，交 lead 独立复核。** 未关闭 T71、T72 或任何硬件门槛。确认主体为创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly。
 
 [运行方法](../../hos/README.md) · [架构、HAL 与内存策略](../../hos/ARCHITECTURE.md) · [第三方许可](../../hos/third_party/README.md) · [要求](../requirements-hos.md)
 
