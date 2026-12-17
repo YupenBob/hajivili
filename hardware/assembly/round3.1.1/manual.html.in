@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>HajiVILI-H1 · R3.1.1 无电装配图册 · NOT FOR FABRICATION</title>
+<style>
+:root{--ink:#132f3e;--blue:#0c6474;--pale:#e4f2ee;--hot:#a23a1c;--line:#d2dbdb;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#d9e2e4;font:16px/1.55 "Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+button,select{color:inherit;font:inherit;background:white;border:1px solid #afc5cb;border-radius:7px;padding:.4em .85em;cursor:pointer}
+button:hover,button:focus,select:focus{background:var(--pale);outline:2px solid var(--blue)}
+nav{display:none}.js nav{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;position:sticky;top:0;background:#102e3ded;color:#193744;z-index:3}
+nav b{color:white;margin-right:2vw;letter-spacing:.07em}nav button:disabled{opacity:.45;cursor:default}
+main{max-width:1240px;margin:22px auto;padding:0 12px}
+article{background:var(--paper);padding:28px 36px 18px;box-shadow:0 10px 22px #17292916;margin-bottom:2em;border-top:6px solid var(--blue)}
+html.js article:not(.on){display:none}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding-bottom:18px}h1{font-size:clamp(22px,2.6vw,34px);line-height:1.24;letter-spacing:.025em;margin:4px 0}
+header strong{display:grid;place-items:center;align-self:stretch;min-width:76px;min-height:76px;background:var(--blue);color:white;font:bold 40px/1 monospace;border-radius:8px}
+header div{flex:1}header small,footer,figcaption{font-size:13px;color:#496677}header small{font-weight:bold;letter-spacing:.09em}
+header em{font:700 14px/1.5 monospace;color:var(--hot);text-align:right}
+.bar{background:var(--ink);color:white;padding:10px 16px;justify-content:flex-start;border-radius:7px;font-size:.95em}
+.bar b{color:#ffe29e;white-space:nowrap}
+section{display:grid;grid-template-columns:1.52fr 1fr;gap:28px;padding:24px 0 20px;align-items:center}
+figure{margin:0;min-width:0;text-align:center}
+figure>img,figure>svg{display:block;width:100%;max-height:438px;object-fit:contain}
+figcaption{border-top:1px solid var(--line);padding-top:9px;margin-top:12px;text-align:left}
+ol{list-style:none;padding:0;margin:0;counter-reset:order}
+li{counter-increment:order;position:relative;padding:0 0 13px 36px}
+li:before{content:counter(order);position:absolute;left:0;top:1px;background:var(--pale);border-radius:50%;color:var(--blue);width:25px;text-align:center;font-weight:700}
+li b{display:block;color:var(--blue);font-size:1.05em}
+.check,.stop{padding:11px 13px;margin-top:8px;border-radius:5px;font-size:.95em}
+.check{background:var(--pale)}.stop{background:#fff0df;color:#85351d}
+input{width:18px;height:18px;vertical-align:middle;accent-color:var(--blue)}
+footer{border-top:1px solid var(--line);padding-top:12px}footer span:last-child{font:700 15px monospace}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:#f1f1e9;border:1px solid #e4e5da;border-radius:7px;padding:9px 4px;text-align:center}
+.tile svg{display:block;width:100%;height:115px;margin:0 auto 4px}
+.tile b{font:700 16px/1.4 monospace;letter-spacing:.025em}.tile small{display:block;color:var(--blue)}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.91em}th,td{border-bottom:1px solid var(--line);padding:7px 8px}th{background:var(--pale)}
+td:last-child{text-align:right;font-weight:bold}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare svg{width:100%;max-height:340px;background:#f2ede1}
+.legend{display:flex;align-items:center;justify-content:space-around;gap:10px;background:#f5eedf;padding:14px;margin-top:12px;border-radius:5px}
+.diagram svg{display:block;width:100%;height:clamp(155px,26vw,330px)}.legend svg{width:45%;height:120px}.legend b{font-size:.9em}
+.diagram{background:#f9ebd0;border-radius:7px}
+@media(max-width:900px){section{grid-template-columns:1fr;gap:14px}nav b{display:none}nav{flex-wrap:wrap}nav select{max-width:56vw}header em{font-size:11px}article{padding:14px}main{margin:8px auto}footer{flex-wrap:wrap}}
+@media(max-width:560px){body{font-size:15px}header{flex-wrap:wrap;gap:8px}header em{width:100%;text-align:left}header strong{min-width:54px;min-height:54px;font-size:27px}.cards{grid-template-columns:1fr 1fr}.tile svg{height:90px}.js nav{padding:8px;gap:6px}nav select{max-width:92vw;order:-1;flex:1 1 100%}header small{font-size:11px}h1{font-size:21px}.bar{align-items:flex-start}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:10.5pt}
+.js nav,nav{display:none}main{margin:0;padding:0;max-width:none}html.js main article,html.js main article:not(.on),article{display:block;margin:0;padding:4mm 2mm 1mm;box-shadow:none;break-inside:avoid;break-after:page}
+article:last-child{break-after:auto}section{grid-template-columns:1.5fr 1fr;gap:6mm;padding:5mm 0}
+h1{font-size:21pt}header strong{min-width:16mm;min-height:16mm;font-size:23pt}header{padding-bottom:3mm}header em{font-size:10pt}
+header small,figcaption,footer{font-size:9pt}.tile svg{height:27mm}figure>img,figure>svg{max-height:104mm}
+.diagram svg{height:65mm}.legend svg{height:30mm}.legend{padding:1.5mm;margin-top:2mm}li{padding-bottom:2.6mm}.compare svg{max-height:78mm}.bar{padding:2mm 4mm}.check,.stop{padding:2mm 3mm}
+}
+</style>
+<nav><b>HajiVILI-H1</b><button id="prev" type="button">← 上页</button><select aria-label="选择步骤" id="steps"></select><button id="next" type="button">下页 →</button><button id="print" type="button">打印全册</button></nav>
+<main>@@PAGES@@</main>
+<script>
+const pages=[...document.querySelectorAll('article')], el=id=>document.getElementById(id), list=el('steps');
+pages.forEach((p,i)=>list.add(new Option(p.id.slice(1)+'　'+p.querySelector('h1').textContent,i)));
+function show(){
+ const i=Math.max(0,pages.findIndex(p=>p.id===location.hash.slice(1)));
+ pages.forEach((p,j)=>p.classList.toggle('on',i===j));
+ list.selectedIndex=i;el('prev').disabled=i===0;el('next').disabled=i===pages.length-1;window.scrollTo(0,0);
+}
+function go(i){if(pages[i]){history.pushState(null,"","#"+pages[i].id);show()}}
+list.onchange=()=>go(list.selectedIndex);
+el('prev').onclick=()=>go(list.selectedIndex-1);
+el('next').onclick=()=>go(list.selectedIndex+1);
+el('print').onclick=()=>window.print();
+window.addEventListener('hashchange',show);
+window.addEventListener('keydown',e=>{if(e.target===list)return;if(e.key==='ArrowRight')go(list.selectedIndex+1);if(e.key==='ArrowLeft')go(list.selectedIndex-1)});
+document.documentElement.classList.add('js');show();
+</script>
+</html>
