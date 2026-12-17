@@ -6,7 +6,11 @@ import math
 import shapely as sh
 from shapely import affinity as aff
 
+from flip import FIDUCIALS, FRAME
 from guides import COVERS, W, H, guides, local, master_xy, screws, wood
+
+if (W, H) != FRAME:
+    raise ValueError("翻面基准与 R3 局部框不符")
 
 REG = "ENGRAVE_REGISTER"
 # 独立的装配小字 3×5，M 使用五列。按行左高位。不开系统字体。
@@ -293,10 +297,6 @@ def features():
             name(q, code, (x + 1.05, y), 90, pitch=0.235, kind="seat" if code != "MR" else "part")
         seen.add(k)
     return out
-
-
-# 正读局部框的四角和两条长边中点。非对称点码保留基准身份，反面严格反射。
-FIDUCIALS = ((4, H - 4), (W - 4, H - 4), (W - 4, 4), (4, 4), (W / 2, H - 4), (W / 2, 4))
 
 
 def registration(back):

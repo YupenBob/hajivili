@@ -1,0 +1,207 @@
+{
+  "status": "NOT FOR FABRICATION",
+  "revision": "R3.1.1",
+  "unit": "mm",
+  "decision": "STOP",
+  "stock_id": null,
+  "source": "设计值取 R3 parts.csv 与本轮读回的矢量实面。每批另存副本，处理与实测记录由加工负责人提供，创作者复核。",
+  "thickness_nominal_mm": 2,
+  "thickness_mm": [
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "kerf_mm": null,
+  "process_records": {
+    "BACK Fill": {
+      "power": null,
+      "speed": null,
+      "focus": null,
+      "passes": null,
+      "depth_mm": null
+    },
+    "FRONT Fill": {
+      "power": null,
+      "speed": null,
+      "focus": null,
+      "passes": null,
+      "depth_mm": null
+    },
+    "FRONT Line": {
+      "power": null,
+      "speed": null,
+      "focus": null,
+      "passes": null,
+      "depth_mm": null
+    }
+  },
+  "internal_text": [
+    {
+      "column_mm": 0.186667,
+      "height_mm": 1.25,
+      "count": 4,
+      "mark_index": 39,
+      "text": "JLF2",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.2,
+      "height_mm": 1.25,
+      "count": 18,
+      "mark_index": 491,
+      "text": "CB01",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.213333,
+      "height_mm": 1.25,
+      "count": 4,
+      "mark_index": 61,
+      "text": "AR11",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.215,
+      "height_mm": 1.075,
+      "count": 64,
+      "mark_index": 546,
+      "text": "02",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.22,
+      "height_mm": 1.1,
+      "count": 14,
+      "mark_index": 746,
+      "text": "K1P1",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.235,
+      "height_mm": 1.175,
+      "count": 6,
+      "mark_index": 822,
+      "text": "MR",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.25,
+      "height_mm": 1.25,
+      "count": 91,
+      "mark_index": 38,
+      "text": "JLF1",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.26,
+      "height_mm": 1.3,
+      "count": 6,
+      "mark_index": 11,
+      "text": "S01",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.29,
+      "height_mm": 1.45,
+      "count": 2,
+      "mark_index": 35,
+      "text": "K1P1",
+      "legible": null,
+      "stroke_loss_mm": null
+    },
+    {
+      "column_mm": 0.32,
+      "height_mm": 1.6,
+      "count": 79,
+      "mark_index": 2,
+      "text": "CA01",
+      "legible": null,
+      "stroke_loss_mm": null
+    }
+  ],
+  "checks": [
+    {
+      "item": "材料与尺寸",
+      "criterion": "记录五点厚度、已知尺寸试样及切缝、平整度和碳化情况",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "孔槽及叠层",
+      "criterion": "记录孔轴、窗口、卡合、十八层叠高和四角差值",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "装配小字",
+      "criterion": "逐档记录字腔、缺笔、相邻层连字和不同木纹方向的辨读结果",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "方向与胶区",
+      "criterion": "直箭头与折返可区分，尖点、短框、细线与配重十字可辨",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "外饰",
+      "criterion": "0.43 mm 署名像素、下伸部、星核 H 中心留白完整，图形无异常热变形",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "翻面",
+      "criterion": "配准与不确定度另见 flip-record.json，缺项或超差停切",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "文件导入",
+      "criterion": "实体、原点、比例、奇偶留白、图层和任务次序一致，不重复或跨面",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "窗口套排",
+      "criterion": "CB07 和 CD07 在 F01 窗内，须确认保持条件和窗口释放影响",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "接合与维修",
+      "criterion": "记录胶合强度及夹压损伤，F02 可拆，垫与端口无干涉",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    },
+    {
+      "item": "外观",
+      "criterion": "整机六面和端口斜视不露内标，复核遮光、板缝及装配偏差",
+      "observation": null,
+      "evidence": null,
+      "accepted": null
+    }
+  ],
+  "process_owner": null,
+  "creator_review": null,
+  "release": null
+}

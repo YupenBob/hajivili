@@ -28,6 +28,7 @@ from guides import (
     wood,
 )
 from visibility import inspect
+from evidence import records
 from markings import features, registration, REG
 from credit import credit, rings, NAME, OLD, PITCH, CENTER, T47
 from shapely import affinity as aff
@@ -96,6 +97,7 @@ def points(e):
 
 
 def signature(e):
+    assert e.dxftype() in ("CIRCLE", "LWPOLYLINE"), e.dxftype()
     layer = e.dxf.layer
     assert e.dxf.color == 256 and not e.dxf.invisible
     assert tuple(e.dxf.extrusion) == (0, 0, 1) and not e.dxf.thickness
@@ -349,6 +351,20 @@ def drawings(root):
     assert [e.dxf.layer for e in cut] == ["CUT_INNER"] * 68 + ["CUT_OUTER"] * 136
     assert sum(e.dxftype() == "CIRCLE" for e in cut) == 56
     rows = features()
+    assert len(rows) == 836 and set(q["kind"] for q in rows) == {
+        "part",
+        "pair",
+        "pair_layer",
+        "layer",
+        "rail",
+        "flip",
+        "direction",
+        "seat",
+        "weight",
+        "glue_line",
+        "glue_boundary",
+        "datum",
+    }
     recover(rows, full, part_regions())
     filled_check(full)
     gaps = edge_check(cut, full)
@@ -397,13 +413,17 @@ def verify(root, record):
         source_sha256_manifest=BASE_SHA,
     )
     table = [{k: v for k, v in q.items() if k not in ("geom", "plane_ink")} for q in rows]
+    files = records(report, rows, COLORS)
     for name, content in [
         ("validation", report),
         ("registration", dict(**common, marks=table)),
         ("flip-record", review),
     ]:
-        path = root / "formal" / (name + ".json")
-        data = json.dumps(content, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        files[name + ".json"] = (
+            json.dumps(content, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+        )
+    for name, data in files.items():
+        path = root / "formal" / name
         if record:
             path.write_text(data, encoding="utf8")
         else:

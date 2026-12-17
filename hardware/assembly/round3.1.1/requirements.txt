@@ -1,0 +1,13 @@
+# 验证环境 Python 3.10，STEP 视线核验另用 g++17 + OpenMP。
+ezdxf==1.4.5
+numpy==2.2.6
+shapely==2.1.2
+cadquery-ocp==7.9.3.1.1
+cadquery-ocp-proxy==7.9.3.1.1
+vtk==9.6.2
+fonttools==4.65.0
+pyparsing==3.3.3
+typing_extensions==4.16.0
+# 仅手册检查需要 Chromium 与以下两项
+playwright==1.65.3
+pypdf==7.0.0

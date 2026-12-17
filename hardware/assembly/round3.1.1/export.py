@@ -46,6 +46,9 @@ def machine(path, entities, layers, size):
             ):
                 raise ValueError((path, e))
             d.modelspace().add_entity(e.copy())
+    # ezdxf 从无序集合补写这两类。在保存前固定次序，避免同图不同摘要。
+    d.classes.add_required_classes(d.dxfversion)
+    d.classes.classes.move_to_end(("LAYOUT", "AcDbLayout"))
     save(d, path, size)
 
 

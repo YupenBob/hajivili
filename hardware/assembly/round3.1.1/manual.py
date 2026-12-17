@@ -8,6 +8,7 @@ import ezdxf
 
 from guides import ART, ASM, CUT, HERE, H, R3, STATUS, W, placements, read, wood
 from markings import REG
+from flip import FIDUCIALS
 
 MANUAL = "r3.1.1-assembly-manual.html"
 DOCS = HERE.parents[2] / "docs"
@@ -197,9 +198,7 @@ def build(root):
 
     fids = [e for e in front if e.dxf.layer == REG]
     views = []
-    for i, (x, y) in enumerate(
-        ((4, H - 4), (W - 4, H - 4), (W - 4, 4), (4, 4), (W / 2, H - 4), (W / 2, 4)), 1
-    ):
+    for i, (x, y) in enumerate(FIDUCIALS, 1):
         views.append(
             '<div class="tile">'
             + drawing(fids, (x - 3.4, y - 3.4, 6.8, 6.8), "#135d68")
