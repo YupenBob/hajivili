@@ -59,5 +59,5 @@ Codex Sol 没有推倒重建，而是逐类独立复核 DSH preliminary 库：
 
 - **G1 关闭（模型级）**：Codex Sol 产物通过独立复验，可作为 Astra 输入。
 - **G2 未开始**：来料实测仍待完成；Astra 按 D36 只做可逆概念，不冻结。
-- **G3 未开始**：布局方案需 Astra 交付后由 York/ZTY/lead 选择。
+- **G3 未开始**：布局方案需 Astra 交付后由 York/Jutzly/lead 选择。
 - 任何 DXF/加工文件在 G6 前保持 `NOT FOR FABRICATION`。

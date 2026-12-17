@@ -156,7 +156,7 @@ void drawUI(Canvas &v, const View &s) {
     case About:
         v.text(26, 76, "HajiVILI-H1    /    HOS  R1", mint, 26);
         v.text(26, 124, "哈基维利    HajiVILI_official", paper);
-        v.text(26, 157, "LYP & ZTY    /    480 x 320", soft);
+        v.text(26, 157, "Yulsoh & Jutzly    /    480 x 320", soft);
         v.text(26, 198, "NES   agnes  /  Krzysztof Gabis  /  MIT", soft, 14);
         v.text(26, 224, "Noto Sans CJK SC  /  SIL OFL 1.1", soft, 14);
         foot = "B  返回主页";

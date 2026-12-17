@@ -15,7 +15,7 @@
 | R2.2 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.md` | C14 基线；D48；旧 6.3 会话 | 已完成；B/28/3.5 |
 | R2.2.1 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.1.md` | R2.2 基线；C 正式；D50 | 已完成/验收 |
 | R2.2.2 | Codex Astra `gpt-6.3-astra` | `astra-r2.2.2.md` | R2.2.1 C；E 型徽记；D52 | 进行中 |
-| — | York/ZTY | `../measurement-plan.md` | 硬件到货 | 等待 |
+| — | York/Jutzly | `../measurement-plan.md` | 硬件到货 | 等待 |
 | — | STEM 创作者 | `../measurement-plan.md` 第 9、11 节 | 硬件到货 | 等待 |
 
 ## 转交前检查（每轮）

@@ -1,6 +1,6 @@
 # HajiVILI-H1 · Astra FC 兼容 R1 运行清单
 
-**software-only · NOT FOR FABRICATION · REVIEW**　兼容候选，待 lead 复核。审批主体为创作者 HajiVILI / HajiVILI_official / LYP & ZTY。T71、T72、实机与加工门槛保持原状态。
+**software-only · NOT FOR FABRICATION · REVIEW**　兼容候选，待 lead 复核。审批主体为创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly。T71、T72、实机与加工门槛保持原状态。
 
 [任务书](../astra-fc-r1-brief.md) · [架构、板型与时序范围](../../hos/ARCHITECTURE.md#nes) · [本地合法文件复核方法](../../hos/README.md) · [第三方许可](../../hos/third_party/README.md)
 
