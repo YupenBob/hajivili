@@ -1,8 +1,16 @@
-include(../../sources.cmake)
-idf_component_register(SRCS "app.cpp" "board.cpp" "display.cpp" ${HOS_SOURCES}
+set(ENTRY "app.cpp")
+set(EXTRA_SOURCES)
+if(CONFIG_HOS_SELFTEST)
+    set(ENTRY "selftest.cpp")
+    set(EXTRA_SOURCES "../../ui/canvas.cpp" "../../ui/selftest_view.cpp")
+else()
+    include("${CMAKE_CURRENT_LIST_DIR}/../../sources.cmake")
+    set(EXTRA_SOURCES ${HOS_SOURCES})
+endif()
+idf_component_register(SRCS "${ENTRY}" "board.cpp" "display.cpp" ${EXTRA_SOURCES}
     INCLUDE_DIRS "." "../.." "${CMAKE_CURRENT_BINARY_DIR}"
-    REQUIRES esp_adc esp_driver_gpio esp_driver_i2c esp_driver_spi esp_partition
-             esp_timer esp_system nvs_flash esp_rom)
+    REQUIRES esp_adc esp_common esp_driver_gpio esp_driver_i2c esp_driver_spi esp_hw_support
+             esp_partition esp_rom esp_system esp_timer heap nvs_flash spi_flash)
 target_compile_features(${COMPONENT_LIB} PUBLIC cxx_std_17)
 set(MAP "${CMAKE_CURRENT_LIST_DIR}/../../../hardware/gpio-map.json")
 set(GEN "${CMAKE_CURRENT_LIST_DIR}/pins.py")

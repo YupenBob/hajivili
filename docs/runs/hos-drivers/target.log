@@ -1,0 +1,80 @@
+Executing action: all (aliases: build)
+Running ninja in directory /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest
+Executing "ninja all"...
+[1/10] Performing build step for 'bootloader'
+[1/1] cd /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/bootloader/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/bootloader/bootloader.bin
+Bootloader binary size 0x6570 bytes. 0xa90 bytes (9%) free.
+[2/8] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/selftest.cpp.obj
+[3/8] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/display.cpp.obj
+[4/8] Linking C static library esp-idf/main/libmain.a
+[5/8] Generating ld/sections.ld
+[6/8] Linking CXX executable hos.elf
+[7/8] Generating binary image from built executable
+esptool.py v4.14.0
+Creating esp32 image...
+Merged 2 ELF sections
+Successfully created esp32 image.
+Generated /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/hos.bin
+[8/8] cd /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/partition_table/partition-table.bin /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/hos.bin
+hos.bin binary size 0x56cd0 bytes. Smallest app partition is 0x180000 bytes. 0x129330 bytes (77%) free.
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_size 4MB --flash_freq 40m 0x1000 build/selftest/bootloader/bootloader.bin 0x8000 build/selftest/partition_table/partition-table.bin 0x10000 build/selftest/hos.bin
+or from the "/home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest" directory
+ python -m esptool --chip esp32 -b 460800 --before default_reset --after hard_reset write_flash "@flash_args"
+Executing action: size
+Running ninja in directory /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest
+Executing "ninja all"...
+[1/4] cd /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/partition_table/partition-table.bin /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/hos.bin
+hos.bin binary size 0x56cd0 bytes. Smallest app partition is 0x180000 bytes. 0x129330 bytes (77%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/bootloader/esp-idf/esptool_py && /home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python /tmp/hos-tools/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/bootloader/bootloader.bin
+Bootloader binary size 0x6570 bytes. 0xa90 bytes (9%) free.
+Running ninja in directory /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest
+Executing "ninja size"...
+[0/1] cd /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest && /usr/bin/cmake -D "IDF_SIZE_TOOL=/home/ubuntu/.espressif/python_env/idf5.4_py3.10_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/hos.map -D OUTPUT_JSON= -P /tmp/hos-tools/esp-idf/tools/cmake/run_size_tool.cmake
+                           Memory Type Usage Summary                            
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory            ┃              ┃          ┃                ┃               ┃
+┃ Type/Section      ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Data        │       156952 │          │                │               │
+│    .rodata        │       156696 │          │                │               │
+│    .appdesc       │          256 │          │                │               │
+│ Flash Code        │       129308 │          │                │               │
+│    .text          │       129308 │          │                │               │
+│ IRAM              │        59450 │    45.36 │          71622 │        131072 │
+│    .text          │        58423 │    44.57 │                │               │
+│    .vectors       │         1027 │     0.78 │                │               │
+│ DRAM              │        12432 │     6.88 │         168304 │        180736 │
+│    .data          │         9688 │     5.36 │                │               │
+│    .bss           │         2744 │     1.52 │                │               │
+│ RTC FAST          │           28 │     0.34 │           8164 │          8192 │
+│    .force_fast    │           28 │     0.34 │                │               │
+│ RTC SLOW          │           24 │     0.29 │           8168 │          8192 │
+│    .rtc_slow_rese │           24 │     0.29 │                │               │
+│ rved              │              │          │                │               │
+└───────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 355426 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical 
+reference manual due to reserved memory and application configuration. The total
+flash size available for the application is not included by default, as it 
+cannot be reliably determined due to the presence of other data like the 
+bootloader, partition table, and application partition size.
+CONFIG_IDF_TARGET="esp32"
+CONFIG_HOS_LCD_MHZ=20
+CONFIG_HOS_MADCTL=0x28
+CONFIG_HOS_INVERT=y
+CONFIG_HOS_LCD_FULL_INIT=y
+CONFIG_HOS_PCF=0
+CONFIG_HOS_PCF_SCAN=y
+CONFIG_HOS_SELFTEST=y
+CONFIG_HOS_SELFTEST_LEDS=y
+CONFIG_HOS_SELFTEST_BOOT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+1dfa4304a2d3db24e0a344dcf8dda658ef0ecbb51aee8cda978ffcb8e85149c9  /home/ubuntu/hajivili/.agents/worktrees/hos-drivers/hos/target/build/selftest/hos.bin
+target_build_rc=0

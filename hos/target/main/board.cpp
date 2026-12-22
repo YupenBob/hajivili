@@ -57,25 +57,62 @@ void Board::init() {
         ESP_ERROR_CHECK(id == ADC_UNIT_1 ? ESP_OK : ESP_ERR_INVALID_ARG);
         ESP_ERROR_CHECK(adc_oneshot_config_channel(adc, channels[i++], &cfg));
     }
+    ESP_LOGI("HOS", "ADC1 channels %d,%d,%d,%d", int(channels[0]), int(channels[1]), int(channels[2]),
+             int(channels[3]));
+    bool pcfDisabled = true;
+#if CONFIG_HOS_PCF || defined(CONFIG_HOS_PCF_SCAN)
+    i2c_master_bus_config_t bus{};
+    bus.i2c_port = I2C_NUM_0;
+    bus.sda_io_num = IO_SDA;
+    bus.scl_io_num = IO_SCL;
+    bus.clk_source = I2C_CLK_SRC_DEFAULT;
+    bus.glitch_ignore_cnt = 7;
+    ESP_ERROR_CHECK(i2c_new_master_bus(&bus, &i2cbus));
+    pcfDisabled = false;
     if (CONFIG_HOS_PCF) {
-        i2c_master_bus_config_t bus{};
-        bus.i2c_port = I2C_NUM_0;
-        bus.sda_io_num = IO_SDA;
-        bus.scl_io_num = IO_SCL;
-        bus.clk_source = I2C_CLK_SRC_DEFAULT;
-        bus.glitch_ignore_cnt = 7;
-        i2c_master_bus_handle_t handle;
-        ESP_ERROR_CHECK(i2c_new_master_bus(&bus, &handle));
-        i2c_device_config_t dev{};
-        dev.dev_addr_length = I2C_ADDR_BIT_LEN_7;
-        dev.device_address = CONFIG_HOS_PCF;
-        dev.scl_speed_hz = bus_hz;
-        ESP_ERROR_CHECK(i2c_master_bus_add_device(handle, &dev, &pcf));
-        uint8_t released = 0xff;
-        if (i2c_master_transmit(pcf, &released, 1, 30) != ESP_OK)
-            ESP_LOGW("HOS", "PCF unavailable");
-    } else
-        ESP_LOGW("HOS", "PCF address unknown, PCF disabled");
+        if (!attachPcf(static_cast<uint8_t>(CONFIG_HOS_PCF)))
+            ESP_LOGE("HOS", "PCF 0x%02x unavailable", CONFIG_HOS_PCF);
+    } else {
+        uint8_t found = scanPcf();
+        if (found) {
+            if (!attachPcf(found))
+                ESP_LOGE("HOS", "PCF 0x%02x unavailable", found);
+        } else
+            ESP_LOGW("HOS", "PCF scan found no device");
+    }
+#endif
+    if (pcfDisabled)
+        ESP_LOGW("HOS", "PCF disabled (set HOS_PCF or enable HOS_PCF_SCAN)");
+}
+bool Board::attachPcf(uint8_t address) {
+    i2c_device_config_t dev{};
+    dev.dev_addr_length = I2C_ADDR_BIT_LEN_7;
+    dev.device_address = address;
+    dev.scl_speed_hz = bus_hz;
+    if (i2c_master_bus_add_device(i2cbus, &dev, &pcf) != ESP_OK) {
+        pcf = nullptr;
+        return false;
+    }
+    pcfAddr = address;
+    uint8_t released = 0xff;
+    if (i2c_master_transmit(pcf, &released, 1, 30) != ESP_OK)
+        ESP_LOGW("HOS", "PCF 0x%02x accepted address but write failed", address);
+    else
+        ESP_LOGI("HOS", "PCF 0x%02x ready", address);
+    return true;
+}
+uint8_t Board::scanPcf() {
+    uint8_t first = 0;
+    for (int base : {0x20, 0x38}) {
+        for (int address = base; address < base + 8; ++address) {
+            if (i2c_master_probe(i2cbus, address, 30) != ESP_OK)
+                continue;
+            ESP_LOGI("HOS", "I2C device found at 0x%02x", address);
+            if (!first)
+                first = static_cast<uint8_t>(address);
+        }
+    }
+    return first;
 }
 Raw Board::scan() {
     Raw r;
@@ -108,15 +145,51 @@ Raw Board::scan() {
     return r;
 }
 void Board::status(Led s) {
-    gpio_set_level(LED_R, lightOff ^ (s == Led::Alert));
-    gpio_set_level(LED_Y, lightOff ^ (s == Led::Ready));
-    gpio_set_level(LED_G, lightOff ^ (s == Led::Playing));
+    lights(s == Led::Alert, s == Led::Ready, s == Led::Playing);
 }
 void Board::tone(int, int ms) {
     esp_timer_stop(buzzer);
     gpio_set_level(BUZZER, !beepOff);
     if (esp_timer_start_once(buzzer, ms * 1000) != ESP_OK)
         silence(nullptr);
+}
+bool Board::pcfReadRaw(uint8_t &value) {
+    if (!pcf)
+        return false;
+    uint8_t released = 0xff;
+    if (i2c_master_transmit(pcf, &released, 1, 30) != ESP_OK)
+        return false;
+    return i2c_master_receive(pcf, &value, 1, 30) == ESP_OK;
+}
+bool Board::adcReadRaw(int raw[4]) {
+    if (!adc) {
+        for (int i = 0; i < 4; ++i)
+            raw[i] = -1;
+        return false;
+    }
+    bool ok = true;
+    for (int i = 0; i < 4; ++i) {
+        int value = -1;
+        if (adc_oneshot_read(adc, channels[i], &value) == ESP_OK)
+            raw[i] = value;
+        else {
+            raw[i] = -1;
+            ok = false;
+        }
+    }
+    return ok;
+}
+int Board::switchLevel(int which) const {
+    if (which == 0)
+        return gpio_get_level(J_LEFT_SW);
+    if (which == 1)
+        return gpio_get_level(J_RIGHT_SW);
+    return -1;
+}
+void Board::lights(bool red, bool yellow, bool green) {
+    gpio_set_level(LED_R, lightOff ^ int(red));
+    gpio_set_level(LED_Y, lightOff ^ int(yellow));
+    gpio_set_level(LED_G, lightOff ^ int(green));
 }
 bool Board::put(const char *key, const void *p, size_t n) {
     return saves && nvs_set_blob(saves, key, p, n) == ESP_OK && nvs_commit(saves) == ESP_OK;

@@ -1,5 +1,6 @@
 #include "board.hpp"
 #include "esp_heap_caps.h"
+#include "esp_log.h"
 #include "pins.hpp"
 #include <cstring>
 #include <initializer_list>
@@ -55,17 +56,52 @@ void Board::displayInit() {
     wait(150);
     command(0x11);
     wait(120);
+#ifdef CONFIG_HOS_LCD_FULL_INIT
+    // ST7796S extended initialization values follow TFT_eSPI ST7796_Init.h
+    // (mixed MIT/BSD upstream; see third_party/README.md) and remain a
+    // candidate for the unverified panel SKU.
+    auto send = [&](uint8_t cmd, std::initializer_list<uint8_t> data) {
+        command(cmd, data.begin(), static_cast<int>(data.size()));
+    };
+    send(0xF0, {0xC3});
+    send(0xF0, {0x96});
+#endif
     const uint8_t rotation = CONFIG_HOS_MADCTL, format = 0x55;
     command(0x36, &rotation, 1);
     command(0x3a, &format, 1);
+#ifdef CONFIG_HOS_LCD_FULL_INIT
+    send(0xB4, {0x01});
+    send(0xB6, {0x80, 0x02, 0x3B});
+    send(0xE8, {0x40, 0x8A, 0x00, 0x00, 0x29, 0x19, 0xA5, 0x33});
+    send(0xC1, {0x06});
+    send(0xC2, {0xA7});
+    send(0xC5, {0x18});
+    wait(120);
+    send(0xE0, {0xF0, 0x09, 0x0B, 0x06, 0x04, 0x15, 0x2F, 0x54, 0x42, 0x3C, 0x17, 0x14, 0x18, 0x1B});
+    send(0xE1,
+         {0xE0, 0x09, 0x0B, 0x06, 0x04, 0x03, 0x2B, 0x43, 0x42, 0x3B, 0x16, 0x14, 0x17, 0x1B});
+    wait(120);
+    send(0xF0, {0x3C});
+    send(0xF0, {0x69});
+    wait(120);
+#endif
 #ifdef CONFIG_HOS_INVERT
+    constexpr bool inversion = true;
     command(0x21);
 #else
+    constexpr bool inversion = false;
     command(0x20);
 #endif
     command(0x13);
     command(0x29);
     wait(20);
+#ifdef CONFIG_HOS_LCD_FULL_INIT
+    constexpr const char *initMode = "full";
+#else
+    constexpr const char *initMode = "minimal";
+#endif
+    ESP_LOGI("LCD", "ST7796S %s init, SPI3 %d MHz, MADCTL 0x%02x, inversion %d", initMode,
+             CONFIG_HOS_LCD_MHZ, int(rotation), int(inversion));
 }
 void Board::drain(Batch &b) {
     if (!b.busy)
@@ -118,5 +154,15 @@ void Board::submit(int x, int y, int w, Pixel *p) {
 void Board::present() {
     drain(batches[next]);
     drain(batches[next ^ 1]);
+}
+void Board::setMadctl(uint8_t value) {
+    present();
+    command(0x36, &value, 1);
+    ESP_LOGI("LCD", "MADCTL set to 0x%02x", int(value));
+}
+void Board::setInversion(bool on) {
+    present();
+    command(on ? 0x21 : 0x20);
+    ESP_LOGI("LCD", "inversion %d", int(on));
 }
 } // namespace hos

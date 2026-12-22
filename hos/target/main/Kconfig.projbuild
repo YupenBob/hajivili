@@ -1,7 +1,7 @@
 menu "HOS candidate board"
 config HOS_LCD_MHZ
     int "SPI clock candidate (MHz)"
-    range 1 40
+    range 1 80
     default 40
 config HOS_MADCTL
     hex "ST7796S landscape MADCTL"
@@ -10,10 +10,16 @@ config HOS_MADCTL
 config HOS_INVERT
     bool "ST7796S inversion on"
     default y
+config HOS_LCD_FULL_INIT
+    bool "Use extended ST7796S initialization sequence"
+    default n
 config HOS_PCF
     int "PCF8574T 7-bit address (0 = unknown, disable)"
     range 0 119
     default 0
+config HOS_PCF_SCAN
+    bool "Scan PCF8574/PCF8574A addresses at boot when HOS_PCF = 0"
+    default n
 config HOS_PCF_LOW
     bool "Candidate active low PCF keys"
     default y
@@ -36,4 +42,21 @@ config HOS_SAVE
 config HOS_ROM
     string "ROM partition label prefix (suffix 1..4)"
     default "rom"
+endmenu
+
+menu "HOS hardware self-test"
+config HOS_SELFTEST
+    bool "Boot the hardware self-test firmware instead of HOS"
+    default n
+if HOS_SELFTEST
+config HOS_SELFTEST_LEDS
+    bool "Exercise the three status LEDs"
+    default y
+config HOS_SELFTEST_BUZZER
+    bool "Exercise the buzzer (confirm approved drive current first)"
+    default n
+config HOS_SELFTEST_BOOT
+    bool "Use the dev-board BOOT button (GPIO0) for pages and inversion"
+    default y
+endif
 endmenu

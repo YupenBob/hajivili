@@ -1,6 +1,6 @@
 # HajiVILI-H1 · HOS R1
 
-**软件工程候选 · NOT FOR FABRICATION**　[架构与 HAL](ARCHITECTURE.md) · [运行记录、测试与限制](../docs/runs/hos-r1.md) · [第三方许可](third_party/README.md)
+**软件工程候选 · NOT FOR FABRICATION**　[ESP32 驱动自检](SELFTEST.md) · [架构与 HAL](ARCHITECTURE.md) · [运行记录、测试与限制](../docs/runs/hos-r1.md) · [第三方许可](third_party/README.md)
 
 ![HOS 启动器实帧](../docs/preview/hos-r1/launcher.png)
 
@@ -66,7 +66,7 @@ bash hos/tools/bench.sh
 bash hos/tools/screens.sh
 ```
 
-CTest 自带 SDL dummy 配置，包含逻辑、回放、虚拟手柄、启动器及五个游戏入口。基准另需 pkg-config、GNU time、Xvfb、xauth、xdotool。截图转存需要 ImageMagick，默认更新本轮证据目录，也可在脚本后给出独立输出目录。主机参数 `--game 0..5` 按主页、四个原生游戏、槽 1 排列。指定 `--frames N` 后默认不限速，附加 `--realtime` 按逻辑时钟运行，`--shot FILE.bmp` 在结束时写出画面。
+CTest 自带 SDL dummy 配置，包含逻辑、回放、虚拟手柄、启动器、五个游戏入口及自检页面渲染测试。基准另需 pkg-config、GNU time、Xvfb、xauth、xdotool。截图转存需要 ImageMagick，默认更新本轮证据目录，也可在脚本后给出独立输出目录。主机参数 `--game 0..5` 按主页、四个原生游戏、槽 1 排列。指定 `--frames N` 后默认不限速，附加 `--realtime` 按逻辑时钟运行，`--shot FILE.bmp` 在结束时写出画面。
 
 ## 编译经典 ESP32
 
@@ -79,6 +79,18 @@ idf.py build
 idf.py size
 ```
 
-`sdkconfig.defaults` 和 `partitions.csv` 是 **4 MiB Flash 候选配置**，设备容量未测。选择不同容量需同步调整分区和配置。用 `idf.py menuconfig` 的 HOS candidate board 设置分区标签、PCF 地址与极性、轴反向、LCD 参数及输出极性。默认 PCF 地址 0 表示未知，**八键读取停用**。确认真实地址和极性前不能宣称掌机菜单可操作。PCF 端口与 GPIO 只读自 [候选表](../hardware/gpio-map.json)，无 SD、PSRAM、触摸或串口传输协议依赖。ROM 分区只读，实际装载流程、显示模组初始化参数与线束稳定频率留待实物确认。
+`sdkconfig.defaults` 和 `partitions.csv` 是 **4 MiB Flash 候选配置**，设备容量未测。选择不同容量需同步调整分区和配置。用 `idf.py menuconfig` 的 HOS candidate board 设置分区标签、PCF 地址与极性、轴反向、LCD 参数及输出极性。默认 PCF 地址 0 表示未知，**八键读取停用**；可选 `HOS_PCF_SCAN` 会在启动时扫描 0x20–0x27 与 0x38–0x3F，`HOS_LCD_FULL_INIT` 可切换 ST7796S 扩展初始化。确认真实地址和极性前不能宣称掌机菜单可操作。PCF 端口与 GPIO 只读自 [候选表](../hardware/gpio-map.json)，无 SD、PSRAM、触摸或串口传输协议依赖。ROM 分区只读，实际装载流程、显示模组初始化参数与线束稳定频率留待实物确认。
 
 没有实机测试、烧录或电气放行。项目确认主体为创作者 HajiVILI / HajiVILI_official / Yulsoh & Jutzly。硬件 R3 与本软件工作树隔离。
+
+## ESP32 硬件驱动自检固件（bring-up）
+
+到货后先不进入游戏，用独立自检入口验证 ST7796S、PCF8574、四轴 ADC、双摇杆下压、三色灯和蜂鸣器。固件与正式 HOS 共用板级/显示驱动，但 CMake 只链接自检入口与页面，不链接游戏/NES。构建、烧录、BOOT 翻页/长按反显、Kconfig 与判读表见 [SELFTEST.md](SELFTEST.md)。
+
+```sh
+. "$IDF_PATH/export.sh"
+cd hos/target
+bash ../tools/build-selftest.sh build
+```
+
+自检固件同样 **没有由 lead 烧录或真机验证**；本机无 USB 串口设备。

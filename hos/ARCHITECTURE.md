@@ -23,7 +23,8 @@
 - 显示忙时继续更新游戏并丢弃中间显示请求。发布时仅复制状态，NES 额外复制 256×240 索引色，防止 DMA 与下一帧 PPU 争用。显示任务记录首次 DMA 完成时间、按键采样到 DMA 完成、窗口像素量、最小可用堆和栈余量。逻辑任务记录跳过的显示请求。日志将静止帧也计作展示，实测需区分真正有像素传输的帧。
 - [局部刷新](core/render.cpp) 把 20 条带各分为 8 个 60×16 块。首帧全传，随后按行段哈希判变，每条带合并最左至最右变化块。ESP32 调用 ROM CRC32，主机使用 32 位滚动哈希。此法节省比较用的全屏副本，存在极低概率哈希碰撞，且两个远端小变化会包含中间未变像素。静止菜单在目标端可不提交。
 - [屏幕](target/main/display.cpp) 使用 SPI3、双 DMA 缓冲及中断队列。每批包含 0x2A、0x2B、0x2C 和相应数据六个事务。预回调切换 DC，将变化区域原地收紧并转为大端。按队列顺序收回事务后才能复用该缓冲。用法依据 [ESP-IDF SPI Master](https://docs.espressif.com/projects/esp-idf/en/v5.4.2/esp32/api-reference/peripherals/spi_master.html)。40 MHz 候选频率下，全帧净数据需 480×320×16 / 40,000,000 = 61.44 ms，上限约 16.28 次/秒，命令、总线间隙和 CPU 成本另计。DMA 可重叠部分工作，滚屏时仍可能接近全量传输。
-- [引脚生成](target/main/pins.py) 读取 hardware/gpio-map.json 并断言 P0–P7 与位图一致。PCF 读整字节，两路下压直接读 GPIO，四轴 ADC1 通道用 IDF 由 GPIO 解析。无实际地址时禁用 PCF。红、黄、绿分别指示错误、就绪、游戏。供电与线序等未确认项保持原基线。
+- [引脚生成](target/main/pins.py) 读取 hardware/gpio-map.json 并断言 P0–P7 与位图一致。PCF 读整字节，两路下压直接读 GPIO，四轴 ADC1 通道用 IDF 由 GPIO 解析。无实际地址且未启用扫描时禁用 PCF；`HOS_PCF_SCAN` 可扫描 PCF8574/PCF8574A 候选地址。`HOS_LCD_FULL_INIT` 可切换 ST7796S 扩展初始化，两者默认关闭。红、黄、绿分别指示错误、就绪、游戏。供电与线序等未确认项保持原基线。
+- [硬件自检](target/main/selftest.cpp) 使用同一 Board 与 SPI/DMA 驱动，不进入 HOS 运行时；页面由 [selftest_view.cpp](ui/selftest_view.cpp) 生成，主机测试可复现布局。它用于到货后的屏幕、PCF、ADC、下压、LED 与蜂鸣器观测，不代表电气或真机验收；详见 [SELFTEST.md](SELFTEST.md)。
 
 ## NES
 
