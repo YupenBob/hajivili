@@ -6,10 +6,11 @@
 
 ## 1. 当前快照
 
-- **阶段**：P2「元件库已交付 + 到货核验准备」。需求与选型已冻结；**R2 已有名义装配级碰撞复算，实测复核、电气验证及加工放行仍待完成**。
+- **阶段**：P2「元件库已交付 + 到货核验准备」，并进入 **ESP32 驱动自检（bring-up）**。需求与选型已冻结；**R2 已有名义装配级碰撞复算，实测复核、电气验证及加工放行仍待完成**。
 - **已完成**：需求冻结（R01–R10）、设计基线、决策记录 D01–D61、59 张照片归档与索引校验、Sol 建模任务书、模型交付契约、Astra 任务书、本台账、仓库数据核验脚本；GPT 手稿释读稿已归档并经原图关键点抽查（`hardware/references/`，S08）；**Sol R1 已由 Codex `gpt-6.2-sol` / high 独立审查与必要修订，并通过 G1 模型级验收**（`hardware/models/`，记录见 `docs/sol-r1-acceptance.md`）；**Astra R1 已由 Codex `gpt-6.2-astra` / xhigh 交付 9 维 4 案，A/B 均已否决**（`docs/astra-round1.md`）；**R2 V 已由 Codex `gpt-6.3-astra` / xhigh 交付并验收**，**R2.1 C14 精修已验收，推荐 C14**（`docs/astra-round2.1.md`）；[R2.2](astra-round2.2.md) 保留回退，**[R2.2.1 短弧与方向标、品牌减重](astra-round2.2.1.md)已交付/验收**；**R2.2.2 启动：三叶草退出，星核 H 正背统一 + 品牌资源体系**。
-- **尚不存在**：实测参数、冻结的整机布局、固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
-- **外部等待**：硬件到货、屏幕/PCF8574T 商家资料、创作者对电源与加工的审核。
+- **尚不存在（main）**：实测参数、冻结的整机布局、已合并的固件代码、DXF 或加工文件。`hardware/models/` 已有 9 类 + M01_M02 组合的 provisional 模型库；模型级通过 ≠ 实物验证。
+- **软件候选（未合 main）**：HOS R1 `hos/r1` @ `490b5fd`、HOS R2 `hos/r2` @ `5c45780`、FC R1.1 `astra/fc-r1` @ `5050e00`；2026-12-22 新增 `hos-drivers` @ `3e621bd` 驱动自检固件（目标编译 + 宿主渲染/测试，未烧录、未真机）。
+- **外部等待**：G2 实测回填、屏幕/PCF8574T 商家资料、创作者对电源与加工的审核。2026-12-22 用户报告硬件已到货并按候选引脚接线（lead 未现场核实）；自检固件仍待创作者烧录和结果回填。
 - **智能体通道**：R2 依 D44 单独升级至 Codex `gpt-6.3-astra` / xhigh。历史轮次见下。**工具链更正**：项目要求的 Sol/Astra 是 Codex 的 `gpt-6.2-sol` / `gpt-6.2-astra`；此前 DSH 代跑已停止并仅作 preliminary。Codex Sol 已用 `gpt-6.2-sol` / high 执行；Codex Astra 已用 `gpt-6.2-astra` / xhigh 完成 R1，均留日志。每次运行按 `docs/runs/` 核验模型与档位。
 - **总门槛**：在实物复核与创作者放行前，任何 DXF/加工文件保持 `NOT FOR FABRICATION`；电源安全、焊接、热熔胶、激光操作由加工负责人负责。
 
@@ -104,6 +105,7 @@
 | T41 | 显示/输入/灯/蜂鸣器驱动 | Codex | BLOCKED | T20/T21、T40 | 驱动层与硬件解耦；PCF8574 整字节读取；屏幕针序到货后接入 |
 | T42 | 原创 2D 平台游戏原型 | Codex | BLOCKED | T40 | 可玩关卡、暂停/退出、启动器；不使用原作资产 |
 | T43 | 硬件在环联调与性能实测 | Codex + 创作者 | BLOCKED | T23、T41 | SPI 稳定频率、FPS、内存、输入延迟实测记录（O10） |
+| T79 | ESP32 驱动自检固件（bring-up） | lead（用户直接指定） | REVIEW | 用户报告到货接线；`hos/r1` 基线 | `hos-drivers` `3e621bd`：六页自检（屏/PCF 扫描/八键/四轴/L3R3/LED/蜂鸣器）、串口状态行、BOOT 翻页/反显；ESP-IDF v5.4.2 自检与正常 HOS 目标构建通过；主机 11/11、仓库 7/7；`hos.bin` 355,536 B；**未烧录/真机结果 null**；不关闭 G2/G4；分支未合 main |
 
 ### F. 制造与验收
 
@@ -234,3 +236,4 @@ graph TD
 | 2026-12-12 | **R3 已排程**：14:30 UTC 定时触发新 `gpt-6.3-astra` / xhigh 工程会话；R2.2.2 为基线 | `docs/handoffs/astra-r3.md` |
 | 2026-12-12 | **R3 启动**：14:30 UTC 新会话 `astra/r3`；模型/档位已核验 | session `01a26aa9-c93b-7223-8d0f-ddcebd0f6f00` |
 | 2026-12-12 | **补充协议**：采用 MIT License；版权人 HajiVILI；第三方/商标/加工放行边界见 `docs/license.md` | `LICENSE` |
+| 2026-12-22 | 新增 T79 ESP32 驱动自检固件（`hos-drivers` `3e621bd`）：仅目标编译/宿主渲染，未烧录；用户报告实物到货并按候选引脚接线；G2/G4 未关 | 用户直接指定 lead 实现；自检说明与运行清单在分支 |
