@@ -390,7 +390,7 @@ def check_photo_index() -> None:
         if blob != entry.get("blob_sha"):
             errors.append(f"照片 blob 不匹配: {rel}")
 
-    ignored_dirs = {".git", ".venv", "venv", "__pycache__", "node_modules", "build", "dist", ".pytest_cache", "preview", "references", "brand", "press"}
+    ignored_dirs = {".git", ".agents", ".venv", "venv", "__pycache__", "node_modules", "build", "dist", ".pytest_cache", "preview", "references", "brand", "press"}
     actual = {
         str(p.relative_to(ROOT))
         for p in ROOT.rglob("*")

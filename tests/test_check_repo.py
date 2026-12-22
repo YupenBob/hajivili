@@ -26,7 +26,7 @@ class CheckRepoTests(unittest.TestCase):
         shutil.copytree(
             REPO,
             self.repo,
-            ignore=shutil.ignore_patterns(".git", "__pycache__"),
+            ignore=shutil.ignore_patterns(".git", "__pycache__", ".agents"),
         )
 
     def tearDown(self) -> None:
